@@ -1,0 +1,51 @@
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
+import 'dart:ui';
+import 'add_savings_page_widget.dart' show AddSavingsPageWidget;
+import 'package:easy_debounce/easy_debounce.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+class AddSavingsPageModel extends FlutterFlowModel<AddSavingsPageWidget> {
+  ///  Local state fields for this page.
+
+  String? amount = '';
+
+  String? frequency = 'One time';
+
+  ///  State fields for stateful widgets in this page.
+
+  final formKey = GlobalKey<FormState>();
+  // State field(s) for AmountField widget.
+  FocusNode? amountFieldFocusNode;
+  TextEditingController? amountFieldTextController;
+  String? Function(BuildContext, String?)? amountFieldTextControllerValidator;
+  String? _amountFieldTextControllerValidator(
+      BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Enter an amount';
+    }
+
+    return null;
+  }
+
+  // State field(s) for FrequencyDropdown widget.
+  String? frequencyDropdownValue;
+  FormFieldController<String>? frequencyDropdownValueController;
+
+  @override
+  void initState(BuildContext context) {
+    amountFieldTextControllerValidator = _amountFieldTextControllerValidator;
+  }
+
+  @override
+  void dispose() {
+    amountFieldFocusNode?.dispose();
+    amountFieldTextController?.dispose();
+  }
+}
