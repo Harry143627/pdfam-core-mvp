@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "765072053823",
-    "project_id": "pdfam-core-mvp",
-    "storage_bucket": "pdfam-core-mvp.firebasestorage.app"
+    "project_number": "15468890682",
+    "project_id": "pdfam-e9erit",
+    "storage_bucket": "pdfam-e9erit.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:765072053823:android:9c5bd9dd0c1ec76f2fca8a",
+        "mobilesdk_app_id": "1:15468890682:android:2db61b8e70fe341a21c303",
         "android_client_info": {
           "package_name": "com.mycompany.pdfam"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB6sVLJh3qI7rEG96fo15is6nAhk8FAIWM"
+          "current_key": "AIzaSyAGC6SV9GMBrO2sdV9GMvdAryA7xBodq7A"
         }
       ],
       "services": {

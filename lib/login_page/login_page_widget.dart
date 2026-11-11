@@ -126,7 +126,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       textBaseline: TextBaseline.alphabetic,
                       children: [
                         Text(
-                          '\"Please Don’t Forget about Me.\"',
+                          '\"Please Don’t Forget About Me.\"',
                           textAlign: TextAlign.center,
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
@@ -429,66 +429,78 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                     Container(
                       height: 22.0,
                     ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Color(0xFF12183D),
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 20.0,
-                            color: Color(0x40000000),
-                            offset: Offset(
-                              0.0,
-                              8.0,
-                            ),
-                            spreadRadius: 0.0,
-                          )
-                        ],
-                        borderRadius: BorderRadius.circular(16.0),
-                        border: Border.all(
-                          color: Color(0x59E5C185),
-                          width: 1.0,
+                    if (false)
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Color(0xFF12183D),
+                          boxShadow: [
+                            BoxShadow(
+                              blurRadius: 20.0,
+                              color: Color(0x40000000),
+                              offset: Offset(
+                                0.0,
+                                8.0,
+                              ),
+                              spreadRadius: 0.0,
+                            )
+                          ],
+                          borderRadius: BorderRadius.circular(16.0),
+                          border: Border.all(
+                            color: Color(0x59E5C185),
+                            width: 1.0,
+                          ),
                         ),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(18.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Container(
-                              width: 44.0,
-                              height: 44.0,
-                              decoration: BoxDecoration(
-                                color: Color(0x1FE5C185),
-                                borderRadius: BorderRadius.circular(14.0),
+                        child: Padding(
+                          padding: EdgeInsets.all(18.0),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment:
+                                (FFMainAxisAlignment.start).flutterValue,
+                            crossAxisAlignment:
+                                (FFCrossAxisAlignment.center).flutterValue,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Container(
+                                width: 44.0,
+                                height: 44.0,
+                                decoration: BoxDecoration(
+                                  color: Color(0x1FE5C185),
+                                  borderRadius: BorderRadius.circular(14.0),
+                                ),
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Icon(
+                                  Icons.account_balance_wallet,
+                                  color: Color(0xFFE5C185),
+                                  size: 22.0,
+                                ),
                               ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Icon(
-                                Icons.account_balance_wallet,
-                                color: Color(0xFFE5C185),
-                                size: 22.0,
-                              ),
-                            ),
-                            Expanded(
-                              flex: 1,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment:
-                                    (FFMainAxisAlignment.start).flutterValue,
-                                crossAxisAlignment:
-                                    (FFCrossAxisAlignment.start).flutterValue,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  Text(
-                                    'Financial Activation',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .override(
-                                          font: GoogleFonts.inter(
+                              Expanded(
+                                flex: 1,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment:
+                                      (FFMainAxisAlignment.start).flutterValue,
+                                  crossAxisAlignment:
+                                      (FFCrossAxisAlignment.start).flutterValue,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    Text(
+                                      'Financial Activation',
+                                      style: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontStyle,
+                                            ),
+                                            color: Colors.white,
+                                            letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .titleSmall
@@ -498,24 +510,24 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                                     .titleSmall
                                                     .fontStyle,
                                           ),
-                                          color: Colors.white,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                  Text(
-                                    'Turn on to access protection and savings tools',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .override(
-                                          font: GoogleFonts.inter(
+                                    ),
+                                    Text(
+                                      'Turn on to access protection and savings tools',
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodySmall
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodySmall
+                                                      .fontStyle,
+                                            ),
+                                            color: Color(0xFFA0A5C2),
+                                            letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .bodySmall
@@ -525,39 +537,28 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                                     .bodySmall
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFFA0A5C2),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ].divide(SizedBox(height: 2.0)),
+                                    ),
+                                  ].divide(SizedBox(height: 2.0)),
+                                ),
                               ),
-                            ),
-                            Switch(
-                              value: _model.activationSwitchValue!,
-                              onChanged: (newValue) async {
-                                safeSetState(() =>
-                                    _model.activationSwitchValue = newValue!);
-                              },
-                              activeColor: Colors.white,
-                              activeTrackColor:
-                                  FlutterFlowTheme.of(context).primary,
-                              inactiveTrackColor:
-                                  FlutterFlowTheme.of(context).tertiary,
-                              inactiveThumbColor:
-                                  FlutterFlowTheme.of(context).secondaryText,
-                            ),
-                          ].divide(SizedBox(width: 14.0)),
+                              Switch(
+                                value: _model.activationSwitchValue!,
+                                onChanged: (newValue) async {
+                                  safeSetState(() =>
+                                      _model.activationSwitchValue = newValue!);
+                                },
+                                activeColor: Colors.white,
+                                activeTrackColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                inactiveTrackColor:
+                                    FlutterFlowTheme.of(context).tertiary,
+                                inactiveThumbColor:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                              ),
+                            ].divide(SizedBox(width: 14.0)),
+                          ),
                         ),
                       ),
-                    ),
                     Container(
                       height: 28.0,
                     ),

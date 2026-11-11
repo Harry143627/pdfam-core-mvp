@@ -56,6 +56,31 @@ class UsersRecord extends FirestoreRecord {
   bool get financialActivation => _financialActivation ?? false;
   bool hasFinancialActivation() => _financialActivation != null;
 
+  // "user_id" field.
+  String? _userId;
+  String get userId => _userId ?? '';
+  bool hasUserId() => _userId != null;
+
+  // "user_handle" field.
+  String? _userHandle;
+  String get userHandle => _userHandle ?? '';
+  bool hasUserHandle() => _userHandle != null;
+
+  // "profile_image_url" field.
+  String? _profileImageUrl;
+  String get profileImageUrl => _profileImageUrl ?? '';
+  bool hasProfileImageUrl() => _profileImageUrl != null;
+
+  // "created_at" field.
+  DateTime? _createdAt;
+  DateTime? get createdAt => _createdAt;
+  bool hasCreatedAt() => _createdAt != null;
+
+  // "Financial_Activation_Enabled" field.
+  bool? _financialActivationEnabled;
+  bool get financialActivationEnabled => _financialActivationEnabled ?? false;
+  bool hasFinancialActivationEnabled() => _financialActivationEnabled != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -65,6 +90,12 @@ class UsersRecord extends FirestoreRecord {
     _phoneNumber = snapshotData['phone_number'] as String?;
     _handle = snapshotData['handle'] as String?;
     _financialActivation = snapshotData['financialActivation'] as bool?;
+    _userId = snapshotData['user_id'] as String?;
+    _userHandle = snapshotData['user_handle'] as String?;
+    _profileImageUrl = snapshotData['profile_image_url'] as String?;
+    _createdAt = snapshotData['created_at'] as DateTime?;
+    _financialActivationEnabled =
+        snapshotData['Financial_Activation_Enabled'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -108,6 +139,11 @@ Map<String, dynamic> createUsersRecordData({
   String? phoneNumber,
   String? handle,
   bool? financialActivation,
+  String? userId,
+  String? userHandle,
+  String? profileImageUrl,
+  DateTime? createdAt,
+  bool? financialActivationEnabled,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -119,6 +155,11 @@ Map<String, dynamic> createUsersRecordData({
       'phone_number': phoneNumber,
       'handle': handle,
       'financialActivation': financialActivation,
+      'user_id': userId,
+      'user_handle': userHandle,
+      'profile_image_url': profileImageUrl,
+      'created_at': createdAt,
+      'Financial_Activation_Enabled': financialActivationEnabled,
     }.withoutNulls,
   );
 
@@ -137,7 +178,12 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.createdTime == e2?.createdTime &&
         e1?.phoneNumber == e2?.phoneNumber &&
         e1?.handle == e2?.handle &&
-        e1?.financialActivation == e2?.financialActivation;
+        e1?.financialActivation == e2?.financialActivation &&
+        e1?.userId == e2?.userId &&
+        e1?.userHandle == e2?.userHandle &&
+        e1?.profileImageUrl == e2?.profileImageUrl &&
+        e1?.createdAt == e2?.createdAt &&
+        e1?.financialActivationEnabled == e2?.financialActivationEnabled;
   }
 
   @override
@@ -149,7 +195,12 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.createdTime,
         e?.phoneNumber,
         e?.handle,
-        e?.financialActivation
+        e?.financialActivation,
+        e?.userId,
+        e?.userHandle,
+        e?.profileImageUrl,
+        e?.createdAt,
+        e?.financialActivationEnabled
       ]);
 
   @override

@@ -35,7 +35,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
     super.initState();
     _model = createModel(context, () => ProtectionHubPageModel());
 
-    _model.protectionSwitchValue = false;
+    _model.protectionSwitchValue = valueOrDefault<bool>(
+        currentUserDocument?.financialActivationEnabled, false);
   }
 
   @override
@@ -237,34 +238,36 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                 ].divide(SizedBox(height: 2.0)),
                               ),
                             ),
-                            Switch(
-                              value: _model.protectionSwitchValue!,
-                              onChanged: (newValue) async {
-                                safeSetState(() =>
-                                    _model.protectionSwitchValue = newValue!);
-                                if (newValue!) {
-                                  await currentUserReference!
-                                      .update(createUsersRecordData(
-                                    financialActivation: true,
-                                  ));
-                                  FFAppState().financialActivation = true;
-                                  safeSetState(() {});
-                                } else {
-                                  await currentUserReference!
-                                      .update(createUsersRecordData(
-                                    financialActivation: false,
-                                  ));
-                                  FFAppState().financialActivation = false;
-                                  safeSetState(() {});
-                                }
-                              },
-                              activeColor: Colors.white,
-                              activeTrackColor:
-                                  FlutterFlowTheme.of(context).primary,
-                              inactiveTrackColor:
-                                  FlutterFlowTheme.of(context).tertiary,
-                              inactiveThumbColor:
-                                  FlutterFlowTheme.of(context).secondaryText,
+                            AuthUserStreamWidget(
+                              builder: (context) => Switch(
+                                value: _model.protectionSwitchValue!,
+                                onChanged: (newValue) async {
+                                  safeSetState(() =>
+                                      _model.protectionSwitchValue = newValue!);
+                                  if (newValue!) {
+                                    await currentUserReference!
+                                        .update(createUsersRecordData(
+                                      financialActivation: true,
+                                    ));
+                                    FFAppState().financialActivation = true;
+                                    safeSetState(() {});
+                                  } else {
+                                    await currentUserReference!
+                                        .update(createUsersRecordData(
+                                      financialActivation: false,
+                                    ));
+                                    FFAppState().financialActivation = false;
+                                    safeSetState(() {});
+                                  }
+                                },
+                                activeColor: Colors.white,
+                                activeTrackColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                inactiveTrackColor:
+                                    FlutterFlowTheme.of(context).tertiary,
+                                inactiveThumbColor:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                              ),
                             ),
                           ].divide(SizedBox(width: 14.0)),
                         ),

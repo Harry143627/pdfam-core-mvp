@@ -136,7 +136,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                         width: double.infinity,
                         alignment: AlignmentDirectional(0.0, 0.0),
                         child: Text(
-                          '\"Please Don’t Forget about Me.\"',
+                          '\"Please Don’t Forget About Me.\"',
                           textAlign: TextAlign.center,
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium

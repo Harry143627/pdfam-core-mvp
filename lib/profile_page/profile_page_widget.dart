@@ -49,7 +49,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
       }
     });
 
-    _model.activationSwitchValue = false;
+    _model.activationSwitchValue = valueOrDefault<bool>(
+        currentUserDocument?.financialActivationEnabled, false);
   }
 
   @override
@@ -193,13 +194,26 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     Container(
                       width: double.infinity,
                       alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Text(
-                        FFAppState().displayHandle,
-                        textAlign: TextAlign.center,
-                        style: FlutterFlowTheme.of(context)
-                            .headlineMedium
-                            .override(
-                              font: GoogleFonts.inter(
+                      child: AuthUserStreamWidget(
+                        builder: (context) => Text(
+                          valueOrDefault<String>(
+                            valueOrDefault(currentUserDocument?.userHandle, ''),
+                            '@member',
+                          ),
+                          textAlign: TextAlign.center,
+                          style: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .override(
+                                font: GoogleFonts.inter(
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .headlineMedium
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .headlineMedium
+                                      .fontStyle,
+                                ),
+                                color: FlutterFlowTheme.of(context).primaryText,
+                                letterSpacing: 0.0,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -207,15 +221,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     .headlineMedium
                                     .fontStyle,
                               ),
-                              color: FlutterFlowTheme.of(context).primaryText,
-                              letterSpacing: 0.0,
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .headlineMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .headlineMedium
-                                  .fontStyle,
-                            ),
+                        ),
                       ),
                     ),
                     Container(
@@ -669,34 +675,36 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 ].divide(SizedBox(height: 2.0)),
                               ),
                             ),
-                            Switch(
-                              value: _model.activationSwitchValue!,
-                              onChanged: (newValue) async {
-                                safeSetState(() =>
-                                    _model.activationSwitchValue = newValue!);
-                                if (newValue!) {
-                                  await currentUserReference!
-                                      .update(createUsersRecordData(
-                                    financialActivation: true,
-                                  ));
-                                  FFAppState().financialActivation = true;
-                                  safeSetState(() {});
-                                } else {
-                                  await currentUserReference!
-                                      .update(createUsersRecordData(
-                                    financialActivation: false,
-                                  ));
-                                  FFAppState().financialActivation = false;
-                                  safeSetState(() {});
-                                }
-                              },
-                              activeColor: Colors.white,
-                              activeTrackColor:
-                                  FlutterFlowTheme.of(context).primary,
-                              inactiveTrackColor:
-                                  FlutterFlowTheme.of(context).tertiary,
-                              inactiveThumbColor:
-                                  FlutterFlowTheme.of(context).secondaryText,
+                            AuthUserStreamWidget(
+                              builder: (context) => Switch(
+                                value: _model.activationSwitchValue!,
+                                onChanged: (newValue) async {
+                                  safeSetState(() =>
+                                      _model.activationSwitchValue = newValue!);
+                                  if (newValue!) {
+                                    await currentUserReference!
+                                        .update(createUsersRecordData(
+                                      financialActivation: true,
+                                    ));
+                                    FFAppState().financialActivation = true;
+                                    safeSetState(() {});
+                                  } else {
+                                    await currentUserReference!
+                                        .update(createUsersRecordData(
+                                      financialActivation: false,
+                                    ));
+                                    FFAppState().financialActivation = false;
+                                    safeSetState(() {});
+                                  }
+                                },
+                                activeColor: Colors.white,
+                                activeTrackColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                inactiveTrackColor:
+                                    FlutterFlowTheme.of(context).tertiary,
+                                inactiveThumbColor:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                              ),
                             ),
                           ].divide(SizedBox(width: 14.0)),
                         ),

@@ -116,7 +116,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                         height: 24.0,
                       ),
                       Text(
-                        '\"Please Don’t Forget about Me.\"',
+                        '\"Please Don’t Forget About Me.\"',
                         style: FlutterFlowTheme.of(context).bodyLarge.override(
                               font: GoogleFonts.inter(
                                 fontWeight: FontWeight.w600,

@@ -23,10 +23,10 @@
   },
   "scripts": {
     "lint": "./node_modules/.bin/eslint --max-warnings=0 .",
-    "serve": "firebase -P pdfam-core-mvp emulators:start --only functions",
-    "shell": "firebase -P pdfam-core-mvp functions:shell",
+    "serve": "firebase -P pdfam-e9erit emulators:start --only functions",
+    "shell": "firebase -P pdfam-e9erit functions:shell",
     "start": "npm run shell",
-    "logs": "firebase -P pdfam-core-mvp functions:log",
+    "logs": "firebase -P pdfam-e9erit functions:log",
     "compile": "cp ../../tsconfig.template.json ./tsconfig-compile.json && tsc --project tsconfig-compile.json"
   },
   "engines": {

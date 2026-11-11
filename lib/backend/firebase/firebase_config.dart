@@ -5,13 +5,12 @@ Future initFirebase() async {
   if (kIsWeb) {
     await Firebase.initializeApp(
         options: FirebaseOptions(
-            apiKey: "AIzaSyD3-MMRIIDONJpvawIycfbDdC82q6tVLmQ",
-            authDomain: "pdfam-core-mvp.firebaseapp.com",
-            projectId: "pdfam-core-mvp",
-            storageBucket: "pdfam-core-mvp.firebasestorage.app",
-            messagingSenderId: "765072053823",
-            appId: "1:765072053823:web:20dbbda06cb245e72fca8a",
-            measurementId: "G-7CG1L872G4"));
+            apiKey: "AIzaSyCNDYwAApvT-ZbVCFXt_wQEoH3pP3iwOKc",
+            authDomain: "pdfam-e9erit.firebaseapp.com",
+            projectId: "pdfam-e9erit",
+            storageBucket: "pdfam-e9erit.firebasestorage.app",
+            messagingSenderId: "15468890682",
+            appId: "1:15468890682:web:afaf79bdfc17a4d021c303"));
   } else {
     await Firebase.initializeApp();
   }
