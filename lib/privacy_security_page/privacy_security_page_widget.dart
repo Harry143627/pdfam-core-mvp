@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
@@ -693,49 +694,29 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                             ) ??
                             false;
                         if (confirmDialogResponse) {
+                          await actions.soundscapeStopAll();
                           _model.myUsername = await queryUsernamesRecordOnce(
                             queryBuilder: (usernamesRecord) =>
                                 usernamesRecord.where(
                               'uid',
                               isEqualTo: currentUserUid,
                             ),
-                            limit: 1,
-                          );
-                          for (int loop1Index = 0;
-                              loop1Index < _model.myUsername!.length;
-                              loop1Index++) {
-                            final currentLoop1Item =
-                                _model.myUsername![loop1Index];
-                            await currentLoop1Item.reference.delete();
-                          }
+                            singleRecord: true,
+                          ).then((s) => s.firstOrNull);
+                          await _model.myUsername!.reference.delete();
                           _model.myPublic = await queryPublicProfilesRecordOnce(
                             queryBuilder: (publicProfilesRecord) =>
                                 publicProfilesRecord.where(
                               'uid',
                               isEqualTo: currentUserUid,
                             ),
-                            limit: 1,
-                          );
-                          for (int loop2Index = 0;
-                              loop2Index < _model.myPublic!.length;
-                              loop2Index++) {
-                            final currentLoop2Item =
-                                _model.myPublic![loop2Index];
-                            await currentLoop2Item.reference.delete();
-                          }
+                            singleRecord: true,
+                          ).then((s) => s.firstOrNull);
+                          await _model.myPublic!.reference.delete();
                           await currentUserReference!.delete();
                           await authManager.deleteUser(context);
                           FFAppState().financialActivation = false;
                           safeSetState(() {});
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Your account has been deleted',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 4000),
-                            ),
-                          );
 
                           context.goNamed(LoginPageWidget.routeName);
                         }

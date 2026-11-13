@@ -9,6 +9,7 @@ import 'dart:ui';
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'protection_hub_page_model.dart';
@@ -35,6 +36,21 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
     super.initState();
     _model = createModel(context, () => ProtectionHubPageModel());
 
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.me = await UsersRecord.getDocumentOnce(currentUserReference!);
+      FFAppState().financialActivation =
+          _model.me?.financialActivationEnabled == true ? true : false;
+      safeSetState(() {});
+      if (_model.me?.userHandle == '') {
+        FFAppState().displayHandle = '@member';
+        safeSetState(() {});
+      } else {
+        FFAppState().displayHandle = _model.me!.userHandle;
+        safeSetState(() {});
+      }
+    });
+
     _model.protectionSwitchValue = valueOrDefault<bool>(
         currentUserDocument?.financialActivationEnabled, false);
   }
@@ -48,6 +64,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -247,17 +265,35 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                   if (newValue!) {
                                     await currentUserReference!
                                         .update(createUsersRecordData(
-                                      financialActivation: true,
+                                      financialActivationEnabled: true,
                                     ));
                                     FFAppState().financialActivation = true;
                                     safeSetState(() {});
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'Financial tools are now available in the Protection tab',
+                                          style: TextStyle(),
+                                        ),
+                                        duration: Duration(milliseconds: 4000),
+                                      ),
+                                    );
                                   } else {
                                     await currentUserReference!
                                         .update(createUsersRecordData(
-                                      financialActivation: false,
+                                      financialActivationEnabled: false,
                                     ));
                                     FFAppState().financialActivation = false;
                                     safeSetState(() {});
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'Financial tools are hidden. Your sanctuary stays non-commercial.',
+                                          style: TextStyle(),
+                                        ),
+                                        duration: Duration(milliseconds: 4000),
+                                      ),
+                                    );
                                   }
                                 },
                                 activeColor: Colors.white,

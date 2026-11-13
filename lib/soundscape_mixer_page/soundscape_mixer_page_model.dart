@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'soundscape_mixer_page_widget.dart' show SoundscapeMixerPageWidget;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -29,18 +30,6 @@ class SoundscapeMixerPageModel
   String? get chipValue3 => chipValueController3?.value?.firstOrNull;
   set chipValue3(String? val) =>
       chipValueController3?.value = val != null ? [val] : [];
-  // State field(s) for GospelSwitch widget.
-  bool? gospelSwitchValue;
-  // State field(s) for GospelSlider widget.
-  double? gospelSliderValue;
-  // State field(s) for Neo-SoulSwitch widget.
-  bool? neoSoulSwitchValue;
-  // State field(s) for Neo-SoulSlider widget.
-  double? neoSoulSliderValue;
-  // State field(s) for AmbientSwitch widget.
-  bool? ambientSwitchValue;
-  // State field(s) for AmbientSlider widget.
-  double? ambientSliderValue;
 
   @override
   void initState(BuildContext context) {}

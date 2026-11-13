@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -78,7 +79,13 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            _model.resetMeCalmSoundResult2 =
+                                await actions.resetMeCalmSound(
+                              false,
+                            );
                             context.pop();
+
+                            safeSetState(() {});
                           },
                           child: Container(
                             width: 40.0,
@@ -198,7 +205,32 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        _model.isSoundOn = !_model.isSoundOn!;
+                        if (!_model.isSoundOn!) {
+                          _model.calmResult = await actions.resetMeCalmSound(
+                            true,
+                          );
+                          _model.isSoundOn = _model.calmResult;
+                          safeSetState(() {});
+                          if (!_model.calmResult!) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Calming sound is not available yet',
+                                  style: TextStyle(),
+                                ),
+                                duration: Duration(milliseconds: 2500),
+                              ),
+                            );
+                          }
+                        } else {
+                          _model.resetMeCalmSoundResult =
+                              await actions.resetMeCalmSound(
+                            false,
+                          );
+                          _model.isSoundOn = false;
+                          safeSetState(() {});
+                        }
+
                         safeSetState(() {});
                       },
                       child: Container(
@@ -350,6 +382,10 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        _model.resetMeCalmSoundResult3 =
+                            await actions.resetMeCalmSound(
+                          false,
+                        );
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
@@ -360,6 +396,8 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                           ),
                         );
                         context.pop();
+
+                        safeSetState(() {});
                       },
                       child: Container(
                         width: double.infinity,

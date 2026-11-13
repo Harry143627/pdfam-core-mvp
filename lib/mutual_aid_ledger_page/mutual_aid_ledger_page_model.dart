@@ -14,6 +14,10 @@ import 'package:provider/provider.dart';
 
 class MutualAidLedgerPageModel
     extends FlutterFlowModel<MutualAidLedgerPageWidget> {
+  ///  Local state fields for this page.
+
+  String? aidFilter = 'all';
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for Chip widget.

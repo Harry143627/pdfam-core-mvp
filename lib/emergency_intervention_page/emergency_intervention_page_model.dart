@@ -14,6 +14,18 @@ import 'package:provider/provider.dart';
 
 class EmergencyInterventionPageModel
     extends FlutterFlowModel<EmergencyInterventionPageWidget> {
+  ///  Local state fields for this page.
+
+  bool? check1 = true;
+
+  bool? check2 = false;
+
+  bool? check3 = false;
+
+  bool? check4 = false;
+
+  int? doneCount = 1;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for ZipField widget.

@@ -4,7 +4,9 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/index.dart';
 import 'post_need_onboarding_page_widget.dart'
     show PostNeedOnboardingPageWidget;
 import 'package:flutter/material.dart';
@@ -13,6 +15,10 @@ import 'package:provider/provider.dart';
 
 class PostNeedOnboardingPageModel
     extends FlutterFlowModel<PostNeedOnboardingPageWidget> {
+  ///  Local state fields for this page.
+
+  bool? fileAttached = false;
+
   ///  State fields for stateful widgets in this page.
 
   // Model for SectionHeader.
@@ -39,6 +45,10 @@ class PostNeedOnboardingPageModel
   String? Function(BuildContext, String?)? zipFieldTextControllerValidator;
   // Model for SectionHeader.
   late SectionHeaderModel sectionHeaderModel2;
+  bool isDataUploading_verificationDoc = false;
+  FFUploadedFile uploadedLocalFile_verificationDoc =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
   // Model for GoldButton.
   late GoldButtonModel goldButtonModel;
 

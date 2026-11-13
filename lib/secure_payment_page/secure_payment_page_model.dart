@@ -6,12 +6,17 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/index.dart';
 import 'secure_payment_page_widget.dart' show SecurePaymentPageWidget;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class SecurePaymentPageModel extends FlutterFlowModel<SecurePaymentPageWidget> {
+  ///  Local state fields for this page.
+
+  int? tier = 1;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for AmountField widget.

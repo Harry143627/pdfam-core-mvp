@@ -2,12 +2,12 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
-import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
@@ -42,18 +42,17 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       _model.me = await UsersRecord.getDocumentOnce(currentUserReference!);
-      FFAppState().financialActivation = _model.me!.financialActivation;
+      FFAppState().financialActivation =
+          _model.me?.financialActivationEnabled == true ? true : false;
       safeSetState(() {});
-      if (_model.me?.handle == '') {
+      if (_model.me?.userHandle == '') {
         FFAppState().displayHandle = '@member';
         safeSetState(() {});
       } else {
-        FFAppState().displayHandle = '@${_model.me?.handle}';
+        FFAppState().displayHandle = _model.me!.userHandle;
         safeSetState(() {});
       }
     });
-
-    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -97,49 +96,66 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Container(
-                      width: double.infinity,
-                      height: 64.0,
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 16.0,
-                            color: Color(0x33E5C185),
-                            offset: Offset(
-                              0.0,
-                              6.0,
-                            ),
-                            spreadRadius: 0.0,
-                          )
-                        ],
-                        gradient: LinearGradient(
-                          colors: [Color(0xFFE5C185), Color(0xFFC9A462)],
-                          stops: [0.0, 1.0],
-                          begin: AlignmentDirectional(1.0, 0.0),
-                          end: AlignmentDirectional(-1.0, 0),
-                        ),
-                        borderRadius: BorderRadius.circular(18.0),
-                      ),
-                      alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.center).flutterValue,
-                        crossAxisAlignment:
-                            (FFCrossAxisAlignment.center).flutterValue,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Icon(
-                            Icons.self_improvement,
-                            color: Color(0xFF0A0E29),
-                            size: 26.0,
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        context.pushNamed(ResetMePageWidget.routeName);
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 64.0,
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              blurRadius: 16.0,
+                              color: Color(0x33E5C185),
+                              offset: Offset(
+                                0.0,
+                                6.0,
+                              ),
+                              spreadRadius: 0.0,
+                            )
+                          ],
+                          gradient: LinearGradient(
+                            colors: [Color(0xFFE5C185), Color(0xFFC9A462)],
+                            stops: [0.0, 1.0],
+                            begin: AlignmentDirectional(1.0, 0.0),
+                            end: AlignmentDirectional(-1.0, 0),
                           ),
-                          Text(
-                            'Reset Me',
-                            style: FlutterFlowTheme.of(context)
-                                .titleLarge
-                                .override(
-                                  font: GoogleFonts.inter(
+                          borderRadius: BorderRadius.circular(18.0),
+                        ),
+                        alignment: AlignmentDirectional(0.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.center).flutterValue,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.center).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Icon(
+                              Icons.self_improvement,
+                              color: Color(0xFF0A0E29),
+                              size: 26.0,
+                            ),
+                            Text(
+                              'Reset Me',
+                              style: FlutterFlowTheme.of(context)
+                                  .titleLarge
+                                  .override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleLarge
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleLarge
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xFF0A0E29),
+                                    letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleLarge
                                         .fontWeight,
@@ -147,17 +163,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                         .titleLarge
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFF0A0E29),
-                                  letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .titleLarge
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .titleLarge
-                                      .fontStyle,
-                                ),
-                          ),
-                        ].divide(SizedBox(width: 10.0)),
+                            ),
+                          ].divide(SizedBox(width: 10.0)),
+                        ),
                       ),
                     ),
                     Container(
@@ -327,68 +335,212 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 12.0, 0.0),
                                   child: Container(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            Color(0xFF1B2350),
-                                            Color(0xFF12183D)
-                                          ],
-                                          stops: [0.0, 1.0],
-                                          begin: AlignmentDirectional(0.0, 1.0),
-                                          end: AlignmentDirectional(0, -1.0),
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        final selectedMedia = await selectMedia(
+                                          mediaSource: MediaSource.photoGallery,
+                                          multiImage: false,
+                                        );
+                                        if (selectedMedia != null &&
+                                            selectedMedia.every((m) =>
+                                                validateFileFormat(
+                                                    m.storagePath, context))) {
+                                          safeSetState(() => _model
+                                                  .isDataUploading_cherishedUpload1 =
+                                              true);
+                                          var selectedUploadedFiles =
+                                              <FFUploadedFile>[];
+
+                                          try {
+                                            showUploadMessage(
+                                              context,
+                                              'Uploading file...',
+                                              showLoading: true,
+                                            );
+                                            selectedUploadedFiles =
+                                                selectedMedia
+                                                    .map((m) => FFUploadedFile(
+                                                          name: m.storagePath
+                                                              .split('/')
+                                                              .last,
+                                                          bytes: m.bytes,
+                                                          height: m.dimensions
+                                                              ?.height,
+                                                          width: m.dimensions
+                                                              ?.width,
+                                                          blurHash: m.blurHash,
+                                                          originalFilename: m
+                                                              .originalFilename,
+                                                        ))
+                                                    .toList();
+                                          } finally {
+                                            ScaffoldMessenger.of(context)
+                                                .hideCurrentSnackBar();
+                                            _model.isDataUploading_cherishedUpload1 =
+                                                false;
+                                          }
+                                          if (selectedUploadedFiles.length ==
+                                              selectedMedia.length) {
+                                            safeSetState(() {
+                                              _model.uploadedLocalFile_cherishedUpload1 =
+                                                  selectedUploadedFiles.first;
+                                            });
+                                            showUploadMessage(
+                                                context, 'Success!');
+                                          } else {
+                                            safeSetState(() {});
+                                            showUploadMessage(context,
+                                                'Failed to upload data');
+                                            return;
+                                          }
+                                        }
+
+                                        _model.photo1 = true;
+                                        safeSetState(() {});
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              Color(0xFF1B2350),
+                                              Color(0xFF12183D)
+                                            ],
+                                            stops: [0.0, 1.0],
+                                            begin:
+                                                AlignmentDirectional(0.0, 1.0),
+                                            end: AlignmentDirectional(0, -1.0),
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(20.0),
                                         ),
-                                        borderRadius:
-                                            BorderRadius.circular(20.0),
-                                      ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            (FFMainAxisAlignment.center)
-                                                .flutterValue,
-                                        crossAxisAlignment:
-                                            (FFCrossAxisAlignment.center)
-                                                .flutterValue,
-                                        textBaseline: TextBaseline.alphabetic,
-                                        children: [
-                                          Icon(
-                                            Icons.add_photo_alternate,
-                                            color: Color(0xFFA0A5C2),
-                                            size: 40.0,
-                                          ),
-                                          Text(
-                                            'Add a cherished photo',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        child: Stack(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          children: [
+                                            if (!_model.photo1!)
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.center)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.add_photo_alternate,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .secondaryText,
+                                                    size: 40.0,
                                                   ),
-                                                  color: Color(0xFFA0A5C2),
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(height: 10.0)),
+                                                  Text(
+                                                    'Add a cherished photo',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryText,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 10.0)),
+                                              ),
+                                            if (_model.photo1 ?? true)
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.center)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.check_circle,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .success,
+                                                    size: 40.0,
+                                                  ),
+                                                  Text(
+                                                    'Photo added on this device',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryText,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 10.0)),
+                                              ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -397,68 +549,212 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 12.0, 0.0),
                                   child: Container(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            Color(0xFF1B2350),
-                                            Color(0xFF12183D)
-                                          ],
-                                          stops: [0.0, 1.0],
-                                          begin: AlignmentDirectional(0.0, 1.0),
-                                          end: AlignmentDirectional(0, -1.0),
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        final selectedMedia = await selectMedia(
+                                          mediaSource: MediaSource.photoGallery,
+                                          multiImage: false,
+                                        );
+                                        if (selectedMedia != null &&
+                                            selectedMedia.every((m) =>
+                                                validateFileFormat(
+                                                    m.storagePath, context))) {
+                                          safeSetState(() => _model
+                                                  .isDataUploading_cherishedUpload2 =
+                                              true);
+                                          var selectedUploadedFiles =
+                                              <FFUploadedFile>[];
+
+                                          try {
+                                            showUploadMessage(
+                                              context,
+                                              'Uploading file...',
+                                              showLoading: true,
+                                            );
+                                            selectedUploadedFiles =
+                                                selectedMedia
+                                                    .map((m) => FFUploadedFile(
+                                                          name: m.storagePath
+                                                              .split('/')
+                                                              .last,
+                                                          bytes: m.bytes,
+                                                          height: m.dimensions
+                                                              ?.height,
+                                                          width: m.dimensions
+                                                              ?.width,
+                                                          blurHash: m.blurHash,
+                                                          originalFilename: m
+                                                              .originalFilename,
+                                                        ))
+                                                    .toList();
+                                          } finally {
+                                            ScaffoldMessenger.of(context)
+                                                .hideCurrentSnackBar();
+                                            _model.isDataUploading_cherishedUpload2 =
+                                                false;
+                                          }
+                                          if (selectedUploadedFiles.length ==
+                                              selectedMedia.length) {
+                                            safeSetState(() {
+                                              _model.uploadedLocalFile_cherishedUpload2 =
+                                                  selectedUploadedFiles.first;
+                                            });
+                                            showUploadMessage(
+                                                context, 'Success!');
+                                          } else {
+                                            safeSetState(() {});
+                                            showUploadMessage(context,
+                                                'Failed to upload data');
+                                            return;
+                                          }
+                                        }
+
+                                        _model.photo2 = true;
+                                        safeSetState(() {});
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              Color(0xFF1B2350),
+                                              Color(0xFF12183D)
+                                            ],
+                                            stops: [0.0, 1.0],
+                                            begin:
+                                                AlignmentDirectional(0.0, 1.0),
+                                            end: AlignmentDirectional(0, -1.0),
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(20.0),
                                         ),
-                                        borderRadius:
-                                            BorderRadius.circular(20.0),
-                                      ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            (FFMainAxisAlignment.center)
-                                                .flutterValue,
-                                        crossAxisAlignment:
-                                            (FFCrossAxisAlignment.center)
-                                                .flutterValue,
-                                        textBaseline: TextBaseline.alphabetic,
-                                        children: [
-                                          Icon(
-                                            Icons.add_photo_alternate,
-                                            color: Color(0xFFA0A5C2),
-                                            size: 40.0,
-                                          ),
-                                          Text(
-                                            'Add a cherished photo',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        child: Stack(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          children: [
+                                            if (!_model.photo2!)
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.center)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.add_photo_alternate,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .secondaryText,
+                                                    size: 40.0,
                                                   ),
-                                                  color: Color(0xFFA0A5C2),
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(height: 10.0)),
+                                                  Text(
+                                                    'Add a cherished photo',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryText,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 10.0)),
+                                              ),
+                                            if (_model.photo2 ?? true)
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.center)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.check_circle,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .success,
+                                                    size: 40.0,
+                                                  ),
+                                                  Text(
+                                                    'Photo added on this device',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryText,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 10.0)),
+                                              ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -467,68 +763,212 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 12.0, 0.0),
                                   child: Container(
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: [
-                                            Color(0xFF1B2350),
-                                            Color(0xFF12183D)
-                                          ],
-                                          stops: [0.0, 1.0],
-                                          begin: AlignmentDirectional(0.0, 1.0),
-                                          end: AlignmentDirectional(0, -1.0),
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        final selectedMedia = await selectMedia(
+                                          mediaSource: MediaSource.photoGallery,
+                                          multiImage: false,
+                                        );
+                                        if (selectedMedia != null &&
+                                            selectedMedia.every((m) =>
+                                                validateFileFormat(
+                                                    m.storagePath, context))) {
+                                          safeSetState(() => _model
+                                                  .isDataUploading_cherishedUpload3 =
+                                              true);
+                                          var selectedUploadedFiles =
+                                              <FFUploadedFile>[];
+
+                                          try {
+                                            showUploadMessage(
+                                              context,
+                                              'Uploading file...',
+                                              showLoading: true,
+                                            );
+                                            selectedUploadedFiles =
+                                                selectedMedia
+                                                    .map((m) => FFUploadedFile(
+                                                          name: m.storagePath
+                                                              .split('/')
+                                                              .last,
+                                                          bytes: m.bytes,
+                                                          height: m.dimensions
+                                                              ?.height,
+                                                          width: m.dimensions
+                                                              ?.width,
+                                                          blurHash: m.blurHash,
+                                                          originalFilename: m
+                                                              .originalFilename,
+                                                        ))
+                                                    .toList();
+                                          } finally {
+                                            ScaffoldMessenger.of(context)
+                                                .hideCurrentSnackBar();
+                                            _model.isDataUploading_cherishedUpload3 =
+                                                false;
+                                          }
+                                          if (selectedUploadedFiles.length ==
+                                              selectedMedia.length) {
+                                            safeSetState(() {
+                                              _model.uploadedLocalFile_cherishedUpload3 =
+                                                  selectedUploadedFiles.first;
+                                            });
+                                            showUploadMessage(
+                                                context, 'Success!');
+                                          } else {
+                                            safeSetState(() {});
+                                            showUploadMessage(context,
+                                                'Failed to upload data');
+                                            return;
+                                          }
+                                        }
+
+                                        _model.photo3 = true;
+                                        safeSetState(() {});
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              Color(0xFF1B2350),
+                                              Color(0xFF12183D)
+                                            ],
+                                            stops: [0.0, 1.0],
+                                            begin:
+                                                AlignmentDirectional(0.0, 1.0),
+                                            end: AlignmentDirectional(0, -1.0),
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(20.0),
                                         ),
-                                        borderRadius:
-                                            BorderRadius.circular(20.0),
-                                      ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            (FFMainAxisAlignment.center)
-                                                .flutterValue,
-                                        crossAxisAlignment:
-                                            (FFCrossAxisAlignment.center)
-                                                .flutterValue,
-                                        textBaseline: TextBaseline.alphabetic,
-                                        children: [
-                                          Icon(
-                                            Icons.add_photo_alternate,
-                                            color: Color(0xFFA0A5C2),
-                                            size: 40.0,
-                                          ),
-                                          Text(
-                                            'Add a cherished photo',
-                                            style: FlutterFlowTheme.of(context)
-                                                .labelMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .labelMedium
-                                                            .fontStyle,
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        child: Stack(
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          children: [
+                                            if (!_model.photo3!)
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.center)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.add_photo_alternate,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .secondaryText,
+                                                    size: 40.0,
                                                   ),
-                                                  color: Color(0xFFA0A5C2),
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(height: 10.0)),
+                                                  Text(
+                                                    'Add a cherished photo',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryText,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 10.0)),
+                                              ),
+                                            if (_model.photo3 ?? true)
+                                              Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.center)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Icon(
+                                                    Icons.check_circle,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .success,
+                                                    size: 40.0,
+                                                  ),
+                                                  Text(
+                                                    'Photo added on this device',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .secondaryText,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                ].divide(
+                                                    SizedBox(height: 10.0)),
+                                              ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -572,6 +1012,27 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                         ],
                       ),
                     ),
+                    Text(
+                      'Photos are kept on this device for now.',
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontStyle,
+                          ),
+                    ),
                     Container(
                       height: 28.0,
                     ),
@@ -586,473 +1047,20 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                     Container(
                       height: 14.0,
                     ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Color(0xFF12183D),
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 20.0,
-                            color: Color(0x40000000),
-                            offset: Offset(
-                              0.0,
-                              8.0,
-                            ),
-                            spreadRadius: 0.0,
-                          )
-                        ],
-                        borderRadius: BorderRadius.circular(16.0),
-                        border: Border.all(
-                          color: Color(0x59E5C185),
-                          width: 1.0,
-                        ),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(18.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.start).flutterValue,
-                              crossAxisAlignment:
-                                  (FFCrossAxisAlignment.center).flutterValue,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Container(
-                                  width: 56.0,
-                                  height: 56.0,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFFE5C185),
-                                        Color(0xFFC9A462)
-                                      ],
-                                      stops: [0.0, 1.0],
-                                      begin: AlignmentDirectional(1.0, 0.0),
-                                      end: AlignmentDirectional(-1.0, 0),
-                                    ),
-                                    borderRadius: BorderRadius.circular(14.0),
-                                  ),
-                                  alignment: AlignmentDirectional(0.0, 0.0),
-                                  child: Icon(
-                                    Icons.music_note,
-                                    color: Color(0xFF0A0E29),
-                                    size: 26.0,
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: 1,
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    mainAxisAlignment:
-                                        (FFMainAxisAlignment.start)
-                                            .flutterValue,
-                                    crossAxisAlignment:
-                                        (FFCrossAxisAlignment.start)
-                                            .flutterValue,
-                                    textBaseline: TextBaseline.alphabetic,
-                                    children: [
-                                      Text(
-                                        'Moonlight Sonata',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleMedium
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleMedium
-                                                        .fontStyle,
-                                              ),
-                                              color: Colors.white,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleMedium
-                                                      .fontStyle,
-                                            ),
-                                      ),
-                                      Text(
-                                        'Classical · Instrumental',
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodySmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodySmall
-                                                        .fontStyle,
-                                              ),
-                                              color: Color(0xFFA0A5C2),
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontStyle,
-                                            ),
-                                      ),
-                                    ].divide(SizedBox(height: 2.0)),
-                                  ),
-                                ),
-                                Icon(
-                                  Icons.favorite_border,
-                                  color: Color(0xFFA0A5C2),
-                                  size: 24.0,
-                                ),
-                              ].divide(SizedBox(width: 14.0)),
-                            ),
-                            Container(
-                              height: 16.0,
-                            ),
-                            Slider(
-                              activeColor: FlutterFlowTheme.of(context).primary,
-                              inactiveColor:
-                                  FlutterFlowTheme.of(context).tertiary,
-                              min: 0.0,
-                              max: 100.0,
-                              value: _model.trackSliderValue ??= 34.0,
-                              onChanged: (newValue) {
-                                safeSetState(
-                                    () => _model.trackSliderValue = newValue);
-                              },
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.spaceBetween)
-                                      .flutterValue,
-                              crossAxisAlignment:
-                                  (FFCrossAxisAlignment.center).flutterValue,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Text(
-                                  '1:24',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodySmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontStyle,
-                                        ),
-                                        color: Color(0xFFA0A5C2),
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontStyle,
-                                      ),
-                                ),
-                                Text(
-                                  '4:10',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodySmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontStyle,
-                                        ),
-                                        color: Color(0xFFA0A5C2),
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontStyle,
-                                      ),
-                                ),
-                              ],
-                            ),
-                            Container(
-                              height: 8.0,
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.center).flutterValue,
-                              crossAxisAlignment:
-                                  (FFCrossAxisAlignment.center).flutterValue,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Icon(
-                                  Icons.shuffle,
-                                  color: Color(0xFFA0A5C2),
-                                  size: 22.0,
-                                ),
-                                Icon(
-                                  Icons.skip_previous,
-                                  color: Colors.white,
-                                  size: 30.0,
-                                ),
-                                Container(
-                                  width: 64.0,
-                                  height: 64.0,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Color(0xFFE5C185),
-                                        Color(0xFFC9A462)
-                                      ],
-                                      stops: [0.0, 1.0],
-                                      begin: AlignmentDirectional(1.0, 0.0),
-                                      end: AlignmentDirectional(-1.0, 0),
-                                    ),
-                                    borderRadius: BorderRadius.circular(32.0),
-                                  ),
-                                  alignment: AlignmentDirectional(0.0, 0.0),
-                                  child: Icon(
-                                    Icons.play_arrow,
-                                    color: Color(0xFF0A0E29),
-                                    size: 34.0,
-                                  ),
-                                ),
-                                Icon(
-                                  Icons.skip_next,
-                                  color: Colors.white,
-                                  size: 30.0,
-                                ),
-                                Icon(
-                                  Icons.repeat,
-                                  color: Color(0xFFA0A5C2),
-                                  size: 22.0,
-                                ),
-                              ].divide(SizedBox(width: 22.0)),
-                            ),
-                          ],
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
+                      child: Container(
+                        width: double.infinity,
+                        height: 330.0,
+                        child: custom_widgets.SoundscapePlayerCard(
+                          width: double.infinity,
+                          height: 330.0,
                         ),
                       ),
                     ),
                     Container(
                       height: 14.0,
-                    ),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.start).flutterValue,
-                        crossAxisAlignment:
-                            (FFCrossAxisAlignment.center).flutterValue,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Classical')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue1 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFFE5C185),
-                              textStyle: TextStyle(
-                                color: Color(0xFF0A0E29),
-                              ),
-                              iconColor: Color(0xFF0A0E29),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFF0A0E29),
-                              ),
-                              iconColor: Color(0xFF0A0E29),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            initialized: _model.chipValue1 != null,
-                            controller: _model.chipValueController1 ??=
-                                FormFieldController<List<String>>(
-                              ['Classical'],
-                            ),
-                            wrapped: false,
-                          ),
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Gospel')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue2 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFF1B2350),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            controller: _model.chipValueController2 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
-                            wrapped: false,
-                          ),
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Neo-Soul')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue3 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFF1B2350),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            controller: _model.chipValueController3 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
-                            wrapped: false,
-                          ),
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Ambient')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue4 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFF1B2350),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            controller: _model.chipValueController4 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
-                            wrapped: false,
-                          ),
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Hip-Hop Instrumental')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue5 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFF1B2350),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            controller: _model.chipValueController5 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
-                            wrapped: false,
-                          ),
-                        ].divide(SizedBox(width: 8.0)),
-                      ),
                     ),
                     Container(
                       height: 28.0,

@@ -42,7 +42,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       _model.me = await UsersRecord.getDocumentOnce(currentUserReference!);
       safeSetState(() {
-        _model.usernameFieldTextController?.text = _model.me!.handle;
+        _model.usernameFieldTextController?.text = _model.me!.userHandle;
       });
       safeSetState(() {
         _model.fullNameFieldTextController?.text = _model.me!.displayName;
@@ -233,7 +233,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        'Photo updated',
+                                        'Photo updated on this device',
                                         style: TextStyle(),
                                       ),
                                       duration: Duration(milliseconds: 2500),
@@ -607,10 +607,9 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                               _model.me2 = await UsersRecord.getDocumentOnce(
                                   currentUserReference!);
                               _shouldSetState = true;
-                              if (!(functions.cleanHandle(_model
-                                      .usernameFieldTextController.text) ==
-                                  _model.me2?.handle)) {
-                                _model.dup = await queryUsernamesRecordOnce(
+                              if (!('@${functions.cleanHandle(_model.usernameFieldTextController.text)}' ==
+                                  _model.me2?.userHandle)) {
+                                _model.taken = await queryUsernamesRecordOnce(
                                   queryBuilder: (usernamesRecord) =>
                                       usernamesRecord.where(
                                     'handle',
@@ -620,7 +619,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                   limit: 1,
                                 );
                                 _shouldSetState = true;
-                                if (!(_model.dup?.length == 0)) {
+                                if (!(_model.taken?.length == 0)) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
@@ -633,23 +632,16 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                   if (_shouldSetState) safeSetState(() {});
                                   return;
                                 }
-                                _model.oldUsername =
-                                    await queryUsernamesRecordOnce(
+                                _model.oldName = await queryUsernamesRecordOnce(
                                   queryBuilder: (usernamesRecord) =>
                                       usernamesRecord.where(
                                     'uid',
                                     isEqualTo: currentUserUid,
                                   ),
-                                  limit: 1,
-                                );
+                                  singleRecord: true,
+                                ).then((s) => s.firstOrNull);
                                 _shouldSetState = true;
-                                for (int loop1Index = 0;
-                                    loop1Index < _model.oldUsername!.length;
-                                    loop1Index++) {
-                                  final currentLoop1Item =
-                                      _model.oldUsername![loop1Index];
-                                  await currentLoop1Item.reference.delete();
-                                }
+                                await _model.oldName!.reference.delete();
 
                                 var usernamesRecordReference =
                                     UsernamesRecord.collection.doc();
@@ -678,33 +670,24 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                     'uid',
                                     isEqualTo: currentUserUid,
                                   ),
-                                  limit: 1,
-                                );
+                                  singleRecord: true,
+                                ).then((s) => s.firstOrNull);
                                 _shouldSetState = true;
-                                for (int loop2Index = 0;
-                                    loop2Index < _model.myPublic!.length;
-                                    loop2Index++) {
-                                  final currentLoop2Item =
-                                      _model.myPublic![loop2Index];
 
-                                  await currentLoop2Item.reference
-                                      .update(createPublicProfilesRecordData(
-                                    handle: functions.cleanHandle(_model
-                                        .usernameFieldTextController.text),
-                                  ));
-                                }
+                                await _model.myPublic!.reference
+                                    .update(createPublicProfilesRecordData(
+                                  handle:
+                                      '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
+                                ));
                               }
 
                               await currentUserReference!
                                   .update(createUsersRecordData(
-                                handle: functions.cleanHandle(
-                                    _model.usernameFieldTextController.text),
+                                userHandle:
+                                    '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
                                 displayName:
                                     _model.fullNameFieldTextController.text,
                               ));
-                              FFAppState().displayHandle =
-                                  '@${functions.cleanHandle(_model.usernameFieldTextController.text)}';
-                              safeSetState(() {});
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(

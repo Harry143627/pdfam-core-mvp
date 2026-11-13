@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'privacy_security_page_widget.dart' show PrivacySecurityPageWidget;
@@ -36,9 +37,9 @@ class PrivacySecurityPageModel
   // State field(s) for viewerCountsOnlySwitch widget.
   bool? viewerCountsOnlySwitchValue;
   // Stores action output result for [Firestore Query - Query a collection] action in DeleteAccountBtn widget.
-  List<UsernamesRecord>? myUsername;
+  UsernamesRecord? myUsername;
   // Stores action output result for [Firestore Query - Query a collection] action in DeleteAccountBtn widget.
-  List<PublicProfilesRecord>? myPublic;
+  PublicProfilesRecord? myPublic;
 
   @override
   void initState(BuildContext context) {}

@@ -305,7 +305,7 @@ class _VaultCollectionPageWidgetState extends State<VaultCollectionPageWidget> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
-                              'Added to your vault',
+                              'Added to this device. Secure cloud vault arrives in a later update.',
                               style: TextStyle(),
                             ),
                             duration: Duration(milliseconds: 2500),

@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/index.dart';
 import 'insurance_marketplace_page_widget.dart'
     show InsuranceMarketplacePageWidget;
 import 'package:flutter/material.dart';
@@ -14,6 +15,10 @@ import 'package:provider/provider.dart';
 
 class InsuranceMarketplacePageModel
     extends FlutterFlowModel<InsuranceMarketplacePageWidget> {
+  ///  Local state fields for this page.
+
+  String? planFilter = 'all';
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for Chip widget.

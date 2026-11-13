@@ -4,7 +4,9 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -809,16 +811,35 @@ class _PostNeedOnboardingPageWidgetState
                               (FFCrossAxisAlignment.center).flutterValue,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Icon(
-                              Icons.cloud_upload_outlined,
-                              color: FlutterFlowTheme.of(context).primary,
-                              size: 40.0,
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.center).flutterValue,
+                              crossAxisAlignment:
+                                  (FFCrossAxisAlignment.center).flutterValue,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                if (_model.fileAttached ?? true)
+                                  Icon(
+                                    Icons.check_circle,
+                                    color: FlutterFlowTheme.of(context).success,
+                                    size: 40.0,
+                                  ),
+                                if (!_model.fileAttached!)
+                                  Icon(
+                                    Icons.cloud_upload_outlined,
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    size: 40.0,
+                                  ),
+                              ],
                             ),
                             Container(
                               height: 6.0,
                             ),
                             Text(
-                              'Death certificate or funeral notice',
+                              _model.fileAttached!
+                                  ? 'Document attached'
+                                  : 'Death certificate or funeral notice',
                               style: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(
@@ -868,25 +889,97 @@ class _PostNeedOnboardingPageWidgetState
                             Container(
                               height: 12.0,
                             ),
-                            Container(
-                              height: 54.0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.0),
-                                border: Border.all(
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  width: 1.2,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                final selectedFiles = await selectFiles(
+                                  allowedExtensions: ['pdf'],
+                                  multiFile: false,
+                                );
+                                if (selectedFiles != null) {
+                                  safeSetState(() => _model
+                                      .isDataUploading_verificationDoc = true);
+                                  var selectedUploadedFiles =
+                                      <FFUploadedFile>[];
+
+                                  try {
+                                    showUploadMessage(
+                                      context,
+                                      'Uploading file...',
+                                      showLoading: true,
+                                    );
+                                    selectedUploadedFiles = selectedFiles
+                                        .map((m) => FFUploadedFile(
+                                              name:
+                                                  m.storagePath.split('/').last,
+                                              bytes: m.bytes,
+                                              originalFilename:
+                                                  m.originalFilename,
+                                            ))
+                                        .toList();
+                                  } finally {
+                                    ScaffoldMessenger.of(context)
+                                        .hideCurrentSnackBar();
+                                    _model.isDataUploading_verificationDoc =
+                                        false;
+                                  }
+                                  if (selectedUploadedFiles.length ==
+                                      selectedFiles.length) {
+                                    safeSetState(() {
+                                      _model.uploadedLocalFile_verificationDoc =
+                                          selectedUploadedFiles.first;
+                                    });
+                                    showUploadMessage(
+                                      context,
+                                      'Success!',
+                                    );
+                                  } else {
+                                    safeSetState(() {});
+                                    showUploadMessage(
+                                      context,
+                                      'Failed to upload file',
+                                    );
+                                    return;
+                                  }
+                                }
+
+                                _model.fileAttached = true;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                height: 54.0,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  border: Border.all(
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    width: 1.2,
+                                  ),
                                 ),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    32.0, 0.0, 32.0, 0.0),
-                                child: Text(
-                                  'Choose File',
-                                  style: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .override(
-                                        font: GoogleFonts.inter(
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      32.0, 0.0, 32.0, 0.0),
+                                  child: Text(
+                                    'Choose File',
+                                    style: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontStyle,
+                                          ),
+                                          color: FlutterFlowTheme.of(context)
+                                              .primary,
+                                          letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .titleSmall
@@ -896,16 +989,7 @@ class _PostNeedOnboardingPageWidgetState
                                                   .titleSmall
                                                   .fontStyle,
                                         ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -960,62 +1044,152 @@ class _PostNeedOnboardingPageWidgetState
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.goldButtonModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: GoldButtonWidget(
-                        label: 'Submit for Verification',
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        if (_model.nameFieldTextController.text == null ||
+                            _model.nameFieldTextController.text == '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please fill in all fields',
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 2500),
+                            ),
+                          );
+                          return;
+                        }
+                        if (_model.lovedOneFieldTextController.text == null ||
+                            _model.lovedOneFieldTextController.text == '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please fill in all fields',
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 2500),
+                            ),
+                          );
+                          return;
+                        }
+                        if (_model.dateFieldTextController.text == null ||
+                            _model.dateFieldTextController.text == '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please fill in all fields',
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 2500),
+                            ),
+                          );
+                          return;
+                        }
+                        if (_model.zipFieldTextController.text == null ||
+                            _model.zipFieldTextController.text == '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please fill in all fields',
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 2500),
+                            ),
+                          );
+                          return;
+                        }
+                        if (!_model.fileAttached!) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please attach a verification document',
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 2500),
+                            ),
+                          );
+                          return;
+                        }
+                        await showDialog(
+                          context: context,
+                          builder: (alertDialogContext) {
+                            return AlertDialog(
+                              title: Text('Submitted for review'),
+                              content: Text(
+                                  'Thank you. Our team will review your documents privately and let you know once you\'re verified.'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(alertDialogContext),
+                                  child: Text('OK'),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+
+                        context.pushNamed(DashboardPageWidget.routeName);
+                      },
+                      child: wrapWithModel(
+                        model: _model.goldButtonModel,
+                        updateCallback: () => safeSetState(() {}),
+                        child: GoldButtonWidget(
+                          label: 'Submit for Verification',
+                        ),
                       ),
                     ),
                     Container(
                       height: 16.0,
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment:
-                          (FFMainAxisAlignment.center).flutterValue,
-                      crossAxisAlignment:
-                          (FFCrossAxisAlignment.center).flutterValue,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          'Need to talk to someone? ',
-                          style: FlutterFlowTheme.of(context)
-                              .bodySmall
-                              .override(
-                                font: GoogleFonts.inter(
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .bodySmall
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .bodySmall
-                                      .fontStyle,
-                                ),
-                                color:
-                                    FlutterFlowTheme.of(context).secondaryText,
-                                letterSpacing: 0.0,
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .bodySmall
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .bodySmall
-                                    .fontStyle,
-                              ),
-                        ),
-                        Text(
-                          'Contact support',
-                          style:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    font: GoogleFonts.inter(
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        context.pushNamed(HelpCenterPageWidget.routeName);
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment:
+                            (FFMainAxisAlignment.center).flutterValue,
+                        crossAxisAlignment:
+                            (FFCrossAxisAlignment.center).flutterValue,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            'Need to talk to someone? ',
+                            style:
+                                FlutterFlowTheme.of(context).bodySmall.override(
+                                      font: GoogleFonts.inter(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      letterSpacing: 0.0,
                                       fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
+                                          .bodySmall
                                           .fontWeight,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
+                                          .bodySmall
                                           .fontStyle,
                                     ),
-                                    color: FlutterFlowTheme.of(context).primary,
-                                    letterSpacing: 0.0,
+                          ),
+                          Text(
+                            'Contact support',
+                            style: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  font: GoogleFonts.inter(
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .fontWeight,
@@ -1023,8 +1197,18 @@ class _PostNeedOnboardingPageWidgetState
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                        ),
-                      ],
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),

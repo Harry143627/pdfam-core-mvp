@@ -54,13 +54,13 @@ class EditProfilePageModel extends FlutterFlowModel<EditProfilePageWidget> {
   // Stores action output result for [Backend Call - Read Document] action in SaveProfileBtn widget.
   UsersRecord? me2;
   // Stores action output result for [Firestore Query - Query a collection] action in SaveProfileBtn widget.
-  List<UsernamesRecord>? dup;
+  List<UsernamesRecord>? taken;
   // Stores action output result for [Firestore Query - Query a collection] action in SaveProfileBtn widget.
-  List<UsernamesRecord>? oldUsername;
+  UsernamesRecord? oldName;
   // Stores action output result for [Backend Call - Create Document] action in SaveProfileBtn widget.
   UsernamesRecord? document;
   // Stores action output result for [Firestore Query - Query a collection] action in SaveProfileBtn widget.
-  List<PublicProfilesRecord>? myPublic;
+  PublicProfilesRecord? myPublic;
 
   @override
   void initState(BuildContext context) {

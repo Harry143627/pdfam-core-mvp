@@ -14,6 +14,10 @@ import 'package:provider/provider.dart';
 
 class PowerOfAttorneyPageModel
     extends FlutterFlowModel<PowerOfAttorneyPageWidget> {
+  ///  Local state fields for this page.
+
+  bool? startImmediately = false;
+
   ///  State fields for stateful widgets in this page.
 
   // Model for SectionHeader.

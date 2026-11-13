@@ -961,10 +961,13 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
 
                         await currentUserReference!
                             .update(createUsersRecordData(
+                          userId: currentUserUid,
+                          userHandle:
+                              '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
                           displayName: _model.fullNameFieldTextController.text,
-                          handle: functions.cleanHandle(
-                              _model.usernameFieldTextController.text),
-                          financialActivation: _model.activationSwitchValue,
+                          profileImageUrl: '',
+                          createdAt: getCurrentTimestamp,
+                          financialActivationEnabled: false,
                         ));
 
                         var usernamesRecordReference =
@@ -991,22 +994,21 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         await publicProfilesRecordReference
                             .set(createPublicProfilesRecordData(
                           uid: currentUserUid,
-                          handle: functions.cleanHandle(
-                              _model.usernameFieldTextController.text),
+                          handle:
+                              '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
                           memberSince: getCurrentTimestamp,
                         ));
                         _model.document2 =
                             PublicProfilesRecord.getDocumentFromData(
                                 createPublicProfilesRecordData(
                                   uid: currentUserUid,
-                                  handle: functions.cleanHandle(
-                                      _model.usernameFieldTextController.text),
+                                  handle:
+                                      '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
                                   memberSince: getCurrentTimestamp,
                                 ),
                                 publicProfilesRecordReference);
                         _shouldSetState = true;
-                        FFAppState().financialActivation =
-                            _model.activationSwitchValue!;
+                        FFAppState().financialActivation = false;
                         safeSetState(() {});
 
                         context.goNamedAuth(

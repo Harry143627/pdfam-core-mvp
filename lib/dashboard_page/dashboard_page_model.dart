@@ -2,12 +2,12 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
-import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'dashboard_page_widget.dart' show DashboardPageWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -19,6 +19,14 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
+  ///  Local state fields for this page.
+
+  bool? photo1 = false;
+
+  bool? photo2 = false;
+
+  bool? photo3 = false;
+
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Backend Call - Read Document] action in DashboardPage widget.
@@ -33,35 +41,20 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
           cherishedPagerController!.page != null
       ? cherishedPagerController!.page!.round()
       : 0;
+  bool isDataUploading_cherishedUpload1 = false;
+  FFUploadedFile uploadedLocalFile_cherishedUpload1 =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
+  bool isDataUploading_cherishedUpload2 = false;
+  FFUploadedFile uploadedLocalFile_cherishedUpload2 =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
+  bool isDataUploading_cherishedUpload3 = false;
+  FFUploadedFile uploadedLocalFile_cherishedUpload3 =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+
   // Model for SectionHeader.
   late SectionHeaderModel sectionHeaderModel2;
-  // State field(s) for TrackSlider widget.
-  double? trackSliderValue;
-  // State field(s) for Chip widget.
-  FormFieldController<List<String>>? chipValueController1;
-  String? get chipValue1 => chipValueController1?.value?.firstOrNull;
-  set chipValue1(String? val) =>
-      chipValueController1?.value = val != null ? [val] : [];
-  // State field(s) for Chip widget.
-  FormFieldController<List<String>>? chipValueController2;
-  String? get chipValue2 => chipValueController2?.value?.firstOrNull;
-  set chipValue2(String? val) =>
-      chipValueController2?.value = val != null ? [val] : [];
-  // State field(s) for Chip widget.
-  FormFieldController<List<String>>? chipValueController3;
-  String? get chipValue3 => chipValueController3?.value?.firstOrNull;
-  set chipValue3(String? val) =>
-      chipValueController3?.value = val != null ? [val] : [];
-  // State field(s) for Chip widget.
-  FormFieldController<List<String>>? chipValueController4;
-  String? get chipValue4 => chipValueController4?.value?.firstOrNull;
-  set chipValue4(String? val) =>
-      chipValueController4?.value = val != null ? [val] : [];
-  // State field(s) for Chip widget.
-  FormFieldController<List<String>>? chipValueController5;
-  String? get chipValue5 => chipValueController5?.value?.firstOrNull;
-  set chipValue5(String? val) =>
-      chipValueController5?.value = val != null ? [val] : [];
   // Model for SectionHeader.
   late SectionHeaderModel sectionHeaderModel3;
 

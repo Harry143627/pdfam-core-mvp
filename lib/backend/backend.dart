@@ -9,6 +9,7 @@ import 'schema/users_record.dart';
 import 'schema/usernames_record.dart';
 import 'schema/public_profiles_record.dart';
 import 'schema/beneficiaries_record.dart';
+import 'schema/soundscape_tracks_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -21,6 +22,7 @@ export 'schema/users_record.dart';
 export 'schema/usernames_record.dart';
 export 'schema/public_profiles_record.dart';
 export 'schema/beneficiaries_record.dart';
+export 'schema/soundscape_tracks_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -165,6 +167,43 @@ Future<List<BeneficiariesRecord>> queryBeneficiariesRecordOnce({
     queryCollectionOnce(
       BeneficiariesRecord.collection,
       BeneficiariesRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query SoundscapeTracksRecords (as a Stream and as a Future).
+Future<int> querySoundscapeTracksRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      SoundscapeTracksRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<SoundscapeTracksRecord>> querySoundscapeTracksRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      SoundscapeTracksRecord.collection,
+      SoundscapeTracksRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<SoundscapeTracksRecord>> querySoundscapeTracksRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      SoundscapeTracksRecord.collection,
+      SoundscapeTracksRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

@@ -5,8 +5,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'live_sanctuary_page_model.dart';
@@ -32,6 +34,11 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => LiveSanctuaryPageModel());
+
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await actions.soundscapeStopAll();
+    });
   }
 
   @override
@@ -195,37 +202,62 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                     Container(
                       height: 18.0,
                     ),
-                    Container(
-                      width: double.infinity,
-                      height: 200.0,
-                      decoration: BoxDecoration(
-                        color: Color(0xFF05081C),
-                        borderRadius: BorderRadius.circular(20.0),
-                        border: Border.all(
-                          color: Color(0x33E5C185),
-                          width: 1.0,
-                        ),
-                      ),
-                      alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.center).flutterValue,
-                        crossAxisAlignment:
-                            (FFCrossAxisAlignment.center).flutterValue,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Icon(
-                            Icons.videocam_outlined,
-                            color: Color(0xFFA0A5C2),
-                            size: 52.0,
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Live sessions start soon. You\'ll be notified when the circle goes live.',
+                              style: TextStyle(),
+                            ),
+                            duration: Duration(milliseconds: 2500),
                           ),
-                          Text(
-                            'The live stream will appear here',
-                            style: FlutterFlowTheme.of(context)
-                                .labelMedium
-                                .override(
-                                  font: GoogleFonts.inter(
+                        );
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        height: 200.0,
+                        decoration: BoxDecoration(
+                          color: Color(0xFF05081C),
+                          borderRadius: BorderRadius.circular(20.0),
+                          border: Border.all(
+                            color: Color(0x33E5C185),
+                            width: 1.0,
+                          ),
+                        ),
+                        alignment: AlignmentDirectional(0.0, 0.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.center).flutterValue,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.center).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Icon(
+                              Icons.videocam_outlined,
+                              color: Color(0xFFA0A5C2),
+                              size: 52.0,
+                            ),
+                            Text(
+                              'The live stream will appear here',
+                              style: FlutterFlowTheme.of(context)
+                                  .labelMedium
+                                  .override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xFFA0A5C2),
+                                    letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
                                         .fontWeight,
@@ -233,17 +265,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFFA0A5C2),
-                                  letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .labelMedium
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .labelMedium
-                                      .fontStyle,
-                                ),
-                          ),
-                        ].divide(SizedBox(height: 10.0)),
+                            ),
+                          ].divide(SizedBox(height: 10.0)),
+                        ),
                       ),
                     ),
                     Container(
@@ -510,22 +534,50 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                               (FFCrossAxisAlignment.center).flutterValue,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Container(
-                              width: 58.0,
-                              height: 58.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF1B2350),
-                                borderRadius: BorderRadius.circular(29.0),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Icon(
-                                Icons.mic_off,
-                                color: Colors.white,
-                                size: 24.0,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.isMuted = !_model.isMuted!;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                width: 58.0,
+                                height: 58.0,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF1B2350),
+                                  borderRadius: BorderRadius.circular(29.0),
+                                ),
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment:
+                                      (FFMainAxisAlignment.center).flutterValue,
+                                  crossAxisAlignment:
+                                      (FFCrossAxisAlignment.center)
+                                          .flutterValue,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    if (_model.isMuted ?? true)
+                                      Icon(
+                                        Icons.mic_off,
+                                        color: Colors.white,
+                                        size: 24.0,
+                                      ),
+                                    if (!_model.isMuted!)
+                                      Icon(
+                                        Icons.mic,
+                                        color: Colors.white,
+                                        size: 24.0,
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
                             Text(
-                              'Mute',
+                              _model.isMuted! ? 'Unmute' : 'Mute',
                               style: FlutterFlowTheme.of(context)
                                   .bodySmall
                                   .override(
@@ -557,22 +609,50 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                               (FFCrossAxisAlignment.center).flutterValue,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Container(
-                              width: 58.0,
-                              height: 58.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF1B2350),
-                                borderRadius: BorderRadius.circular(29.0),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Icon(
-                                Icons.volume_up,
-                                color: Colors.white,
-                                size: 24.0,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.isSoundOn = !_model.isSoundOn!;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                width: 58.0,
+                                height: 58.0,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF1B2350),
+                                  borderRadius: BorderRadius.circular(29.0),
+                                ),
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment:
+                                      (FFMainAxisAlignment.center).flutterValue,
+                                  crossAxisAlignment:
+                                      (FFCrossAxisAlignment.center)
+                                          .flutterValue,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    if (_model.isSoundOn ?? true)
+                                      Icon(
+                                        Icons.volume_up,
+                                        color: Colors.white,
+                                        size: 24.0,
+                                      ),
+                                    if (!_model.isSoundOn!)
+                                      Icon(
+                                        Icons.volume_off,
+                                        color: Colors.white,
+                                        size: 24.0,
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
                             Text(
-                              'Sound',
+                              _model.isSoundOn! ? 'Sound' : 'Muted',
                               style: FlutterFlowTheme.of(context)
                                   .bodySmall
                                   .override(
@@ -604,18 +684,56 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                               (FFCrossAxisAlignment.center).flutterValue,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Container(
-                              width: 58.0,
-                              height: 58.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF1B2350),
-                                borderRadius: BorderRadius.circular(29.0),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Icon(
-                                Icons.favorite_border,
-                                color: Colors.white,
-                                size: 24.0,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.loveSent = true;
+                                safeSetState(() {});
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Love sent to the circle',
+                                      style: TextStyle(),
+                                    ),
+                                    duration: Duration(milliseconds: 2500),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: 58.0,
+                                height: 58.0,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF1B2350),
+                                  borderRadius: BorderRadius.circular(29.0),
+                                ),
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment:
+                                      (FFMainAxisAlignment.center).flutterValue,
+                                  crossAxisAlignment:
+                                      (FFCrossAxisAlignment.center)
+                                          .flutterValue,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    if (!_model.loveSent!)
+                                      Icon(
+                                        Icons.favorite_border,
+                                        color: Colors.white,
+                                        size: 24.0,
+                                      ),
+                                    if (!!_model.loveSent!)
+                                      Icon(
+                                        Icons.favorite,
+                                        color:
+                                            FlutterFlowTheme.of(context).error,
+                                        size: 24.0,
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
                             Text(
@@ -849,7 +967,34 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        context.pushNamed(DashboardPageWidget.routeName);
+                        var confirmDialogResponse = await showDialog<bool>(
+                              context: context,
+                              builder: (alertDialogContext) {
+                                return AlertDialog(
+                                  title: Text('Leave this session?'),
+                                  content: Text(
+                                      'You can rejoin anytime from the Sanctuary.'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, false),
+                                      child: Text('Stay'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, true),
+                                      child: Text('Leave'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ) ??
+                            false;
+                        if (confirmDialogResponse) {
+                          await actions.soundscapeStopAll();
+
+                          context.pushNamed(DashboardPageWidget.routeName);
+                        }
                       },
                       child: Container(
                         width: double.infinity,

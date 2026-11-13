@@ -612,7 +612,9 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             currentUserReference!);
                         _shouldSetState = true;
                         FFAppState().financialActivation =
-                            _model.me!.financialActivation;
+                            _model.me?.financialActivationEnabled == true
+                                ? true
+                                : false;
                         safeSetState(() {});
 
                         context.goNamedAuth(
