@@ -1097,7 +1097,7 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                             },
                             child: Container(
                               width: 270.0,
-                              height: 200.0,
+                              height: 230.0,
                               decoration: BoxDecoration(
                                 color: Color(0xFF12183D),
                                 borderRadius: BorderRadius.circular(18.0),
@@ -1314,7 +1314,7 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                             },
                             child: Container(
                               width: 270.0,
-                              height: 200.0,
+                              height: 230.0,
                               decoration: BoxDecoration(
                                 color: Color(0xFF12183D),
                                 borderRadius: BorderRadius.circular(18.0),

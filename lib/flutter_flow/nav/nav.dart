@@ -82,16 +82,14 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) => appStateNotifier.loggedIn
-          ? DashboardPageWidget()
-          : SplashPageWidget(),
+      errorBuilder: (context, state) =>
+          appStateNotifier.loggedIn ? NavBarPage() : SplashPageWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
-          builder: (context, _) => appStateNotifier.loggedIn
-              ? DashboardPageWidget()
-              : SplashPageWidget(),
+          builder: (context, _) =>
+              appStateNotifier.loggedIn ? NavBarPage() : SplashPageWidget(),
         ),
         FFRoute(
           name: SplashPageWidget.routeName,
@@ -116,27 +114,37 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: DashboardPageWidget.routeName,
           path: DashboardPageWidget.routePath,
-          builder: (context, params) => DashboardPageWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'DashboardPage')
+              : DashboardPageWidget(),
         ),
         FFRoute(
           name: VaultPageWidget.routeName,
           path: VaultPageWidget.routePath,
-          builder: (context, params) => VaultPageWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'VaultPage')
+              : VaultPageWidget(),
         ),
         FFRoute(
           name: ProtectionHubPageWidget.routeName,
           path: ProtectionHubPageWidget.routePath,
-          builder: (context, params) => ProtectionHubPageWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'ProtectionHubPage')
+              : ProtectionHubPageWidget(),
         ),
         FFRoute(
           name: LiveSanctuaryPageWidget.routeName,
           path: LiveSanctuaryPageWidget.routePath,
-          builder: (context, params) => LiveSanctuaryPageWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'LiveSanctuaryPage')
+              : LiveSanctuaryPageWidget(),
         ),
         FFRoute(
           name: SoundscapeMixerPageWidget.routeName,
           path: SoundscapeMixerPageWidget.routePath,
-          builder: (context, params) => SoundscapeMixerPageWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'SoundscapeMixerPage')
+              : SoundscapeMixerPageWidget(),
         ),
         FFRoute(
           name: InsuranceMarketplacePageWidget.routeName,

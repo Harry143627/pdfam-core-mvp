@@ -1,9 +1,7 @@
 import '/flutter_flow/ff_builtin_enums.dart';
-import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
@@ -121,128 +119,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     ),
                     Container(
                       height: 18.0,
-                    ),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.start).flutterValue,
-                        crossAxisAlignment:
-                            (FFCrossAxisAlignment.center).flutterValue,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Christian')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue1 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFFE5C185),
-                              textStyle: TextStyle(
-                                color: Color(0xFF0A0E29),
-                              ),
-                              iconColor: Color(0xFF0A0E29),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFF0A0E29),
-                              ),
-                              iconColor: Color(0xFF0A0E29),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            initialized: _model.chipValue1 != null,
-                            controller: _model.chipValueController1 ??=
-                                FormFieldController<List<String>>(
-                              ['Christian'],
-                            ),
-                            wrapped: false,
-                          ),
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Islamic')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue2 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFF1B2350),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            controller: _model.chipValueController2 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
-                            wrapped: false,
-                          ),
-                          FlutterFlowChoiceChips(
-                            options: [ChipData('Universal Mindfulness')],
-                            onChanged: (val) => safeSetState(
-                                () => _model.chipValue3 = val?.firstOrNull),
-                            selectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0xFF1B2350),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            unselectedChipStyle: ChipStyle(
-                              backgroundColor: Color(0x00000000),
-                              textStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
-                              ),
-                              iconColor: Color(0xFFA0A5C2),
-                              iconSize: 0.0,
-                              labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 8.0, 12.0, 8.0),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
-                            chipSpacing: 0.0,
-                            multiselect: false,
-                            controller: _model.chipValueController3 ??=
-                                FormFieldController<List<String>>(
-                              [],
-                            ),
-                            wrapped: false,
-                          ),
-                        ].divide(SizedBox(width: 8.0)),
-                      ),
                     ),
                     Container(
                       height: 22.0,
@@ -387,10 +263,10 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     ),
                     Container(
                       width: double.infinity,
-                      height: 470.0,
+                      height: 720.0,
                       child: custom_widgets.SoundscapeMixerPanel(
                         width: double.infinity,
-                        height: 470.0,
+                        height: 720.0,
                       ),
                     ),
                     Container(
@@ -401,139 +277,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     ),
                     Container(
                       height: 22.0,
-                    ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Color(0xFF12183D),
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 20.0,
-                            color: Color(0x40000000),
-                            offset: Offset(
-                              0.0,
-                              8.0,
-                            ),
-                            spreadRadius: 0.0,
-                          )
-                        ],
-                        borderRadius: BorderRadius.circular(16.0),
-                        border: Border.all(
-                          color: Color(0x0FFFFFFF),
-                          width: 1.0,
-                        ),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(18.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.format_quote,
-                              color: Color(0xFFE5C185),
-                              size: 28.0,
-                            ),
-                            Expanded(
-                              flex: 1,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment:
-                                    (FFMainAxisAlignment.start).flutterValue,
-                                crossAxisAlignment:
-                                    (FFCrossAxisAlignment.start).flutterValue,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  Text(
-                                    'Today\'s Reflection',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFFA0A5C2),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                  Text(
-                                    'Peace I leave with you.',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyLarge
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyLarge
-                                                    .fontStyle,
-                                          ),
-                                          color: Colors.white,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyLarge
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                  Text(
-                                    'Daily reflection',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFFA0A5C2),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ].divide(SizedBox(height: 4.0)),
-                              ),
-                            ),
-                          ].divide(SizedBox(width: 14.0)),
-                        ),
-                      ),
                     ),
                     Container(
                       height: 22.0,
