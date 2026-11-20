@@ -187,7 +187,7 @@ class _NavBarPageState extends State<NavBarPage> {
               Icons.graphic_eq,
               size: 24.0,
             ),
-            label: 'Soundscapes\n',
+            label: 'Sounds',
             tooltip: '',
           ),
           BottomNavigationBarItem(

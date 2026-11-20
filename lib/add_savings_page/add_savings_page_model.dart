@@ -1,3 +1,5 @@
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -5,7 +7,9 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'add_savings_page_widget.dart' show AddSavingsPageWidget;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,6 +21,8 @@ class AddSavingsPageModel extends FlutterFlowModel<AddSavingsPageWidget> {
   String? amount = '';
 
   String? frequency = 'One time';
+
+  double? amountValue = 0.0;
 
   ///  State fields for stateful widgets in this page.
 
@@ -37,6 +43,10 @@ class AddSavingsPageModel extends FlutterFlowModel<AddSavingsPageWidget> {
   // State field(s) for FrequencyDropdown widget.
   String? frequencyDropdownValue;
   FormFieldController<String>? frequencyDropdownValueController;
+  // Stores action output result for [Backend Call - Read Document] action in AddSavingsBtn widget.
+  UsersRecord? meDoc;
+  // Stores action output result for [Backend Call - Create Document] action in AddSavingsBtn widget.
+  SavingsDepositsRecord? document;
 
   @override
   void initState(BuildContext context) {

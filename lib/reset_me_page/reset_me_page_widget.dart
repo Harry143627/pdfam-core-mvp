@@ -59,7 +59,7 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
               color: FlutterFlowTheme.of(context).primaryBackground,
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 48.0, 20.0, 40.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -166,10 +166,10 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                     ),
                     Container(
                       width: double.infinity,
-                      height: 640.0,
+                      height: 760.0,
                       child: custom_widgets.ResetMeClipPlayer(
                         width: double.infinity,
-                        height: 640.0,
+                        height: 760.0,
                       ),
                     ),
                     Container(

@@ -296,6 +296,24 @@ class SoundscapeEngine {
     return mixPlaying.value;
   }
 
+  /// Live Sanctuary layer control (independent of the mixer's Play Mix state).
+  void liveFadeTo(String key, double volume, int ms) {
+    final p = _layers[key];
+    if (p == null) return;
+    if (volume > 0 && !p.playing) p.play();
+    _fadeLayer(key, volume.clamp(0.0, 1.0), ms, pauseAtEnd: volume <= 0);
+  }
+
+  void liveStopLayer(String key) {
+    _layerTimers[key]?.cancel();
+    final p = _layers[key];
+    if (p == null) return;
+    try {
+      p.setVolume(0);
+      p.pause();
+    } catch (_) {}
+  }
+
   // ---------- Clean stop ----------
 
   Future<void> stopAll() async {

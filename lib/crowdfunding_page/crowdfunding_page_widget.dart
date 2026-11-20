@@ -1,11 +1,8 @@
-import '/components/gold_button_widget.dart';
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
-import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
@@ -69,7 +66,7 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 32.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -657,13 +654,26 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel1,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'About',
-                      ),
+                    Text(
+                      'About',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 10.0,
@@ -692,13 +702,26 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel2,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Updates',
-                      ),
+                    Text(
+                      'Updates',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -791,13 +814,26 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel3,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Recent supporters',
-                      ),
+                    Text(
+                      'Recent supporters',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -1163,20 +1199,34 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        context.pushNamed(SecurePaymentPageWidget.routeName);
-                      },
-                      child: wrapWithModel(
-                        model: _model.contributeBtnModel,
-                        updateCallback: () => safeSetState(() {}),
-                        child: GoldButtonWidget(
-                          label: 'Contribute',
-                        ),
+                    Container(
+                      width: double.infinity,
+                      height: 54.0,
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).primary,
+                        borderRadius: BorderRadius.circular(16.0),
+                      ),
+                      alignment: AlignmentDirectional(0.0, 0.0),
+                      child: Text(
+                        'Contribute',
+                        style: FlutterFlowTheme.of(context).titleSmall.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFF0A0E29),
+                              letterSpacing: 0.0,
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .fontStyle,
+                            ),
                       ),
                     ),
                     Container(

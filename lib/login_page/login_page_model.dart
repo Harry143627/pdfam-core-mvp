@@ -1,6 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/components/gold_button_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -31,14 +30,11 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
   bool? activationSwitchValue;
   // Stores action output result for [Backend Call - Read Document] action in LoginPageGoldTap0 widget.
   UsersRecord? me;
-  // Model for GoldButton.
-  late GoldButtonModel goldButtonModel;
 
   @override
   void initState(BuildContext context) {
     passwordFieldPasswordVisibilityFocusNode = FocusNode();
     passwordFieldVisibility = false;
-    goldButtonModel = createModel(context, () => GoldButtonModel());
   }
 
   @override
@@ -49,6 +45,5 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
     passwordFieldFocusNode?.dispose();
     passwordFieldTextController?.dispose();
     passwordFieldPasswordVisibilityFocusNode.dispose();
-    goldButtonModel.dispose();
   }
 }

@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -65,7 +64,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 32.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -351,13 +350,26 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                     Container(
                       height: 22.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Collections',
-                      ),
+                    Text(
+                      'Collections',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,

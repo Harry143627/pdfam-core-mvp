@@ -274,6 +274,24 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ResetMePageWidget.routeName,
           path: ResetMePageWidget.routePath,
           builder: (context, params) => ResetMePageWidget(),
+        ),
+        FFRoute(
+          name: LoveTokenReceiptPageWidget.routeName,
+          path: LoveTokenReceiptPageWidget.routePath,
+          asyncParams: {
+            'token': getDoc(['loveTokens'], LoveTokensRecord.fromSnapshot),
+          },
+          builder: (context, params) => LoveTokenReceiptPageWidget(
+            token: params.getParam(
+              'token',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: SendLoveTokenPageWidget.routeName,
+          path: SendLoveTokenPageWidget.routePath,
+          builder: (context, params) => SendLoveTokenPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

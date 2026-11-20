@@ -1,3 +1,5 @@
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -5,6 +7,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/flutter_flow/custom_functions.dart' as functions;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -63,7 +67,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
               color: FlutterFlowTheme.of(context).primaryBackground,
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 48.0, 20.0, 40.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -146,6 +150,9 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                               () async {
                                 _model.amount =
                                     _model.amountFieldTextController.text;
+                                safeSetState(() {});
+                                _model.amountValue = double.tryParse(
+                                    _model.amountFieldTextController.text);
                                 safeSetState(() {});
                               },
                             ),
@@ -234,6 +241,12 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 onTap: () async {
                                   _model.amount = '5';
                                   safeSetState(() {});
+                                  _model.amountValue = 5.0;
+                                  safeSetState(() {});
+                                  safeSetState(() {
+                                    _model.amountFieldTextController?.text =
+                                        '5';
+                                  });
                                 },
                                 child: Container(
                                   child: Stack(
@@ -348,6 +361,12 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 onTap: () async {
                                   _model.amount = '10';
                                   safeSetState(() {});
+                                  _model.amountValue = 10.0;
+                                  safeSetState(() {});
+                                  safeSetState(() {
+                                    _model.amountFieldTextController?.text =
+                                        '10';
+                                  });
                                 },
                                 child: Container(
                                   child: Stack(
@@ -462,6 +481,12 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 onTap: () async {
                                   _model.amount = '25';
                                   safeSetState(() {});
+                                  _model.amountValue = 25.0;
+                                  safeSetState(() {});
+                                  safeSetState(() {
+                                    _model.amountFieldTextController?.text =
+                                        '25';
+                                  });
                                 },
                                 child: Container(
                                   child: Stack(
@@ -576,6 +601,12 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 onTap: () async {
                                   _model.amount = '50';
                                   safeSetState(() {});
+                                  _model.amountValue = 50.0;
+                                  safeSetState(() {});
+                                  safeSetState(() {
+                                    _model.amountFieldTextController?.text =
+                                        '50';
+                                  });
                                 },
                                 child: Container(
                                   child: Stack(
@@ -748,16 +779,59 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                   !_model.formKey.currentState!.validate()) {
                                 return;
                               }
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'Savings added',
-                                    style: TextStyle(),
+                              if (_model.amountValue == 0.0) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Enter an amount first',
+                                      style: TextStyle(),
+                                    ),
+                                    duration: Duration(milliseconds: 2500),
                                   ),
-                                  duration: Duration(milliseconds: 2500),
-                                ),
-                              );
-                              context.pop();
+                                );
+                              } else {
+                                _model.meDoc =
+                                    await UsersRecord.getDocumentOnce(
+                                        currentUserReference!);
+
+                                var savingsDepositsRecordReference =
+                                    SavingsDepositsRecord.collection.doc();
+                                await savingsDepositsRecordReference
+                                    .set(createSavingsDepositsRecordData(
+                                  ownerUid: currentUserUid,
+                                  amount: _model.amountValue,
+                                  note: _model.frequency,
+                                  createdAt: getCurrentTimestamp,
+                                ));
+                                _model.document =
+                                    SavingsDepositsRecord.getDocumentFromData(
+                                        createSavingsDepositsRecordData(
+                                          ownerUid: currentUserUid,
+                                          amount: _model.amountValue,
+                                          note: _model.frequency,
+                                          createdAt: getCurrentTimestamp,
+                                        ),
+                                        savingsDepositsRecordReference);
+
+                                await currentUserReference!
+                                    .update(createUsersRecordData(
+                                  savingsTotal: functions.addAmounts(
+                                      _model.meDoc?.savingsTotal,
+                                      _model.amountValue),
+                                ));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Added to savings',
+                                      style: TextStyle(),
+                                    ),
+                                    duration: Duration(milliseconds: 2500),
+                                  ),
+                                );
+                                context.pop();
+                              }
+
+                              safeSetState(() {});
                             },
                             child: Container(
                               width: double.infinity,

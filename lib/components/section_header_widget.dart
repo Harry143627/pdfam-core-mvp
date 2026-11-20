@@ -68,23 +68,20 @@ class _SectionHeaderWidgetState extends State<SectionHeaderWidget> {
                 fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
               ),
         ),
-        if (widget!.showSeeAll)
-          Text(
-            'See all',
-            style: FlutterFlowTheme.of(context).labelMedium.override(
-                  font: GoogleFonts.inter(
-                    fontWeight:
-                        FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                  ),
-                  color: Color(0xFFE5C185),
-                  letterSpacing: 0.0,
+        Text(
+          'See all',
+          style: FlutterFlowTheme.of(context).labelMedium.override(
+                font: GoogleFonts.inter(
                   fontWeight:
                       FlutterFlowTheme.of(context).labelMedium.fontWeight,
                   fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
                 ),
-          ),
+                color: Color(0xFFE5C185),
+                letterSpacing: 0.0,
+                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+              ),
+        ),
       ],
     );
   }

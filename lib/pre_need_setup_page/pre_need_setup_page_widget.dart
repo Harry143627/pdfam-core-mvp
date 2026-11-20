@@ -1,4 +1,3 @@
-import '/components/gold_button_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -1832,38 +1831,36 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                             ),
                           ),
                         ),
-                        Expanded(
-                          flex: 1,
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              if (_model.step == 4) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Your plan has been saved',
-                                      style: TextStyle(),
-                                    ),
-                                    duration: Duration(milliseconds: 2500),
+                        Container(
+                          width: double.infinity,
+                          height: 54.0,
+                          decoration: BoxDecoration(
+                            color: FlutterFlowTheme.of(context).primary,
+                            borderRadius: BorderRadius.circular(16.0),
+                          ),
+                          alignment: AlignmentDirectional(0.0, 0.0),
+                          child: Text(
+                            _model.step == 4 ? 'Save My Plan' : 'Next',
+                            style: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  font: GoogleFonts.inter(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
                                   ),
-                                );
-                                context.pop();
-                              } else {
-                                _model.step = _model.step! + 1;
-                                safeSetState(() {});
-                              }
-                            },
-                            child: wrapWithModel(
-                              model: _model.goldButtonModel,
-                              updateCallback: () => safeSetState(() {}),
-                              child: GoldButtonWidget(
-                                label:
-                                    _model.step == 4 ? 'Save My Plan' : 'Next',
-                              ),
-                            ),
+                                  color: Color(0xFF0A0E29),
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
                           ),
                         ),
                       ].divide(SizedBox(width: 12.0)),

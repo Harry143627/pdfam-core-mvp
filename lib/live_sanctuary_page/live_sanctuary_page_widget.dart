@@ -1,11 +1,10 @@
 import '/flutter_flow/ff_builtin_enums.dart';
-import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -72,7 +71,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 24.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -202,72 +201,11 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                     Container(
                       height: 18.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Live sessions start soon. You\'ll be notified when the circle goes live.',
-                              style: TextStyle(),
-                            ),
-                            duration: Duration(milliseconds: 2500),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        height: 200.0,
-                        decoration: BoxDecoration(
-                          color: Color(0xFF05081C),
-                          borderRadius: BorderRadius.circular(20.0),
-                          border: Border.all(
-                            color: Color(0x33E5C185),
-                            width: 1.0,
-                          ),
-                        ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.center).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.videocam_outlined,
-                              color: Color(0xFFA0A5C2),
-                              size: 52.0,
-                            ),
-                            Text(
-                              'The live stream will appear here',
-                              style: FlutterFlowTheme.of(context)
-                                  .labelMedium
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .labelMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .labelMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .labelMedium
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .labelMedium
-                                        .fontStyle,
-                                  ),
-                            ),
-                          ].divide(SizedBox(height: 10.0)),
-                        ),
+                    Container(
+                      child: custom_widgets.LiveSanctuaryPlayer(
+                        faith: _model.faith,
+                        isMuted: _model.isMuted,
+                        isSoundOn: _model.isSoundOn,
                       ),
                     ),
                     Container(
@@ -381,135 +319,340 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                             Container(
                               height: 14.0,
                             ),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment:
-                                    (FFMainAxisAlignment.start).flutterValue,
-                                crossAxisAlignment:
-                                    (FFCrossAxisAlignment.center).flutterValue,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  FlutterFlowChoiceChips(
-                                    options: [ChipData('Christian')],
-                                    onChanged: (val) => safeSetState(() =>
-                                        _model.chipValue1 = val?.firstOrNull),
-                                    selectedChipStyle: ChipStyle(
-                                      backgroundColor: Color(0xFF1B2350),
-                                      textStyle: TextStyle(
-                                        color: Color(0xFFA0A5C2),
-                                      ),
-                                      iconColor: Color(0xFFA0A5C2),
-                                      iconSize: 0.0,
-                                      labelPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              12.0, 8.0, 12.0, 8.0),
-                                      elevation: 0.0,
-                                      borderRadius: BorderRadius.circular(12.0),
+                            Wrap(
+                              spacing: 8.0,
+                              runSpacing: 8.0,
+                              alignment: WrapAlignment.start,
+                              crossAxisAlignment: WrapCrossAlignment.start,
+                              direction: Axis.horizontal,
+                              runAlignment: WrapAlignment.start,
+                              verticalDirection: VerticalDirection.down,
+                              clipBehavior: Clip.none,
+                              children: [
+                                InkWell(
+                                  splashColor: Colors.transparent,
+                                  focusColor: Colors.transparent,
+                                  hoverColor: Colors.transparent,
+                                  highlightColor: Colors.transparent,
+                                  onTap: () async {
+                                    _model.faith = 'Christian';
+                                    safeSetState(() {});
+                                  },
+                                  child: Container(
+                                    child: Stack(
+                                      alignment: AlignmentDirectional(0.0, 0.0),
+                                      children: [
+                                        if (!(_model.faith == 'Christian'))
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFF1B2350),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 10.0, 16.0, 10.0),
+                                              child: Text(
+                                                'Christian',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: Color(0xFFA0A5C2),
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                        if (_model.faith == 'Christian')
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFFE5C185),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 10.0, 16.0, 10.0),
+                                              child: Text(
+                                                'Christian',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: Color(0xFF0A0E29),
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
-                                    unselectedChipStyle: ChipStyle(
-                                      backgroundColor: Color(0x00000000),
-                                      textStyle: TextStyle(
-                                        color: Color(0xFFA0A5C2),
-                                      ),
-                                      iconColor: Color(0xFFA0A5C2),
-                                      iconSize: 0.0,
-                                      labelPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              12.0, 8.0, 12.0, 8.0),
-                                      elevation: 0.0,
-                                      borderRadius: BorderRadius.circular(12.0),
-                                    ),
-                                    chipSpacing: 0.0,
-                                    multiselect: false,
-                                    controller: _model.chipValueController1 ??=
-                                        FormFieldController<List<String>>(
-                                      [],
-                                    ),
-                                    wrapped: false,
                                   ),
-                                  FlutterFlowChoiceChips(
-                                    options: [ChipData('Islamic')],
-                                    onChanged: (val) => safeSetState(() =>
-                                        _model.chipValue2 = val?.firstOrNull),
-                                    selectedChipStyle: ChipStyle(
-                                      backgroundColor: Color(0xFF1B2350),
-                                      textStyle: TextStyle(
-                                        color: Color(0xFFA0A5C2),
-                                      ),
-                                      iconColor: Color(0xFFA0A5C2),
-                                      iconSize: 0.0,
-                                      labelPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              12.0, 8.0, 12.0, 8.0),
-                                      elevation: 0.0,
-                                      borderRadius: BorderRadius.circular(12.0),
+                                ),
+                                InkWell(
+                                  splashColor: Colors.transparent,
+                                  focusColor: Colors.transparent,
+                                  hoverColor: Colors.transparent,
+                                  highlightColor: Colors.transparent,
+                                  onTap: () async {
+                                    _model.faith = 'Islamic';
+                                    safeSetState(() {});
+                                  },
+                                  child: Container(
+                                    child: Stack(
+                                      alignment: AlignmentDirectional(0.0, 0.0),
+                                      children: [
+                                        if (!(_model.faith == 'Islamic'))
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFF1B2350),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 10.0, 16.0, 10.0),
+                                              child: Text(
+                                                'Islamic',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: Color(0xFFA0A5C2),
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                        if (_model.faith == 'Islamic')
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFFE5C185),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 10.0, 16.0, 10.0),
+                                              child: Text(
+                                                'Islamic',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: Color(0xFF0A0E29),
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
-                                    unselectedChipStyle: ChipStyle(
-                                      backgroundColor: Color(0x00000000),
-                                      textStyle: TextStyle(
-                                        color: Color(0xFFA0A5C2),
-                                      ),
-                                      iconColor: Color(0xFFA0A5C2),
-                                      iconSize: 0.0,
-                                      labelPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              12.0, 8.0, 12.0, 8.0),
-                                      elevation: 0.0,
-                                      borderRadius: BorderRadius.circular(12.0),
-                                    ),
-                                    chipSpacing: 0.0,
-                                    multiselect: false,
-                                    controller: _model.chipValueController2 ??=
-                                        FormFieldController<List<String>>(
-                                      [],
-                                    ),
-                                    wrapped: false,
                                   ),
-                                  FlutterFlowChoiceChips(
-                                    options: [
-                                      ChipData('Universal Mindfulness')
-                                    ],
-                                    onChanged: (val) => safeSetState(() =>
-                                        _model.chipValue3 = val?.firstOrNull),
-                                    selectedChipStyle: ChipStyle(
-                                      backgroundColor: Color(0xFFE5C185),
-                                      textStyle: TextStyle(
-                                        color: Color(0xFF0A0E29),
-                                      ),
-                                      iconColor: Color(0xFF0A0E29),
-                                      iconSize: 0.0,
-                                      labelPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              12.0, 8.0, 12.0, 8.0),
-                                      elevation: 0.0,
-                                      borderRadius: BorderRadius.circular(12.0),
+                                ),
+                                InkWell(
+                                  splashColor: Colors.transparent,
+                                  focusColor: Colors.transparent,
+                                  hoverColor: Colors.transparent,
+                                  highlightColor: Colors.transparent,
+                                  onTap: () async {
+                                    _model.faith = 'Universal Mindfulness';
+                                    safeSetState(() {});
+                                  },
+                                  child: Container(
+                                    child: Stack(
+                                      alignment: AlignmentDirectional(0.0, 0.0),
+                                      children: [
+                                        if (!(_model.faith ==
+                                            'Universal Mindfulness'))
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFF1B2350),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 10.0, 16.0, 10.0),
+                                              child: Text(
+                                                'Universal Mindfulness',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: Color(0xFFA0A5C2),
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                        if (_model.faith ==
+                                            'Universal Mindfulness')
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFFE5C185),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 10.0, 16.0, 10.0),
+                                              child: Text(
+                                                'Universal Mindfulness',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .labelMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color: Color(0xFF0A0E29),
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
-                                    unselectedChipStyle: ChipStyle(
-                                      backgroundColor: Color(0x00000000),
-                                      textStyle: TextStyle(
-                                        color: Color(0xFF0A0E29),
-                                      ),
-                                      iconColor: Color(0xFF0A0E29),
-                                      iconSize: 0.0,
-                                      labelPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
-                                              12.0, 8.0, 12.0, 8.0),
-                                      elevation: 0.0,
-                                      borderRadius: BorderRadius.circular(12.0),
-                                    ),
-                                    chipSpacing: 0.0,
-                                    multiselect: false,
-                                    initialized: _model.chipValue3 != null,
-                                    controller: _model.chipValueController3 ??=
-                                        FormFieldController<List<String>>(
-                                      ['Universal Mindfulness'],
-                                    ),
-                                    wrapped: false,
                                   ),
-                                ].divide(SizedBox(width: 8.0)),
-                              ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -526,240 +669,258 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                _model.isMuted = !_model.isMuted!;
-                                safeSetState(() {});
-                              },
-                              child: Container(
-                                width: 58.0,
-                                height: 58.0,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFF1B2350),
-                                  borderRadius: BorderRadius.circular(29.0),
-                                ),
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment:
-                                      (FFMainAxisAlignment.center).flutterValue,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.center)
-                                          .flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    if (_model.isMuted ?? true)
-                                      Icon(
-                                        Icons.mic_off,
-                                        color: Colors.white,
-                                        size: 24.0,
-                                      ),
-                                    if (!_model.isMuted!)
-                                      Icon(
-                                        Icons.mic,
-                                        color: Colors.white,
-                                        size: 24.0,
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Text(
-                              _model.isMuted! ? 'Unmute' : 'Mute',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontStyle,
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.isMuted = !_model.isMuted!;
+                            safeSetState(() {});
+                          },
+                          child: Container(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.start).flutterValue,
+                              crossAxisAlignment:
+                                  (FFCrossAxisAlignment.center).flutterValue,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Container(
+                                  width: 58.0,
+                                  height: 58.0,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFF1B2350),
+                                    borderRadius: BorderRadius.circular(29.0),
                                   ),
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.center)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      if (_model.isMuted ?? true)
+                                        Icon(
+                                          Icons.mic_off,
+                                          color: Colors.white,
+                                          size: 24.0,
+                                        ),
+                                      if (!_model.isMuted!)
+                                        Icon(
+                                          Icons.mic,
+                                          color: Colors.white,
+                                          size: 24.0,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                Text(
+                                  _model.isMuted! ? 'Unmute' : 'Mute',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontStyle,
+                                        ),
+                                        color: Color(0xFFA0A5C2),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ].divide(SizedBox(height: 8.0)),
                             ),
-                          ].divide(SizedBox(height: 8.0)),
+                          ),
                         ),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                _model.isSoundOn = !_model.isSoundOn!;
-                                safeSetState(() {});
-                              },
-                              child: Container(
-                                width: 58.0,
-                                height: 58.0,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFF1B2350),
-                                  borderRadius: BorderRadius.circular(29.0),
-                                ),
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment:
-                                      (FFMainAxisAlignment.center).flutterValue,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.center)
-                                          .flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    if (_model.isSoundOn ?? true)
-                                      Icon(
-                                        Icons.volume_up,
-                                        color: Colors.white,
-                                        size: 24.0,
-                                      ),
-                                    if (!_model.isSoundOn!)
-                                      Icon(
-                                        Icons.volume_off,
-                                        color: Colors.white,
-                                        size: 24.0,
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Text(
-                              _model.isSoundOn! ? 'Sound' : 'Muted',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontStyle,
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.isSoundOn = !_model.isSoundOn!;
+                            safeSetState(() {});
+                          },
+                          child: Container(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.start).flutterValue,
+                              crossAxisAlignment:
+                                  (FFCrossAxisAlignment.center).flutterValue,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Container(
+                                  width: 58.0,
+                                  height: 58.0,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFF1B2350),
+                                    borderRadius: BorderRadius.circular(29.0),
                                   ),
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.center)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      if (_model.isSoundOn ?? true)
+                                        Icon(
+                                          Icons.volume_up,
+                                          color: Colors.white,
+                                          size: 24.0,
+                                        ),
+                                      if (!_model.isSoundOn!)
+                                        Icon(
+                                          Icons.volume_off,
+                                          color: Colors.white,
+                                          size: 24.0,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                Text(
+                                  _model.isSoundOn! ? 'Sound' : 'Muted',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontStyle,
+                                        ),
+                                        color: Color(0xFFA0A5C2),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ].divide(SizedBox(height: 8.0)),
                             ),
-                          ].divide(SizedBox(height: 8.0)),
+                          ),
                         ),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                _model.loveSent = true;
-                                safeSetState(() {});
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Love sent to the circle',
-                                      style: TextStyle(),
-                                    ),
-                                    duration: Duration(milliseconds: 2500),
-                                  ),
-                                );
-                              },
-                              child: Container(
-                                width: 58.0,
-                                height: 58.0,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFF1B2350),
-                                  borderRadius: BorderRadius.circular(29.0),
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.loveSent = true;
+                            safeSetState(() {});
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Love sent to the circle',
+                                  style: TextStyle(),
                                 ),
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment:
-                                      (FFMainAxisAlignment.center).flutterValue,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.center)
-                                          .flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    if (!_model.loveSent!)
-                                      Icon(
-                                        Icons.favorite_border,
-                                        color: Colors.white,
-                                        size: 24.0,
-                                      ),
-                                    if (!!_model.loveSent!)
-                                      Icon(
-                                        Icons.favorite,
-                                        color:
-                                            FlutterFlowTheme.of(context).error,
-                                        size: 24.0,
-                                      ),
-                                  ],
-                                ),
+                                duration: Duration(milliseconds: 2500),
                               ),
-                            ),
-                            Text(
-                              'Send love',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontStyle,
+                            );
+
+                            context
+                                .pushNamed(SendLoveTokenPageWidget.routeName);
+                          },
+                          child: Container(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.start).flutterValue,
+                              crossAxisAlignment:
+                                  (FFCrossAxisAlignment.center).flutterValue,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Container(
+                                  width: 58.0,
+                                  height: 58.0,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFF1B2350),
+                                    borderRadius: BorderRadius.circular(29.0),
                                   ),
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.center)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      if (!_model.loveSent!)
+                                        Icon(
+                                          Icons.favorite_border,
+                                          color: Colors.white,
+                                          size: 24.0,
+                                        ),
+                                      if (_model.loveSent ?? true)
+                                        Icon(
+                                          Icons.favorite,
+                                          color: FlutterFlowTheme.of(context)
+                                              .error,
+                                          size: 24.0,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                Text(
+                                  'Send love',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodySmall
+                                                  .fontStyle,
+                                        ),
+                                        color: Color(0xFFA0A5C2),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ].divide(SizedBox(height: 8.0)),
                             ),
-                          ].divide(SizedBox(height: 8.0)),
+                          ),
                         ),
                       ].divide(SizedBox(width: 28.0)),
                     ),

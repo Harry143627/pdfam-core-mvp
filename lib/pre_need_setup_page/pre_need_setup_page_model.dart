@@ -1,4 +1,3 @@
-import '/components/gold_button_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -60,13 +59,9 @@ class PreNeedSetupPageModel extends FlutterFlowModel<PreNeedSetupPageWidget> {
   bool? yearlyReminderValue;
   // State field(s) for FinancialTools widget.
   bool? financialToolsValue;
-  // Model for GoldButton.
-  late GoldButtonModel goldButtonModel;
 
   @override
-  void initState(BuildContext context) {
-    goldButtonModel = createModel(context, () => GoldButtonModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
@@ -87,7 +82,5 @@ class PreNeedSetupPageModel extends FlutterFlowModel<PreNeedSetupPageWidget> {
 
     contactEmailFieldFocusNode?.dispose();
     contactEmailFieldTextController?.dispose();
-
-    goldButtonModel.dispose();
   }
 }

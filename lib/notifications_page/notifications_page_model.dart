@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -30,16 +29,10 @@ class NotificationsPageModel extends FlutterFlowModel<NotificationsPageWidget> {
   bool? savingsUpdatesSwitchValue;
   // State field(s) for communityActivitySwitch widget.
   bool? communityActivitySwitchValue;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel;
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel = createModel(context, () => SectionHeaderModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
-  void dispose() {
-    sectionHeaderModel.dispose();
-  }
+  void dispose() {}
 }

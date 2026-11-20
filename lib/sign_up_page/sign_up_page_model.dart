@@ -1,6 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/components/gold_button_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -53,8 +52,6 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
   UsernamesRecord? document;
   // Stores action output result for [Backend Call - Create Document] action in SignUpPageGoldTap0 widget.
   PublicProfilesRecord? document2;
-  // Model for GoldButton.
-  late GoldButtonModel goldButtonModel;
 
   @override
   void initState(BuildContext context) {
@@ -62,7 +59,6 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
     passwordFieldVisibility = false;
     confirmPasswordFieldPasswordVisibilityFocusNode = FocusNode();
     confirmPasswordFieldVisibility = false;
-    goldButtonModel = createModel(context, () => GoldButtonModel());
   }
 
   @override
@@ -82,6 +78,5 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
     confirmPasswordFieldFocusNode?.dispose();
     confirmPasswordFieldTextController?.dispose();
     confirmPasswordFieldPasswordVisibilityFocusNode.dispose();
-    goldButtonModel.dispose();
   }
 }

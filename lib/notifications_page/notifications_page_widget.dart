@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -467,13 +466,26 @@ class _NotificationsPageWidgetState extends State<NotificationsPageWidget> {
                         ),
                       ),
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Recent',
-                      ),
+                    Text(
+                      'Recent',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       width: double.infinity,

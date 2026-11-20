@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -688,13 +687,26 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                     Container(
                       height: 28.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel1,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Payment method',
-                      ),
+                    Text(
+                      'Payment method',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -870,13 +882,26 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                     Container(
                       height: 20.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel2,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Summary',
-                      ),
+                    Text(
+                      'Summary',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,

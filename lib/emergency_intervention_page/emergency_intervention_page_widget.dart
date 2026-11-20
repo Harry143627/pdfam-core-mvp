@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -6,6 +5,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -33,6 +33,18 @@ class _EmergencyInterventionPageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => EmergencyInterventionPageModel());
+
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.check1 = false;
+      safeSetState(() {});
+      _model.check2 = false;
+      safeSetState(() {});
+      _model.check3 = false;
+      safeSetState(() {});
+      _model.check4 = false;
+      safeSetState(() {});
+    });
 
     _model.zipFieldTextController ??= TextEditingController();
     _model.zipFieldFocusNode ??= FocusNode();
@@ -72,7 +84,7 @@ class _EmergencyInterventionPageWidgetState
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 32.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -430,13 +442,26 @@ class _EmergencyInterventionPageWidgetState
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Local resources',
-                      ),
+                    Text(
+                      'Local resources',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -1101,7 +1126,37 @@ class _EmergencyInterventionPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  '${_model.doneCount?.toString()} of 4 done',
+                                  _model.check1!
+                                      ? (_model.check2!
+                                          ? (_model.check3!
+                                              ? (_model.check4!
+                                                  ? '4 of 4 done'
+                                                  : '3 of 4 done')
+                                              : (_model.check4!
+                                                  ? '3 of 4 done'
+                                                  : '2 of 4 done'))
+                                          : (_model.check3!
+                                              ? (_model.check4!
+                                                  ? '3 of 4 done'
+                                                  : '2 of 4 done')
+                                              : (_model.check4!
+                                                  ? '2 of 4 done'
+                                                  : '1 of 4 done')))
+                                      : (_model.check2!
+                                          ? (_model.check3!
+                                              ? (_model.check4!
+                                                  ? '3 of 4 done'
+                                                  : '2 of 4 done')
+                                              : (_model.check4!
+                                                  ? '2 of 4 done'
+                                                  : '1 of 4 done'))
+                                          : (_model.check3!
+                                              ? (_model.check4!
+                                                  ? '2 of 4 done'
+                                                  : '1 of 4 done')
+                                              : (_model.check4!
+                                                  ? '1 of 4 done'
+                                                  : '0 of 4 done'))),
                                   style: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
@@ -1132,15 +1187,21 @@ class _EmergencyInterventionPageWidgetState
                               height: 8.0,
                             ),
                             LinearPercentIndicator(
-                              percent: _model.doneCount == 0
-                                  ? 0.0
-                                  : (_model.doneCount == 1
-                                      ? 0.25
-                                      : (_model.doneCount == 2
-                                          ? 0.5
-                                          : (_model.doneCount == 3
-                                              ? 0.75
-                                              : 1.0))),
+                              percent: _model.check1!
+                                  ? (_model.check2!
+                                      ? (_model.check3!
+                                          ? (_model.check4! ? 1.0 : 0.75)
+                                          : (_model.check4! ? 0.75 : 0.5))
+                                      : (_model.check3!
+                                          ? (_model.check4! ? 0.75 : 0.5)
+                                          : (_model.check4! ? 0.5 : 0.25)))
+                                  : (_model.check2!
+                                      ? (_model.check3!
+                                          ? (_model.check4! ? 0.75 : 0.5)
+                                          : (_model.check4! ? 0.5 : 0.25))
+                                      : (_model.check3!
+                                          ? (_model.check4! ? 0.5 : 0.25)
+                                          : (_model.check4! ? 0.25 : 0.0))),
                               lineHeight: 6.0,
                               animation: false,
                               animateFromLastPercent: true,
@@ -1154,290 +1215,366 @@ class _EmergencyInterventionPageWidgetState
                             Container(
                               height: 12.0,
                             ),
-                            Material(
-                              color: Colors.transparent,
-                              child: Theme(
-                                data: ThemeData(
-                                  checkboxTheme: CheckboxThemeData(
-                                    visualDensity: VisualDensity.compact,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  unselectedWidgetColor:
-                                      FlutterFlowTheme.of(context).alternate,
-                                ),
-                                child: CheckboxListTile(
-                                  value: _model.check1Value ??= true,
-                                  onChanged: (newValue) async {
-                                    safeSetState(
-                                        () => _model.check1Value = newValue!);
-                                    if (newValue!) {
-                                      _model.check1 = true;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + 1;
-                                      safeSetState(() {});
-                                    } else {
-                                      _model.check1 = false;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + -1;
-                                      safeSetState(() {});
-                                    }
-                                  },
-                                  title: Text(
-                                    'Contacted local assistance office',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontStyle,
-                                          ),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontStyle,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.check1 = !_model.check1!;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 6.0, 0.0, 6.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Row(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            (FFMainAxisAlignment.start)
+                                                .flutterValue,
+                                        crossAxisAlignment:
+                                            (FFCrossAxisAlignment.center)
+                                                .flutterValue,
+                                        textBaseline: TextBaseline.alphabetic,
+                                        children: [
+                                          if (_model.check1 ?? true)
+                                            Icon(
+                                              Icons.check_box,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              size: 26.0,
+                                            ),
+                                          if (!_model.check1!)
+                                            Icon(
+                                              Icons.check_box_outline_blank,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              size: 26.0,
+                                            ),
+                                        ],
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                          'Contacted local assistance office',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                         ),
-                                  ),
-                                  tileColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  activeColor:
-                                      FlutterFlowTheme.of(context).primary,
-                                  checkColor: FlutterFlowTheme.of(context).info,
-                                  dense: false,
-                                  controlAffinity:
-                                      ListTileControlAffinity.leading,
-                                  contentPadding:
-                                      EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 12.0, 0.0),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
+                                      ),
+                                    ].divide(SizedBox(width: 12.0)),
                                   ),
                                 ),
                               ),
                             ),
-                            Material(
-                              color: Colors.transparent,
-                              child: Theme(
-                                data: ThemeData(
-                                  checkboxTheme: CheckboxThemeData(
-                                    visualDensity: VisualDensity.compact,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  unselectedWidgetColor:
-                                      FlutterFlowTheme.of(context).alternate,
-                                ),
-                                child: CheckboxListTile(
-                                  value: _model.check2Value ??= false,
-                                  onChanged: (newValue) async {
-                                    safeSetState(
-                                        () => _model.check2Value = newValue!);
-                                    if (newValue!) {
-                                      _model.check2 = true;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + 1;
-                                      safeSetState(() {});
-                                    } else {
-                                      _model.check2 = false;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + -1;
-                                      safeSetState(() {});
-                                    }
-                                  },
-                                  title: Text(
-                                    'Applied for community relief fund',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontStyle,
-                                          ),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontStyle,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.check2 = !_model.check2!;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 6.0, 0.0, 6.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Row(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            (FFMainAxisAlignment.start)
+                                                .flutterValue,
+                                        crossAxisAlignment:
+                                            (FFCrossAxisAlignment.center)
+                                                .flutterValue,
+                                        textBaseline: TextBaseline.alphabetic,
+                                        children: [
+                                          if (_model.check2 ?? true)
+                                            Icon(
+                                              Icons.check_box,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              size: 26.0,
+                                            ),
+                                          if (!_model.check2!)
+                                            Icon(
+                                              Icons.check_box_outline_blank,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              size: 26.0,
+                                            ),
+                                        ],
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                          'Applied for community relief fund',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                         ),
-                                  ),
-                                  tileColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  activeColor:
-                                      FlutterFlowTheme.of(context).primary,
-                                  checkColor: FlutterFlowTheme.of(context).info,
-                                  dense: false,
-                                  controlAffinity:
-                                      ListTileControlAffinity.leading,
-                                  contentPadding:
-                                      EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 12.0, 0.0),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
+                                      ),
+                                    ].divide(SizedBox(width: 12.0)),
                                   ),
                                 ),
                               ),
                             ),
-                            Material(
-                              color: Colors.transparent,
-                              child: Theme(
-                                data: ThemeData(
-                                  checkboxTheme: CheckboxThemeData(
-                                    visualDensity: VisualDensity.compact,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  unselectedWidgetColor:
-                                      FlutterFlowTheme.of(context).alternate,
-                                ),
-                                child: CheckboxListTile(
-                                  value: _model.check3Value ??= false,
-                                  onChanged: (newValue) async {
-                                    safeSetState(
-                                        () => _model.check3Value = newValue!);
-                                    if (newValue!) {
-                                      _model.check3 = true;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + 1;
-                                      safeSetState(() {});
-                                    } else {
-                                      _model.check3 = false;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + -1;
-                                      safeSetState(() {});
-                                    }
-                                  },
-                                  title: Text(
-                                    'Reached out to faith or community group',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontStyle,
-                                          ),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontStyle,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.check3 = !_model.check3!;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 6.0, 0.0, 6.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Row(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            (FFMainAxisAlignment.start)
+                                                .flutterValue,
+                                        crossAxisAlignment:
+                                            (FFCrossAxisAlignment.center)
+                                                .flutterValue,
+                                        textBaseline: TextBaseline.alphabetic,
+                                        children: [
+                                          if (_model.check3 ?? true)
+                                            Icon(
+                                              Icons.check_box,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              size: 26.0,
+                                            ),
+                                          if (!_model.check3!)
+                                            Icon(
+                                              Icons.check_box_outline_blank,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              size: 26.0,
+                                            ),
+                                        ],
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                          'Reached out to faith or community group',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                         ),
-                                  ),
-                                  tileColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  activeColor:
-                                      FlutterFlowTheme.of(context).primary,
-                                  checkColor: FlutterFlowTheme.of(context).info,
-                                  dense: false,
-                                  controlAffinity:
-                                      ListTileControlAffinity.leading,
-                                  contentPadding:
-                                      EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 12.0, 0.0),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
+                                      ),
+                                    ].divide(SizedBox(width: 12.0)),
                                   ),
                                 ),
                               ),
                             ),
-                            Material(
-                              color: Colors.transparent,
-                              child: Theme(
-                                data: ThemeData(
-                                  checkboxTheme: CheckboxThemeData(
-                                    visualDensity: VisualDensity.compact,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  unselectedWidgetColor:
-                                      FlutterFlowTheme.of(context).alternate,
-                                ),
-                                child: CheckboxListTile(
-                                  value: _model.check4Value ??= false,
-                                  onChanged: (newValue) async {
-                                    safeSetState(
-                                        () => _model.check4Value = newValue!);
-                                    if (newValue!) {
-                                      _model.check4 = true;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + 1;
-                                      safeSetState(() {});
-                                    } else {
-                                      _model.check4 = false;
-                                      safeSetState(() {});
-                                      _model.doneCount = _model.doneCount! + -1;
-                                      safeSetState(() {});
-                                    }
-                                  },
-                                  title: Text(
-                                    'Checked government support programs',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontStyle,
-                                          ),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleLarge
-                                                  .fontStyle,
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                _model.check4 = !_model.check4!;
+                                safeSetState(() {});
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 6.0, 0.0, 6.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Row(
+                                        mainAxisSize: MainAxisSize.max,
+                                        mainAxisAlignment:
+                                            (FFMainAxisAlignment.start)
+                                                .flutterValue,
+                                        crossAxisAlignment:
+                                            (FFCrossAxisAlignment.center)
+                                                .flutterValue,
+                                        textBaseline: TextBaseline.alphabetic,
+                                        children: [
+                                          if (_model.check4 ?? true)
+                                            Icon(
+                                              Icons.check_box,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              size: 26.0,
+                                            ),
+                                          if (!_model.check4!)
+                                            Icon(
+                                              Icons.check_box_outline_blank,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              size: 26.0,
+                                            ),
+                                        ],
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                          'Checked government support programs',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                         ),
-                                  ),
-                                  tileColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  activeColor:
-                                      FlutterFlowTheme.of(context).primary,
-                                  checkColor: FlutterFlowTheme.of(context).info,
-                                  dense: false,
-                                  controlAffinity:
-                                      ListTileControlAffinity.leading,
-                                  contentPadding:
-                                      EdgeInsetsDirectional.fromSTEB(
-                                          12.0, 0.0, 12.0, 0.0),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8.0),
+                                      ),
+                                    ].divide(SizedBox(width: 12.0)),
                                   ),
                                 ),
                               ),
@@ -1488,13 +1625,45 @@ class _EmergencyInterventionPageWidgetState
                                   (FFCrossAxisAlignment.center).flutterValue,
                               textBaseline: TextBaseline.alphabetic,
                               children: [
-                                if (_model.doneCount == 4)
+                                if (_model.check1!
+                                    ? (_model.check2!
+                                        ? (_model.check3!
+                                            ? (_model.check4! ? true : false)
+                                            : (_model.check4! ? false : false))
+                                        : (_model.check3!
+                                            ? (_model.check4! ? false : false)
+                                            : (_model.check4! ? false : false)))
+                                    : (_model.check2!
+                                        ? (_model.check3!
+                                            ? (_model.check4! ? false : false)
+                                            : (_model.check4! ? false : false))
+                                        : (_model.check3!
+                                            ? (_model.check4! ? false : false)
+                                            : (_model.check4!
+                                                ? false
+                                                : false))))
                                   Icon(
                                     Icons.verified,
                                     color: FlutterFlowTheme.of(context).success,
                                     size: 22.0,
                                   ),
-                                if (!(_model.doneCount == 4))
+                                if (!(_model.check1!
+                                    ? (_model.check2!
+                                        ? (_model.check3!
+                                            ? (_model.check4! ? true : false)
+                                            : (_model.check4! ? false : false))
+                                        : (_model.check3!
+                                            ? (_model.check4! ? false : false)
+                                            : (_model.check4! ? false : false)))
+                                    : (_model.check2!
+                                        ? (_model.check3!
+                                            ? (_model.check4! ? false : false)
+                                            : (_model.check4! ? false : false))
+                                        : (_model.check3!
+                                            ? (_model.check4! ? false : false)
+                                            : (_model.check4!
+                                                ? false
+                                                : false)))))
                                   Icon(
                                     Icons.hourglass_empty,
                                     color: FlutterFlowTheme.of(context).primary,
@@ -1513,7 +1682,37 @@ class _EmergencyInterventionPageWidgetState
                                 textBaseline: TextBaseline.alphabetic,
                                 children: [
                                   Text(
-                                    _model.doneCount == 4
+                                    (_model.check1!
+                                            ? (_model.check2!
+                                                ? (_model.check3!
+                                                    ? (_model.check4!
+                                                        ? true
+                                                        : false)
+                                                    : (_model.check4!
+                                                        ? false
+                                                        : false))
+                                                : (_model.check3!
+                                                    ? (_model.check4!
+                                                        ? false
+                                                        : false)
+                                                    : (_model.check4!
+                                                        ? false
+                                                        : false)))
+                                            : (_model.check2!
+                                                ? (_model.check3!
+                                                    ? (_model.check4!
+                                                        ? false
+                                                        : false)
+                                                    : (_model.check4!
+                                                        ? false
+                                                        : false))
+                                                : (_model.check3!
+                                                    ? (_model.check4!
+                                                        ? false
+                                                        : false)
+                                                    : (_model.check4!
+                                                        ? false
+                                                        : false))))
                                         ? 'Status: Ready for verification'
                                         : 'Status: Not verified',
                                     style: FlutterFlowTheme.of(context)
@@ -1580,80 +1779,205 @@ class _EmergencyInterventionPageWidgetState
                     Container(
                       height: 16.0,
                     ),
-                    Opacity(
-                      opacity: 0.55,
-                      child: Container(
-                        child: Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
-                            boxShadow: [
-                              BoxShadow(
-                                blurRadius: 20.0,
-                                color: Color(0x40000000),
-                                offset: Offset(
-                                  0.0,
-                                  8.0,
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.center).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        if (!(_model.check1!
+                            ? (_model.check2!
+                                ? (_model.check3!
+                                    ? (_model.check4! ? true : false)
+                                    : (_model.check4! ? false : false))
+                                : (_model.check3!
+                                    ? (_model.check4! ? false : false)
+                                    : (_model.check4! ? false : false)))
+                            : (_model.check2!
+                                ? (_model.check3!
+                                    ? (_model.check4! ? false : false)
+                                    : (_model.check4! ? false : false))
+                                : (_model.check3!
+                                    ? (_model.check4! ? false : false)
+                                    : (_model.check4! ? false : false)))))
+                          Opacity(
+                            opacity: 0.55,
+                            child: Container(
+                              child: Container(
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: FlutterFlowTheme.of(context)
+                                      .secondaryBackground,
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  border: Border.all(
+                                    color: Color(0x0FFFFFFF),
+                                    width: 1.0,
+                                  ),
                                 ),
-                                spreadRadius: 0.0,
-                              )
-                            ],
-                            borderRadius: BorderRadius.circular(16.0),
-                            border: Border.all(
-                              color: Color(0x0FFFFFFF),
-                              width: 1.0,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(18.0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.start).flutterValue,
-                              crossAxisAlignment:
-                                  (FFCrossAxisAlignment.center).flutterValue,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment:
-                                      (FFMainAxisAlignment.start).flutterValue,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.center)
-                                          .flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    Container(
-                                      width: 44.0,
-                                      height: 44.0,
-                                      decoration: BoxDecoration(
-                                        color: Color(0x1FE5C185),
-                                        borderRadius:
-                                            BorderRadius.circular(14.0),
-                                      ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Icon(
-                                        Icons.lock_outline,
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        size: 22.0,
-                                      ),
-                                    ),
-                                    Expanded(
-                                      flex: 1,
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
+                                child: Padding(
+                                  padding: EdgeInsets.all(18.0),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Row(
+                                        mainAxisSize: MainAxisSize.max,
                                         mainAxisAlignment:
                                             (FFMainAxisAlignment.start)
                                                 .flutterValue,
                                         crossAxisAlignment:
-                                            (FFCrossAxisAlignment.start)
+                                            (FFCrossAxisAlignment.center)
                                                 .flutterValue,
                                         textBaseline: TextBaseline.alphabetic,
                                         children: [
-                                          Text(
-                                            'Community Crowdfunding',
+                                          Container(
+                                            width: 44.0,
+                                            height: 44.0,
+                                            decoration: BoxDecoration(
+                                              color: Color(0x1FE5C185),
+                                              borderRadius:
+                                                  BorderRadius.circular(14.0),
+                                            ),
+                                            alignment:
+                                                AlignmentDirectional(0.0, 0.0),
+                                            child: Icon(
+                                              Icons.lock_outline,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              size: 22.0,
+                                            ),
+                                          ),
+                                          Expanded(
+                                            flex: 1,
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              mainAxisAlignment:
+                                                  (FFMainAxisAlignment.start)
+                                                      .flutterValue,
+                                              crossAxisAlignment:
+                                                  (FFCrossAxisAlignment.start)
+                                                      .flutterValue,
+                                              textBaseline:
+                                                  TextBaseline.alphabetic,
+                                              children: [
+                                                Text(
+                                                  'Community Crowdfunding',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .titleSmall
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .titleSmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .titleSmall
+                                                                  .fontStyle,
+                                                        ),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primaryText,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .fontStyle,
+                                                      ),
+                                                ),
+                                                Text(
+                                                  'Unlocks after your checklist is verified',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodySmall
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodySmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodySmall
+                                                                  .fontStyle,
+                                                        ),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .secondaryText,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontStyle,
+                                                      ),
+                                                ),
+                                              ].divide(SizedBox(height: 2.0)),
+                                            ),
+                                          ),
+                                        ].divide(SizedBox(width: 14.0)),
+                                      ),
+                                      Container(
+                                        height: 14.0,
+                                      ),
+                                      InkWell(
+                                        splashColor: Colors.transparent,
+                                        focusColor: Colors.transparent,
+                                        hoverColor: Colors.transparent,
+                                        highlightColor: Colors.transparent,
+                                        onTap: () async {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'Complete all 4 checklist steps first',
+                                                style: TextStyle(),
+                                              ),
+                                              duration:
+                                                  Duration(milliseconds: 2500),
+                                            ),
+                                          );
+                                        },
+                                        child: Container(
+                                          width: double.infinity,
+                                          height: 50.0,
+                                          decoration: BoxDecoration(
+                                            color: FlutterFlowTheme.of(context)
+                                                .tertiary,
+                                            borderRadius:
+                                                BorderRadius.circular(14.0),
+                                          ),
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          child: Text(
+                                            'Start Campaign',
                                             style: FlutterFlowTheme.of(context)
                                                 .titleSmall
                                                 .override(
@@ -1671,128 +1995,243 @@ class _EmergencyInterventionPageWidgetState
                                                   ),
                                                   color: FlutterFlowTheme.of(
                                                           context)
-                                                      .primaryText,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                          Text(
-                                            'Unlocks after your checklist is verified',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodySmall
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodySmall
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodySmall
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
                                                       .secondaryText,
                                                   letterSpacing: 0.0,
                                                   fontWeight:
                                                       FlutterFlowTheme.of(
                                                               context)
-                                                          .bodySmall
+                                                          .titleSmall
                                                           .fontWeight,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
                                                               context)
-                                                          .bodySmall
+                                                          .titleSmall
                                                           .fontStyle,
                                                 ),
                                           ),
-                                        ].divide(SizedBox(height: 2.0)),
-                                      ),
-                                    ),
-                                  ].divide(SizedBox(width: 14.0)),
-                                ),
-                                Container(
-                                  height: 14.0,
-                                ),
-                                InkWell(
-                                  splashColor: Colors.transparent,
-                                  focusColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  onTap: () async {
-                                    if (_model.doneCount == 4) {
-                                      context.pushNamed(
-                                          CrowdfundingPageWidget.routeName);
-                                    } else {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            'Complete all 4 checklist steps first',
-                                            style: TextStyle(),
-                                          ),
-                                          duration:
-                                              Duration(milliseconds: 2500),
                                         ),
-                                      );
-                                    }
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    height: 50.0,
-                                    decoration: BoxDecoration(
-                                      color:
-                                          FlutterFlowTheme.of(context).tertiary,
-                                      borderRadius: BorderRadius.circular(14.0),
-                                    ),
-                                    alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: Text(
-                                      'Start Campaign',
-                                      style: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryText,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontStyle,
-                                          ),
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           ),
-                        ),
-                      ),
+                        if (_model.check1!
+                            ? (_model.check2!
+                                ? (_model.check3!
+                                    ? (_model.check4! ? true : false)
+                                    : (_model.check4! ? false : false))
+                                : (_model.check3!
+                                    ? (_model.check4! ? false : false)
+                                    : (_model.check4! ? false : false)))
+                            : (_model.check2!
+                                ? (_model.check3!
+                                    ? (_model.check4! ? false : false)
+                                    : (_model.check4! ? false : false))
+                                : (_model.check3!
+                                    ? (_model.check4! ? false : false)
+                                    : (_model.check4! ? false : false))))
+                          Container(
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: FlutterFlowTheme.of(context)
+                                    .secondaryBackground,
+                                borderRadius: BorderRadius.circular(16.0),
+                                border: Border.all(
+                                  color: Color(0x0FFFFFFF),
+                                  width: 1.0,
+                                ),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(18.0),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment:
+                                      (FFMainAxisAlignment.start).flutterValue,
+                                  crossAxisAlignment:
+                                      (FFCrossAxisAlignment.center)
+                                          .flutterValue,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      mainAxisAlignment:
+                                          (FFMainAxisAlignment.start)
+                                              .flutterValue,
+                                      crossAxisAlignment:
+                                          (FFCrossAxisAlignment.center)
+                                              .flutterValue,
+                                      textBaseline: TextBaseline.alphabetic,
+                                      children: [
+                                        Container(
+                                          width: 44.0,
+                                          height: 44.0,
+                                          decoration: BoxDecoration(
+                                            color: Color(0x1FE5C185),
+                                            borderRadius:
+                                                BorderRadius.circular(14.0),
+                                          ),
+                                          alignment:
+                                              AlignmentDirectional(0.0, 0.0),
+                                          child: Icon(
+                                            Icons.lock_outline,
+                                            color: FlutterFlowTheme.of(context)
+                                                .primary,
+                                            size: 22.0,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          flex: 1,
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment:
+                                                (FFMainAxisAlignment.start)
+                                                    .flutterValue,
+                                            crossAxisAlignment:
+                                                (FFCrossAxisAlignment.start)
+                                                    .flutterValue,
+                                            textBaseline:
+                                                TextBaseline.alphabetic,
+                                            children: [
+                                              Text(
+                                                'Community Crowdfunding',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .titleSmall
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .fontStyle,
+                                                      ),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primaryText,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                              Text(
+                                                'Unlocks after your checklist is verified',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodySmall
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontStyle,
+                                                      ),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondaryText,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodySmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodySmall
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ].divide(SizedBox(height: 2.0)),
+                                          ),
+                                        ),
+                                      ].divide(SizedBox(width: 14.0)),
+                                    ),
+                                    Container(
+                                      height: 14.0,
+                                    ),
+                                    InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        context.pushNamed(
+                                            CrowdfundingPageWidget.routeName);
+                                      },
+                                      child: Container(
+                                        width: double.infinity,
+                                        height: 50.0,
+                                        decoration: BoxDecoration(
+                                          color: FlutterFlowTheme.of(context)
+                                              .tertiary,
+                                          borderRadius:
+                                              BorderRadius.circular(14.0),
+                                        ),
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0),
+                                        child: Text(
+                                          'Start Campaign',
+                                          style: FlutterFlowTheme.of(context)
+                                              .titleSmall
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleSmall
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleSmall
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmall
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmall
+                                                        .fontStyle,
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ],
                 ),

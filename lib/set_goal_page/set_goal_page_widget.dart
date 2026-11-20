@@ -1,3 +1,5 @@
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -5,6 +7,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -211,6 +215,15 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                           TextFormField(
                             controller: _model.goalAmountFieldTextController,
                             focusNode: _model.goalAmountFieldFocusNode,
+                            onChanged: (_) => EasyDebounce.debounce(
+                              '_model.goalAmountFieldTextController',
+                              Duration(milliseconds: 2000),
+                              () async {
+                                _model.goalAmount = double.tryParse(
+                                    _model.goalAmountFieldTextController.text);
+                                safeSetState(() {});
+                              },
+                            ),
                             obscureText: false,
                             decoration: InputDecoration(
                               labelText: 'Goal amount',
@@ -350,16 +363,32 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                                   !_model.formKey.currentState!.validate()) {
                                 return;
                               }
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'Goal saved',
-                                    style: TextStyle(),
+                              if (_model.goalAmount == 0.0) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Enter a goal amount first',
+                                      style: TextStyle(),
+                                    ),
+                                    duration: Duration(milliseconds: 2500),
                                   ),
-                                  duration: Duration(milliseconds: 2500),
-                                ),
-                              );
-                              context.pop();
+                                );
+                              } else {
+                                await currentUserReference!
+                                    .update(createUsersRecordData(
+                                  savingsGoal: _model.goalAmount,
+                                ));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Goal saved',
+                                      style: TextStyle(),
+                                    ),
+                                    duration: Duration(milliseconds: 2500),
+                                  ),
+                                );
+                                context.pop();
+                              }
                             },
                             child: Container(
                               width: double.infinity,

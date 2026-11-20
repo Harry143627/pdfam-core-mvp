@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -29,19 +28,13 @@ class HelpCenterPageModel extends FlutterFlowModel<HelpCenterPageWidget> {
   TextEditingController? helpSearchFieldTextController;
   String? Function(BuildContext, String?)?
       helpSearchFieldTextControllerValidator;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel;
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel = createModel(context, () => SectionHeaderModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
     helpSearchFieldFocusNode?.dispose();
     helpSearchFieldTextController?.dispose();
-
-    sectionHeaderModel.dispose();
   }
 }

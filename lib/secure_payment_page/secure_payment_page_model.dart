@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -43,23 +42,13 @@ class SecurePaymentPageModel extends FlutterFlowModel<SecurePaymentPageWidget> {
   String? get chipValue4 => chipValueController4?.value?.firstOrNull;
   set chipValue4(String? val) =>
       chipValueController4?.value = val != null ? [val] : [];
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel1;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel2;
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel1 = createModel(context, () => SectionHeaderModel());
-    sectionHeaderModel2 = createModel(context, () => SectionHeaderModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
     amountFieldFocusNode?.dispose();
     amountFieldTextController?.dispose();
-
-    sectionHeaderModel1.dispose();
-    sectionHeaderModel2.dispose();
   }
 }

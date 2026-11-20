@@ -1,5 +1,5 @@
-import '/components/gold_button_widget.dart';
-import '/components/section_header_widget.dart';
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -7,7 +7,9 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'power_of_attorney_page_widget.dart' show PowerOfAttorneyPageWidget;
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -18,10 +20,18 @@ class PowerOfAttorneyPageModel
 
   bool? startImmediately = false;
 
+  String? tName = '';
+
+  String? tRel = '';
+
+  String? tPhone = '';
+
+  String? tEmail = '';
+
+  String? tAuthority = 'Financial';
+
   ///  State fields for stateful widgets in this page.
 
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel1;
   // State field(s) for NameField widget.
   FocusNode? nameFieldFocusNode;
   TextEditingController? nameFieldTextController;
@@ -38,24 +48,17 @@ class PowerOfAttorneyPageModel
   FocusNode? emailFieldFocusNode;
   TextEditingController? emailFieldTextController;
   String? Function(BuildContext, String?)? emailFieldTextControllerValidator;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel2;
   // State field(s) for AuthorityDropdown widget.
   String? authorityDropdownValue;
   FormFieldController<String>? authorityDropdownValueController;
-  // Model for GoldButton.
-  late GoldButtonModel goldButtonModel;
+  // Stores action output result for [Backend Call - Create Document] action in GoldButtonInline widget.
+  TrustedPersonsRecord? document;
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel1 = createModel(context, () => SectionHeaderModel());
-    sectionHeaderModel2 = createModel(context, () => SectionHeaderModel());
-    goldButtonModel = createModel(context, () => GoldButtonModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
-    sectionHeaderModel1.dispose();
     nameFieldFocusNode?.dispose();
     nameFieldTextController?.dispose();
 
@@ -67,8 +70,5 @@ class PowerOfAttorneyPageModel
 
     emailFieldFocusNode?.dispose();
     emailFieldTextController?.dispose();
-
-    sectionHeaderModel2.dispose();
-    goldButtonModel.dispose();
   }
 }

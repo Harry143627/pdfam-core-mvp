@@ -1,5 +1,3 @@
-import '/components/gold_button_widget.dart';
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -393,13 +391,26 @@ class _PostNeedOnboardingPageWidgetState
                     Container(
                       height: 22.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel1,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Your details',
-                      ),
+                    Text(
+                      'Your details',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -769,13 +780,26 @@ class _PostNeedOnboardingPageWidgetState
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel2,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Verification document',
-                      ),
+                    Text(
+                      'Verification document',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -1044,102 +1068,34 @@ class _PostNeedOnboardingPageWidgetState
                     Container(
                       height: 24.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        if (_model.nameFieldTextController.text == null ||
-                            _model.nameFieldTextController.text == '') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please fill in all fields',
-                                style: TextStyle(),
+                    Container(
+                      width: double.infinity,
+                      height: 54.0,
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).primary,
+                        borderRadius: BorderRadius.circular(16.0),
+                      ),
+                      alignment: AlignmentDirectional(0.0, 0.0),
+                      child: Text(
+                        'Submit for Verification',
+                        style: FlutterFlowTheme.of(context).titleSmall.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .fontStyle,
                               ),
-                              duration: Duration(milliseconds: 2500),
+                              color: Color(0xFF0A0E29),
+                              letterSpacing: 0.0,
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .fontStyle,
                             ),
-                          );
-                          return;
-                        }
-                        if (_model.lovedOneFieldTextController.text == null ||
-                            _model.lovedOneFieldTextController.text == '') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please fill in all fields',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 2500),
-                            ),
-                          );
-                          return;
-                        }
-                        if (_model.dateFieldTextController.text == null ||
-                            _model.dateFieldTextController.text == '') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please fill in all fields',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 2500),
-                            ),
-                          );
-                          return;
-                        }
-                        if (_model.zipFieldTextController.text == null ||
-                            _model.zipFieldTextController.text == '') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please fill in all fields',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 2500),
-                            ),
-                          );
-                          return;
-                        }
-                        if (!_model.fileAttached!) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please attach a verification document',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 2500),
-                            ),
-                          );
-                          return;
-                        }
-                        await showDialog(
-                          context: context,
-                          builder: (alertDialogContext) {
-                            return AlertDialog(
-                              title: Text('Submitted for review'),
-                              content: Text(
-                                  'Thank you. Our team will review your documents privately and let you know once you\'re verified.'),
-                              actions: [
-                                TextButton(
-                                  onPressed: () =>
-                                      Navigator.pop(alertDialogContext),
-                                  child: Text('OK'),
-                                ),
-                              ],
-                            );
-                          },
-                        );
-
-                        context.pushNamed(DashboardPageWidget.routeName);
-                      },
-                      child: wrapWithModel(
-                        model: _model.goldButtonModel,
-                        updateCallback: () => safeSetState(() {}),
-                        child: GoldButtonWidget(
-                          label: 'Submit for Verification',
-                        ),
                       ),
                     ),
                     Container(

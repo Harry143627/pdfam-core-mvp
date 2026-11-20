@@ -10,6 +10,10 @@ import 'schema/usernames_record.dart';
 import 'schema/public_profiles_record.dart';
 import 'schema/beneficiaries_record.dart';
 import 'schema/soundscape_tracks_record.dart';
+import 'schema/trusted_persons_record.dart';
+import 'schema/savings_deposits_record.dart';
+import 'schema/mutual_aid_transactions_record.dart';
+import 'schema/love_tokens_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -23,6 +27,10 @@ export 'schema/usernames_record.dart';
 export 'schema/public_profiles_record.dart';
 export 'schema/beneficiaries_record.dart';
 export 'schema/soundscape_tracks_record.dart';
+export 'schema/trusted_persons_record.dart';
+export 'schema/savings_deposits_record.dart';
+export 'schema/mutual_aid_transactions_record.dart';
+export 'schema/love_tokens_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -204,6 +212,154 @@ Future<List<SoundscapeTracksRecord>> querySoundscapeTracksRecordOnce({
     queryCollectionOnce(
       SoundscapeTracksRecord.collection,
       SoundscapeTracksRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query TrustedPersonsRecords (as a Stream and as a Future).
+Future<int> queryTrustedPersonsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      TrustedPersonsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<TrustedPersonsRecord>> queryTrustedPersonsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      TrustedPersonsRecord.collection,
+      TrustedPersonsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<TrustedPersonsRecord>> queryTrustedPersonsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      TrustedPersonsRecord.collection,
+      TrustedPersonsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query SavingsDepositsRecords (as a Stream and as a Future).
+Future<int> querySavingsDepositsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      SavingsDepositsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<SavingsDepositsRecord>> querySavingsDepositsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      SavingsDepositsRecord.collection,
+      SavingsDepositsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<SavingsDepositsRecord>> querySavingsDepositsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      SavingsDepositsRecord.collection,
+      SavingsDepositsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query MutualAidTransactionsRecords (as a Stream and as a Future).
+Future<int> queryMutualAidTransactionsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      MutualAidTransactionsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<MutualAidTransactionsRecord>> queryMutualAidTransactionsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      MutualAidTransactionsRecord.collection,
+      MutualAidTransactionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<MutualAidTransactionsRecord>> queryMutualAidTransactionsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      MutualAidTransactionsRecord.collection,
+      MutualAidTransactionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query LoveTokensRecords (as a Stream and as a Future).
+Future<int> queryLoveTokensRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      LoveTokensRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<LoveTokensRecord>> queryLoveTokensRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      LoveTokensRecord.collection,
+      LoveTokensRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<LoveTokensRecord>> queryLoveTokensRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      LoveTokensRecord.collection,
+      LoveTokensRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

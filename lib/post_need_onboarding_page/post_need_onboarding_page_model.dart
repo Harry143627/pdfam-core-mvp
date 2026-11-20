@@ -1,5 +1,3 @@
-import '/components/gold_button_widget.dart';
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -21,8 +19,6 @@ class PostNeedOnboardingPageModel
 
   ///  State fields for stateful widgets in this page.
 
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel1;
   // State field(s) for NameField widget.
   FocusNode? nameFieldFocusNode;
   TextEditingController? nameFieldTextController;
@@ -43,25 +39,15 @@ class PostNeedOnboardingPageModel
   FocusNode? zipFieldFocusNode;
   TextEditingController? zipFieldTextController;
   String? Function(BuildContext, String?)? zipFieldTextControllerValidator;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel2;
   bool isDataUploading_verificationDoc = false;
   FFUploadedFile uploadedLocalFile_verificationDoc =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
 
-  // Model for GoldButton.
-  late GoldButtonModel goldButtonModel;
-
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel1 = createModel(context, () => SectionHeaderModel());
-    sectionHeaderModel2 = createModel(context, () => SectionHeaderModel());
-    goldButtonModel = createModel(context, () => GoldButtonModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
-    sectionHeaderModel1.dispose();
     nameFieldFocusNode?.dispose();
     nameFieldTextController?.dispose();
 
@@ -76,8 +62,5 @@ class PostNeedOnboardingPageModel
 
     zipFieldFocusNode?.dispose();
     zipFieldTextController?.dispose();
-
-    sectionHeaderModel2.dispose();
-    goldButtonModel.dispose();
   }
 }

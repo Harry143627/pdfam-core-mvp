@@ -1,6 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -31,8 +30,6 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
 
   // Stores action output result for [Backend Call - Read Document] action in DashboardPage widget.
   UsersRecord? me;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel1;
   // State field(s) for CherishedPager widget.
   PageController? cherishedPagerController;
 
@@ -53,22 +50,9 @@ class DashboardPageModel extends FlutterFlowModel<DashboardPageWidget> {
   FFUploadedFile uploadedLocalFile_cherishedUpload3 =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
 
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel2;
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel3;
+  @override
+  void initState(BuildContext context) {}
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel1 = createModel(context, () => SectionHeaderModel());
-    sectionHeaderModel2 = createModel(context, () => SectionHeaderModel());
-    sectionHeaderModel3 = createModel(context, () => SectionHeaderModel());
-  }
-
-  @override
-  void dispose() {
-    sectionHeaderModel1.dispose();
-    sectionHeaderModel2.dispose();
-    sectionHeaderModel3.dispose();
-  }
+  void dispose() {}
 }

@@ -1,10 +1,7 @@
-import '/components/gold_button_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
-import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
@@ -151,203 +148,389 @@ class _InsuranceMarketplacePageWidgetState
                     Container(
                       height: 18.0,
                     ),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.start).flutterValue,
-                        crossAxisAlignment:
-                            (FFCrossAxisAlignment.center).flutterValue,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              _model.planFilter = 'all';
-                              safeSetState(() {});
-                            },
-                            child: FlutterFlowChoiceChips(
-                              options: [ChipData('All')],
-                              onChanged: (val) => safeSetState(
-                                  () => _model.chipValue1 = val?.firstOrNull),
-                              selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFFE5C185),
-                                textStyle: TextStyle(
-                                  color: Color(0xFF0A0E29),
-                                ),
-                                iconColor: Color(0xFF0A0E29),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              unselectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0x00000000),
-                                textStyle: TextStyle(
-                                  color: Color(0xFF0A0E29),
-                                ),
-                                iconColor: Color(0xFF0A0E29),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              chipSpacing: 0.0,
-                              multiselect: false,
-                              initialized: _model.chipValue1 != null,
-                              controller: _model.chipValueController1 ??=
-                                  FormFieldController<List<String>>(
-                                ['All'],
-                              ),
-                              wrapped: false,
+                    Wrap(
+                      spacing: 8.0,
+                      runSpacing: 8.0,
+                      alignment: WrapAlignment.start,
+                      crossAxisAlignment: WrapCrossAlignment.start,
+                      direction: Axis.horizontal,
+                      runAlignment: WrapAlignment.start,
+                      verticalDirection: VerticalDirection.down,
+                      clipBehavior: Clip.none,
+                      children: [
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.planFilter = 'all';
+                            safeSetState(() {});
+                          },
+                          child: Container(
+                            child: Stack(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              children: [
+                                if (!(_model.planFilter == 'all'))
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF1B2350),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'All',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFFA0A5C2),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                if (_model.planFilter == 'all')
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFE5C185),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'All',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF0A0E29),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              _model.planFilter = 'funeral';
-                              safeSetState(() {});
-                            },
-                            child: FlutterFlowChoiceChips(
-                              options: [ChipData('Funeral')],
-                              onChanged: (val) => safeSetState(
-                                  () => _model.chipValue2 = val?.firstOrNull),
-                              selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFF1B2350),
-                                textStyle: TextStyle(
-                                  color: Color(0xFFA0A5C2),
-                                ),
-                                iconColor: Color(0xFFA0A5C2),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              unselectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0x00000000),
-                                textStyle: TextStyle(
-                                  color: Color(0xFFA0A5C2),
-                                ),
-                                iconColor: Color(0xFFA0A5C2),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              chipSpacing: 0.0,
-                              multiselect: false,
-                              controller: _model.chipValueController2 ??=
-                                  FormFieldController<List<String>>(
-                                [],
-                              ),
-                              wrapped: false,
+                        ),
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.planFilter = 'funeral';
+                            safeSetState(() {});
+                          },
+                          child: Container(
+                            child: Stack(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              children: [
+                                if (!(_model.planFilter == 'funeral'))
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF1B2350),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'Funeral',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFFA0A5C2),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                if (_model.planFilter == 'funeral')
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFE5C185),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'Funeral',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF0A0E29),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              _model.planFilter = 'life';
-                              safeSetState(() {});
-                            },
-                            child: FlutterFlowChoiceChips(
-                              options: [ChipData('Life')],
-                              onChanged: (val) => safeSetState(
-                                  () => _model.chipValue3 = val?.firstOrNull),
-                              selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFF1B2350),
-                                textStyle: TextStyle(
-                                  color: Color(0xFFA0A5C2),
-                                ),
-                                iconColor: Color(0xFFA0A5C2),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              unselectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0x00000000),
-                                textStyle: TextStyle(
-                                  color: Color(0xFFA0A5C2),
-                                ),
-                                iconColor: Color(0xFFA0A5C2),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              chipSpacing: 0.0,
-                              multiselect: false,
-                              controller: _model.chipValueController3 ??=
-                                  FormFieldController<List<String>>(
-                                [],
-                              ),
-                              wrapped: false,
+                        ),
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.planFilter = 'life';
+                            safeSetState(() {});
+                          },
+                          child: Container(
+                            child: Stack(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              children: [
+                                if (!(_model.planFilter == 'life'))
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF1B2350),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'Life',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFFA0A5C2),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                if (_model.planFilter == 'life')
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFE5C185),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'Life',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF0A0E29),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              _model.planFilter = 'health';
-                              safeSetState(() {});
-                            },
-                            child: FlutterFlowChoiceChips(
-                              options: [ChipData('Health')],
-                              onChanged: (val) => safeSetState(
-                                  () => _model.chipValue4 = val?.firstOrNull),
-                              selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFF1B2350),
-                                textStyle: TextStyle(
-                                  color: Color(0xFFA0A5C2),
-                                ),
-                                iconColor: Color(0xFFA0A5C2),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              unselectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0x00000000),
-                                textStyle: TextStyle(
-                                  color: Color(0xFFA0A5C2),
-                                ),
-                                iconColor: Color(0xFFA0A5C2),
-                                iconSize: 0.0,
-                                labelPadding: EdgeInsetsDirectional.fromSTEB(
-                                    12.0, 8.0, 12.0, 8.0),
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(12.0),
-                              ),
-                              chipSpacing: 0.0,
-                              multiselect: false,
-                              controller: _model.chipValueController4 ??=
-                                  FormFieldController<List<String>>(
-                                [],
-                              ),
-                              wrapped: false,
+                        ),
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            _model.planFilter = 'health';
+                            safeSetState(() {});
+                          },
+                          child: Container(
+                            child: Stack(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              children: [
+                                if (!(_model.planFilter == 'health'))
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFF1B2350),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'Health',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFFA0A5C2),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                if (_model.planFilter == 'health')
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFE5C185),
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 10.0, 16.0, 10.0),
+                                      child: Text(
+                                        'Health',
+                                        style: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF0A0E29),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                        ].divide(SizedBox(width: 8.0)),
-                      ),
+                        ),
+                      ],
                     ),
                     Container(
                       height: 20.0,
@@ -1218,32 +1401,38 @@ class _InsuranceMarketplacePageWidgetState
                               Container(
                                 height: 16.0,
                               ),
-                              InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  context.pushNamed(
-                                    PlanDetailsPageWidget.routeName,
-                                    queryParameters: {
-                                      'planName': serializeParam(
-                                        'Family Shield',
-                                        ParamType.String,
+                              Container(
+                                width: double.infinity,
+                                height: 54.0,
+                                decoration: BoxDecoration(
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  borderRadius: BorderRadius.circular(16.0),
+                                ),
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Text(
+                                  'View Plan',
+                                  style: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontStyle,
+                                        ),
+                                        color: Color(0xFF0A0E29),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontStyle,
                                       ),
-                                      'planPrice': serializeParam(
-                                        '\$19',
-                                        ParamType.String,
-                                      ),
-                                    }.withoutNulls,
-                                  );
-                                },
-                                child: wrapWithModel(
-                                  model: _model.goldButtonModel,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: GoldButtonWidget(
-                                    label: 'View Plan',
-                                  ),
                                 ),
                               ),
                             ],
@@ -1710,7 +1899,7 @@ class _InsuranceMarketplacePageWidgetState
                         child: Padding(
                           padding: EdgeInsets.all(18.0),
                           child: Text(
-                            'Health plans are coming soon',
+                            'Health plans are coming soon. We are partnering with carriers to bring simple health cover.',
                             textAlign: TextAlign.center,
                             style: FlutterFlowTheme.of(context)
                                 .titleSmall

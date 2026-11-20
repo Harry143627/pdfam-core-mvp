@@ -81,6 +81,21 @@ class UsersRecord extends FirestoreRecord {
   bool get financialActivationEnabled => _financialActivationEnabled ?? false;
   bool hasFinancialActivationEnabled() => _financialActivationEnabled != null;
 
+  // "savings_goal" field.
+  double? _savingsGoal;
+  double get savingsGoal => _savingsGoal ?? 0.0;
+  bool hasSavingsGoal() => _savingsGoal != null;
+
+  // "savings_total" field.
+  double? _savingsTotal;
+  double get savingsTotal => _savingsTotal ?? 0.0;
+  bool hasSavingsTotal() => _savingsTotal != null;
+
+  // "verified_beneficiary" field.
+  bool? _verifiedBeneficiary;
+  bool get verifiedBeneficiary => _verifiedBeneficiary ?? false;
+  bool hasVerifiedBeneficiary() => _verifiedBeneficiary != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -96,6 +111,9 @@ class UsersRecord extends FirestoreRecord {
     _createdAt = snapshotData['created_at'] as DateTime?;
     _financialActivationEnabled =
         snapshotData['Financial_Activation_Enabled'] as bool?;
+    _savingsGoal = castToType<double>(snapshotData['savings_goal']);
+    _savingsTotal = castToType<double>(snapshotData['savings_total']);
+    _verifiedBeneficiary = snapshotData['verified_beneficiary'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -144,6 +162,9 @@ Map<String, dynamic> createUsersRecordData({
   String? profileImageUrl,
   DateTime? createdAt,
   bool? financialActivationEnabled,
+  double? savingsGoal,
+  double? savingsTotal,
+  bool? verifiedBeneficiary,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -160,6 +181,9 @@ Map<String, dynamic> createUsersRecordData({
       'profile_image_url': profileImageUrl,
       'created_at': createdAt,
       'Financial_Activation_Enabled': financialActivationEnabled,
+      'savings_goal': savingsGoal,
+      'savings_total': savingsTotal,
+      'verified_beneficiary': verifiedBeneficiary,
     }.withoutNulls,
   );
 
@@ -183,7 +207,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.userHandle == e2?.userHandle &&
         e1?.profileImageUrl == e2?.profileImageUrl &&
         e1?.createdAt == e2?.createdAt &&
-        e1?.financialActivationEnabled == e2?.financialActivationEnabled;
+        e1?.financialActivationEnabled == e2?.financialActivationEnabled &&
+        e1?.savingsGoal == e2?.savingsGoal &&
+        e1?.savingsTotal == e2?.savingsTotal &&
+        e1?.verifiedBeneficiary == e2?.verifiedBeneficiary;
   }
 
   @override
@@ -200,7 +227,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.userHandle,
         e?.profileImageUrl,
         e?.createdAt,
-        e?.financialActivationEnabled
+        e?.financialActivationEnabled,
+        e?.savingsGoal,
+        e?.savingsTotal,
+        e?.verifiedBeneficiary
       ]);
 
   @override

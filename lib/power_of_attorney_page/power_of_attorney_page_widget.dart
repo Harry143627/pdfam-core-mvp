@@ -1,5 +1,5 @@
-import '/components/gold_button_widget.dart';
-import '/components/section_header_widget.dart';
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -7,6 +7,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -295,13 +297,26 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel1,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Trusted person',
-                      ),
+                    Text(
+                      'Trusted person',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
@@ -309,6 +324,14 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     TextFormField(
                       controller: _model.nameFieldTextController,
                       focusNode: _model.nameFieldFocusNode,
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.nameFieldTextController',
+                        Duration(milliseconds: 2000),
+                        () async {
+                          _model.tName = _model.nameFieldTextController.text;
+                          safeSetState(() {});
+                        },
+                      ),
                       obscureText: false,
                       decoration: InputDecoration(
                         labelText: 'Full name',
@@ -382,6 +405,14 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     TextFormField(
                       controller: _model.relationFieldTextController,
                       focusNode: _model.relationFieldFocusNode,
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.relationFieldTextController',
+                        Duration(milliseconds: 2000),
+                        () async {
+                          _model.tRel = _model.relationFieldTextController.text;
+                          safeSetState(() {});
+                        },
+                      ),
                       obscureText: false,
                       decoration: InputDecoration(
                         labelText: 'Relationship',
@@ -455,6 +486,14 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     TextFormField(
                       controller: _model.phoneFieldTextController,
                       focusNode: _model.phoneFieldFocusNode,
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.phoneFieldTextController',
+                        Duration(milliseconds: 2000),
+                        () async {
+                          _model.tPhone = _model.phoneFieldTextController.text;
+                          safeSetState(() {});
+                        },
+                      ),
                       obscureText: false,
                       decoration: InputDecoration(
                         labelText: 'Phone number',
@@ -528,6 +567,14 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     TextFormField(
                       controller: _model.emailFieldTextController,
                       focusNode: _model.emailFieldFocusNode,
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.emailFieldTextController',
+                        Duration(milliseconds: 2000),
+                        () async {
+                          _model.tEmail = _model.emailFieldTextController.text;
+                          safeSetState(() {});
+                        },
+                      ),
                       obscureText: false,
                       decoration: InputDecoration(
                         labelText: 'Email',
@@ -598,23 +645,41 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel2,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Authority',
-                      ),
+                    Text(
+                      'Authority',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
                     ),
                     FlutterFlowDropDown<String>(
                       controller: _model.authorityDropdownValueController ??=
-                          FormFieldController<String>(null),
+                          FormFieldController<String>(
+                        _model.authorityDropdownValue ??= _model.tAuthority,
+                      ),
                       options: ['Financial', 'Medical', 'Both'],
-                      onChanged: (val) => safeSetState(
-                          () => _model.authorityDropdownValue = val),
+                      onChanged: (val) async {
+                        safeSetState(() => _model.authorityDropdownValue = val);
+                        _model.tAuthority = _model.authorityDropdownValue;
+                        safeSetState(() {});
+                      },
                       textStyle:
                           FlutterFlowTheme.of(context).bodyMedium.override(
                                 font: GoogleFonts.inter(
@@ -1068,32 +1133,30 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        if (_model.nameFieldTextController.text == null ||
-                            _model.nameFieldTextController.text == '') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please fill in all fields',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 2500),
-                            ),
-                          );
-                          return;
-                        }
-                        if (_model.phoneFieldTextController.text == null ||
-                            _model.phoneFieldTextController.text == '') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Please fill in all fields',
-                                style: TextStyle(),
-                              ),
-                              duration: Duration(milliseconds: 2500),
-                            ),
-                          );
-                          return;
-                        }
+                        var trustedPersonsRecordReference =
+                            TrustedPersonsRecord.collection.doc();
+                        await trustedPersonsRecordReference
+                            .set(createTrustedPersonsRecordData(
+                          ownerUid: currentUserUid,
+                          fullName: _model.tName,
+                          relationship: _model.tRel,
+                          phone: _model.tPhone,
+                          email: _model.tEmail,
+                          poaType: _model.tAuthority,
+                          createdAt: getCurrentTimestamp,
+                        ));
+                        _model.document =
+                            TrustedPersonsRecord.getDocumentFromData(
+                                createTrustedPersonsRecordData(
+                                  ownerUid: currentUserUid,
+                                  fullName: _model.tName,
+                                  relationship: _model.tRel,
+                                  phone: _model.tPhone,
+                                  email: _model.tEmail,
+                                  poaType: _model.tAuthority,
+                                  createdAt: getCurrentTimestamp,
+                                ),
+                                trustedPersonsRecordReference);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
@@ -1104,12 +1167,38 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                           ),
                         );
                         context.pop();
+
+                        safeSetState(() {});
                       },
-                      child: wrapWithModel(
-                        model: _model.goldButtonModel,
-                        updateCallback: () => safeSetState(() {}),
-                        child: GoldButtonWidget(
-                          label: 'Save Trusted Person',
+                      child: Container(
+                        width: double.infinity,
+                        height: 54.0,
+                        decoration: BoxDecoration(
+                          color: FlutterFlowTheme.of(context).primary,
+                          borderRadius: BorderRadius.circular(16.0),
+                        ),
+                        alignment: AlignmentDirectional(0.0, 0.0),
+                        child: Text(
+                          'Save Trusted Person',
+                          style:
+                              FlutterFlowTheme.of(context).titleSmall.override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xFF0A0E29),
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
                         ),
                       ),
                     ),
@@ -1141,6 +1230,223 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                                   .fontStyle,
                             ),
                       ),
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.start).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Container(
+                          height: 16.0,
+                        ),
+                        Text(
+                          'Your trusted people',
+                          style: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .override(
+                                font: GoogleFonts.inter(
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .titleMedium
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleMedium
+                                      .fontStyle,
+                                ),
+                                color: FlutterFlowTheme.of(context).primaryText,
+                                letterSpacing: 0.0,
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .titleMedium
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .titleMedium
+                                    .fontStyle,
+                              ),
+                        ),
+                        StreamBuilder<List<TrustedPersonsRecord>>(
+                          stream: queryTrustedPersonsRecord(
+                            queryBuilder: (trustedPersonsRecord) =>
+                                trustedPersonsRecord
+                                    .where(
+                                      'owner_uid',
+                                      isEqualTo: currentUserUid,
+                                    )
+                                    .orderBy('created_at', descending: true),
+                          ),
+                          builder: (context, snapshot) {
+                            // Customize what your widget looks like when it's loading.
+                            if (!snapshot.hasData) {
+                              return Center(
+                                child: SizedBox(
+                                  width: 50.0,
+                                  height: 50.0,
+                                  child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      FlutterFlowTheme.of(context).primary,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }
+                            List<TrustedPersonsRecord>
+                                trustedListTrustedPersonsRecordList =
+                                snapshot.data!;
+
+                            return Builder(
+                              builder: (context) {
+                                final listItem =
+                                    trustedListTrustedPersonsRecordList
+                                        .toList();
+
+                                return ListView.separated(
+                                  padding: EdgeInsets.zero,
+                                  primary: false,
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.vertical,
+                                  itemCount: listItem.length,
+                                  separatorBuilder: (_, __) =>
+                                      SizedBox(height: 10.0),
+                                  itemBuilder: (context, listItemIndex) {
+                                    final listItemItem =
+                                        listItem[listItemIndex];
+                                    return Container(
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        color: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                        borderRadius:
+                                            BorderRadius.circular(16.0),
+                                      ),
+                                      child: Padding(
+                                        padding: EdgeInsets.all(16.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment:
+                                              (FFMainAxisAlignment.start)
+                                                  .flutterValue,
+                                          crossAxisAlignment:
+                                              (FFCrossAxisAlignment.start)
+                                                  .flutterValue,
+                                          textBaseline: TextBaseline.alphabetic,
+                                          children: [
+                                            Text(
+                                              listItemItem.fullName,
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .titleSmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .titleSmall
+                                                                  .fontStyle,
+                                                        ),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primaryText,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .fontStyle,
+                                                      ),
+                                            ),
+                                            Text(
+                                              listItemItem.relationship,
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodySmall
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodySmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodySmall
+                                                                  .fontStyle,
+                                                        ),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .secondaryText,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodySmall
+                                                                .fontStyle,
+                                                      ),
+                                            ),
+                                            Text(
+                                              listItemItem.poaType,
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                            ),
+                                          ].divide(SizedBox(height: 2.0)),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ].divide(SizedBox(height: 10.0)),
                     ),
                   ],
                 ),

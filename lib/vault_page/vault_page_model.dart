@@ -1,4 +1,3 @@
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -15,19 +14,13 @@ import 'package:provider/provider.dart';
 class VaultPageModel extends FlutterFlowModel<VaultPageWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel;
   bool isDataUploading_vaultUpload = false;
   FFUploadedFile uploadedLocalFile_vaultUpload =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel = createModel(context, () => SectionHeaderModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
-  void dispose() {
-    sectionHeaderModel.dispose();
-  }
+  void dispose() {}
 }

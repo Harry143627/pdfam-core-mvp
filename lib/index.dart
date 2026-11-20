@@ -53,3 +53,7 @@ export '/set_goal_page/set_goal_page_widget.dart' show SetGoalPageWidget;
 export '/payment_success_page/payment_success_page_widget.dart'
     show PaymentSuccessPageWidget;
 export '/reset_me_page/reset_me_page_widget.dart' show ResetMePageWidget;
+export '/love_token_receipt_page/love_token_receipt_page_widget.dart'
+    show LoveTokenReceiptPageWidget;
+export '/send_love_token_page/send_love_token_page_widget.dart'
+    show SendLoveTokenPageWidget;

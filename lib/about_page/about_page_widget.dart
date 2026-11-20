@@ -125,7 +125,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                           child: Image.asset(
                             'assets/images/pdfam_logo.png',
                             width: 200.0,
-                            height: 204.0,
+                            height: 200.0,
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -214,7 +214,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                   ),
                             ),
                             Text(
-                              'PDFAM is a private place to remember the people you love, plan ahead for the people you will leave behind, and find a little calm on the hard days.',
+                              'PDFAM Inc. (\"Please Don\'t Forget About Me.\") is a first-of-its-kind digital sanctuary and community-powered financial safety net built to ensure no loved one is ever forgotten and no family is left behind in their darkest hour. Born from real-life loss, hardship, and resilience, PDFAM unites private grief healing, instant community crowdfunding love tokens via private @handles, life insurance access, and high-yield legacy accounts inside one encrypted, respectful platform—without ever harassing grieving families with forced ads.',
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -224,7 +224,8 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: FlutterFlowTheme.of(context).primary,
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
                                     fontSize: 15.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.normal,
@@ -454,6 +455,33 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                             ),
                           ),
                         ),
+                      ),
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 16.0),
+                      child: Text(
+                        'Music by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/',
+                        textAlign: TextAlign.center,
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: FlutterFlowTheme.of(context).secondaryText,
+                              fontSize: 12.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
                       ),
                     ),
                   ].divide(SizedBox(height: 14.0)),

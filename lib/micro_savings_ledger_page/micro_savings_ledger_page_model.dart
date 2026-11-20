@@ -1,9 +1,11 @@
-import '/components/section_header_widget.dart';
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'micro_savings_ledger_page_widget.dart'
     show MicroSavingsLedgerPageWidget;
@@ -14,18 +16,9 @@ import 'package:provider/provider.dart';
 
 class MicroSavingsLedgerPageModel
     extends FlutterFlowModel<MicroSavingsLedgerPageWidget> {
-  ///  State fields for stateful widgets in this page.
-
-  // Model for SectionHeader.
-  late SectionHeaderModel sectionHeaderModel;
+  @override
+  void initState(BuildContext context) {}
 
   @override
-  void initState(BuildContext context) {
-    sectionHeaderModel = createModel(context, () => SectionHeaderModel());
-  }
-
-  @override
-  void dispose() {
-    sectionHeaderModel.dispose();
-  }
+  void dispose() {}
 }

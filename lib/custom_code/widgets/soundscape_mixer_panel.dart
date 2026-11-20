@@ -138,229 +138,231 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
     final layers = _byCategory[_category]!;
     final reflection = _reflections[_category]!;
 
-    return SizedBox(
-      width: widget.width ?? double.infinity,
-      height: widget.height,
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: _categories.map((c) {
-                  final selected = c == _category;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: GestureDetector(
-                      onTap: () => _switchCategory(c),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 9),
-                        decoration: BoxDecoration(
-                          color: selected ? theme.primary : theme.tertiary,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(c,
-                            style: _t(
-                                12,
-                                selected
-                                    ? theme.primaryBackground
-                                    : theme.secondaryText,
-                                w: FontWeight.w500)),
-                      ),
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.only(right: 20),
+          child: Row(
+            children: _categories.map((c) {
+              final selected = c == _category;
+              return Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: GestureDetector(
+                  onTap: () => _switchCategory(c),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    decoration: BoxDecoration(
+                      color: selected ? theme.primary : theme.tertiary,
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  );
-                }).toList(),
-              ),
+                    child: Text(c,
+                        style: _t(
+                            12,
+                            selected
+                                ? theme.primaryBackground
+                                : theme.secondaryText,
+                            w: FontWeight.w500)),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+        const SizedBox(height: 18),
+        if (_loading)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            child:
+                Center(child: CircularProgressIndicator(color: theme.primary)),
+          )
+        else if (layers.isEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: theme.secondaryBackground,
+              borderRadius: BorderRadius.circular(16),
             ),
-            const SizedBox(height: 18),
-            if (_loading)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 30),
-                child: Center(
-                    child: CircularProgressIndicator(color: theme.primary)),
-              )
-            else if (layers.isEmpty)
-              Container(
-                width: double.infinity,
+            child: Text('Sound layers for $_category are coming soon.',
+                style: _t(14, theme.secondaryText)),
+          )
+        else
+          ...layers.map((l) {
+            final key = l['id'].toString();
+            final available = engine.hasLayer(key);
+            final enabled = engine.layerEnabled(key);
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: theme.secondaryBackground,
                   borderRadius: BorderRadius.circular(16),
+                  border:
+                      Border.all(color: theme.primaryText.withOpacity(0.06)),
                 ),
-                child: Text('Sound layers for $_category are coming soon.',
-                    style: _t(14, theme.secondaryText)),
-              )
-            else
-              ...layers.map((l) {
-                final key = l['id'].toString();
-                final available = engine.hasLayer(key);
-                final enabled = engine.layerEnabled(key);
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: theme.secondaryBackground,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          color: theme.primaryText.withOpacity(0.06)),
-                    ),
-                    child: Column(
+                child: Column(
+                  children: [
+                    Row(
                       children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: theme.primary.withOpacity(0.12),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Icon(_iconFor(_category),
-                                  color: theme.primary, size: 22),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text((l['title'] ?? 'Sound layer').toString(),
-                                      style: _t(15, theme.primaryText,
-                                          w: FontWeight.w600)),
-                                  Text(
-                                      available
-                                          ? (l['artist_label'] ?? '').toString()
-                                          : 'Not available yet',
-                                      style: _t(12, theme.secondaryText)),
-                                ],
-                              ),
-                            ),
-                            Switch(
-                              value: enabled,
-                              activeColor: Colors.white,
-                              activeTrackColor: theme.primary,
-                              inactiveThumbColor: theme.secondaryText,
-                              inactiveTrackColor: theme.tertiary,
-                              onChanged: (v) {
-                                if (!available) {
-                                  _snack(
-                                      'This sound layer is not available yet');
-                                  return;
-                                }
-                                setState(() => engine.setLayerEnabled(key, v));
-                              },
-                            ),
-                          ],
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: theme.primary.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(_iconFor(_category),
+                              color: theme.primary, size: 22),
                         ),
-                        const SizedBox(height: 6),
-                        Opacity(
-                          opacity: enabled ? 1.0 : 0.4,
-                          child: Row(
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.volume_down,
-                                  size: 18, color: theme.secondaryText),
-                              Expanded(
-                                child: SliderTheme(
-                                  data: SliderTheme.of(context).copyWith(
-                                    activeTrackColor: theme.primary,
-                                    inactiveTrackColor: theme.tertiary,
-                                    thumbColor: theme.primary,
-                                  ),
-                                  child: Slider(
-                                    value: engine.layerVolume(key),
-                                    onChanged: enabled && available
-                                        ? (v) => setState(
-                                            () => engine.setLayerVolume(key, v))
-                                        : null,
-                                  ),
-                                ),
-                              ),
-                              Icon(Icons.volume_up,
-                                  size: 18, color: theme.secondaryText),
+                              Text((l['title'] ?? 'Sound layer').toString(),
+                                  style: _t(15, theme.primaryText,
+                                      w: FontWeight.w600)),
+                              Text(
+                                  available
+                                      ? (l['artist_label'] ?? '').toString()
+                                      : 'Not available yet',
+                                  style: _t(12, theme.secondaryText)),
                             ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
-            const SizedBox(height: 8),
-            ValueListenableBuilder<bool>(
-              valueListenable: engine.mixPlaying,
-              builder: (context, playing, _) {
-                return GestureDetector(
-                  onTap: () {
-                    if (!playing) {
-                      if (layers.isEmpty) {
-                        _snack('Sound layers for $_category are coming soon');
-                        return;
-                      }
-                      final anyOn = layers
-                          .any((l) => engine.layerEnabled(l['id'].toString()));
-                      if (!anyOn) {
-                        _snack('Turn on at least one sound layer');
-                        return;
-                      }
-                    }
-                    engine.mixPlayPause();
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    height: 54,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                          colors: [theme.primary, theme.secondary]),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: theme.primary.withOpacity(0.25),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
+                        Switch(
+                          value: enabled,
+                          activeColor: Colors.white,
+                          activeTrackColor: theme.primary,
+                          inactiveThumbColor: theme.secondaryText,
+                          inactiveTrackColor: theme.tertiary,
+                          onChanged: (v) {
+                            if (!available) {
+                              _snack('This sound layer is not available yet');
+                              return;
+                            }
+                            setState(() => engine.setLayerEnabled(key, v));
+                          },
                         ),
                       ],
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(playing ? Icons.pause : Icons.play_arrow,
-                            color: theme.primaryBackground, size: 22),
-                        const SizedBox(width: 8),
-                        Text(playing ? 'Pause Mix' : 'Play Mix',
-                            style: _t(16, theme.primaryBackground,
-                                w: FontWeight.w600)),
-                      ],
+                    const SizedBox(height: 6),
+                    Opacity(
+                      opacity: enabled ? 1.0 : 0.4,
+                      child: Row(
+                        children: [
+                          Icon(Icons.volume_down,
+                              size: 18, color: theme.secondaryText),
+                          Expanded(
+                            child: SliderTheme(
+                              data: SliderTheme.of(context).copyWith(
+                                activeTrackColor: theme.primary,
+                                inactiveTrackColor: theme.tertiary,
+                                thumbColor: theme.primary,
+                              ),
+                              child: Slider(
+                                value: engine.layerVolume(key),
+                                onChanged: enabled && available
+                                    ? (v) => setState(
+                                        () => engine.setLayerVolume(key, v))
+                                    : null,
+                              ),
+                            ),
+                          ),
+                          Icon(Icons.volume_up,
+                              size: 18, color: theme.secondaryText),
+                        ],
+                      ),
                     ),
-                  ),
-                );
+                  ],
+                ),
+              ),
+            );
+          }),
+        const SizedBox(height: 8),
+        ValueListenableBuilder<bool>(
+          valueListenable: engine.mixPlaying,
+          builder: (context, playing, _) {
+            return GestureDetector(
+              onTap: () {
+                if (!playing) {
+                  if (layers.isEmpty) {
+                    _snack('Sound layers for $_category are coming soon');
+                    return;
+                  }
+                  final anyOn = layers
+                      .any((l) => engine.layerEnabled(l['id'].toString()));
+                  if (!anyOn) {
+                    _snack('Turn on at least one sound layer');
+                    return;
+                  }
+                }
+                engine.mixPlayPause();
               },
-            ),
-            const SizedBox(height: 18),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: theme.secondaryBackground,
-                borderRadius: BorderRadius.circular(16),
+              child: Container(
+                width: double.infinity,
+                height: 54,
+                decoration: BoxDecoration(
+                  gradient:
+                      LinearGradient(colors: [theme.primary, theme.secondary]),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.primary.withOpacity(0.25),
+                      blurRadius: 18,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(playing ? Icons.pause : Icons.play_arrow,
+                        color: theme.primaryBackground, size: 22),
+                    const SizedBox(width: 8),
+                    Text(playing ? 'Pause Mix' : 'Play Mix',
+                        style: _t(16, theme.primaryBackground,
+                            w: FontWeight.w600)),
+                  ],
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.format_quote, color: theme.primary, size: 28),
-                  const SizedBox(height: 6),
-                  Text(reflection[0],
-                      style: _t(17, theme.primaryText, w: FontWeight.w600)
-                          .copyWith(fontStyle: FontStyle.italic)),
-                  const SizedBox(height: 4),
-                  Text(reflection[1], style: _t(12, theme.secondaryText)),
-                ],
-              ),
-            ),
-          ],
+            );
+          },
         ),
-      ),
+        const SizedBox(height: 18),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: theme.secondaryBackground,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.format_quote, color: theme.primary, size: 28),
+              const SizedBox(height: 6),
+              Text(reflection[0],
+                  style: _t(17, theme.primaryText, w: FontWeight.w600)
+                      .copyWith(fontStyle: FontStyle.italic)),
+              const SizedBox(height: 4),
+              Text(reflection[1], style: _t(12, theme.secondaryText)),
+            ],
+          ),
+        ),
+      ],
+    );
+    return SizedBox(
+      width: widget.width ?? double.infinity,
+      height: widget.height,
+      child: widget.height == null
+          ? content
+          : SingleChildScrollView(child: content),
     );
   }
 }

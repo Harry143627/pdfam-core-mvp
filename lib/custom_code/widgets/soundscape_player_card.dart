@@ -10,13 +10,18 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'package:flutter/material.dart';
-
 import '/custom_code/actions/soundscape_stop_all.dart';
-
 import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
+/// Dashboard "Healing Sounds" player.
+///
+/// - Tracks: Firestore soundscapeTracks where kind == "track", is_active ==
+/// true. - Genre chips are built from the tracks' "genre" values (new genres
+/// appear automatically), in a preferred order. - The heart saves the current
+/// genre + track as the loved one's favorite (users.loved_one_genre,
+/// users.loved_one_track_id). The player opens on it.
 class SoundscapePlayerCard extends StatefulWidget {
   const SoundscapePlayerCard({
     super.key,
@@ -33,20 +38,29 @@ class SoundscapePlayerCard extends StatefulWidget {
 
 class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
   final SoundscapeEngine engine = SoundscapeEngine.instance;
-  static const List<String> _genres = [
-    'All',
-    'Classical',
+
+  static const List<String> _preferredOrder = [
+    'Classical / Piano',
+    'Hip-Hop & Soul Beats',
+    'R&B / Neo-Soul',
+    'Jazz',
+    'Rock & Americana',
+    'Nature Ambience',
     'Gospel',
-    'Neo-Soul',
-    'Ambient',
-    'Hip-Hop Instrumental',
+    'Islamic',
+    'Universal Mindfulness',
   ];
 
   List<Map<String, dynamic>> _all = [];
   List<Map<String, dynamic>> _list = [];
+  List<String> _genres = ['All'];
   String _genre = 'All';
   bool _loading = true;
-  bool _favorite = false;
+
+  String _favGenre = '';
+  String _favTrackId = '';
+
+  String? get _uid => FirebaseAuth.instance.currentUser?.uid;
 
   @override
   void initState() {
@@ -56,26 +70,49 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
 
   Future<void> _loadTracks() async {
     try {
+      final uid = _uid;
+      if (uid != null) {
+        final u =
+            await FirebaseFirestore.instance.collection('users').doc(uid).get();
+        final d = u.data() ?? {};
+        _favGenre = (d['loved_one_genre'] ?? '').toString();
+        _favTrackId = (d['loved_one_track_id'] ?? '').toString();
+      }
+
       final snap = await FirebaseFirestore.instance
           .collection('soundscapeTracks')
           .where('kind', isEqualTo: 'track')
           .where('is_active', isEqualTo: true)
           .get();
       final items = snap.docs
-          .map((d) => d.data())
+          .map((d) => {...d.data(), 'id': d.id})
           .where((m) => (m['audio_url'] ?? '').toString().trim().isNotEmpty)
           .toList();
       items.sort((a, b) => ((a['sort_order'] ?? 0) as num)
           .compareTo((b['sort_order'] ?? 0) as num));
       _all = items;
-      await _applyGenre('All');
+
+      final found = <String>{
+        for (final m in items)
+          if ((m['genre'] ?? '').toString().trim().isNotEmpty)
+            (m['genre']).toString().trim()
+      };
+      final ordered = <String>[
+        ..._preferredOrder.where(found.contains),
+        ...(found.where((g) => !_preferredOrder.contains(g)).toList()..sort()),
+      ];
+      _genres = ['All', ...ordered];
+
+      final startGenre = _genres.contains(_favGenre) ? _favGenre : 'All';
+      await _applyGenre(startGenre);
     } catch (_) {}
     if (mounted) setState(() => _loading = false);
   }
 
   Future<void> _applyGenre(String g, {bool fromUser = false}) async {
-    final list =
-        g == 'All' ? _all : _all.where((m) => (m['genre'] ?? '') == g).toList();
+    final list = g == 'All'
+        ? _all
+        : _all.where((m) => (m['genre'] ?? '').toString().trim() == g).toList();
     if (fromUser && list.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('No tracks in this genre yet')),
@@ -91,9 +128,47 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
     }
     if (!listEquals(urls, engine.urls)) {
       final wasPlaying = engine.isPlaying.value;
-      await engine.loadPlaylist(urls, 0);
+      var start = 0;
+      if (!fromUser && _favTrackId.isNotEmpty) {
+        final i = list.indexWhere((m) => m['id'] == _favTrackId);
+        if (i >= 0) start = i;
+      }
+      await engine.loadPlaylist(urls, start);
       if (fromUser && wasPlaying && urls.isNotEmpty) {
         await engine.playPause();
+      }
+    }
+  }
+
+  Future<void> _toggleFavorite(Map<String, dynamic>? track) async {
+    final uid = _uid;
+    if (uid == null || track == null) return;
+    final id = track['id'].toString();
+    final isFav = id == _favTrackId;
+    final newGenre = isFav ? '' : (track['genre'] ?? '').toString();
+    final newId = isFav ? '' : id;
+    try {
+      await FirebaseFirestore.instance.collection('users').doc(uid).update({
+        'loved_one_genre': newGenre,
+        'loved_one_track_id': newId,
+      });
+      setState(() {
+        _favGenre = newGenre;
+        _favTrackId = newId;
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(isFav
+              ? 'Removed from your loved one\'s favorites'
+              : 'Saved as your loved one\'s favorite'),
+        ));
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Could not save right now. Please try again.')),
+        );
       }
     }
   }
@@ -103,6 +178,10 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
     final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
     return '$m:$s';
   }
+
+  TextStyle _t(double size, Color color, {FontWeight w = FontWeight.w400}) =>
+      TextStyle(
+          fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
 
   @override
   Widget build(BuildContext context) {
@@ -125,11 +204,14 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
               valueListenable: engine.currentIndex,
               builder: (context, index, _) {
                 final hasTrack = _list.isNotEmpty && index < _list.length;
-                final title = hasTrack
-                    ? (_list[index]['title'] ?? '').toString()
+                final track = hasTrack ? _list[index] : null;
+                final isFav =
+                    track != null && track['id'].toString() == _favTrackId;
+                final title = track != null
+                    ? (track['title'] ?? '').toString()
                     : (_loading ? 'Loading sounds…' : 'Choose a sound');
-                final subtitle = hasTrack
-                    ? '${_list[index]['artist_label'] ?? ''} · ${_list[index]['genre'] ?? ''}'
+                final subtitle = track != null
+                    ? '${track['artist_label'] ?? ''} · ${track['genre'] ?? ''}'
                     : 'Healing Sounds';
                 return Column(
                   mainAxisSize: MainAxisSize.min,
@@ -141,8 +223,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                           height: 56,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [theme.primary, theme.secondary],
-                            ),
+                                colors: [theme.primary, theme.secondary]),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Icon(Icons.music_note,
@@ -156,36 +237,28 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                               Text(title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                      fontFamily: 'Inter',
-                                      fontSize: 18,
-                                      color: theme.primaryText,
-                                      fontWeight: FontWeight.w600)),
+                                  style: _t(18, theme.primaryText,
+                                      w: FontWeight.w600)),
                               const SizedBox(height: 2),
                               Text(subtitle,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                      fontFamily: 'Inter',
-                                      fontSize: 12,
-                                      color: theme.secondaryText)),
+                                  style: _t(12, theme.secondaryText)),
+                              if (isFav) ...[
+                                const SizedBox(height: 4),
+                                Text('Your loved one\'s favorite',
+                                    style: _t(11, theme.primary,
+                                        w: FontWeight.w600)),
+                              ],
                             ],
                           ),
                         ),
                         IconButton(
-                          onPressed: () {
-                            setState(() => _favorite = !_favorite);
-                            if (_favorite) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text('Added to favorites')),
-                              );
-                            }
-                          },
+                          tooltip: 'Save as your loved one\'s favorite',
+                          onPressed: () => _toggleFavorite(track),
                           icon: Icon(
-                            _favorite ? Icons.favorite : Icons.favorite_border,
-                            color:
-                                _favorite ? theme.primary : theme.secondaryText,
+                            isFav ? Icons.favorite : Icons.favorite_border,
+                            color: isFav ? theme.primary : theme.secondaryText,
                           ),
                         ),
                       ],
@@ -225,16 +298,10 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                                   child: Row(
                                     children: [
                                       Text(_fmt(pos),
-                                          style: TextStyle(
-                                              fontFamily: 'Inter',
-                                              fontSize: 12,
-                                              color: theme.secondaryText)),
+                                          style: _t(12, theme.secondaryText)),
                                       const Spacer(),
                                       Text(_fmt(dur),
-                                          style: TextStyle(
-                                              fontFamily: 'Inter',
-                                              fontSize: 12,
-                                              color: theme.secondaryText)),
+                                          style: _t(12, theme.secondaryText)),
                                     ],
                                   ),
                                 ),
@@ -283,8 +350,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   gradient: LinearGradient(
-                                    colors: [theme.primary, theme.secondary],
-                                  ),
+                                      colors: [theme.primary, theme.secondary]),
                                 ),
                                 child: Icon(
                                   playing ? Icons.pause : Icons.play_arrow,
@@ -322,6 +388,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
             child: Row(
               children: _genres.map((g) {
                 final selected = g == _genre;
+                final isFavGenre = g == _favGenre && g != 'All';
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: GestureDetector(
@@ -333,15 +400,27 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                         color: selected ? theme.primary : theme.tertiary,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(
-                        g,
-                        style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: selected
-                                ? theme.primaryBackground
-                                : theme.secondaryText),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isFavGenre) ...[
+                            Icon(Icons.favorite,
+                                size: 12,
+                                color: selected
+                                    ? theme.primaryBackground
+                                    : theme.primary),
+                            const SizedBox(width: 4),
+                          ],
+                          Text(
+                            g,
+                            style: _t(
+                                12,
+                                selected
+                                    ? theme.primaryBackground
+                                    : theme.secondaryText,
+                                w: FontWeight.w500),
+                          ),
+                        ],
                       ),
                     ),
                   ),

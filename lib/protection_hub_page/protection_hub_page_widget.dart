@@ -1,6 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/components/section_header_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -88,7 +87,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 32.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -183,10 +182,29 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                 borderRadius: BorderRadius.circular(32.0),
                               ),
                               alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Icon(
-                                Icons.lock_outline,
-                                color: Color(0xFFE5C185),
-                                size: 30.0,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    (FFMainAxisAlignment.center).flutterValue,
+                                crossAxisAlignment:
+                                    (FFCrossAxisAlignment.center).flutterValue,
+                                textBaseline: TextBaseline.alphabetic,
+                                children: [
+                                  if (FFAppState().financialActivation)
+                                    Icon(
+                                      Icons.lock_open,
+                                      color:
+                                          FlutterFlowTheme.of(context).success,
+                                      size: 30.0,
+                                    ),
+                                  if (!FFAppState().financialActivation)
+                                    Icon(
+                                      Icons.lock_outline,
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
+                                      size: 30.0,
+                                    ),
+                                ],
                               ),
                             ),
                             Expanded(
@@ -200,7 +218,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                 textBaseline: TextBaseline.alphabetic,
                                 children: [
                                   Text(
-                                    'Financial Activation is off',
+                                    FFAppState().financialActivation
+                                        ? 'Financial Activation is on'
+                                        : 'Financial Activation is off',
                                     style: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .override(
@@ -227,7 +247,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                         ),
                                   ),
                                   Text(
-                                    'Turn it on to use protection and savings tools',
+                                    FFAppState().financialActivation
+                                        ? 'Your protection and savings tools are ready'
+                                        : 'Turn it on to use protection and savings tools',
                                     style: FlutterFlowTheme.of(context)
                                         .bodySmall
                                         .override(
@@ -312,13 +334,26 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    wrapWithModel(
-                      model: _model.sectionHeaderModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: SectionHeaderWidget(
-                        showSeeAll: false,
-                        title: 'Your tools',
-                      ),
+                    Text(
+                      'Your tools',
+                      style: FlutterFlowTheme.of(context).titleMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).primaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       height: 14.0,
