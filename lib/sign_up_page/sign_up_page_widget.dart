@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -940,7 +941,6 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                             isEqualTo: functions.cleanHandle(
                                 _model.usernameFieldTextController.text),
                           ),
-                          limit: 1,
                         );
                         _shouldSetState = true;
                         if (!(_model.taken?.length == 0)) {
@@ -961,8 +961,8 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         await currentUserReference!
                             .update(createUsersRecordData(
                           userId: currentUserUid,
-                          userHandle:
-                              '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
+                          userHandle: functions.atHandle(
+                              _model.usernameFieldTextController.text),
                           displayName: _model.fullNameFieldTextController.text,
                           profileImageUrl: '',
                           createdAt: getCurrentTimestamp,
@@ -987,26 +987,10 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                             ),
                             usernamesRecordReference);
                         _shouldSetState = true;
-
-                        var publicProfilesRecordReference =
-                            PublicProfilesRecord.collection.doc();
-                        await publicProfilesRecordReference
-                            .set(createPublicProfilesRecordData(
-                          uid: currentUserUid,
-                          handle:
-                              '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
-                          memberSince: getCurrentTimestamp,
-                        ));
-                        _model.document2 =
-                            PublicProfilesRecord.getDocumentFromData(
-                                createPublicProfilesRecordData(
-                                  uid: currentUserUid,
-                                  handle:
-                                      '@${functions.cleanHandle(_model.usernameFieldTextController.text)}',
-                                  memberSince: getCurrentTimestamp,
-                                ),
-                                publicProfilesRecordReference);
-                        _shouldSetState = true;
+                        await actions.createPublicProfile(
+                          functions.atHandle(
+                              _model.usernameFieldTextController.text),
+                        );
                         FFAppState().financialActivation = false;
                         safeSetState(() {});
 

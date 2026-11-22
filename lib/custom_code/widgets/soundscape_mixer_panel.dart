@@ -149,12 +149,12 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
             children: _categories.map((c) {
               final selected = c == _category;
               return Padding(
-                padding: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsets.only(right: 6),
                 child: GestureDetector(
                   onTap: () => _switchCategory(c),
                   child: Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                        const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
                     decoration: BoxDecoration(
                       color: selected ? theme.primary : theme.tertiary,
                       borderRadius: BorderRadius.circular(12),

@@ -351,6 +351,14 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                                   .handleFieldTextController
                                                   .text;
                                               safeSetState(() {});
+                                              _model.recipientFound = false;
+                                              safeSetState(() {});
+                                              _model.recipientUid = '';
+                                              safeSetState(() {});
+                                              _model.recipientVerified = false;
+                                              safeSetState(() {});
+                                              _model.recipientAvatar = '';
+                                              safeSetState(() {});
                                             },
                                           ),
                                           obscureText: false,
@@ -426,16 +434,20 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          _model.recipientFound = false;
+                                          safeSetState(() {});
+                                          _model.recipientUid = '';
+                                          safeSetState(() {});
+                                          _model.recipientVerified = false;
+                                          safeSetState(() {});
+                                          _model.recipientAvatar = '';
+                                          safeSetState(() {});
                                           _model.lk =
                                               await actions.lookupHandle(
                                             _model.recipientHandle,
                                           );
                                           if (functions.jsonFlag(
                                               _model.lk, 'self')!) {
-                                            _model.recipientFound = false;
-                                            safeSetState(() {});
-                                            _model.recipientVerified = false;
-                                            safeSetState(() {});
                                             ScaffoldMessenger.of(context)
                                                 .showSnackBar(
                                               SnackBar(
@@ -468,10 +480,6 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                                       _model.lk, 'verified');
                                               safeSetState(() {});
                                             } else {
-                                              _model.recipientFound = false;
-                                              safeSetState(() {});
-                                              _model.recipientVerified = false;
-                                              safeSetState(() {});
                                               ScaffoldMessenger.of(context)
                                                   .showSnackBar(
                                                 SnackBar(
@@ -617,10 +625,8 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                                     TextBaseline.alphabetic,
                                                 children: [
                                                   Text(
-                                                    _model.recipientHandle!
-                                                        .maybeHandleOverflow(
-                                                      maxChars: 1,
-                                                    ),
+                                                    _model.recipientHandle!,
+                                                    maxLines: 1,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .titleSmall

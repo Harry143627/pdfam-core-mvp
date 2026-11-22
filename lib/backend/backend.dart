@@ -14,6 +14,8 @@ import 'schema/trusted_persons_record.dart';
 import 'schema/savings_deposits_record.dart';
 import 'schema/mutual_aid_transactions_record.dart';
 import 'schema/love_tokens_record.dart';
+import 'schema/crisis_requests_record.dart';
+import 'schema/partner_directory_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -31,6 +33,8 @@ export 'schema/trusted_persons_record.dart';
 export 'schema/savings_deposits_record.dart';
 export 'schema/mutual_aid_transactions_record.dart';
 export 'schema/love_tokens_record.dart';
+export 'schema/crisis_requests_record.dart';
+export 'schema/partner_directory_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -360,6 +364,80 @@ Future<List<LoveTokensRecord>> queryLoveTokensRecordOnce({
     queryCollectionOnce(
       LoveTokensRecord.collection,
       LoveTokensRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query CrisisRequestsRecords (as a Stream and as a Future).
+Future<int> queryCrisisRequestsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      CrisisRequestsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<CrisisRequestsRecord>> queryCrisisRequestsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      CrisisRequestsRecord.collection,
+      CrisisRequestsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<CrisisRequestsRecord>> queryCrisisRequestsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      CrisisRequestsRecord.collection,
+      CrisisRequestsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query PartnerDirectoryRecords (as a Stream and as a Future).
+Future<int> queryPartnerDirectoryRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      PartnerDirectoryRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<PartnerDirectoryRecord>> queryPartnerDirectoryRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      PartnerDirectoryRecord.collection,
+      PartnerDirectoryRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<PartnerDirectoryRecord>> queryPartnerDirectoryRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      PartnerDirectoryRecord.collection,
+      PartnerDirectoryRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

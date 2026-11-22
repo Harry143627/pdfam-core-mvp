@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -50,8 +51,6 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
   List<UsernamesRecord>? taken;
   // Stores action output result for [Backend Call - Create Document] action in SignUpPageGoldTap0 widget.
   UsernamesRecord? document;
-  // Stores action output result for [Backend Call - Create Document] action in SignUpPageGoldTap0 widget.
-  PublicProfilesRecord? document2;
 
   @override
   void initState(BuildContext context) {

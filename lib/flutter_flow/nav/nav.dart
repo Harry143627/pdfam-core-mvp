@@ -292,6 +292,54 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: SendLoveTokenPageWidget.routeName,
           path: SendLoveTokenPageWidget.routePath,
           builder: (context, params) => SendLoveTokenPageWidget(),
+        ),
+        FFRoute(
+          name: PartnerDirectoryPageWidget.routeName,
+          path: PartnerDirectoryPageWidget.routePath,
+          builder: (context, params) => PartnerDirectoryPageWidget(),
+        ),
+        FFRoute(
+          name: CrisisRequestDetailPageWidget.routeName,
+          path: CrisisRequestDetailPageWidget.routePath,
+          asyncParams: {
+            'request':
+                getDoc(['crisisRequests'], CrisisRequestsRecord.fromSnapshot),
+          },
+          builder: (context, params) => CrisisRequestDetailPageWidget(
+            request: params.getParam(
+              'request',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: MyCrisisRequestsPageWidget.routeName,
+          path: MyCrisisRequestsPageWidget.routePath,
+          builder: (context, params) => MyCrisisRequestsPageWidget(),
+        ),
+        FFRoute(
+          name: CrisisRequestPageWidget.routeName,
+          path: CrisisRequestPageWidget.routePath,
+          builder: (context, params) => CrisisRequestPageWidget(),
+        ),
+        FFRoute(
+          name: CrisisAdminDetailPageWidget.routeName,
+          path: CrisisAdminDetailPageWidget.routePath,
+          asyncParams: {
+            'request':
+                getDoc(['crisisRequests'], CrisisRequestsRecord.fromSnapshot),
+          },
+          builder: (context, params) => CrisisAdminDetailPageWidget(
+            request: params.getParam(
+              'request',
+              ParamType.Document,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CrisisAdminPageWidget.routeName,
+          path: CrisisAdminPageWidget.routePath,
+          builder: (context, params) => CrisisAdminPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

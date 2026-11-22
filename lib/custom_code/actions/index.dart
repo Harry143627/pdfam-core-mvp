@@ -11,3 +11,5 @@ export '/custom_code/actions/confirm_love_token_payment.dart'
     show confirmLoveTokenPayment;
 export '/custom_code/actions/refresh_payout_status_detail.dart'
     show refreshPayoutStatusDetail;
+export '/custom_code/actions/create_public_profile.dart'
+    show createPublicProfile;
