@@ -48,6 +48,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
         FFAppState().displayHandle = _model.me!.userHandle;
         safeSetState(() {});
       }
+
+      _model.isAdmin = _model.me?.isAdmin == true;
+      safeSetState(() {});
     });
 
     _model.protectionSwitchValue = valueOrDefault<bool>(
@@ -188,6 +191,77 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                         .fontStyle,
                                   ),
                             ),
+                            FFButtonWidget(
+                              onPressed: () async {
+                                context.pushNamed(
+                                    CrisisRequestPageWidget.routeName);
+                              },
+                              text: 'Request help',
+                              options: FFButtonOptions(
+                                width: double.infinity,
+                                height: 54.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).primary,
+                                textStyle: TextStyle(
+                                  color: FlutterFlowTheme.of(context)
+                                      .primaryBackground,
+                                ),
+                                borderRadius: BorderRadius.circular(16.0),
+                              ),
+                            ),
+                            Text(
+                              'Facing an emergency? Request a crisis grant or a legal trade card. Requests are private and reviewed by the PDFAM team.',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                            ),
+                            if (_model.isAdmin ?? true)
+                              FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(
+                                      CrisisAdminPageWidget.routeName);
+                                },
+                                text: 'Review requests',
+                                options: FFButtonOptions(
+                                  width: double.infinity,
+                                  height: 54.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  color: Colors.transparent,
+                                  textStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context).primary,
+                                  ),
+                                  elevation: 0.0,
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.circular(16.0),
+                                ),
+                              ),
                             FFButtonWidget(
                               onPressed: () async {
                                 context.pushNamed(

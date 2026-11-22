@@ -2407,13 +2407,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       },
                       child: Container(
                         width: double.infinity,
-                        height: 54.0,
+                        height: 50.0,
                         decoration: BoxDecoration(
-                          color: Color(0x1FE5484D),
+                          color: Colors.transparent,
                           borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
-                            color: FlutterFlowTheme.of(context).error,
-                            width: 1.2,
+                            color: Color(0xFFE5C185),
+                            width: 1.5,
                           ),
                         ),
                         alignment: AlignmentDirectional(0.0, 0.0),
@@ -2427,11 +2427,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           children: [
                             Icon(
                               Icons.logout,
-                              color: FlutterFlowTheme.of(context).error,
+                              color: Color(0xFFE5C185),
                               size: 20.0,
                             ),
                             Text(
-                              'Sign Out',
+                              'Log Out',
                               style: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(
@@ -2443,7 +2443,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                           .titleSmall
                                           .fontStyle,
                                     ),
-                                    color: FlutterFlowTheme.of(context).error,
+                                    color: Color(0xFFE5C185),
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleSmall

@@ -18,6 +18,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// Layers come from Firestore "soundscapeTracks" where kind == "layer". Each
 /// layer's "category" field puts it under a tab. Layers without a category go
 /// to "Calming & Soulful".
+///
+/// Layers are loaded lazily per category: switching a category fades out the
+/// previous category's layers, awaits the new layers' load, enables one and,
+/// if the mix is playing, starts it. A layer that fails to load shows an
+/// inline message instead of failing silently.
 class SoundscapeMixerPanel extends StatefulWidget {
   const SoundscapeMixerPanel({
     super.key,
@@ -54,8 +59,11 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
   final Map<String, List<Map<String, dynamic>>> _byCategory = {
     for (final c in _categories) c: <Map<String, dynamic>>[],
   };
+  final Set<String> _failed = <String>{};
   String _category = 'Calming & Soulful';
   bool _loading = true;
+  bool _switching = false;
+  int _switchGen = 0;
 
   @override
   void initState() {
@@ -79,7 +87,6 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
         var cat = (m['category'] ?? '').toString();
         if (!_categories.contains(cat)) cat = 'Calming & Soulful';
         _byCategory[cat]!.add(m);
-        await engine.setLayer(m['id'].toString(), url);
       }
       // Start on the first category that has layers.
       for (final c in _categories) {
@@ -88,27 +95,89 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
           break;
         }
       }
+      await _ensureLoaded(_category);
       _ensureOneEnabled(_category);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('SoundscapeMixerPanel: load failed: $e');
+    }
     if (mounted) setState(() => _loading = false);
   }
 
+  /// Awaits the audio load of every layer in [cat]. A layer the engine could
+  /// not load is remembered in [_failed] and its URL is logged.
+  Future<void> _ensureLoaded(String cat) async {
+    for (final l in _byCategory[cat]!) {
+      final id = l['id'].toString();
+      final url = (l['audio_url'] ?? '').toString();
+      if (engine.hasLayer(id)) {
+        _failed.remove(id);
+        continue;
+      }
+      try {
+        await engine.setLayer(id, url);
+      } catch (e) {
+        debugPrint('SoundscapeMixerPanel: setLayer threw for $url: $e');
+      }
+      if (engine.hasLayer(id)) {
+        _failed.remove(id);
+      } else {
+        _failed.add(id);
+        debugPrint('SoundscapeMixerPanel: layer failed to load: $url');
+      }
+    }
+  }
+
   void _ensureOneEnabled(String cat) {
-    final layers = _byCategory[cat]!;
+    final layers = _byCategory[cat]!
+        .where((l) => engine.hasLayer(l['id'].toString()))
+        .toList();
     if (layers.isEmpty) return;
     final anyOn = layers.any((l) => engine.layerEnabled(l['id'].toString()));
     if (!anyOn) engine.setLayerEnabled(layers.first['id'].toString(), true);
   }
 
-  void _switchCategory(String cat) {
+  Future<void> _switchCategory(String cat) async {
     if (cat == _category) return;
-    // Fade out the current category's layers so categories never mix.
+    final gen = ++_switchGen;
+    // Fade out (and pause) the previous category's layers so categories never
+    // mix. The mix keeps its play state so the new category continues it.
     for (final l in _byCategory[_category]!) {
       engine.setLayerEnabled(l['id'].toString(), false);
     }
-    if (engine.mixPlaying.value) engine.mixPlayPause();
-    setState(() => _category = cat);
+    setState(() {
+      _category = cat;
+      _switching = true;
+    });
+    await _ensureLoaded(cat);
+    if (!mounted || gen != _switchGen) return;
+    // If the mix is playing, enabling the layer starts it with a fade-in.
     _ensureOneEnabled(cat);
+    setState(() => _switching = false);
+  }
+
+  Future<void> _togglePlayMix(bool playing) async {
+    if (playing) {
+      engine.mixPlayPause();
+      return;
+    }
+    final layers = _byCategory[_category]!;
+    if (layers.isEmpty) {
+      _snack('Sound layers for $_category are coming soon');
+      return;
+    }
+    await _ensureLoaded(_category);
+    if (!mounted) return;
+    _ensureOneEnabled(_category);
+    final anyOn = layers.any((l) =>
+        engine.hasLayer(l['id'].toString()) &&
+        engine.layerEnabled(l['id'].toString()));
+    if (!anyOn) {
+      setState(() {});
+      _snack("This sound couldn't load");
+      return;
+    }
+    engine.mixPlayPause();
+    setState(() {});
   }
 
   void _snack(String text) {
@@ -144,36 +213,40 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
       children: [
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.only(right: 20),
-          child: Row(
-            children: _categories.map((c) {
-              final selected = c == _category;
-              return Padding(
-                padding: const EdgeInsets.only(right: 6),
-                child: GestureDetector(
-                  onTap: () => _switchCategory(c),
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
-                    decoration: BoxDecoration(
-                      color: selected ? theme.primary : theme.tertiary,
-                      borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 0, right: 40),
+            child: Row(
+              children: _categories.map((c) {
+                final selected = c == _category;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: GestureDetector(
+                    onTap: () => _switchCategory(c),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 9),
+                      decoration: BoxDecoration(
+                        color: selected ? theme.primary : theme.tertiary,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(c,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: _t(
+                              12,
+                              selected
+                                  ? theme.primaryBackground
+                                  : theme.secondaryText,
+                              w: FontWeight.w500)),
                     ),
-                    child: Text(c,
-                        style: _t(
-                            12,
-                            selected
-                                ? theme.primaryBackground
-                                : theme.secondaryText,
-                            w: FontWeight.w500)),
                   ),
-                ),
-              );
-            }).toList(),
+                );
+              }).toList(),
+            ),
           ),
         ),
         const SizedBox(height: 18),
-        if (_loading)
+        if (_loading || _switching)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 30),
             child:
@@ -194,6 +267,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
           ...layers.map((l) {
             final key = l['id'].toString();
             final available = engine.hasLayer(key);
+            final failed = _failed.contains(key);
             final enabled = engine.layerEnabled(key);
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -228,23 +302,35 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                                   style: _t(15, theme.primaryText,
                                       w: FontWeight.w600)),
                               Text(
-                                  available
-                                      ? (l['artist_label'] ?? '').toString()
-                                      : 'Not available yet',
-                                  style: _t(12, theme.secondaryText)),
+                                  failed
+                                      ? "This sound couldn't load"
+                                      : (available
+                                          ? (l['artist_label'] ?? '').toString()
+                                          : 'Not available yet'),
+                                  style: _t(
+                                      12,
+                                      failed
+                                          ? theme.error
+                                          : theme.secondaryText)),
                             ],
                           ),
                         ),
                         Switch(
-                          value: enabled,
+                          value: enabled && available,
                           activeColor: Colors.white,
                           activeTrackColor: theme.primary,
                           inactiveThumbColor: theme.secondaryText,
                           inactiveTrackColor: theme.tertiary,
-                          onChanged: (v) {
+                          onChanged: (v) async {
                             if (!available) {
-                              _snack('This sound layer is not available yet');
-                              return;
+                              // Retry the load once on tap.
+                              await _ensureLoaded(_category);
+                              if (!mounted) return;
+                              if (!engine.hasLayer(key)) {
+                                setState(() {});
+                                _snack("This sound couldn't load");
+                                return;
+                              }
                             }
                             setState(() => engine.setLayerEnabled(key, v));
                           },
@@ -289,21 +375,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
           valueListenable: engine.mixPlaying,
           builder: (context, playing, _) {
             return GestureDetector(
-              onTap: () {
-                if (!playing) {
-                  if (layers.isEmpty) {
-                    _snack('Sound layers for $_category are coming soon');
-                    return;
-                  }
-                  final anyOn = layers
-                      .any((l) => engine.layerEnabled(l['id'].toString()));
-                  if (!anyOn) {
-                    _snack('Turn on at least one sound layer');
-                    return;
-                  }
-                }
-                engine.mixPlayPause();
-              },
+              onTap: () => _togglePlayMix(playing),
               child: Container(
                 width: double.infinity,
                 height: 54,
