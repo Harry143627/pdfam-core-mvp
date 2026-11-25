@@ -91,6 +91,11 @@ class LoveTokensRecord extends FirestoreRecord {
   DateTime? get completedAt => _completedAt;
   bool hasCompletedAt() => _completedAt != null;
 
+  // "live_session_id" field.
+  String? _liveSessionId;
+  String get liveSessionId => _liveSessionId ?? '';
+  bool hasLiveSessionId() => _liveSessionId != null;
+
   void _initializeFields() {
     _senderUid = snapshotData['sender_uid'] as String?;
     _recipientUid = snapshotData['recipient_uid'] as String?;
@@ -107,6 +112,7 @@ class LoveTokensRecord extends FirestoreRecord {
     _checkoutSessionId = snapshotData['checkout_session_id'] as String?;
     _createdAt = snapshotData['created_at'] as DateTime?;
     _completedAt = snapshotData['completed_at'] as DateTime?;
+    _liveSessionId = snapshotData['live_session_id'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -157,6 +163,7 @@ Map<String, dynamic> createLoveTokensRecordData({
   String? checkoutSessionId,
   DateTime? createdAt,
   DateTime? completedAt,
+  String? liveSessionId,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -174,6 +181,7 @@ Map<String, dynamic> createLoveTokensRecordData({
       'checkout_session_id': checkoutSessionId,
       'created_at': createdAt,
       'completed_at': completedAt,
+      'live_session_id': liveSessionId,
     }.withoutNulls,
   );
 
@@ -200,7 +208,8 @@ class LoveTokensRecordDocumentEquality implements Equality<LoveTokensRecord> {
         e1?.status == e2?.status &&
         e1?.checkoutSessionId == e2?.checkoutSessionId &&
         e1?.createdAt == e2?.createdAt &&
-        e1?.completedAt == e2?.completedAt;
+        e1?.completedAt == e2?.completedAt &&
+        e1?.liveSessionId == e2?.liveSessionId;
   }
 
   @override
@@ -219,7 +228,8 @@ class LoveTokensRecordDocumentEquality implements Equality<LoveTokensRecord> {
         e?.status,
         e?.checkoutSessionId,
         e?.createdAt,
-        e?.completedAt
+        e?.completedAt,
+        e?.liveSessionId
       ]);
 
   @override

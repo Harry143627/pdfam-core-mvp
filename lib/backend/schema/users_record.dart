@@ -101,6 +101,11 @@ class UsersRecord extends FirestoreRecord {
   bool get isAdmin => _isAdmin ?? false;
   bool hasIsAdmin() => _isAdmin != null;
 
+  // "is_host" field.
+  bool? _isHost;
+  bool get isHost => _isHost ?? false;
+  bool hasIsHost() => _isHost != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -120,6 +125,7 @@ class UsersRecord extends FirestoreRecord {
     _savingsTotal = castToType<double>(snapshotData['savings_total']);
     _verifiedBeneficiary = snapshotData['verified_beneficiary'] as bool?;
     _isAdmin = snapshotData['is_admin'] as bool?;
+    _isHost = snapshotData['is_host'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -172,6 +178,7 @@ Map<String, dynamic> createUsersRecordData({
   double? savingsTotal,
   bool? verifiedBeneficiary,
   bool? isAdmin,
+  bool? isHost,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -192,6 +199,7 @@ Map<String, dynamic> createUsersRecordData({
       'savings_total': savingsTotal,
       'verified_beneficiary': verifiedBeneficiary,
       'is_admin': isAdmin,
+      'is_host': isHost,
     }.withoutNulls,
   );
 
@@ -219,7 +227,8 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.savingsGoal == e2?.savingsGoal &&
         e1?.savingsTotal == e2?.savingsTotal &&
         e1?.verifiedBeneficiary == e2?.verifiedBeneficiary &&
-        e1?.isAdmin == e2?.isAdmin;
+        e1?.isAdmin == e2?.isAdmin &&
+        e1?.isHost == e2?.isHost;
   }
 
   @override
@@ -240,7 +249,8 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.savingsGoal,
         e?.savingsTotal,
         e?.verifiedBeneficiary,
-        e?.isAdmin
+        e?.isAdmin,
+        e?.isHost
       ]);
 
   @override

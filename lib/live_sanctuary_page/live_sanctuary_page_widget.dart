@@ -202,6 +202,14 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                       height: 18.0,
                     ),
                     Container(
+                      child: Container(
+                        child: custom_widgets.LiveNowSection(),
+                      ),
+                    ),
+                    Container(
+                      height: 20.0,
+                    ),
+                    Container(
                       child: custom_widgets.LiveSanctuaryPlayer(
                         faith: _model.faith,
                         isMuted: _model.isMuted,

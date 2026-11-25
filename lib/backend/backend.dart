@@ -16,6 +16,10 @@ import 'schema/mutual_aid_transactions_record.dart';
 import 'schema/love_tokens_record.dart';
 import 'schema/crisis_requests_record.dart';
 import 'schema/partner_directory_record.dart';
+import 'schema/live_sessions_record.dart';
+import 'schema/live_messages_record.dart';
+import 'schema/host_applications_record.dart';
+import 'schema/live_reports_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -35,6 +39,10 @@ export 'schema/mutual_aid_transactions_record.dart';
 export 'schema/love_tokens_record.dart';
 export 'schema/crisis_requests_record.dart';
 export 'schema/partner_directory_record.dart';
+export 'schema/live_sessions_record.dart';
+export 'schema/live_messages_record.dart';
+export 'schema/host_applications_record.dart';
+export 'schema/live_reports_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -438,6 +446,154 @@ Future<List<PartnerDirectoryRecord>> queryPartnerDirectoryRecordOnce({
     queryCollectionOnce(
       PartnerDirectoryRecord.collection,
       PartnerDirectoryRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query LiveSessionsRecords (as a Stream and as a Future).
+Future<int> queryLiveSessionsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      LiveSessionsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<LiveSessionsRecord>> queryLiveSessionsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      LiveSessionsRecord.collection,
+      LiveSessionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<LiveSessionsRecord>> queryLiveSessionsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      LiveSessionsRecord.collection,
+      LiveSessionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query LiveMessagesRecords (as a Stream and as a Future).
+Future<int> queryLiveMessagesRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      LiveMessagesRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<LiveMessagesRecord>> queryLiveMessagesRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      LiveMessagesRecord.collection,
+      LiveMessagesRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<LiveMessagesRecord>> queryLiveMessagesRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      LiveMessagesRecord.collection,
+      LiveMessagesRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query HostApplicationsRecords (as a Stream and as a Future).
+Future<int> queryHostApplicationsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      HostApplicationsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<HostApplicationsRecord>> queryHostApplicationsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      HostApplicationsRecord.collection,
+      HostApplicationsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<HostApplicationsRecord>> queryHostApplicationsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      HostApplicationsRecord.collection,
+      HostApplicationsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query LiveReportsRecords (as a Stream and as a Future).
+Future<int> queryLiveReportsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      LiveReportsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<LiveReportsRecord>> queryLiveReportsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      LiveReportsRecord.collection,
+      LiveReportsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<LiveReportsRecord>> queryLiveReportsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      LiveReportsRecord.collection,
+      LiveReportsRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

@@ -354,6 +354,33 @@ class _EmergencyInterventionPageWidgetState
                                   borderRadius: BorderRadius.circular(16.0),
                                 ),
                               ),
+                            if (_model.isAdmin ?? true)
+                              FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(
+                                      HostApplicationsAdminPageWidget
+                                          .routeName);
+                                },
+                                text: 'Host applications & live reports',
+                                options: FFButtonOptions(
+                                  width: double.infinity,
+                                  height: 54.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  color: Colors.transparent,
+                                  textStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context).primary,
+                                  ),
+                                  elevation: 0.0,
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.circular(16.0),
+                                ),
+                              ),
                           ].divide(SizedBox(height: 10.0)),
                         ),
                       ),

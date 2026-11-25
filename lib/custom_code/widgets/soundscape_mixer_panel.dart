@@ -180,6 +180,25 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
     setState(() {});
   }
 
+  Future<void> _toggleLayerPlay(String key, bool playing) async {
+    if (playing && engine.layerEnabled(key)) {
+      engine.mixPlayPause();
+      return;
+    }
+    if (!engine.hasLayer(key)) {
+      await _ensureLoaded(_category);
+      if (!mounted) return;
+      if (!engine.hasLayer(key)) {
+        setState(() {});
+        _snack("This sound couldn't load");
+        return;
+      }
+    }
+    engine.setLayerEnabled(key, true);
+    if (!engine.mixPlaying.value) engine.mixPlayPause();
+    setState(() {});
+  }
+
   void _snack(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
@@ -214,7 +233,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Padding(
-            padding: const EdgeInsets.only(left: 0, right: 40),
+            padding: const EdgeInsets.only(left: 0, right: 48),
             child: Row(
               children: _categories.map((c) {
                 final selected = c == _category;
@@ -245,7 +264,39 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
             ),
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
+        ValueListenableBuilder<bool>(
+          valueListenable: engine.mixPlaying,
+          builder: (context, playing, _) {
+            return GestureDetector(
+              onTap: () => _togglePlayMix(playing),
+              child: Container(
+                height: 44,
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                decoration: BoxDecoration(
+                  color: theme.primary,
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(playing ? Icons.pause : Icons.play_arrow,
+                        color: theme.primaryBackground, size: 22),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(playing ? 'Pause' : 'Play ' + _category,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: _t(14, theme.primaryBackground,
+                              w: FontWeight.w600)),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 14),
         if (_loading || _switching)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 30),
@@ -314,6 +365,26 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                                           : theme.secondaryText)),
                             ],
                           ),
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: engine.mixPlaying,
+                          builder: (context, playing, _) {
+                            final on = playing && enabled && available;
+                            return GestureDetector(
+                              onTap: () => _toggleLayerPlay(key, playing),
+                              child: Container(
+                                width: 38,
+                                height: 38,
+                                margin: const EdgeInsets.only(right: 4),
+                                decoration: BoxDecoration(
+                                  color: theme.primary,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(on ? Icons.pause : Icons.play_arrow,
+                                    color: theme.primaryBackground, size: 22),
+                              ),
+                            );
+                          },
                         ),
                         Switch(
                           value: enabled && available,

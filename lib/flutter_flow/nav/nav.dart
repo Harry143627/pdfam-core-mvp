@@ -340,6 +340,55 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: CrisisAdminPageWidget.routeName,
           path: CrisisAdminPageWidget.routePath,
           builder: (context, params) => CrisisAdminPageWidget(),
+        ),
+        FFRoute(
+          name: GoLivePageWidget.routeName,
+          path: GoLivePageWidget.routePath,
+          builder: (context, params) => GoLivePageWidget(),
+        ),
+        FFRoute(
+          name: LiveRoomPageWidget.routeName,
+          path: LiveRoomPageWidget.routePath,
+          builder: (context, params) => LiveRoomPageWidget(
+            sessionId: params.getParam(
+              'sessionId',
+              ParamType.String,
+            ),
+            channelName: params.getParam(
+              'channelName',
+              ParamType.String,
+            ),
+            appId: params.getParam(
+              'appId',
+              ParamType.String,
+            ),
+            token: params.getParam(
+              'token',
+              ParamType.String,
+            ),
+            agoraUid: params.getParam(
+              'agoraUid',
+              ParamType.int,
+            ),
+            role: params.getParam(
+              'role',
+              ParamType.String,
+            ),
+            mode: params.getParam(
+              'mode',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: ApplyToHostPageWidget.routeName,
+          path: ApplyToHostPageWidget.routePath,
+          builder: (context, params) => ApplyToHostPageWidget(),
+        ),
+        FFRoute(
+          name: HostApplicationsAdminPageWidget.routeName,
+          path: HostApplicationsAdminPageWidget.routePath,
+          builder: (context, params) => HostApplicationsAdminPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
