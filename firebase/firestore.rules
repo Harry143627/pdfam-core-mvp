@@ -105,5 +105,19 @@ service cloud.firestore {
       allow write: if true;
       allow delete: if true;
     }
+
+    match /linkedAccounts/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+
+    match /roundUps/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
   }
 }

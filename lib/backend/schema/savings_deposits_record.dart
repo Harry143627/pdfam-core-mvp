@@ -36,11 +36,17 @@ class SavingsDepositsRecord extends FirestoreRecord {
   DateTime? get createdAt => _createdAt;
   bool hasCreatedAt() => _createdAt != null;
 
+  // "source" field.
+  String? _source;
+  String get source => _source ?? '';
+  bool hasSource() => _source != null;
+
   void _initializeFields() {
     _ownerUid = snapshotData['owner_uid'] as String?;
     _amount = castToType<double>(snapshotData['amount']);
     _note = snapshotData['note'] as String?;
     _createdAt = snapshotData['created_at'] as DateTime?;
+    _source = snapshotData['source'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -81,6 +87,7 @@ Map<String, dynamic> createSavingsDepositsRecordData({
   double? amount,
   String? note,
   DateTime? createdAt,
+  String? source,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -88,6 +95,7 @@ Map<String, dynamic> createSavingsDepositsRecordData({
       'amount': amount,
       'note': note,
       'created_at': createdAt,
+      'source': source,
     }.withoutNulls,
   );
 
@@ -103,12 +111,13 @@ class SavingsDepositsRecordDocumentEquality
     return e1?.ownerUid == e2?.ownerUid &&
         e1?.amount == e2?.amount &&
         e1?.note == e2?.note &&
-        e1?.createdAt == e2?.createdAt;
+        e1?.createdAt == e2?.createdAt &&
+        e1?.source == e2?.source;
   }
 
   @override
   int hash(SavingsDepositsRecord? e) => const ListEquality()
-      .hash([e?.ownerUid, e?.amount, e?.note, e?.createdAt]);
+      .hash([e?.ownerUid, e?.amount, e?.note, e?.createdAt, e?.source]);
 
   @override
   bool isValidKey(Object? o) => o is SavingsDepositsRecord;

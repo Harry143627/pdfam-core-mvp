@@ -75,3 +75,4 @@ export '/apply_to_host_page/apply_to_host_page_widget.dart'
     show ApplyToHostPageWidget;
 export '/host_applications_admin_page/host_applications_admin_page_widget.dart'
     show HostApplicationsAdminPageWidget;
+export '/round_up_page/round_up_page_widget.dart' show RoundUpPageWidget;

@@ -20,6 +20,8 @@ import 'schema/live_sessions_record.dart';
 import 'schema/live_messages_record.dart';
 import 'schema/host_applications_record.dart';
 import 'schema/live_reports_record.dart';
+import 'schema/linked_accounts_record.dart';
+import 'schema/round_ups_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -43,6 +45,8 @@ export 'schema/live_sessions_record.dart';
 export 'schema/live_messages_record.dart';
 export 'schema/host_applications_record.dart';
 export 'schema/live_reports_record.dart';
+export 'schema/linked_accounts_record.dart';
+export 'schema/round_ups_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -594,6 +598,80 @@ Future<List<LiveReportsRecord>> queryLiveReportsRecordOnce({
     queryCollectionOnce(
       LiveReportsRecord.collection,
       LiveReportsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query LinkedAccountsRecords (as a Stream and as a Future).
+Future<int> queryLinkedAccountsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      LinkedAccountsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<LinkedAccountsRecord>> queryLinkedAccountsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      LinkedAccountsRecord.collection,
+      LinkedAccountsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<LinkedAccountsRecord>> queryLinkedAccountsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      LinkedAccountsRecord.collection,
+      LinkedAccountsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query RoundUpsRecords (as a Stream and as a Future).
+Future<int> queryRoundUpsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      RoundUpsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<RoundUpsRecord>> queryRoundUpsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      RoundUpsRecord.collection,
+      RoundUpsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<RoundUpsRecord>> queryRoundUpsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      RoundUpsRecord.collection,
+      RoundUpsRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

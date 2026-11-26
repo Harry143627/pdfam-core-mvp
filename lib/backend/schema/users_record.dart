@@ -106,6 +106,41 @@ class UsersRecord extends FirestoreRecord {
   bool get isHost => _isHost ?? false;
   bool hasIsHost() => _isHost != null;
 
+  // "roundup_enabled" field.
+  bool? _roundupEnabled;
+  bool get roundupEnabled => _roundupEnabled ?? false;
+  bool hasRoundupEnabled() => _roundupEnabled != null;
+
+  // "roundup_paused" field.
+  bool? _roundupPaused;
+  bool get roundupPaused => _roundupPaused ?? false;
+  bool hasRoundupPaused() => _roundupPaused != null;
+
+  // "roundup_daily_limit_cents" field.
+  int? _roundupDailyLimitCents;
+  int get roundupDailyLimitCents => _roundupDailyLimitCents ?? 0;
+  bool hasRoundupDailyLimitCents() => _roundupDailyLimitCents != null;
+
+  // "roundup_weekly_limit_cents" field.
+  int? _roundupWeeklyLimitCents;
+  int get roundupWeeklyLimitCents => _roundupWeeklyLimitCents ?? 0;
+  bool hasRoundupWeeklyLimitCents() => _roundupWeeklyLimitCents != null;
+
+  // "roundup_total_cents" field.
+  int? _roundupTotalCents;
+  int get roundupTotalCents => _roundupTotalCents ?? 0;
+  bool hasRoundupTotalCents() => _roundupTotalCents != null;
+
+  // "roundup_week_cents" field.
+  int? _roundupWeekCents;
+  int get roundupWeekCents => _roundupWeekCents ?? 0;
+  bool hasRoundupWeekCents() => _roundupWeekCents != null;
+
+  // "roundup_last_sync" field.
+  DateTime? _roundupLastSync;
+  DateTime? get roundupLastSync => _roundupLastSync;
+  bool hasRoundupLastSync() => _roundupLastSync != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -126,6 +161,15 @@ class UsersRecord extends FirestoreRecord {
     _verifiedBeneficiary = snapshotData['verified_beneficiary'] as bool?;
     _isAdmin = snapshotData['is_admin'] as bool?;
     _isHost = snapshotData['is_host'] as bool?;
+    _roundupEnabled = snapshotData['roundup_enabled'] as bool?;
+    _roundupPaused = snapshotData['roundup_paused'] as bool?;
+    _roundupDailyLimitCents =
+        castToType<int>(snapshotData['roundup_daily_limit_cents']);
+    _roundupWeeklyLimitCents =
+        castToType<int>(snapshotData['roundup_weekly_limit_cents']);
+    _roundupTotalCents = castToType<int>(snapshotData['roundup_total_cents']);
+    _roundupWeekCents = castToType<int>(snapshotData['roundup_week_cents']);
+    _roundupLastSync = snapshotData['roundup_last_sync'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -179,6 +223,13 @@ Map<String, dynamic> createUsersRecordData({
   bool? verifiedBeneficiary,
   bool? isAdmin,
   bool? isHost,
+  bool? roundupEnabled,
+  bool? roundupPaused,
+  int? roundupDailyLimitCents,
+  int? roundupWeeklyLimitCents,
+  int? roundupTotalCents,
+  int? roundupWeekCents,
+  DateTime? roundupLastSync,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -200,6 +251,13 @@ Map<String, dynamic> createUsersRecordData({
       'verified_beneficiary': verifiedBeneficiary,
       'is_admin': isAdmin,
       'is_host': isHost,
+      'roundup_enabled': roundupEnabled,
+      'roundup_paused': roundupPaused,
+      'roundup_daily_limit_cents': roundupDailyLimitCents,
+      'roundup_weekly_limit_cents': roundupWeeklyLimitCents,
+      'roundup_total_cents': roundupTotalCents,
+      'roundup_week_cents': roundupWeekCents,
+      'roundup_last_sync': roundupLastSync,
     }.withoutNulls,
   );
 
@@ -228,7 +286,14 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.savingsTotal == e2?.savingsTotal &&
         e1?.verifiedBeneficiary == e2?.verifiedBeneficiary &&
         e1?.isAdmin == e2?.isAdmin &&
-        e1?.isHost == e2?.isHost;
+        e1?.isHost == e2?.isHost &&
+        e1?.roundupEnabled == e2?.roundupEnabled &&
+        e1?.roundupPaused == e2?.roundupPaused &&
+        e1?.roundupDailyLimitCents == e2?.roundupDailyLimitCents &&
+        e1?.roundupWeeklyLimitCents == e2?.roundupWeeklyLimitCents &&
+        e1?.roundupTotalCents == e2?.roundupTotalCents &&
+        e1?.roundupWeekCents == e2?.roundupWeekCents &&
+        e1?.roundupLastSync == e2?.roundupLastSync;
   }
 
   @override
@@ -250,7 +315,14 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.savingsTotal,
         e?.verifiedBeneficiary,
         e?.isAdmin,
-        e?.isHost
+        e?.isHost,
+        e?.roundupEnabled,
+        e?.roundupPaused,
+        e?.roundupDailyLimitCents,
+        e?.roundupWeeklyLimitCents,
+        e?.roundupTotalCents,
+        e?.roundupWeekCents,
+        e?.roundupLastSync
       ]);
 
   @override

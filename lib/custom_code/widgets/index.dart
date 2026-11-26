@@ -11,3 +11,5 @@ export '/custom_code/widgets/go_live_form.dart' show GoLiveForm;
 export '/custom_code/widgets/live_room_panel.dart' show LiveRoomPanel;
 export '/custom_code/widgets/apply_to_host_form.dart' show ApplyToHostForm;
 export '/custom_code/widgets/host_admin_panel.dart' show HostAdminPanel;
+export '/custom_code/widgets/round_up_panel.dart' show RoundUpPanel;
+export '/custom_code/widgets/round_up_week_text.dart' show RoundUpWeekText;

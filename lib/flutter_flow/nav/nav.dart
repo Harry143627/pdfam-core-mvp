@@ -389,6 +389,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: HostApplicationsAdminPageWidget.routeName,
           path: HostApplicationsAdminPageWidget.routePath,
           builder: (context, params) => HostApplicationsAdminPageWidget(),
+        ),
+        FFRoute(
+          name: RoundUpPageWidget.routeName,
+          path: RoundUpPageWidget.routePath,
+          builder: (context, params) => RoundUpPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
