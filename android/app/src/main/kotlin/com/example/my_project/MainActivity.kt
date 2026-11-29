@@ -1,4 +1,4 @@
-package com.mycompany.pdfam
+package com.pdfam.app
 
 import io.flutter.embedding.android.FlutterActivity
 
