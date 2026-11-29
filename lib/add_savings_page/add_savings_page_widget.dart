@@ -67,7 +67,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
               color: FlutterFlowTheme.of(context).primaryBackground,
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -902,6 +902,9 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                           ),
                         ].divide(SizedBox(height: 14.0)),
                       ),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ].divide(SizedBox(height: 14.0)),
                 ),

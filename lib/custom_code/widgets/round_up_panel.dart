@@ -586,7 +586,8 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
         }
         final docs = snap.data!.docs;
         if (docs.isEmpty) {
-          return _message('No round-ups yet. Link a bank, then tap Sync now.');
+          return _message(
+              'No round-ups yet. Link a bank or card, then tap Sync to round up your purchases.');
         }
         return Column(
           children: [

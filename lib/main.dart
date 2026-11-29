@@ -171,7 +171,7 @@ class _NavBarPageState extends State<NavBarPage> {
               Icons.spa,
               size: 24.0,
             ),
-            label: 'Sanctuary\n',
+            label: 'Sanctuary',
             tooltip: '',
           ),
           BottomNavigationBarItem(
@@ -179,7 +179,7 @@ class _NavBarPageState extends State<NavBarPage> {
               Icons.live_tv,
               size: 24.0,
             ),
-            label: 'Live\n',
+            label: 'Live',
             tooltip: '',
           ),
           BottomNavigationBarItem(
@@ -195,7 +195,7 @@ class _NavBarPageState extends State<NavBarPage> {
               Icons.lock,
               size: 24.0,
             ),
-            label: 'Vault\n',
+            label: 'Vault',
             tooltip: '',
           ),
           BottomNavigationBarItem(
@@ -203,7 +203,7 @@ class _NavBarPageState extends State<NavBarPage> {
               Icons.shield,
               size: 24.0,
             ),
-            label: 'Protection\n',
+            label: 'Protect',
             tooltip: '',
           )
         ],

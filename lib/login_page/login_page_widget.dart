@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:cached_network_image/cached_network_image.dart';
@@ -90,25 +91,29 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                blurRadius: 30.0,
-                                color: Color(0x26E5C185),
-                                offset: Offset(
-                                  0.0,
-                                  0.0,
-                                ),
-                                spreadRadius: 0.0,
-                              )
-                            ],
-                          ),
-                          child: Image.asset(
-                            'assets/images/pdfam_logo.png',
-                            width: 180.0,
-                            height: 183.6,
-                            fit: BoxFit.contain,
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              24.0, 0.0, 24.0, 0.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  blurRadius: 30.0,
+                                  color: Color(0x26E5C185),
+                                  offset: Offset(
+                                    0.0,
+                                    0.0,
+                                  ),
+                                  spreadRadius: 0.0,
+                                )
+                              ],
+                            ),
+                            child: Image.asset(
+                              'assets/images/pdfam_logo_login.png',
+                              width: 280.0,
+                              height: 285.6,
+                              fit: BoxFit.contain,
+                            ),
                           ),
                         ),
                       ],
@@ -389,7 +394,32 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        context.pushNamed(ForgotPasswordPageWidget.routeName);
+                        _model.resetError = await actions.sendPasswordReset(
+                          _model.emailFieldTextController.text,
+                        );
+                        if (_model.resetError == '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Reset link sent to your email',
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                            ),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                _model.resetError!,
+                                style: TextStyle(),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                            ),
+                          );
+                        }
+
+                        safeSetState(() {});
                       },
                       child: Row(
                         mainAxisSize: MainAxisSize.max,

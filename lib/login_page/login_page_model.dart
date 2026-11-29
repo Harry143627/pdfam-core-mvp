@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'login_page_widget.dart' show LoginPageWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -26,6 +27,8 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
   TextEditingController? passwordFieldTextController;
   late bool passwordFieldVisibility;
   String? Function(BuildContext, String?)? passwordFieldTextControllerValidator;
+  // Stores action output result for [Custom Action - sendPasswordReset] action in Row widget.
+  String? resetError;
   // State field(s) for ActivationSwitch widget.
   bool? activationSwitchValue;
   // Stores action output result for [Backend Call - Read Document] action in LoginPageGoldTap0 widget.

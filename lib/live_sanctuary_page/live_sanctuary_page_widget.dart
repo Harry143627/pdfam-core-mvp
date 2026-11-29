@@ -71,7 +71,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -91,6 +91,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                           flex: 1,
                           child: Text(
                             'Live Sanctuary',
+                            maxLines: 1,
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -103,6 +104,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                         .fontStyle,
                                   ),
                                   color: Colors.white,
+                                  fontSize: 22.0,
                                   letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .headlineMedium
@@ -1216,6 +1218,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                           ].divide(SizedBox(width: 8.0)),
                         ),
                       ),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ],
                 ),

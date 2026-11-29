@@ -33,3 +33,4 @@ export '/custom_code/actions/exchange_plaid_public_token.dart'
     show exchangePlaidPublicToken;
 export '/custom_code/actions/sync_round_ups.dart' show syncRoundUps;
 export '/custom_code/actions/unlink_bank.dart' show unlinkBank;
+export '/custom_code/actions/send_password_reset.dart' show sendPasswordReset;

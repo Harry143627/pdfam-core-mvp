@@ -91,7 +91,7 @@ class _EmergencyInterventionPageWidgetState
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -2440,6 +2440,9 @@ class _EmergencyInterventionPageWidgetState
                             ),
                           ),
                       ],
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ],
                 ),

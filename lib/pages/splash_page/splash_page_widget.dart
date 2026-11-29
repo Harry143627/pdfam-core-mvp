@@ -91,25 +91,29 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                         (FFCrossAxisAlignment.center).flutterValue,
                     textBaseline: TextBaseline.alphabetic,
                     children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 30.0,
-                              color: Color(0x26E5C185),
-                              offset: Offset(
-                                0.0,
-                                0.0,
-                              ),
-                              spreadRadius: 0.0,
-                            )
-                          ],
-                        ),
-                        child: Image.asset(
-                          'assets/images/pdfam_logo.png',
-                          width: 260.0,
-                          height: 265.2,
-                          fit: BoxFit.contain,
+                      Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            24.0, 0.0, 24.0, 0.0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                blurRadius: 30.0,
+                                color: Color(0x26E5C185),
+                                offset: Offset(
+                                  0.0,
+                                  0.0,
+                                ),
+                                spreadRadius: 0.0,
+                              )
+                            ],
+                          ),
+                          child: Image.asset(
+                            'assets/images/pdfam_logo_login.png',
+                            width: 280.0,
+                            height: 285.6,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                       ),
                       Container(

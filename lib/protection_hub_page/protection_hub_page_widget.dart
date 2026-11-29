@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
@@ -90,7 +91,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -272,14 +273,15 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                 text: 'Host applications & live reports',
                                 options: FFButtonOptions(
                                   width: double.infinity,
-                                  height: 54.0,
+                                  height: 58.0,
                                   padding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                      16.0, 0.0, 16.0, 0.0),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
                                   color: Colors.transparent,
                                   textStyle: TextStyle(
                                     color: FlutterFlowTheme.of(context).primary,
+                                    fontSize: 13.0,
                                   ),
                                   elevation: 0.0,
                                   borderSide: BorderSide(
@@ -420,6 +422,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                     FFAppState().financialActivation
                                         ? 'Financial Activation is on'
                                         : 'Financial Activation is off',
+                                    maxLines: 2,
                                     style: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .override(
@@ -434,6 +437,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                                     .fontStyle,
                                           ),
                                           color: Colors.white,
+                                          fontSize: 15.0,
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -1252,7 +1256,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           highlightColor: Colors.transparent,
                           onTap: () async {
                             context
-                                .pushNamed(SecurePaymentPageWidget.routeName);
+                                .pushNamed(SendLoveTokenPageWidget.routeName);
                           },
                           child: Container(
                             decoration: BoxDecoration(
@@ -1311,7 +1315,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                       textBaseline: TextBaseline.alphabetic,
                                       children: [
                                         Text(
-                                          'Secure Payments',
+                                          'Send a Love Token',
                                           style: FlutterFlowTheme.of(context)
                                               .titleSmall
                                               .override(
@@ -1340,7 +1344,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                               ),
                                         ),
                                         Text(
-                                          'Privacy-protected transfers',
+                                          'Support a member by @handle',
                                           style: FlutterFlowTheme.of(context)
                                               .bodySmall
                                               .override(
@@ -1386,6 +1390,12 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                     Container(
                       height: 20.0,
                     ),
+                    Container(
+                      child: custom_widgets.BeneficiariesCard(),
+                    ),
+                    Container(
+                      height: 20.0,
+                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment:
@@ -1399,11 +1409,22 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           color: Color(0xFFA0A5C2),
                           size: 14.0,
                         ),
-                        Text(
-                          'Names and bank details are never shared',
-                          style:
-                              FlutterFlowTheme.of(context).bodySmall.override(
-                                    font: GoogleFonts.inter(
+                        Expanded(
+                          flex: 1,
+                          child: Text(
+                            'Names and bank details are never shared',
+                            style:
+                                FlutterFlowTheme.of(context).bodySmall.override(
+                                      font: GoogleFonts.inter(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                      color: Color(0xFFA0A5C2),
+                                      letterSpacing: 0.0,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .bodySmall
                                           .fontWeight,
@@ -1411,17 +1432,12 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                           .bodySmall
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontStyle,
-                                  ),
+                          ),
                         ),
                       ].divide(SizedBox(width: 6.0)),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ],
                 ),

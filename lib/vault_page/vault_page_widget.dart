@@ -2,12 +2,11 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 import 'vault_page_model.dart';
 export 'vault_page_model.dart';
@@ -64,7 +63,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -305,44 +304,6 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                         .fontStyle,
                                   ),
                             ),
-                            Container(
-                              height: 4.0,
-                            ),
-                            LinearPercentIndicator(
-                              percent: 0.18,
-                              lineHeight: 8.0,
-                              animation: false,
-                              animateFromLastPercent: true,
-                              progressColor:
-                                  FlutterFlowTheme.of(context).primary,
-                              backgroundColor:
-                                  FlutterFlowTheme.of(context).tertiary,
-                              barRadius: Radius.circular(4.0),
-                              padding: EdgeInsets.zero,
-                            ),
-                            Text(
-                              '1.8 GB of 10 GB used',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontStyle,
-                                  ),
-                            ),
                           ].divide(SizedBox(height: 8.0)),
                         ),
                       ),
@@ -475,33 +436,6 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                                     .fontStyle,
                                           ),
                                     ),
-                                    Text(
-                                      '0 items',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontStyle,
-                                            ),
-                                            color: Color(0xFFA0A5C2),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontStyle,
-                                          ),
-                                    ),
                                   ],
                                 ),
                               ),
@@ -598,33 +532,6 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .titleMedium
-                                                    .fontStyle,
-                                          ),
-                                    ),
-                                    Text(
-                                      '0 items',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontStyle,
-                                            ),
-                                            color: Color(0xFFA0A5C2),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
                                                     .fontStyle,
                                           ),
                                     ),
@@ -740,33 +647,6 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                                     .fontStyle,
                                           ),
                                     ),
-                                    Text(
-                                      '0 items',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontStyle,
-                                            ),
-                                            color: Color(0xFFA0A5C2),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontStyle,
-                                          ),
-                                    ),
                                   ],
                                 ),
                               ),
@@ -841,6 +721,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                     ),
                                     Text(
                                       'Documents',
+                                      maxLines: 1,
                                       style: FlutterFlowTheme.of(context)
                                           .titleMedium
                                           .override(
@@ -855,6 +736,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                                       .fontStyle,
                                             ),
                                             color: Colors.white,
+                                            fontSize: 14.0,
                                             letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
@@ -863,33 +745,6 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .titleMedium
-                                                    .fontStyle,
-                                          ),
-                                    ),
-                                    Text(
-                                      '0 items',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodySmall
-                                                      .fontStyle,
-                                            ),
-                                            color: Color(0xFFA0A5C2),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodySmall
                                                     .fontStyle,
                                           ),
                                     ),
@@ -904,131 +759,11 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                     Container(
                       height: 22.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        final selectedFiles = await selectFiles(
-                          allowedExtensions: ['pdf'],
-                          multiFile: false,
-                        );
-                        if (selectedFiles != null) {
-                          safeSetState(
-                              () => _model.isDataUploading_vaultUpload = true);
-                          var selectedUploadedFiles = <FFUploadedFile>[];
-
-                          try {
-                            showUploadMessage(
-                              context,
-                              'Uploading file...',
-                              showLoading: true,
-                            );
-                            selectedUploadedFiles = selectedFiles
-                                .map((m) => FFUploadedFile(
-                                      name: m.storagePath.split('/').last,
-                                      bytes: m.bytes,
-                                      originalFilename: m.originalFilename,
-                                    ))
-                                .toList();
-                          } finally {
-                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                            _model.isDataUploading_vaultUpload = false;
-                          }
-                          if (selectedUploadedFiles.length ==
-                              selectedFiles.length) {
-                            safeSetState(() {
-                              _model.uploadedLocalFile_vaultUpload =
-                                  selectedUploadedFiles.first;
-                            });
-                            showUploadMessage(
-                              context,
-                              'Success!',
-                            );
-                          } else {
-                            safeSetState(() {});
-                            showUploadMessage(
-                              context,
-                              'Failed to upload file',
-                            );
-                            return;
-                          }
-                        }
-
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Added to this device. Secure cloud vault arrives in a later update.',
-                              style: TextStyle(),
-                            ),
-                            duration: Duration(milliseconds: 2500),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        height: 54.0,
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 18.0,
-                              color: Color(0x40E5C185),
-                              offset: Offset(
-                                0.0,
-                                6.0,
-                              ),
-                              spreadRadius: 0.0,
-                            )
-                          ],
-                          gradient: LinearGradient(
-                            colors: [Color(0xFFE5C185), Color(0xFFC9A462)],
-                            stops: [0.0, 1.0],
-                            begin: AlignmentDirectional(1.0, 0.0),
-                            end: AlignmentDirectional(-1.0, 0),
-                          ),
-                          borderRadius: BorderRadius.circular(16.0),
-                        ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.center).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.cloud_upload,
-                              color: Color(0xFF0A0E29),
-                              size: 20.0,
-                            ),
-                            Text(
-                              'Upload to Vault',
-                              style: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFF0A0E29),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                            ),
-                          ].divide(SizedBox(width: 8.0)),
-                        ),
-                      ),
+                    Container(
+                      child: custom_widgets.VaultPhotosGrid(),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ],
                 ),

@@ -58,7 +58,7 @@ class _HostApplicationsAdminPageWidgetState
             width: double.infinity,
             height: double.infinity,
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -117,6 +117,9 @@ class _HostApplicationsAdminPageWidgetState
                     ),
                     Container(
                       child: custom_widgets.HostAdminPanel(),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ].divide(SizedBox(height: 12.0)),
                 ),

@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -91,7 +92,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -1680,6 +1681,14 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                         );
                       },
                     ),
+                    Container(
+                      child: custom_widgets.EmptyStateNote(
+                        message: 'No entries yet. Tap Add entry to record one.',
+                        collection: 'mutualAidTransactions',
+                        field: 'owner_uid',
+                        arrayContains: false,
+                      ),
+                    ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment:
@@ -2241,6 +2250,15 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                             );
                           },
                         ),
+                        Container(
+                          child: custom_widgets.EmptyStateNote(
+                            message:
+                                'No Love Tokens yet. Tap Send Love on the Sanctuary screen to support someone.',
+                            collection: 'loveTokens',
+                            field: 'participants',
+                            arrayContains: true,
+                          ),
+                        ),
                       ].divide(SizedBox(height: 12.0)),
                     ),
                     Container(
@@ -2364,6 +2382,9 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                               ),
                         ),
                       ].divide(SizedBox(width: 6.0)),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ],
                 ),

@@ -58,7 +58,7 @@ class _RoundUpPageWidgetState extends State<RoundUpPageWidget> {
               color: FlutterFlowTheme.of(context).primaryBackground,
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 160.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -127,6 +127,50 @@ class _RoundUpPageWidgetState extends State<RoundUpPageWidget> {
                     ),
                     Container(
                       child: custom_widgets.RoundUpPanel(),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.center).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Icon(
+                          Icons.lock,
+                          color: FlutterFlowTheme.of(context).primary,
+                          size: 16.0,
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: Text(
+                            'Payments are encrypted and processed by Stripe. Bank connections use Plaid. Recipient contact and bank details are never shared.',
+                            style:
+                                FlutterFlowTheme.of(context).bodySmall.override(
+                                      font: GoogleFonts.inter(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .fontStyle,
+                                    ),
+                          ),
+                        ),
+                      ].divide(SizedBox(width: 8.0)),
+                    ),
+                    Container(
+                      height: 160.0,
                     ),
                   ],
                 ),

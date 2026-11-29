@@ -81,7 +81,7 @@
 	<key>NSCameraUsageDescription</key>
     <string>PDFAM uses your camera when you host a live video session.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-    <string>In order to upload data, this app requires permission to access the photo library.</string>
+    <string>PDFAM needs access to your photos so you can save cherished moments to your private vault.</string>
 	<key>NSMicrophoneUsageDescription</key>
     <string>PDFAM uses your microphone when you host or speak in a live session.</string>
 

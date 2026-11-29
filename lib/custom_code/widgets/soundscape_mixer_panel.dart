@@ -243,7 +243,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                     onTap: () => _switchCategory(c),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 9),
+                          horizontal: 10, vertical: 9),
                       decoration: BoxDecoration(
                         color: selected ? theme.primary : theme.tertiary,
                         borderRadius: BorderRadius.circular(12),
@@ -350,6 +350,8 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text((l['title'] ?? 'Sound layer').toString(),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: _t(15, theme.primaryText,
                                       w: FontWeight.w600)),
                               Text(
@@ -358,6 +360,8 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                                       : (available
                                           ? (l['artist_label'] ?? '').toString()
                                           : 'Not available yet'),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: _t(
                                       12,
                                       failed

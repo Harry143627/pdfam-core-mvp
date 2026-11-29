@@ -84,8 +84,10 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
           .where('kind', isEqualTo: 'track')
           .where('is_active', isEqualTo: true)
           .get();
+      // Playable audio tracks only: never "youtube" docs.
       final items = snap.docs
           .map((d) => {...d.data(), 'id': d.id})
+          .where((m) => (m['kind'] ?? 'track').toString() == 'track')
           .where((m) => (m['audio_url'] ?? '').toString().trim().isNotEmpty)
           .toList();
       items.sort((a, b) => ((a['sort_order'] ?? 0) as num)
@@ -95,7 +97,9 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
       final found = <String>{
         for (final m in items)
           if ((m['genre'] ?? '').toString().trim().isNotEmpty)
-            (m['genre']).toString().trim()
+            (m['genre']).toString().trim(),
+        // The Gospel pill is always offered, even before tracks exist.
+        'Gospel',
       };
       final ordered = <String>[
         ..._preferredOrder.where(found.contains),
@@ -109,11 +113,38 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
     if (mounted) setState(() => _loading = false);
   }
 
+  /// Gospel playlist: genre == "Gospel", kind == "track", is_active == true,
+  /// ordered by sort_order. Never falls back to the "All" playlist.
+  Future<List<Map<String, dynamic>>> _loadGospel() async {
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection('soundscapeTracks')
+          .where('genre', isEqualTo: 'Gospel')
+          .where('kind', isEqualTo: 'track')
+          .where('is_active', isEqualTo: true)
+          .get();
+      final items = snap.docs
+          .map((d) => {...d.data(), 'id': d.id})
+          .where((m) => (m['audio_url'] ?? '').toString().trim().isNotEmpty)
+          .toList();
+      items.sort((a, b) => ((a['sort_order'] ?? 0) as num)
+          .compareTo((b['sort_order'] ?? 0) as num));
+      return items;
+    } catch (_) {
+      return <Map<String, dynamic>>[];
+    }
+  }
+
   Future<void> _applyGenre(String g, {bool fromUser = false}) async {
-    final list = g == 'All'
-        ? _all
-        : _all.where((m) => (m['genre'] ?? '').toString().trim() == g).toList();
-    if (fromUser && list.isEmpty) {
+    final isGospel = g == 'Gospel';
+    final list = isGospel
+        ? await _loadGospel()
+        : g == 'All'
+            ? _all
+            : _all
+                .where((m) => (m['genre'] ?? '').toString().trim() == g)
+                .toList();
+    if (fromUser && list.isEmpty && !isGospel) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('No tracks in this genre yet')),
       );
@@ -207,9 +238,15 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                 final track = hasTrack ? _list[index] : null;
                 final isFav =
                     track != null && track['id'].toString() == _favTrackId;
+                final gospelEmpty =
+                    !_loading && _genre == 'Gospel' && _list.isEmpty;
                 final title = track != null
                     ? (track['title'] ?? '').toString()
-                    : (_loading ? 'Loading sounds…' : 'Choose a sound');
+                    : (_loading
+                        ? 'Loading sounds…'
+                        : (gospelEmpty
+                            ? 'Gospel tracks coming soon'
+                            : 'Choose a sound'));
                 final subtitle = track != null
                     ? '${track['artist_label'] ?? ''} · ${track['genre'] ?? ''}'
                     : 'Healing Sounds';
@@ -235,13 +272,13 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(title,
-                                  maxLines: 1,
+                                  maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: _t(18, theme.primaryText,
                                       w: FontWeight.w600)),
                               const SizedBox(height: 2),
                               Text(subtitle,
-                                  maxLines: 1,
+                                  maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: _t(12, theme.secondaryText)),
                               if (isFav) ...[
@@ -385,53 +422,61 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
           const SizedBox(height: 14),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: Row(
-              children: _genres.map((g) {
-                final selected = g == _genre;
-                final isFavGenre = g == _favGenre && g != 'All';
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: GestureDetector(
-                    onTap: () => _applyGenre(g, fromUser: true),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 9),
-                      decoration: BoxDecoration(
-                        color: selected ? theme.primary : theme.tertiary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (isFavGenre) ...[
-                            Icon(Icons.favorite,
-                                size: 12,
-                                color: selected
-                                    ? theme.primaryBackground
-                                    : theme.primary),
-                            const SizedBox(width: 4),
+            child: Padding(
+              padding: const EdgeInsets.only(right: 48),
+              child: Row(
+                children: _genres.map((g) {
+                  final selected = g == _genre;
+                  final isFavGenre = g == _favGenre && g != 'All';
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: GestureDetector(
+                      onTap: () => _applyGenre(g, fromUser: true),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 9),
+                        decoration: BoxDecoration(
+                          color: selected ? theme.primary : theme.tertiary,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isFavGenre) ...[
+                              Icon(Icons.favorite,
+                                  size: 12,
+                                  color: selected
+                                      ? theme.primaryBackground
+                                      : theme.primary),
+                              const SizedBox(width: 4),
+                            ],
+                            Text(
+                              g,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: _t(
+                                  12,
+                                  selected
+                                      ? theme.primaryBackground
+                                      : theme.secondaryText,
+                                  w: FontWeight.w500),
+                            ),
                           ],
-                          Text(
-                            g,
-                            style: _t(
-                                12,
-                                selected
-                                    ? theme.primaryBackground
-                                    : theme.secondaryText,
-                                w: FontWeight.w500),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
           ),
+          // Gospel section: official artist video(s), below the player card.
+          if (_genre == 'Gospel') ...[
+            const SizedBox(height: 14),
+            const OfficialYouTubeCard(),
+          ],
         ],
       ),
     );
   }
 }
-// Set your widget name, define your parameter, and then add the
-// boilerplate code using the `</>` button on the right!

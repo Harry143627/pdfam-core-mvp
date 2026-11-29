@@ -63,7 +63,7 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 180.0),
+              padding: EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -263,6 +263,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     ),
                     custom_widgets.SoundscapeMixerPanel(),
                     Container(
+                      child: custom_widgets.ConnectYourMusicCard(),
+                    ),
+                    Container(
                       height: 12.0,
                     ),
                     Container(
@@ -273,6 +276,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     ),
                     Container(
                       height: 22.0,
+                    ),
+                    Container(
+                      height: 180.0,
                     ),
                   ],
                 ),

@@ -245,9 +245,12 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0x0FFFFFFF)),
                 ),
-                child: const Text('No one is live right now',
+                child: Text(
+                    _isHost
+                        ? 'No one is live right now. Tap Go Live to start a sanctuary room.'
+                        : 'No one is live right now. Tap Apply to Host to start your own sanctuary room.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: _muted, fontSize: 14)),
+                    style: const TextStyle(color: _muted, fontSize: 14)),
               );
             }
             return Column(children: [for (final d in docs) _card1(d)]);

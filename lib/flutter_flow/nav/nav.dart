@@ -291,7 +291,28 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: SendLoveTokenPageWidget.routeName,
           path: SendLoveTokenPageWidget.routePath,
-          builder: (context, params) => SendLoveTokenPageWidget(),
+          builder: (context, params) => SendLoveTokenPageWidget(
+            preselected: params.getParam(
+              'preselected',
+              ParamType.bool,
+            ),
+            preUid: params.getParam(
+              'preUid',
+              ParamType.String,
+            ),
+            preHandle: params.getParam(
+              'preHandle',
+              ParamType.String,
+            ),
+            preAvatar: params.getParam(
+              'preAvatar',
+              ParamType.String,
+            ),
+            preVerified: params.getParam(
+              'preVerified',
+              ParamType.bool,
+            ),
+          ),
         ),
         FFRoute(
           name: PartnerDirectoryPageWidget.routeName,
