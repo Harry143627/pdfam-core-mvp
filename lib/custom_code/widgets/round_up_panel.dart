@@ -14,6 +14,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:plaid_flutter/plaid_flutter.dart';
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:convert';
 import '/custom_code/actions/create_plaid_link_token.dart';
 import '/custom_code/actions/exchange_plaid_public_token.dart';
@@ -54,8 +55,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
   @override
   void initState() {
     super.initState();
-    _successSub = PlaidLink.onSuccess.listen(_onLinkSuccess);
-    _exitSub = PlaidLink.onExit.listen(_onLinkExit);
+    if (!kIsWeb) {
+      _successSub = PlaidLink.onSuccess.listen(_onLinkSuccess);
+      _exitSub = PlaidLink.onExit.listen(_onLinkExit);
+    }
   }
 
   @override
@@ -124,6 +127,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
   // ---- Plaid Link ----
   Future<void> _startLink() async {
     if (_linking) return;
+    if (kIsWeb) {
+      setState(() => _error = 'Bank linking is available in the mobile app.');
+      return;
+    }
     setState(() {
       _linking = true;
       _error = null;

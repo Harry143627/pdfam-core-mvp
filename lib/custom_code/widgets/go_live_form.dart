@@ -11,6 +11,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:go_router/go_router.dart';
 
 /// Form for hosts to start a live session.
@@ -151,6 +152,10 @@ class _GoLiveFormState extends State<GoLiveForm> {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return _pdfamWebOnlyCard(
+          'Live rooms are available in the PDFAM iOS and Android app.');
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,3 +246,21 @@ class _GoLiveFormState extends State<GoLiveForm> {
     );
   }
 }
+
+Widget _pdfamWebOnlyCard(String msg) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFF12183D),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0x59E5C185)),
+      ),
+      child: Row(children: [
+        const Icon(Icons.phone_iphone, color: Color(0xFFE5C185), size: 28),
+        const SizedBox(width: 14),
+        Expanded(
+            child: Text(msg,
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 15, height: 1.4))),
+      ]),
+    );

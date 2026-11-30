@@ -12,6 +12,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 
 import '/custom_code/widgets/cherished_moments_carousel.dart';
 import 'dart:io' show File;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -84,11 +85,12 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     if (uid == null || _progress != null) return;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final res = await FilePicker.platform.pickFiles(withData: false);
+      final res = await FilePicker.platform.pickFiles(withData: kIsWeb);
       if (res == null || res.files.isEmpty) return;
       final f = res.files.first;
       final path = f.path;
-      if (path == null) return;
+      if (!kIsWeb && path == null) return;
+      if (kIsWeb && f.bytes == null) return;
       if (f.size > kPdfamMaxUploadBytes) {
         messenger.showSnackBar(
             const SnackBar(content: Text('Files must be 15 MB or smaller.')));
@@ -102,7 +104,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
       final safe = f.name.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
       final storagePath = 'users/$uid/vault/documents/${millis}_$safe';
       final ref = FirebaseStorage.instance.ref(storagePath);
-      final task = ref.putFile(File(path));
+      final task = (kIsWeb ? ref.putData(f.bytes!) : ref.putFile(File(path!)));
       task.snapshotEvents.listen((s) {
         if (s.totalBytes > 0 && mounted) {
           setState(() => _progress = s.bytesTransferred / s.totalBytes);

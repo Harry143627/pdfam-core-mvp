@@ -106,7 +106,9 @@ class _LiveStreamViewState extends State<LiveStreamView>
     _channel = (widget.channelName ?? '').trim();
     _appId = (widget.appId ?? '').trim();
     _myAgoraUid = widget.agoraUid ?? 0;
-    WidgetsBinding.instance.addPostFrameCallback((_) => _begin());
+    if (!kIsWeb) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _begin());
+    }
   }
 
   Future<void> _begin() async {
@@ -703,6 +705,10 @@ class _LiveStreamViewState extends State<LiveStreamView>
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return _pdfamWebOnlyCard(
+          'Live rooms are available in the PDFAM iOS and Android app.');
+    }
     final w = widget.width;
     final h = widget.height ?? 260;
     Widget body;
@@ -735,3 +741,21 @@ class _LiveStreamViewState extends State<LiveStreamView>
     );
   }
 }
+
+Widget _pdfamWebOnlyCard(String msg) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFF12183D),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0x59E5C185)),
+      ),
+      child: Row(children: [
+        const Icon(Icons.phone_iphone, color: Color(0xFFE5C185), size: 28),
+        const SizedBox(width: 14),
+        Expanded(
+            child: Text(msg,
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 15, height: 1.4))),
+      ]),
+    );
