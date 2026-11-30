@@ -34,6 +34,8 @@ class _PartnerDirectoryPageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => PartnerDirectoryPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

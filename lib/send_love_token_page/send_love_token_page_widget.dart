@@ -86,6 +86,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
     _model.noteFieldFocusNode ??= FocusNode();
 
     _model.toggleValue = _model.coverFee!;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -44,6 +44,8 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
       _model.isAdmin = _model.meDoc?.isAdmin;
       safeSetState(() {});
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

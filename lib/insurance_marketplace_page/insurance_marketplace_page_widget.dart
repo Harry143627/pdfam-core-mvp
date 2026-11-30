@@ -31,6 +31,8 @@ class _InsuranceMarketplacePageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => InsuranceMarketplacePageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

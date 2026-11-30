@@ -56,6 +56,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
 
     _model.protectionSwitchValue = valueOrDefault<bool>(
         currentUserDocument?.financialActivationEnabled, false);
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

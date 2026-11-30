@@ -33,6 +33,8 @@ class _HostApplicationsAdminPageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => HostApplicationsAdminPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

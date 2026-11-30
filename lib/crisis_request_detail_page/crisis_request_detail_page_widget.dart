@@ -42,6 +42,8 @@ class _CrisisRequestDetailPageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => CrisisRequestDetailPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

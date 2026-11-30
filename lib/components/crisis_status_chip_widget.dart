@@ -33,6 +33,8 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => CrisisStatusChipModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

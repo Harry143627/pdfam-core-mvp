@@ -35,6 +35,8 @@ class _GoldButtonWidgetState extends State<GoldButtonWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => GoldButtonModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

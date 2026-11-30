@@ -35,6 +35,7 @@ class _NotificationsPageWidgetState extends State<NotificationsPageWidget> {
     _model.dailyReflectionSwitchValue = _model.dailyReflection!;
     _model.savingsUpdatesSwitchValue = _model.savingsUpdates!;
     _model.communityActivitySwitchValue = _model.communityActivity!;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

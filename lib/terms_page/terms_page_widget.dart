@@ -29,6 +29,8 @@ class _TermsPageWidgetState extends State<TermsPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => TermsPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

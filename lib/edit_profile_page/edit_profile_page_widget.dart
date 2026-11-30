@@ -60,6 +60,8 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
 
     _model.emailFieldTextController ??= TextEditingController();
     _model.emailFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

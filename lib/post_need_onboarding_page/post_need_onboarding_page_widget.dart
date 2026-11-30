@@ -47,6 +47,8 @@ class _PostNeedOnboardingPageWidgetState
 
     _model.zipFieldTextController ??= TextEditingController();
     _model.zipFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

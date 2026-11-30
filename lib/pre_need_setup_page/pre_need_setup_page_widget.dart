@@ -53,6 +53,7 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
     _model.shareWithContactsValue = false;
     _model.yearlyReminderValue = false;
     _model.financialToolsValue = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

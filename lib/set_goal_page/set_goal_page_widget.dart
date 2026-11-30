@@ -41,6 +41,8 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
 
     _model.goalAmountFieldTextController ??= TextEditingController();
     _model.goalAmountFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

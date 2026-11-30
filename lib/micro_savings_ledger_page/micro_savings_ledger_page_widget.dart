@@ -36,6 +36,8 @@ class _MicroSavingsLedgerPageWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => MicroSavingsLedgerPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

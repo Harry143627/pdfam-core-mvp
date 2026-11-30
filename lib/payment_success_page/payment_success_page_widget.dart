@@ -32,6 +32,8 @@ class _PaymentSuccessPageWidgetState extends State<PaymentSuccessPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => PaymentSuccessPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

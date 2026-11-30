@@ -43,6 +43,8 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
 
       context.goNamed(LoginPageWidget.routeName);
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

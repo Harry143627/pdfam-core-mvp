@@ -61,6 +61,8 @@ class _CrisisAdminDetailPageWidgetState
 
     _model.voucherValueFieldTextController ??= TextEditingController();
     _model.voucherValueFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -31,6 +31,8 @@ class _CrisisSafetyBannerWidgetState extends State<CrisisSafetyBannerWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => CrisisSafetyBannerModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

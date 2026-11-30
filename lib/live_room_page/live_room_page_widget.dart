@@ -54,6 +54,8 @@ class _LiveRoomPageWidgetState extends State<LiveRoomPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => LiveRoomPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

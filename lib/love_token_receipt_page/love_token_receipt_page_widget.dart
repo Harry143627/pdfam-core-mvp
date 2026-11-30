@@ -53,6 +53,8 @@ class _LoveTokenReceiptPageWidgetState
         );
       }
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

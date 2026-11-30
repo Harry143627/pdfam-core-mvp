@@ -31,6 +31,8 @@ class _GoLivePageWidgetState extends State<GoLivePageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => GoLivePageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

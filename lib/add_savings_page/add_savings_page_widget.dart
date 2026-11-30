@@ -39,6 +39,8 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
 
     _model.amountFieldTextController ??= TextEditingController();
     _model.amountFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

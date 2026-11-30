@@ -34,6 +34,8 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
 
     _model.emailFieldTextController ??= TextEditingController();
     _model.emailFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

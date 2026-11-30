@@ -35,6 +35,8 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
 
     _model.amountFieldTextController ??= TextEditingController();
     _model.amountFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

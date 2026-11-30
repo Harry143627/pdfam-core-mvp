@@ -32,6 +32,8 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
 
     _model.helpSearchFieldTextController ??= TextEditingController();
     _model.helpSearchFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

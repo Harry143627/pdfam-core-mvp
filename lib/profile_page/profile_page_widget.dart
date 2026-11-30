@@ -62,6 +62,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
 
     _model.activationSwitchValue = valueOrDefault<bool>(
         currentUserDocument?.financialActivationEnabled, false);
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

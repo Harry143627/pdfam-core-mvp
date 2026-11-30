@@ -30,6 +30,8 @@ class _RoundUpPageWidgetState extends State<RoundUpPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => RoundUpPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

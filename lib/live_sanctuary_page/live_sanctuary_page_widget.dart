@@ -38,6 +38,8 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await actions.soundscapeStopAll();
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

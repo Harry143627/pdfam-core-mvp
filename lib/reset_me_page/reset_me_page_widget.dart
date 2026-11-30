@@ -31,6 +31,8 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ResetMePageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

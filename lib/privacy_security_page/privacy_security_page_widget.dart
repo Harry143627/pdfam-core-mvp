@@ -41,6 +41,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
     _model.pinVaultSwitchValue = _model.pinVault!;
     _model.twoStepSwitchValue = _model.twoStep!;
     _model.viewerCountsOnlySwitchValue = _model.viewerCountsOnly!;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

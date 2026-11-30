@@ -30,6 +30,8 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => CrowdfundingPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

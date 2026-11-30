@@ -37,6 +37,8 @@ class _PlanDetailsPageWidgetState extends State<PlanDetailsPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => PlanDetailsPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -31,6 +31,8 @@ class _ApplyToHostPageWidgetState extends State<ApplyToHostPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ApplyToHostPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

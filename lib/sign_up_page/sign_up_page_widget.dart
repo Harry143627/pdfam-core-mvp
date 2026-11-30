@@ -53,6 +53,7 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
     _model.confirmPasswordFieldFocusNode ??= FocusNode();
 
     _model.activationSwitchValue = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

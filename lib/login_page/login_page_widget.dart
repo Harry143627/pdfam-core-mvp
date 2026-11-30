@@ -42,6 +42,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
     _model.passwordFieldFocusNode ??= FocusNode();
 
     _model.activationSwitchValue = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

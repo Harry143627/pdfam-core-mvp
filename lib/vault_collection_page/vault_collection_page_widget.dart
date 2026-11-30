@@ -36,6 +36,8 @@ class _VaultCollectionPageWidgetState extends State<VaultCollectionPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => VaultCollectionPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

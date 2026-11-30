@@ -56,6 +56,8 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
 
     _model.entryNoteFieldTextController ??= TextEditingController();
     _model.entryNoteFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -30,6 +30,8 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => SoundscapeMixerPageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

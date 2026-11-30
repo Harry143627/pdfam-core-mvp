@@ -49,6 +49,8 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
         safeSetState(() {});
       }
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

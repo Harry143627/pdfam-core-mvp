@@ -62,6 +62,8 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
 
     _model.contactTimeFieldTextController ??= TextEditingController();
     _model.contactTimeFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
