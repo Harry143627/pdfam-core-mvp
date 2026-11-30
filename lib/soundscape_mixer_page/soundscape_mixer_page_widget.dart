@@ -263,6 +263,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     Container(
                       height: 22.0,
                     ),
+                    Container(
+                      child: custom_widgets.OfficialYouTubeCard(),
+                    ),
                     custom_widgets.SoundscapeMixerPanel(),
                     Container(
                       child: custom_widgets.ConnectYourMusicCard(),

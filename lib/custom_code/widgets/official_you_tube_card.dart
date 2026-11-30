@@ -146,19 +146,16 @@ class _YouTubeItemState extends State<_YouTubeItem> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          Text('Featured song',
+              style: _t(12, theme.primary, w: FontWeight.w700)),
+          const SizedBox(height: 6),
           Text(widget.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: _t(16, theme.primaryText, w: FontWeight.w600)),
-          if (widget.artist.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(widget.artist,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: _t(12, theme.secondaryText)),
-          ],
           const SizedBox(height: 4),
-          Text("Official video from the artist's YouTube channel",
+          Text(
+              '${widget.artist.isNotEmpty ? widget.artist : 'May the Lord Studio'} · Official YouTube video',
               style: _t(12, theme.secondaryText)),
           const SizedBox(height: 12),
           ClipRRect(

@@ -164,7 +164,7 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
             Row(
               children: [
                 _linkBtn(theme, Icons.language, 'Visit our website',
-                    'https://pdfaminc.com'),
+                    'https://pdfam.app'),
                 const SizedBox(width: 10),
                 _linkBtn(theme, Icons.mail_outline, 'Email us',
                     'mailto:pdfaminc@gmail.com?subject=PDFAM%20Support'),

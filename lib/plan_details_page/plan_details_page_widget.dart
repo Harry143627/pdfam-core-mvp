@@ -519,7 +519,7 @@ class _PlanDetailsPageWidgetState extends State<PlanDetailsPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        await launchURL('https://pdfaminc.com');
+                        await launchURL('https://pdfam.app');
                       },
                       child: Container(
                         width: double.infinity,
