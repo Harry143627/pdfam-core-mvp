@@ -28,9 +28,7 @@ class PdfamLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     final sw = MediaQuery.of(context).size.width;
     final w = math.min(sw * 0.6, 220.0);
-    return Container(
-      width: double.infinity,
-      alignment: Alignment.center,
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Image.asset(
         'assets/images/pdfam_logo_login.png',
