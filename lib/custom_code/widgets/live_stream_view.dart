@@ -656,8 +656,9 @@ class _LiveStreamViewState extends State<LiveStreamView>
   }
 
   Widget _ctrl(IconData icon, bool active, VoidCallback onTap) {
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: onTap,
+      borderRadius: 999.0,
       child: Container(
         width: 44,
         height: 44,

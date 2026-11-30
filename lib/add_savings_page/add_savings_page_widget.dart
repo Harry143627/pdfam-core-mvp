@@ -11,6 +11,7 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'add_savings_page_model.dart';
@@ -91,6 +92,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -241,6 +243,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
                                   _model.amount = '5';
                                   safeSetState(() {});
                                   _model.amountValue = 5.0;
@@ -361,6 +364,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
                                   _model.amount = '10';
                                   safeSetState(() {});
                                   _model.amountValue = 10.0;
@@ -481,6 +485,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
                                   _model.amount = '25';
                                   safeSetState(() {});
                                   _model.amountValue = 25.0;
@@ -601,6 +606,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
                                   _model.amount = '50';
                                   safeSetState(() {});
                                   _model.amountValue = 50.0;
@@ -777,6 +783,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
                               if (_model.formKey.currentState == null ||
                                   !_model.formKey.currentState!.validate()) {
                                 return;

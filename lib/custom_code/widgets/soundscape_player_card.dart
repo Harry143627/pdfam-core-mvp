@@ -382,7 +382,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                                     () => engine.shuffle = !engine.shuffle)),
                             side(Icons.skip_previous, 26, theme.primaryText,
                                 () => engine.previous()),
-                            GestureDetector(
+                            PdfamTapEffect(
                               onTap: () async {
                                 if (_list.isEmpty) {
                                   ScaffoldMessenger.of(context).showSnackBar(
@@ -394,6 +394,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                                 }
                                 await engine.playPause();
                               },
+                              borderRadius: 999.0,
                               child: Container(
                                 width: 64,
                                 height: 64,
@@ -441,8 +442,9 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                     final isFavGenre = g == _favGenre && g != 'All';
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
-                      child: GestureDetector(
+                      child: PdfamTapEffect(
                         onTap: () => _applyGenre(g, fromUser: true),
+                        borderRadius: 12.0,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 9),

@@ -289,8 +289,9 @@ class _ResetMeClipPlayerState extends State<ResetMeClipPlayer> {
 
   Widget _chip(
       String label, bool selected, VoidCallback onTap, FlutterFlowTheme theme) {
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: onTap,
+      borderRadius: 12.0,
       child: Container(
         margin: const EdgeInsets.only(right: 8, bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
@@ -417,8 +418,9 @@ class _ResetMeClipPlayerState extends State<ResetMeClipPlayer> {
                   Row(
                     children: [
                       Expanded(
-                        child: GestureDetector(
+                        child: PdfamTapEffect(
                           onTap: _togglePlay,
+                          borderRadius: 16.0,
                           child: Container(
                             height: 54,
                             decoration: BoxDecoration(
@@ -445,8 +447,9 @@ class _ResetMeClipPlayerState extends State<ResetMeClipPlayer> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      GestureDetector(
+                      PdfamTapEffect(
                         onTap: _pickRandom,
+                        borderRadius: 16.0,
                         child: Container(
                           height: 54,
                           padding: const EdgeInsets.symmetric(horizontal: 16),

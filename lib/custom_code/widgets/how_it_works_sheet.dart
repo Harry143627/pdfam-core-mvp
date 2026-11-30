@@ -96,12 +96,13 @@ class HowItWorksSheet extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 4),
-            GestureDetector(
+            PdfamTapEffect(
               onTap: () async {
                 final nav = Navigator.of(context, rootNavigator: true);
                 nav.pop();
                 await showPdfamWelcomeSlidesOn(nav);
               },
+              borderRadius: 14.0,
               child: Container(
                 width: double.infinity,
                 height: 50,

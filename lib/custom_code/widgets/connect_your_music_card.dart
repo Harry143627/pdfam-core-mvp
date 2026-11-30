@@ -40,8 +40,9 @@ class ConnectYourMusicCard extends StatelessWidget {
   Widget _btn(BuildContext context, FlutterFlowTheme theme, IconData icon,
       String label, String url) {
     return Expanded(
-      child: GestureDetector(
+      child: PdfamTapEffect(
         onTap: () => _open(context, url),
+        borderRadius: 14.0,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
           decoration: BoxDecoration(

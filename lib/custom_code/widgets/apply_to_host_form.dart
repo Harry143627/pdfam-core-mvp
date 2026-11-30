@@ -68,8 +68,9 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
 
   Widget _pill(String label) {
     final selected = _mode == label;
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: () => setState(() => _mode = label),
+      borderRadius: 20.0,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
@@ -220,9 +221,9 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
             runSpacing: 8,
             children: [_pill('Video'), _pill('Audio only'), _pill('Both')]),
         const SizedBox(height: 14),
-        GestureDetector(
+        PdfamTapEffect(
           onTap: () => setState(() => _agree = !_agree),
-          behavior: HitTestBehavior.opaque,
+          borderRadius: 14.0,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

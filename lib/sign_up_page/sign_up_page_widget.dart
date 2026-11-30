@@ -12,6 +12,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'sign_up_page_model.dart';
@@ -101,6 +102,7 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         context.pop();
                       },
                       child: Row(
@@ -815,13 +817,10 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
                         var _shouldSetState = false;
+                        HapticFeedback.lightImpact();
                         if (!_model.termsCheckValue!) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
@@ -1008,39 +1007,19 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
 
                         if (_shouldSetState) safeSetState(() {});
                       },
-                      child: Container(
-                        child: Container(
-                          width: double.infinity,
-                          height: 54.0,
-                          decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context).primary,
-                            borderRadius: BorderRadius.circular(16.0),
-                          ),
-                          alignment: AlignmentDirectional(0.0, 0.0),
-                          child: Text(
-                            'Create Account',
-                            style: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .override(
-                                  font: GoogleFonts.inter(
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                                  color: Color(0xFF0A0E29),
-                                  letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontStyle,
-                                ),
-                          ),
+                      text: 'Create Account',
+                      options: FFButtonOptions(
+                        width: double.infinity,
+                        height: 54.0,
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle: TextStyle(
+                          color: Color(0xFF0A0E29),
                         ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                     Container(
@@ -1052,6 +1031,8 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(LoginPageWidget.routeName);
                       },
                       child: Row(

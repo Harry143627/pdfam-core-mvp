@@ -110,8 +110,9 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
   Widget _linkBtn(
       FlutterFlowTheme theme, IconData icon, String label, String url) {
     return Expanded(
-      child: GestureDetector(
+      child: PdfamTapEffect(
         onTap: () => _open(url),
+        borderRadius: 12.0,
         child: Container(
           height: 46,
           decoration: BoxDecoration(
@@ -180,8 +181,9 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
                 runSpacing: 8,
                 children: [
                   for (final t in _topics)
-                    GestureDetector(
+                    PdfamTapEffect(
                       onTap: () => setState(() => _topic = t),
+                      borderRadius: 12.0,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 8),
@@ -235,8 +237,10 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(_error, style: _t(12, theme.error)),
                 ),
-              GestureDetector(
+              PdfamTapEffect(
                 onTap: _busy ? null : _send,
+                borderRadius: 14.0,
+                haptic: 'medium',
                 child: Container(
                   width: double.infinity,
                   height: 50,

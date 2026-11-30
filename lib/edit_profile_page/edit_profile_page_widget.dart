@@ -12,6 +12,7 @@ import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'edit_profile_page_model.dart';
@@ -112,6 +113,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -178,6 +180,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
                                   final selectedMedia =
                                       await selectMediaWithSourceBottomSheet(
                                     context: context,
@@ -574,6 +577,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               var _shouldSetState = false;
+                              HapticFeedback.lightImpact();
                               if (_model.usernameFieldTextController.text ==
                                       null ||
                                   _model.usernameFieldTextController.text ==

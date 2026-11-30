@@ -10,6 +10,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -137,6 +138,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -258,6 +260,8 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     ProtectionHubPageWidget.routeName);
                               },
@@ -455,12 +459,9 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                             .asValidator(context),
                                       ),
                                     ),
-                                    InkWell(
-                                      splashColor: Colors.transparent,
-                                      focusColor: Colors.transparent,
-                                      hoverColor: Colors.transparent,
-                                      highlightColor: Colors.transparent,
-                                      onTap: () async {
+                                    FFButtonWidget(
+                                      onPressed: () async {
+                                        HapticFeedback.lightImpact();
                                         _model.recipientFound = false;
                                         safeSetState(() {});
                                         _model.recipientUid = '';
@@ -521,47 +522,22 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
 
                                         safeSetState(() {});
                                       },
-                                      child: Container(
+                                      text: 'Find',
+                                      options: FFButtonOptions(
                                         width: 72.0,
                                         height: 48.0,
-                                        decoration: BoxDecoration(
-                                          color: Color(0xFFE5C185),
-                                          borderRadius:
-                                              BorderRadius.circular(12.0),
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 0.0, 0.0, 0.0),
+                                        iconPadding:
+                                            EdgeInsetsDirectional.fromSTEB(
+                                                0.0, 0.0, 0.0, 0.0),
+                                        color: Color(0xFFE5C185),
+                                        textStyle: TextStyle(
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryBackground,
                                         ),
-                                        alignment:
-                                            AlignmentDirectional(0.0, 0.0),
-                                        child: Text(
-                                          'Find',
-                                          style: FlutterFlowTheme.of(context)
-                                              .titleSmall
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontStyle,
-                                                ),
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryBackground,
-                                                letterSpacing: 0.0,
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontStyle,
-                                              ),
-                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(12.0),
                                       ),
                                     ),
                                   ].divide(SizedBox(width: 10.0)),
@@ -865,6 +841,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
                                           _model.amountCents = 1000;
                                           safeSetState(() {});
                                         },
@@ -984,6 +961,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
                                           _model.amountCents = 2500;
                                           safeSetState(() {});
                                         },
@@ -1103,6 +1081,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
                                           _model.amountCents = 5000;
                                           safeSetState(() {});
                                         },
@@ -1222,6 +1201,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
                                           _model.amountCents = 10000;
                                           safeSetState(() {});
                                         },
@@ -1957,12 +1937,9 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                           ),
                         ),
                         if (!_model.busy!)
-                          InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
+                          FFButtonWidget(
+                            onPressed: () async {
+                              HapticFeedback.mediumImpact();
                               if (!_model.recipientFound!) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
@@ -2044,38 +2021,20 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
 
                               safeSetState(() {});
                             },
-                            child: Container(
+                            text: 'Continue to secure checkout',
+                            options: FFButtonOptions(
                               width: double.infinity,
                               height: 52.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFFE5C185),
-                                borderRadius: BorderRadius.circular(16.0),
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              color: Color(0xFFE5C185),
+                              textStyle: TextStyle(
+                                color: FlutterFlowTheme.of(context)
+                                    .primaryBackground,
                               ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Text(
-                                'Continue to secure checkout',
-                                style: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                      color: FlutterFlowTheme.of(context)
-                                          .primaryBackground,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                              ),
+                              borderRadius: BorderRadius.circular(16.0),
                             ),
                           ),
                         if (_model.busy ?? true)

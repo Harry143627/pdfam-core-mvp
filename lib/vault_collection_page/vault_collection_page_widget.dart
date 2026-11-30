@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'vault_collection_page_model.dart';
@@ -88,6 +89,7 @@ class _VaultCollectionPageWidgetState extends State<VaultCollectionPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -258,6 +260,7 @@ class _VaultCollectionPageWidgetState extends State<VaultCollectionPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         final selectedFiles = await selectFiles(
                           allowedExtensions: ['pdf'],
                           multiFile: false,

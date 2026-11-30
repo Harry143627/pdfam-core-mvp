@@ -12,6 +12,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'crisis_admin_detail_page_model.dart';
@@ -113,6 +114,7 @@ class _CrisisAdminDetailPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -1263,6 +1265,7 @@ class _CrisisAdminDetailPageWidgetState
                         ),
                         FFButtonWidget(
                           onPressed: () async {
+                            HapticFeedback.lightImpact();
                             _model.voucherCode =
                                 functions.generateVoucherCode();
                             safeSetState(() {});
@@ -1290,6 +1293,8 @@ class _CrisisAdminDetailPageWidgetState
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        HapticFeedback.lightImpact();
+
                         await widget!.request!.reference
                             .update(createCrisisRequestsRecordData(
                           status: 'In review',
@@ -1330,6 +1335,7 @@ class _CrisisAdminDetailPageWidgetState
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        HapticFeedback.lightImpact();
                         if (_model.voucherService == '') {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
@@ -1407,6 +1413,8 @@ class _CrisisAdminDetailPageWidgetState
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        HapticFeedback.lightImpact();
+
                         await widget!.request!.reference
                             .update(createCrisisRequestsRecordData(
                           status: 'Closed',

@@ -11,6 +11,7 @@ import '/index.dart';
 import 'login_page_widget.dart' show LoginPageWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +32,7 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
   String? resetError;
   // State field(s) for ActivationSwitch widget.
   bool? activationSwitchValue;
-  // Stores action output result for [Backend Call - Read Document] action in LoginPageGoldTap0 widget.
+  // Stores action output result for [Backend Call - Read Document] action in SignInButton widget.
   UsersRecord? me;
 
   @override

@@ -10,6 +10,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'dashboard_page_model.dart';
@@ -121,6 +122,8 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(ResetMePageWidget.routeName);
                       },
                       child: Container(
@@ -301,6 +304,8 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(ProfilePageWidget.routeName);
                           },
                           child: Container(

@@ -6,6 +6,7 @@ import 'dart:ui';
 import '/index.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'about_page_model.dart';
@@ -83,6 +84,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -269,6 +271,8 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(TermsPageWidget.routeName);
                       },
                       child: Container(
@@ -367,6 +371,8 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(PrivacyPolicyPageWidget.routeName);
                       },
                       child: Container(

@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'forgot_password_page_model.dart';
@@ -94,6 +95,7 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -280,12 +282,9 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
+                        HapticFeedback.mediumImpact();
                         if (_model.emailFieldTextController.text == null ||
                             _model.emailFieldTextController.text == '') {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -330,42 +329,19 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
 
                         context.goNamed(LoginPageWidget.routeName);
                       },
-                      child: Container(
+                      text: 'Send Reset Link',
+                      options: FFButtonOptions(
                         width: double.infinity,
                         height: 54.0,
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 18.0,
-                              color: Color(0x40E5C185),
-                              offset: Offset(
-                                0.0,
-                                6.0,
-                              ),
-                              spreadRadius: 0.0,
-                            )
-                          ],
-                          gradient: LinearGradient(
-                            colors: [
-                              FlutterFlowTheme.of(context).primary,
-                              FlutterFlowTheme.of(context).secondary
-                            ],
-                            stops: [0.0, 1.0],
-                            begin: AlignmentDirectional(1.0, 0.0),
-                            end: AlignmentDirectional(-1.0, 0),
-                          ),
-                          borderRadius: BorderRadius.circular(16.0),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle: TextStyle(
+                          color: FlutterFlowTheme.of(context).primaryBackground,
                         ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Text(
-                          'Send Reset Link',
-                          style: GoogleFonts.inter(
-                            color:
-                                FlutterFlowTheme.of(context).primaryBackground,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16.0,
-                          ),
-                        ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                     Container(
@@ -447,6 +423,8 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(LoginPageWidget.routeName);
                       },
                       child: Row(

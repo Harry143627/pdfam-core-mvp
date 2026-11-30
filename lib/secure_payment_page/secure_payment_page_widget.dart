@@ -7,6 +7,7 @@ import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'secure_payment_page_model.dart';
@@ -95,6 +96,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -473,6 +475,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.tier = 0;
                             safeSetState(() {});
                             safeSetState(() {
@@ -527,6 +530,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.tier = 1;
                             safeSetState(() {});
                             safeSetState(() {
@@ -582,6 +586,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.tier = 2;
                             safeSetState(() {});
                             safeSetState(() {
@@ -636,6 +641,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.tier = 3;
                             safeSetState(() {});
                             safeSetState(() {
@@ -719,6 +725,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         await showDialog(
                           context: context,
                           builder: (alertDialogContext) {
@@ -1219,6 +1226,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {

@@ -76,12 +76,13 @@ class DashboardLiveNow extends StatelessWidget {
     final title = (d['title'] ?? '').toString();
     final host = (d['host_handle'] ?? '').toString();
     final viewers = d['viewer_count'];
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: () => context.pushNamed(
         'LiveRoomPage',
         queryParameters: {'sessionId': serializeParam(doc.id, ParamType.String)}
             .withoutNulls,
       ),
+      borderRadius: 16.0,
       child: Container(
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 10),

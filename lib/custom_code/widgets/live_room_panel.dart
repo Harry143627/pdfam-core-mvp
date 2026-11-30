@@ -331,8 +331,9 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                     runSpacing: 8,
                     children: [
                       for (final r in reasons)
-                        GestureDetector(
+                        PdfamTapEffect(
                           onTap: () => setM(() => reason = r),
+                          borderRadius: 20.0,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 8),
@@ -527,8 +528,9 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
   Widget _actionBtn(IconData icon, String label, VoidCallback? onTap,
       {Color color = Colors.white, bool filled = false, String? badge}) {
     final enabled = onTap != null;
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: onTap,
+      borderRadius: 14.0,
       child: Opacity(
         opacity: enabled ? 1 : 0.4,
         child: Container(
@@ -707,8 +709,9 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
           ),
         ),
         const SizedBox(width: 8),
-        GestureDetector(
+        PdfamTapEffect(
           onTap: disabled ? null : _sendChat,
+          borderRadius: 999.0,
           child: Opacity(
             opacity: disabled ? 0.4 : 1,
             child: Container(
@@ -827,10 +830,11 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               runSpacing: 8,
               children: [
                 for (final c in [1, 5, 10, 25])
-                  GestureDetector(
+                  PdfamTapEffect(
                     onTap: (live && !_isRemoved)
                         ? () => _sendToken(c * 100)
                         : null,
+                    borderRadius: 20.0,
                     child: Opacity(
                       opacity: live ? 1 : 0.4,
                       child: Container(

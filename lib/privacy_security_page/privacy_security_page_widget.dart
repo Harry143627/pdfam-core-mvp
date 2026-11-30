@@ -10,6 +10,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'privacy_security_page_model.dart';
@@ -92,6 +93,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -475,6 +477,8 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(PrivacyPolicyPageWidget.routeName);
                       },
                       child: Container(
@@ -573,6 +577,8 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(TermsPageWidget.routeName);
                       },
                       child: Container(
@@ -671,6 +677,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.mediumImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {

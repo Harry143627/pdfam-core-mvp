@@ -11,6 +11,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'privacy_security_page_widget.dart' show PrivacySecurityPageWidget;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 

@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'insurance_marketplace_page_model.dart';
@@ -80,6 +81,7 @@ class _InsuranceMarketplacePageWidgetState
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         context.pop();
                       },
                       child: Row(
@@ -166,6 +168,7 @@ class _InsuranceMarketplacePageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.planFilter = 'all';
                             safeSetState(() {});
                           },
@@ -259,6 +262,7 @@ class _InsuranceMarketplacePageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.planFilter = 'funeral';
                             safeSetState(() {});
                           },
@@ -352,6 +356,7 @@ class _InsuranceMarketplacePageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.planFilter = 'life';
                             safeSetState(() {});
                           },
@@ -445,6 +450,7 @@ class _InsuranceMarketplacePageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.planFilter = 'health';
                             safeSetState(() {});
                           },
@@ -913,6 +919,8 @@ class _InsuranceMarketplacePageWidgetState
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                     PlanDetailsPageWidget.routeName,
                                     queryParameters: {
@@ -1820,6 +1828,8 @@ class _InsuranceMarketplacePageWidgetState
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                     PlanDetailsPageWidget.routeName,
                                     queryParameters: {

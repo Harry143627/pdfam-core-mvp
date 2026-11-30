@@ -14,6 +14,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'crisis_request_page_model.dart';
@@ -114,6 +115,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -218,6 +220,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.requestType = 'Crisis grant';
                             safeSetState(() {});
                           },
@@ -317,6 +320,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.requestType = 'Legal trade card';
                             safeSetState(() {});
                           },
@@ -752,6 +756,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.urgency = 'Today';
                             safeSetState(() {});
                           },
@@ -851,6 +856,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.urgency = 'This week';
                             safeSetState(() {});
                           },
@@ -950,6 +956,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.urgency = 'This month';
                             safeSetState(() {});
                           },
@@ -1312,6 +1319,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.ageGroup = 'Under 18';
                             safeSetState(() {});
                           },
@@ -1411,6 +1419,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.ageGroup = '18 or older';
                             safeSetState(() {});
                           },
@@ -1632,6 +1641,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        HapticFeedback.lightImpact();
                         if (_model.requestType == '') {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(

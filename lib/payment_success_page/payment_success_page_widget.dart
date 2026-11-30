@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -381,6 +382,8 @@ class _PaymentSuccessPageWidgetState extends State<PaymentSuccessPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.goNamed(DashboardPageWidget.routeName);
                       },
                       child: Container(
@@ -453,6 +456,7 @@ class _PaymentSuccessPageWidgetState extends State<PaymentSuccessPageWidget> {
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           await Share.share(
                             'I just supported a family on PDFAM.',
                             sharePositionOrigin: getWidgetBoundingBox(context),

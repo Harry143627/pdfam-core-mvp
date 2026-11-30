@@ -129,9 +129,9 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
 
   Widget _row(
       FlutterFlowTheme theme, IconData icon, String label, VoidCallback onTap) {
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+      borderRadius: 14.0,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
@@ -181,8 +181,10 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
             ),
           ),
           const SizedBox(height: 16),
-          GestureDetector(
+          PdfamTapEffect(
             onTap: _deleting ? null : _delete,
+            borderRadius: 16.0,
+            haptic: 'medium',
             child: Container(
               width: double.infinity,
               height: 50,

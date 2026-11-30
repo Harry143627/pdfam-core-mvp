@@ -13,6 +13,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'sign_up_page_widget.dart' show SignUpPageWidget;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -48,9 +49,9 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
   bool? activationSwitchValue;
   // State field(s) for TermsCheck widget.
   bool? termsCheckValue;
-  // Stores action output result for [Firestore Query - Query a collection] action in SignUpPageGoldTap0 widget.
+  // Stores action output result for [Firestore Query - Query a collection] action in CreateAccountButton widget.
   List<UsernamesRecord>? taken;
-  // Stores action output result for [Backend Call - Create Document] action in SignUpPageGoldTap0 widget.
+  // Stores action output result for [Backend Call - Create Document] action in CreateAccountButton widget.
   UsernamesRecord? document;
 
   @override

@@ -6,6 +6,7 @@ import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'post_need_onboarding_page_model.dart';
@@ -107,6 +108,7 @@ class _PostNeedOnboardingPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -921,6 +923,7 @@ class _PostNeedOnboardingPageWidgetState
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 final selectedFiles = await selectFiles(
                                   allowedExtensions: ['pdf'],
                                   multiFile: false,
@@ -1109,6 +1112,8 @@ class _PostNeedOnboardingPageWidgetState
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
+
                         context.pushNamed(HelpCenterPageWidget.routeName);
                       },
                       child: Row(

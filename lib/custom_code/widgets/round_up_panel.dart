@@ -277,8 +277,9 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
           runSpacing: 8,
           children: [
             for (final o in opts)
-              GestureDetector(
+              PdfamTapEffect(
                 onTap: () => _setUser({field: o[1] as int}),
+                borderRadius: 20.0,
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -476,8 +477,9 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
   }
 
   Widget _goldButton(String label, VoidCallback? onTap, {bool busy = false}) =>
-      GestureDetector(
+      PdfamTapEffect(
         onTap: onTap,
+        borderRadius: 16.0,
         child: Container(
           width: double.infinity,
           height: 54,
@@ -498,8 +500,9 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
 
   Widget _outlineButton(String label, VoidCallback? onTap,
           {bool busy = false}) =>
-      GestureDetector(
+      PdfamTapEffect(
         onTap: onTap,
+        borderRadius: 16.0,
         child: Container(
           width: double.infinity,
           height: 54,

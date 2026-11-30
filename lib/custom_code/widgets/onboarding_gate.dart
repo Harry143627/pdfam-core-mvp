@@ -188,7 +188,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
-              child: GestureDetector(
+              child: PdfamTapEffect(
                 onTap: () {
                   if (last) {
                     _finish();
@@ -198,6 +198,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                         curve: Curves.easeOut);
                   }
                 },
+                borderRadius: 16.0,
                 child: Container(
                   width: double.infinity,
                   height: 54,

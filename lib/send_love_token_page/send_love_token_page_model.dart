@@ -11,6 +11,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -44,7 +45,7 @@ class SendLoveTokenPageModel extends FlutterFlowModel<SendLoveTokenPageWidget> {
   FocusNode? handleFieldFocusNode;
   TextEditingController? handleFieldTextController;
   String? Function(BuildContext, String?)? handleFieldTextControllerValidator;
-  // Stores action output result for [Custom Action - lookupHandle] action in FindBtn widget.
+  // Stores action output result for [Custom Action - lookupHandle] action in FindButton widget.
   String? lk;
   // State field(s) for CustomAmountField widget.
   FocusNode? customAmountFieldFocusNode;
@@ -57,7 +58,7 @@ class SendLoveTokenPageModel extends FlutterFlowModel<SendLoveTokenPageWidget> {
   String? Function(BuildContext, String?)? noteFieldTextControllerValidator;
   // State field(s) for Toggle widget.
   bool? toggleValue;
-  // Stores action output result for [Custom Action - createLoveTokenCheckout] action in CheckoutBtn widget.
+  // Stores action output result for [Custom Action - createLoveTokenCheckout] action in CheckoutButton widget.
   String? co;
 
   @override

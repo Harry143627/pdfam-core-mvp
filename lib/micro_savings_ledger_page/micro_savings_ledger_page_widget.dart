@@ -9,6 +9,7 @@ import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -85,6 +86,7 @@ class _MicroSavingsLedgerPageWidgetState
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         context.pop();
                       },
                       child: Row(
@@ -367,6 +369,8 @@ class _MicroSavingsLedgerPageWidgetState
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
+
                               context.pushNamed(AddSavingsPageWidget.routeName);
                             },
                             child: Container(
@@ -449,6 +453,8 @@ class _MicroSavingsLedgerPageWidgetState
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
+
                               context.pushNamed(SetGoalPageWidget.routeName);
                             },
                             child: Container(
@@ -589,6 +595,8 @@ class _MicroSavingsLedgerPageWidgetState
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(RoundUpPageWidget.routeName);
                               },
                               child: Container(

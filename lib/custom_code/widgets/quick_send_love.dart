@@ -173,8 +173,9 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                GestureDetector(
+                PdfamTapEffect(
                   onTap: _busy ? null : _find,
+                  borderRadius: 12.0,
                   child: Container(
                     width: 76,
                     height: 48,
@@ -231,8 +232,10 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                           style: _t(12, theme.error)),
                     ],
                     const SizedBox(height: 10),
-                    GestureDetector(
+                    PdfamTapEffect(
                       onTap: verified ? _send : null,
+                      borderRadius: 12.0,
+                      haptic: 'medium',
                       child: Container(
                         width: double.infinity,
                         height: 46,

@@ -150,8 +150,9 @@ class _YouTubeItem extends StatelessWidget {
           Text('Featured song',
               style: _t(12, theme.primary, w: FontWeight.w700)),
           const SizedBox(height: 10),
-          GestureDetector(
+          PdfamTapEffect(
             onTap: () => _open(context),
+            borderRadius: 12.0,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: AspectRatio(
@@ -200,8 +201,9 @@ class _YouTubeItem extends StatelessWidget {
           Text("Official video on May the Lord Studio's YouTube channel",
               style: _t(12, theme.secondaryText)),
           const SizedBox(height: 12),
-          GestureDetector(
+          PdfamTapEffect(
             onTap: () => _open(context),
+            borderRadius: 14.0,
             child: Container(
               width: double.infinity,
               height: 48,

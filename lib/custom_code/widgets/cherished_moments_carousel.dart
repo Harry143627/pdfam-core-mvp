@@ -204,8 +204,9 @@ class _CherishedMomentsCarouselState extends State<CherishedMomentsCarousel> {
 
   Widget _addTile(FlutterFlowTheme theme) {
     final busy = _progress != null;
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: _add,
+      borderRadius: 16.0,
       child: Container(
         width: 112,
         height: 112,
@@ -278,13 +279,14 @@ class _CherishedMomentsCarouselState extends State<CherishedMomentsCarousel> {
                     if (i == 0) return _addTile(theme);
                     final d = docs[i - 1];
                     final url = (d.data()['url'] ?? '').toString();
-                    return GestureDetector(
+                    return PdfamTapEffect(
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
                           fullscreenDialog: true,
                           builder: (_) => PdfamVaultPhotoViewer(doc: d),
                         ),
                       ),
+                      borderRadius: 16.0,
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
                         child: SizedBox(

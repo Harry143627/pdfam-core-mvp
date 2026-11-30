@@ -10,6 +10,7 @@ import 'dart:ui';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'my_crisis_requests_page_model.dart';
@@ -87,6 +88,7 @@ class _MyCrisisRequestsPageWidgetState
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           context.pop();
                         },
                         child: Container(
@@ -187,6 +189,8 @@ class _MyCrisisRequestsPageWidgetState
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
+
                                           context.pushNamed(
                                             CrisisRequestDetailPageWidget
                                                 .routeName,

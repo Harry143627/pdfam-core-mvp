@@ -4,6 +4,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'plan_details_page_model.dart';
@@ -89,6 +90,7 @@ class _PlanDetailsPageWidgetState extends State<PlanDetailsPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -519,6 +521,7 @@ class _PlanDetailsPageWidgetState extends State<PlanDetailsPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         await launchURL('https://pdfam.app');
                       },
                       child: Container(
@@ -590,6 +593,7 @@ class _PlanDetailsPageWidgetState extends State<PlanDetailsPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         context.pop();
                       },
                       child: Container(

@@ -107,8 +107,9 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
   Widget _tabBtn(String label, int i) {
     final sel = _tab == i;
     return Expanded(
-      child: GestureDetector(
+      child: PdfamTapEffect(
         onTap: () => setState(() => _tab = i),
+        borderRadius: 12.0,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
@@ -133,11 +134,12 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
       runSpacing: 8,
       children: [
         for (final s in ['Pending', 'Approved', 'Rejected'])
-          GestureDetector(
+          PdfamTapEffect(
             onTap: () => setState(() {
               _status = s;
               _openId = null;
             }),
+            borderRadius: 20.0,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
@@ -183,12 +185,12 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          PdfamTapEffect(
             onTap: () => setState(() {
               _openId = open ? null : doc.id;
               _note.clear();
             }),
+            borderRadius: 14.0,
             child: Row(
               children: [
                 Expanded(

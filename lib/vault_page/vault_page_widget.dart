@@ -6,6 +6,7 @@ import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'vault_page_model.dart';
@@ -165,6 +166,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
@@ -353,6 +355,8 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
+
                               context.pushNamed(
                                 VaultCollectionPageWidget.routeName,
                                 queryParameters: {
@@ -452,6 +456,8 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
+
                               context.pushNamed(
                                 VaultCollectionPageWidget.routeName,
                                 queryParameters: {
@@ -564,6 +570,8 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
+
                               context.pushNamed(
                                 VaultCollectionPageWidget.routeName,
                                 queryParameters: {
@@ -663,6 +671,8 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
+                              HapticFeedback.lightImpact();
+
                               context.pushNamed(
                                 VaultCollectionPageWidget.routeName,
                                 queryParameters: {

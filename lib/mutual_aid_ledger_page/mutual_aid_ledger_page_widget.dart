@@ -14,6 +14,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'mutual_aid_ledger_page_model.dart';
@@ -116,6 +117,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -439,6 +441,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.showEntryForm = !_model.showEntryForm!;
                             safeSetState(() {});
                           },
@@ -563,6 +566,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.mediumImpact();
                                           _model.entryDirection = 'given';
                                           safeSetState(() {});
                                         },
@@ -691,6 +695,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
                                           _model.entryDirection = 'received';
                                           safeSetState(() {});
                                         },
@@ -1020,6 +1025,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                     hoverColor: Colors.transparent,
                                     highlightColor: Colors.transparent,
                                     onTap: () async {
+                                      HapticFeedback.lightImpact();
                                       if (_model.entryAmount == 0.0) {
                                         ScaffoldMessenger.of(context)
                                             .showSnackBar(
@@ -1141,6 +1147,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.aidFilter = 'all';
                             safeSetState(() {});
                           },
@@ -1234,6 +1241,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.mediumImpact();
                             _model.aidFilter = 'given';
                             safeSetState(() {});
                           },
@@ -1327,6 +1335,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.aidFilter = 'received';
                             safeSetState(() {});
                           },
@@ -1708,6 +1717,8 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.mediumImpact();
+
                             context
                                 .pushNamed(SendLoveTokenPageWidget.routeName);
                           },
@@ -1785,6 +1796,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 size: 22.0,
                               ),
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
                                 _model.confirmLoveTokenPaymentResult2 =
                                     await actions.confirmLoveTokenPayment(
                                   '',
@@ -1854,6 +1866,8 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                       hoverColor: Colors.transparent,
                                       highlightColor: Colors.transparent,
                                       onTap: () async {
+                                        HapticFeedback.lightImpact();
+
                                         context.pushNamed(
                                           LoveTokenReceiptPageWidget.routeName,
                                           queryParameters: {
@@ -2272,6 +2286,8 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.mediumImpact();
+
                         context.pushNamed(SendLoveTokenPageWidget.routeName);
                       },
                       child: Container(

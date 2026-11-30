@@ -162,8 +162,9 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
   Widget _addBtn(
       FlutterFlowTheme theme, IconData icon, String label, VoidCallback onTap) {
     return Expanded(
-      child: GestureDetector(
+      child: PdfamTapEffect(
         onTap: onTap,
+        borderRadius: 14.0,
         child: Container(
           height: 50,
           decoration: BoxDecoration(
@@ -301,13 +302,14 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                   ),
                   itemBuilder: (context, i) {
                     final d = photos[i];
-                    return GestureDetector(
+                    return PdfamTapEffect(
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
                           fullscreenDialog: true,
                           builder: (_) => PdfamVaultPhotoViewer(doc: d),
                         ),
                       ),
+                      borderRadius: 12.0,
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: CachedNetworkImage(
@@ -347,10 +349,11 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                         Icon(Icons.description_outlined, color: theme.primary),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: GestureDetector(
+                          child: PdfamTapEffect(
                             onTap: () => launchUrl(
                                 Uri.parse((d.data()['url'] ?? '').toString()),
                                 mode: LaunchMode.inAppBrowserView),
+                            borderRadius: 14.0,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

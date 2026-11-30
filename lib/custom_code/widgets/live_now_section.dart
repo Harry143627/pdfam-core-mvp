@@ -80,8 +80,9 @@ class _LiveNowSectionState extends State<LiveNowSection> {
     final viewers =
         (d['viewer_count'] is num) ? (d['viewer_count'] as num).toInt() : 0;
     final category = (d['category'] ?? '').toString();
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: () => _open(doc.id),
+      borderRadius: 16.0,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
@@ -187,9 +188,10 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                       fontWeight: FontWeight.w700)),
             ),
             if (_loadedMe)
-              GestureDetector(
+              PdfamTapEffect(
                 onTap: () => context
                     .pushNamed(_isHost ? 'GoLivePage' : 'ApplyToHostPage'),
+                borderRadius: 18.0,
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 9),

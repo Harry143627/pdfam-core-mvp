@@ -24,7 +24,7 @@ class HowItWorksButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: () {
         showModalBottomSheet<void>(
           context: context,
@@ -37,6 +37,7 @@ class HowItWorksButton extends StatelessWidget {
           builder: (_) => const HowItWorksSheet(),
         );
       },
+      borderRadius: 999.0,
       child: Container(
         width: 40,
         height: 40,

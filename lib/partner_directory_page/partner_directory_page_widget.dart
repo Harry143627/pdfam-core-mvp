@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -84,6 +85,7 @@ class _PartnerDirectoryPageWidgetState
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           context.pop();
                         },
                         child: Container(
@@ -165,6 +167,7 @@ class _PartnerDirectoryPageWidgetState
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           _model.category = 'All';
                           safeSetState(() {});
                         },
@@ -261,6 +264,7 @@ class _PartnerDirectoryPageWidgetState
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           _model.category = 'Legal aid';
                           safeSetState(() {});
                         },
@@ -357,6 +361,7 @@ class _PartnerDirectoryPageWidgetState
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           _model.category = 'Skilled trade';
                           safeSetState(() {});
                         },
@@ -453,6 +458,7 @@ class _PartnerDirectoryPageWidgetState
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           _model.category = 'Hotlines';
                           safeSetState(() {});
                         },
@@ -912,6 +918,8 @@ class _PartnerDirectoryPageWidgetState
                                                         flex: 1,
                                                         child: FFButtonWidget(
                                                           onPressed: () async {
+                                                            HapticFeedback
+                                                                .lightImpact();
                                                             await launchUrl(Uri(
                                                               scheme: 'tel',
                                                               path: listItemItem
@@ -961,6 +969,8 @@ class _PartnerDirectoryPageWidgetState
                                                         flex: 1,
                                                         child: FFButtonWidget(
                                                           onPressed: () async {
+                                                            HapticFeedback
+                                                                .lightImpact();
                                                             await launchURL(
                                                                 listItemItem
                                                                     .website);

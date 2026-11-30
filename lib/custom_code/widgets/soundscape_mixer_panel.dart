@@ -239,8 +239,9 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                 final selected = c == _category;
                 return Padding(
                   padding: const EdgeInsets.only(right: 6),
-                  child: GestureDetector(
+                  child: PdfamTapEffect(
                     onTap: () => _switchCategory(c),
+                    borderRadius: 12.0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 9),
@@ -268,8 +269,9 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
         ValueListenableBuilder<bool>(
           valueListenable: engine.mixPlaying,
           builder: (context, playing, _) {
-            return GestureDetector(
+            return PdfamTapEffect(
               onTap: () => _togglePlayMix(playing),
+              borderRadius: 22.0,
               child: Container(
                 height: 44,
                 padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -374,8 +376,9 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                           valueListenable: engine.mixPlaying,
                           builder: (context, playing, _) {
                             final on = playing && enabled && available;
-                            return GestureDetector(
+                            return PdfamTapEffect(
                               onTap: () => _toggleLayerPlay(key, playing),
+                              borderRadius: 999.0,
                               child: Container(
                                 width: 38,
                                 height: 38,
@@ -449,8 +452,9 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
         ValueListenableBuilder<bool>(
           valueListenable: engine.mixPlaying,
           builder: (context, playing, _) {
-            return GestureDetector(
+            return PdfamTapEffect(
               onTap: () => _togglePlayMix(playing),
+              borderRadius: 16.0,
               child: Container(
                 width: double.infinity,
                 height: 54,

@@ -10,6 +10,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'protection_hub_page_model.dart';
@@ -195,6 +196,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                             ),
                             FFButtonWidget(
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     CrisisRequestPageWidget.routeName);
                               },
@@ -241,6 +244,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                             if (_model.isAdmin ?? true)
                               FFButtonWidget(
                                 onPressed: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                       CrisisAdminPageWidget.routeName);
                                 },
@@ -267,6 +272,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                             if (_model.isAdmin ?? true)
                               FFButtonWidget(
                                 onPressed: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                       HostApplicationsAdminPageWidget
                                           .routeName);
@@ -294,6 +301,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                               ),
                             FFButtonWidget(
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     MyCrisisRequestsPageWidget.routeName);
                               },
@@ -319,6 +328,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                             ),
                             FFButtonWidget(
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     PartnerDirectoryPageWidget.routeName);
                               },
@@ -576,6 +587,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(
                                 InsuranceMarketplacePageWidget.routeName);
                           },
@@ -712,6 +725,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context
                                 .pushNamed(PowerOfAttorneyPageWidget.routeName);
                           },
@@ -848,6 +863,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(
                                 MicroSavingsLedgerPageWidget.routeName);
                           },
@@ -984,6 +1001,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context
                                 .pushNamed(MutualAidLedgerPageWidget.routeName);
                           },
@@ -1120,6 +1139,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(
                                 EmergencyInterventionPageWidget.routeName);
                           },
@@ -1256,6 +1277,8 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context
                                 .pushNamed(SendLoveTokenPageWidget.routeName);
                           },

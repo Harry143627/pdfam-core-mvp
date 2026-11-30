@@ -12,6 +12,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'profile_page_model.dart';
@@ -123,6 +124,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -596,6 +598,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     hoverColor: Colors.transparent,
                                     highlightColor: Colors.transparent,
                                     onTap: () async {
+                                      HapticFeedback.mediumImpact();
                                       _model.onbJson =
                                           await actions.startPayoutOnboarding();
                                       if (functions.jsonText(
@@ -666,6 +669,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     hoverColor: Colors.transparent,
                                     highlightColor: Colors.transparent,
                                     onTap: () async {
+                                      HapticFeedback.lightImpact();
                                       _model.refreshJson = await actions
                                           .refreshPayoutStatusDetail();
                                       if (!(functions.jsonText(
@@ -1023,6 +1027,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(EditProfilePageWidget.routeName);
                           },
                           child: Container(
@@ -1174,6 +1180,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context
                                 .pushNamed(PrivacySecurityPageWidget.routeName);
                           },
@@ -1326,6 +1334,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context
                                 .pushNamed(NotificationsPageWidget.routeName);
                           },
@@ -1515,6 +1525,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(PreNeedSetupPageWidget.routeName);
                           },
                           child: Container(
@@ -1666,6 +1678,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(
                                 PostNeedOnboardingPageWidget.routeName);
                           },
@@ -1855,6 +1869,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(HelpCenterPageWidget.routeName);
                           },
                           child: Container(
@@ -2006,6 +2022,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
+
                             context.pushNamed(AboutPageWidget.routeName);
                           },
                           child: Container(
@@ -2180,6 +2198,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.mediumImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {

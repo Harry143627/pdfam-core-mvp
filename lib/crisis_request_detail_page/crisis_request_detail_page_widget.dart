@@ -94,6 +94,7 @@ class _CrisisRequestDetailPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -541,6 +542,7 @@ class _CrisisRequestDetailPageWidgetState
                               ),
                               FFButtonWidget(
                                 onPressed: () async {
+                                  HapticFeedback.lightImpact();
                                   await Clipboard.setData(ClipboardData(
                                       text: widget!.request!.voucherCode));
                                   ScaffoldMessenger.of(context).showSnackBar(
@@ -595,6 +597,8 @@ class _CrisisRequestDetailPageWidgetState
                               ),
                               FFButtonWidget(
                                 onPressed: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                       PartnerDirectoryPageWidget.routeName);
                                 },

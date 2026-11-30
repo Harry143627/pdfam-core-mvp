@@ -12,6 +12,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'crisis_admin_page_model.dart';
@@ -94,6 +95,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                         hoverColor: Colors.transparent,
                         highlightColor: Colors.transparent,
                         onTap: () async {
+                          HapticFeedback.lightImpact();
                           context.pop();
                         },
                         child: Container(
@@ -188,6 +190,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.statusFilter = 'All';
                                 safeSetState(() {});
                               },
@@ -299,6 +302,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.statusFilter = 'Submitted';
                                 safeSetState(() {});
                               },
@@ -410,6 +414,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.statusFilter = 'In review';
                                 safeSetState(() {});
                               },
@@ -521,6 +526,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.statusFilter = 'Approved';
                                 safeSetState(() {});
                               },
@@ -632,6 +638,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.statusFilter = 'Closed';
                                 safeSetState(() {});
                               },
@@ -801,6 +808,8 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                                             hoverColor: Colors.transparent,
                                             highlightColor: Colors.transparent,
                                             onTap: () async {
+                                              HapticFeedback.lightImpact();
+
                                               context.pushNamed(
                                                 CrisisAdminDetailPageWidget
                                                     .routeName,

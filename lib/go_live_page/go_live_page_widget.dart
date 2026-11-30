@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'go_live_page_model.dart';
@@ -82,6 +83,7 @@ class _GoLivePageWidgetState extends State<GoLivePageWidget> {
                             size: 24.0,
                           ),
                           onPressed: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                         ),

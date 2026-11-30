@@ -32,3 +32,4 @@ export '/custom_code/widgets/empty_state_note.dart' show EmptyStateNote;
 export '/custom_code/widgets/pdfam_logo.dart' show PdfamLogo;
 export '/custom_code/widgets/pdfam_splash_logo.dart' show PdfamSplashLogo;
 export '/custom_code/widgets/dashboard_live_now.dart' show DashboardLiveNow;
+export '/custom_code/widgets/pdfam_tap_effect.dart' show PdfamTapEffect;

@@ -75,8 +75,9 @@ class _GoLiveFormState extends State<GoLiveForm> {
   }
 
   Widget _pill(String label, bool selected, VoidCallback onTap) {
-    return GestureDetector(
+    return PdfamTapEffect(
       onTap: onTap,
+      borderRadius: 20.0,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(

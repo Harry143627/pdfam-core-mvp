@@ -10,6 +10,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -115,6 +116,7 @@ class _EmergencyInterventionPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             context.pop();
                           },
                           child: Container(
@@ -261,6 +263,8 @@ class _EmergencyInterventionPageWidgetState
                             ),
                             FFButtonWidget(
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     CrisisRequestPageWidget.routeName);
                               },
@@ -282,6 +286,8 @@ class _EmergencyInterventionPageWidgetState
                             ),
                             FFButtonWidget(
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     MyCrisisRequestsPageWidget.routeName);
                               },
@@ -307,6 +313,8 @@ class _EmergencyInterventionPageWidgetState
                             ),
                             FFButtonWidget(
                               onPressed: () async {
+                                HapticFeedback.lightImpact();
+
                                 context.pushNamed(
                                     PartnerDirectoryPageWidget.routeName);
                               },
@@ -333,6 +341,8 @@ class _EmergencyInterventionPageWidgetState
                             if (_model.isAdmin ?? true)
                               FFButtonWidget(
                                 onPressed: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                       CrisisAdminPageWidget.routeName);
                                 },
@@ -359,6 +369,8 @@ class _EmergencyInterventionPageWidgetState
                             if (_model.isAdmin ?? true)
                               FFButtonWidget(
                                 onPressed: () async {
+                                  HapticFeedback.lightImpact();
+
                                   context.pushNamed(
                                       HostApplicationsAdminPageWidget
                                           .routeName);
@@ -597,6 +609,7 @@ class _EmergencyInterventionPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             if (_model.zipFieldTextController.text == null ||
                                 _model.zipFieldTextController.text == '') {
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -690,6 +703,7 @@ class _EmergencyInterventionPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             await showDialog(
                               context: context,
                               builder: (alertDialogContext) {
@@ -884,6 +898,7 @@ class _EmergencyInterventionPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             await showDialog(
                               context: context,
                               builder: (alertDialogContext) {
@@ -1077,6 +1092,7 @@ class _EmergencyInterventionPageWidgetState
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             await showDialog(
                               context: context,
                               builder: (alertDialogContext) {
@@ -1431,6 +1447,7 @@ class _EmergencyInterventionPageWidgetState
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.check1 = !_model.check1!;
                                 safeSetState(() {});
                               },
@@ -1522,6 +1539,7 @@ class _EmergencyInterventionPageWidgetState
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.check2 = !_model.check2!;
                                 safeSetState(() {});
                               },
@@ -1613,6 +1631,7 @@ class _EmergencyInterventionPageWidgetState
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.check3 = !_model.check3!;
                                 safeSetState(() {});
                               },
@@ -1704,6 +1723,7 @@ class _EmergencyInterventionPageWidgetState
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
+                                HapticFeedback.lightImpact();
                                 _model.check4 = !_model.check4!;
                                 safeSetState(() {});
                               },
@@ -2163,6 +2183,7 @@ class _EmergencyInterventionPageWidgetState
                                         hoverColor: Colors.transparent,
                                         highlightColor: Colors.transparent,
                                         onTap: () async {
+                                          HapticFeedback.lightImpact();
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
@@ -2389,6 +2410,8 @@ class _EmergencyInterventionPageWidgetState
                                       hoverColor: Colors.transparent,
                                       highlightColor: Colors.transparent,
                                       onTap: () async {
+                                        HapticFeedback.lightImpact();
+
                                         context.pushNamed(
                                             CrowdfundingPageWidget.routeName);
                                       },

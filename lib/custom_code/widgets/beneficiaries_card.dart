@@ -108,8 +108,9 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
                   child: Text('My beneficiaries',
                       style: _t(17, theme.primaryText, w: FontWeight.w600)),
                 ),
-                GestureDetector(
+                PdfamTapEffect(
                   onTap: _openAdd,
+                  borderRadius: 12.0,
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -353,8 +354,9 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                GestureDetector(
+                PdfamTapEffect(
                   onTap: _busy ? null : _lookup,
+                  borderRadius: 12.0,
                   child: Container(
                     height: 44,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -390,8 +392,9 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
               decoration: _dec(theme, 'Relationship (e.g. Sister)'),
             ),
             const SizedBox(height: 16),
-            GestureDetector(
+            PdfamTapEffect(
               onTap: _busy ? null : _save,
+              borderRadius: 14.0,
               child: Container(
                 width: double.infinity,
                 height: 50,

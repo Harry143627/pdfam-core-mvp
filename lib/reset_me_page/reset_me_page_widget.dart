@@ -6,6 +6,7 @@ import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'reset_me_page_model.dart';
@@ -82,6 +83,7 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
+                            HapticFeedback.lightImpact();
                             _model.resetMeCalmSoundResult2 =
                                 await actions.resetMeCalmSound(
                               false,
@@ -183,6 +185,7 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
+                        HapticFeedback.lightImpact();
                         _model.resetMeCalmSoundResult3 =
                             await actions.resetMeCalmSound(
                           false,
