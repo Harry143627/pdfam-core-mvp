@@ -29,3 +29,6 @@ export '/custom_code/widgets/beneficiaries_card.dart' show BeneficiariesCard;
 export '/custom_code/widgets/account_settings_card.dart'
     show AccountSettingsCard;
 export '/custom_code/widgets/empty_state_note.dart' show EmptyStateNote;
+export '/custom_code/widgets/pdfam_logo.dart' show PdfamLogo;
+export '/custom_code/widgets/pdfam_splash_logo.dart' show PdfamSplashLogo;
+export '/custom_code/widgets/dashboard_live_now.dart' show DashboardLiveNow;

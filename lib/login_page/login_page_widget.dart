@@ -6,9 +6,9 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -92,30 +92,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              24.0, 0.0, 24.0, 0.0),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  blurRadius: 30.0,
-                                  color: Color(0x26E5C185),
-                                  offset: Offset(
-                                    0.0,
-                                    0.0,
-                                  ),
-                                  spreadRadius: 0.0,
-                                )
-                              ],
-                            ),
-                            child: Image.asset(
-                              'assets/images/pdfam_logo_login.png',
-                              width: 280.0,
-                              height: 285.6,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
+                        Container(
+                          child: custom_widgets.PdfamLogo(),
                         ),
                       ],
                     ),

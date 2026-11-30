@@ -2272,7 +2272,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                       hoverColor: Colors.transparent,
                       highlightColor: Colors.transparent,
                       onTap: () async {
-                        context.pushNamed(SecurePaymentPageWidget.routeName);
+                        context.pushNamed(SendLoveTokenPageWidget.routeName);
                       },
                       child: Container(
                         width: double.infinity,

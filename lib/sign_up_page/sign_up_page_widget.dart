@@ -6,10 +6,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -122,15 +122,8 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                     Container(
                       width: double.infinity,
                       alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0, 8.0, 24.0, 0.0),
-                        child: Image.asset(
-                          'assets/images/pdfam_logo_login.png',
-                          width: 240.0,
-                          height: 244.8,
-                          fit: BoxFit.contain,
-                        ),
+                      child: Container(
+                        child: custom_widgets.PdfamLogo(),
                       ),
                     ),
                     Container(

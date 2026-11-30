@@ -225,7 +225,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
         children: [
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: theme.secondaryBackground,
               borderRadius: BorderRadius.circular(16),
@@ -266,7 +266,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                           child: Icon(Icons.music_note,
                               color: theme.primaryBackground, size: 28),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,11 +274,11 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                               Text(title,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: _t(18, theme.primaryText,
+                                  style: _t(16, theme.primaryText,
                                       w: FontWeight.w600)),
                               const SizedBox(height: 2),
                               Text(subtitle,
-                                  maxLines: 2,
+                                  maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: _t(12, theme.secondaryText)),
                               if (isFav) ...[
@@ -293,8 +293,13 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                         IconButton(
                           tooltip: 'Save as your loved one\'s favorite',
                           onPressed: () => _toggleFavorite(track),
+                          padding: EdgeInsets.zero,
+                          visualDensity: VisualDensity.compact,
+                          constraints:
+                              const BoxConstraints(minWidth: 36, minHeight: 36),
                           icon: Icon(
                             isFav ? Icons.favorite : Icons.favorite_border,
+                            size: 22,
                             color: isFav ? theme.primary : theme.secondaryText,
                           ),
                         ),
@@ -352,23 +357,31 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                     ValueListenableBuilder<bool>(
                       valueListenable: engine.isPlaying,
                       builder: (context, playing, _) {
+                        Widget side(IconData ic, double sz, Color c,
+                                VoidCallback onTap) =>
+                            Expanded(
+                              child: IconButton(
+                                onPressed: onTap,
+                                padding: EdgeInsets.zero,
+                                visualDensity: VisualDensity.compact,
+                                constraints: const BoxConstraints(
+                                    minWidth: 36, minHeight: 44),
+                                icon: Icon(ic, size: sz, color: c),
+                              ),
+                            );
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            IconButton(
-                              onPressed: () => setState(
-                                  () => engine.shuffle = !engine.shuffle),
-                              icon: Icon(Icons.shuffle,
-                                  size: 22,
-                                  color: engine.shuffle
-                                      ? theme.primary
-                                      : theme.secondaryText),
-                            ),
-                            IconButton(
-                              onPressed: () => engine.previous(),
-                              icon: Icon(Icons.skip_previous,
-                                  size: 30, color: theme.primaryText),
-                            ),
+                            side(
+                                Icons.shuffle,
+                                22,
+                                engine.shuffle
+                                    ? theme.primary
+                                    : theme.secondaryText,
+                                () => setState(
+                                    () => engine.shuffle = !engine.shuffle)),
+                            side(Icons.skip_previous, 26, theme.primaryText,
+                                () => engine.previous()),
                             GestureDetector(
                               onTap: () async {
                                 if (_list.isEmpty) {
@@ -396,20 +409,16 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                                 ),
                               ),
                             ),
-                            IconButton(
-                              onPressed: () => engine.next(),
-                              icon: Icon(Icons.skip_next,
-                                  size: 30, color: theme.primaryText),
-                            ),
-                            IconButton(
-                              onPressed: () => setState(
-                                  () => engine.repeatOne = !engine.repeatOne),
-                              icon: Icon(Icons.repeat,
-                                  size: 22,
-                                  color: engine.repeatOne
-                                      ? theme.primary
-                                      : theme.secondaryText),
-                            ),
+                            side(Icons.skip_next, 26, theme.primaryText,
+                                () => engine.next()),
+                            side(
+                                Icons.repeat,
+                                22,
+                                engine.repeatOne
+                                    ? theme.primary
+                                    : theme.secondaryText,
+                                () => setState(() =>
+                                    engine.repeatOne = !engine.repeatOne)),
                           ],
                         );
                       },
@@ -420,53 +429,56 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
             ),
           ),
           const SizedBox(height: 14),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 48),
-              child: Row(
-                children: _genres.map((g) {
-                  final selected = g == _genre;
-                  final isFavGenre = g == _favGenre && g != 'All';
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: GestureDetector(
-                      onTap: () => _applyGenre(g, fromUser: true),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 9),
-                        decoration: BoxDecoration(
-                          color: selected ? theme.primary : theme.tertiary,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (isFavGenre) ...[
-                              Icon(Icons.favorite,
-                                  size: 12,
-                                  color: selected
-                                      ? theme.primaryBackground
-                                      : theme.primary),
-                              const SizedBox(width: 4),
+          _EdgeToEdge(
+            height: 40,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 48),
+                child: Row(
+                  children: _genres.map((g) {
+                    final selected = g == _genre;
+                    final isFavGenre = g == _favGenre && g != 'All';
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: GestureDetector(
+                        onTap: () => _applyGenre(g, fromUser: true),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 9),
+                          decoration: BoxDecoration(
+                            color: selected ? theme.primary : theme.tertiary,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (isFavGenre) ...[
+                                Icon(Icons.favorite,
+                                    size: 12,
+                                    color: selected
+                                        ? theme.primaryBackground
+                                        : theme.primary),
+                                const SizedBox(width: 4),
+                              ],
+                              Text(
+                                g,
+                                maxLines: 1,
+                                softWrap: false,
+                                style: _t(
+                                    12,
+                                    selected
+                                        ? theme.primaryBackground
+                                        : theme.secondaryText,
+                                    w: FontWeight.w500),
+                              ),
                             ],
-                            Text(
-                              g,
-                              maxLines: 1,
-                              softWrap: false,
-                              style: _t(
-                                  12,
-                                  selected
-                                      ? theme.primaryBackground
-                                      : theme.secondaryText,
-                                  w: FontWeight.w500),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                }).toList(),
+                    );
+                  }).toList(),
+                ),
               ),
             ),
           ),
@@ -478,5 +490,51 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
         ],
       ),
     );
+  }
+}
+
+/// Lets its child extend from the card's left edge to the right edge of the
+/// screen (past the page padding) so the pill row scrolls edge to edge.
+class _EdgeToEdge extends StatefulWidget {
+  const _EdgeToEdge({required this.child, required this.height});
+  final Widget child;
+  final double height;
+
+  @override
+  State<_EdgeToEdge> createState() => _EdgeToEdgeState();
+}
+
+class _EdgeToEdgeState extends State<_EdgeToEdge> {
+  final GlobalKey _key = GlobalKey();
+  double _extra = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final box = _key.currentContext?.findRenderObject();
+      if (box is RenderBox && box.hasSize && mounted) {
+        final sw = MediaQuery.of(context).size.width;
+        final right = box.localToGlobal(Offset.zero).dx + box.size.width;
+        final extra = (sw - right).clamp(0.0, 64.0);
+        if ((extra - _extra).abs() > 0.5) setState(() => _extra = extra);
+      }
+    });
+    return LayoutBuilder(builder: (context, c) {
+      return SizedBox(
+        key: _key,
+        width: double.infinity,
+        height: widget.height,
+        child: OverflowBox(
+          alignment: Alignment.centerLeft,
+          minWidth: 0,
+          maxWidth: double.infinity,
+          child: SizedBox(
+            width: c.maxWidth + _extra,
+            height: widget.height,
+            child: widget.child,
+          ),
+        ),
+      );
+    });
   }
 }

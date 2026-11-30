@@ -1,0 +1,152 @@
+// Automatic FlutterFlow imports
+import '/backend/backend.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/widgets/index.dart'; // Imports other custom widgets
+import '/custom_code/actions/index.dart'; // Imports custom actions
+import '/flutter_flow/custom_functions.dart'; // Imports custom functions
+import 'package:flutter/material.dart' hide RepeatMode;
+// Begin custom widget code
+// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:go_router/go_router.dart';
+
+/// Dashboard "Live Sanctuary" strip: real liveSessions (status == "live").
+/// Shows title, host @handle and the real viewer_count when present. Shows
+/// an empty-state line when nobody is live.
+class DashboardLiveNow extends StatelessWidget {
+  const DashboardLiveNow({
+    super.key,
+    this.width,
+    this.height,
+  });
+
+  final double? width;
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = FlutterFlowTheme.of(context);
+    final stream = FirebaseFirestore.instance
+        .collection('liveSessions')
+        .where('status', isEqualTo: 'live')
+        .orderBy('started_at', descending: true)
+        .limit(3)
+        .snapshots();
+    return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+      stream: stream,
+      builder: (context, snap) {
+        final docs = snap.data?.docs ?? const [];
+        if (docs.isEmpty) {
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: theme.secondaryBackground,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white.withOpacity(0.06)),
+            ),
+            child: Text(
+              snap.hasError
+                  ? 'Live sessions are unavailable right now.'
+                  : 'No one is live right now. Tap Live below to start or join a sanctuary room.',
+              style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 14,
+                  height: 1.4,
+                  color: theme.secondaryText),
+            ),
+          );
+        }
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final doc in docs) _card(context, theme, doc),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _card(BuildContext context, FlutterFlowTheme theme,
+      QueryDocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data();
+    final title = (d['title'] ?? '').toString();
+    final host = (d['host_handle'] ?? '').toString();
+    final viewers = d['viewer_count'];
+    return GestureDetector(
+      onTap: () => context.pushNamed(
+        'LiveRoomPage',
+        queryParameters: {'sessionId': serializeParam(doc.id, ParamType.String)}
+            .withoutNulls,
+      ),
+      child: Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: theme.secondaryBackground,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: theme.primary.withOpacity(0.35)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title.isEmpty ? 'Live session' : title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: theme.primaryText)),
+                  if (host.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(host.startsWith('@') ? host : '@$host',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontSize: 12,
+                            color: theme.secondaryText)),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                      color: const Color(0xFFD64545),
+                      borderRadius: BorderRadius.circular(8)),
+                  child: const Text('LIVE',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700)),
+                ),
+                if (viewers is num) ...[
+                  const SizedBox(height: 6),
+                  Text('${viewers.toInt()} watching',
+                      style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 12,
+                          color: theme.secondaryText)),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

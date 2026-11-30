@@ -181,7 +181,7 @@ class _NavBarPageState extends State<NavBarPage> {
               Icons.spa,
               size: 24.0,
             ),
-            label: 'Sanctuary',
+            label: 'Home',
             tooltip: '',
           ),
           BottomNavigationBarItem(

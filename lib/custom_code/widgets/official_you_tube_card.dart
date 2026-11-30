@@ -11,14 +11,15 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:youtube_player_iframe/youtube_player_iframe.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-/// Official artist videos, embedded with the YouTube iframe player.
+/// Official artist videos. The channel blocks embedding, so nothing is
+/// embedded: the card shows YouTube's public thumbnail and opens the video
+/// in the YouTube app. Nothing is downloaded or hosted.
 ///
 /// Reads soundscapeTracks where kind == "youtube" and is_active == true. The
-/// video id is parsed from the doc's audio_url. Nothing is downloaded or
-/// hosted: playback is YouTube's own embedded player. Renders nothing (zero
-/// height) when there are no videos.
+/// video id is parsed from the doc's audio_url. Renders nothing when there
+/// are no videos.
 class OfficialYouTubeCard extends StatefulWidget {
   const OfficialYouTubeCard({
     super.key,
@@ -31,6 +32,17 @@ class OfficialYouTubeCard extends StatefulWidget {
 
   @override
   State<OfficialYouTubeCard> createState() => _OfficialYouTubeCardState();
+}
+
+String? _pdfamYoutubeId(String url) {
+  final u = url.trim();
+  if (u.isEmpty) return null;
+  final m = RegExp(
+          r'(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/))([A-Za-z0-9_-]{11})')
+      .firstMatch(u);
+  if (m != null) return m.group(1);
+  if (RegExp(r'^[A-Za-z0-9_-]{11}$').hasMatch(u)) return u;
+  return null;
 }
 
 class _OfficialYouTubeCardState extends State<OfficialYouTubeCard> {
@@ -51,10 +63,8 @@ class _OfficialYouTubeCardState extends State<OfficialYouTubeCard> {
           .get();
       final items = snap.docs
           .map((d) => {...d.data(), 'id': d.id})
-          .where((m) =>
-              YoutubePlayerController.convertUrlToId(
-                  (m['audio_url'] ?? '').toString().trim()) !=
-              null)
+          .where(
+              (m) => _pdfamYoutubeId((m['audio_url'] ?? '').toString()) != null)
           .toList();
       items.sort((a, b) => ((a['sort_order'] ?? 0) as num)
           .compareTo((b['sort_order'] ?? 0) as num));
@@ -77,9 +87,9 @@ class _OfficialYouTubeCardState extends State<OfficialYouTubeCard> {
                 key: ValueKey(v['id']),
                 title: (v['title'] ?? '').toString(),
                 artist: (v['artist_label'] ?? '').toString(),
-                videoId: YoutubePlayerController.convertUrlToId(
-                        (v['audio_url'] ?? '').toString().trim()) ??
-                    '',
+                url: (v['audio_url'] ?? '').toString().trim(),
+                videoId:
+                    _pdfamYoutubeId((v['audio_url'] ?? '').toString()) ?? '',
               ),
             ),
         ],
@@ -88,48 +98,39 @@ class _OfficialYouTubeCardState extends State<OfficialYouTubeCard> {
   }
 }
 
-class _YouTubeItem extends StatefulWidget {
+class _YouTubeItem extends StatelessWidget {
   const _YouTubeItem({
     super.key,
     required this.title,
     required this.artist,
+    required this.url,
     required this.videoId,
   });
 
   final String title;
   final String artist;
+  final String url;
   final String videoId;
-
-  @override
-  State<_YouTubeItem> createState() => _YouTubeItemState();
-}
-
-class _YouTubeItemState extends State<_YouTubeItem> {
-  late final YoutubePlayerController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = YoutubePlayerController.fromVideoId(
-      videoId: widget.videoId,
-      autoPlay: false,
-      params: const YoutubePlayerParams(
-        showControls: true,
-        showFullscreenButton: true,
-        strictRelatedVideos: true,
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.close();
-    super.dispose();
-  }
 
   TextStyle _t(double size, Color color, {FontWeight w = FontWeight.w400}) =>
       TextStyle(
           fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
+
+  Future<void> _open(BuildContext context) async {
+    final uri = Uri.tryParse(url.startsWith('http')
+        ? url
+        : 'https://www.youtube.com/watch?v=$videoId');
+    var ok = false;
+    if (uri != null) {
+      try {
+        ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {}
+    }
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open YouTube.')));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -148,21 +149,69 @@ class _YouTubeItemState extends State<_YouTubeItem> {
         children: [
           Text('Featured song',
               style: _t(12, theme.primary, w: FontWeight.w700)),
-          const SizedBox(height: 6),
-          Text(widget.title,
+          const SizedBox(height: 10),
+          GestureDetector(
+            onTap: () => _open(context),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.network(
+                      'https://img.youtube.com/vi/$videoId/hqdefault.jpg',
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) =>
+                          Container(color: theme.primaryBackground),
+                    ),
+                    Container(color: Colors.black.withOpacity(0.25)),
+                    Center(
+                      child: Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.6),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: theme.primary, width: 2),
+                        ),
+                        child: Icon(Icons.play_arrow_rounded,
+                            color: theme.primary, size: 36),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: _t(16, theme.primaryText, w: FontWeight.w600)),
+          if (artist.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(artist,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: _t(12, theme.secondaryText)),
+          ],
           const SizedBox(height: 4),
-          Text(
-              '${widget.artist.isNotEmpty ? widget.artist : 'May the Lord Studio'} · Official YouTube video',
+          Text("Official video on May the Lord Studio's YouTube channel",
               style: _t(12, theme.secondaryText)),
           const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: YoutubePlayer(
-              controller: _controller,
-              aspectRatio: 16 / 9,
+          GestureDetector(
+            onTap: () => _open(context),
+            child: Container(
+              width: double.infinity,
+              height: 48,
+              decoration: BoxDecoration(
+                color: theme.primary,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              alignment: Alignment.center,
+              child: Text('Watch on YouTube',
+                  style: _t(15, theme.primaryBackground, w: FontWeight.w700)),
             ),
           ),
         ],

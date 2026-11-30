@@ -624,7 +624,31 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                   ),
                             ),
                             Text(
-                              '\"Tell Me, How Is Heaven\" is played through May the Lord Studio\'s official YouTube video.',
+                              '\"Tell Me, How Is Heaven\" by May the Lord Studio opens on their official YouTube channel.',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .fontStyle,
+                                    ),
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .bodySmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodySmall
+                                        .fontStyle,
+                                  ),
+                            ),
+                            Text(
+                              'Healing Sounds instrumental music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/).',
                               style: FlutterFlowTheme.of(context)
                                   .bodySmall
                                   .override(
