@@ -30,9 +30,9 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
   UsersRecord? me;
   // Stores action output result for [Custom Action - refreshPayoutStatus] action in ProfilePage widget.
   bool? verifiedNow;
-  // Stores action output result for [Custom Action - startPayoutOnboarding] action in ActivatePayoutsBtn widget.
+  // Stores action output result for [Custom Action - startPayoutOnboarding] action in Btn_activate widget.
   String? onbJson;
-  // Stores action output result for [Custom Action - refreshPayoutStatusDetail] action in RefreshStatusBtn widget.
+  // Stores action output result for [Custom Action - refreshPayoutStatusDetail] action in Btn_refreshst widget.
   String? refreshJson;
   // State field(s) for ActivationSwitch widget.
   bool? activationSwitchValue;

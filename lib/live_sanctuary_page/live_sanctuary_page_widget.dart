@@ -1058,12 +1058,8 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
                         HapticFeedback.lightImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
@@ -1094,56 +1090,29 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                           context.pushNamed(DashboardPageWidget.routeName);
                         }
                       },
-                      child: Container(
+                      text: 'Close Sanctuary',
+                      icon: Icon(
+                        Icons.logout,
+                        size: 20.0,
+                      ),
+                      options: FFButtonOptions(
                         width: double.infinity,
                         height: 54.0,
-                        decoration: BoxDecoration(
-                          color: Color(0x1FE5484D),
-                          borderRadius: BorderRadius.circular(16.0),
-                          border: Border.all(
-                            color: Color(0xFFE5484D),
-                            width: 1.2,
-                          ),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconColor: FlutterFlowTheme.of(context).error,
+                        color: Colors.transparent,
+                        textStyle: TextStyle(
+                          color: FlutterFlowTheme.of(context).error,
                         ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.center).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.exit_to_app,
-                              color: Color(0xFFE5484D),
-                              size: 20.0,
-                            ),
-                            Text(
-                              'Close Sanctuary',
-                              style: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFE5484D),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                            ),
-                          ].divide(SizedBox(width: 8.0)),
+                        elevation: 0.0,
+                        borderSide: BorderSide(
+                          color: FlutterFlowTheme.of(context).error,
+                          width: 1.0,
                         ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                     Container(

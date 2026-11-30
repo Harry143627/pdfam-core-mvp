@@ -361,156 +361,63 @@ class _MicroSavingsLedgerPageWidgetState
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Expanded(
-                          flex: 1,
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              HapticFeedback.lightImpact();
+                        FFButtonWidget(
+                          onPressed: () async {
+                            HapticFeedback.lightImpact();
 
-                              context.pushNamed(AddSavingsPageWidget.routeName);
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 54.0,
-                              decoration: BoxDecoration(
-                                boxShadow: [
-                                  BoxShadow(
-                                    blurRadius: 18.0,
-                                    color: Color(0x40E5C185),
-                                    offset: Offset(
-                                      0.0,
-                                      6.0,
-                                    ),
-                                    spreadRadius: 0.0,
-                                  )
-                                ],
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color(0xFFE5C185),
-                                    Color(0xFFC9A462)
-                                  ],
-                                  stops: [0.0, 1.0],
-                                  begin: AlignmentDirectional(1.0, 0.0),
-                                  end: AlignmentDirectional(-1.0, 0),
-                                ),
-                                borderRadius: BorderRadius.circular(16.0),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment:
-                                    (FFMainAxisAlignment.center).flutterValue,
-                                crossAxisAlignment:
-                                    (FFCrossAxisAlignment.center).flutterValue,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  Icon(
-                                    Icons.add,
-                                    color: Color(0xFF0A0E29),
-                                    size: 20.0,
-                                  ),
-                                  Text(
-                                    'Add Savings',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFF0A0E29),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ].divide(SizedBox(width: 8.0)),
-                              ),
+                            context.pushNamed(AddSavingsPageWidget.routeName);
+                          },
+                          text: 'Add Savings',
+                          icon: Icon(
+                            Icons.add,
+                            size: 20.0,
+                          ),
+                          options: FFButtonOptions(
+                            width: double.infinity,
+                            height: 54.0,
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconColor:
+                                FlutterFlowTheme.of(context).primaryBackground,
+                            color: FlutterFlowTheme.of(context).primary,
+                            textStyle: TextStyle(
+                              color: FlutterFlowTheme.of(context)
+                                  .primaryBackground,
                             ),
+                            borderRadius: BorderRadius.circular(16.0),
                           ),
                         ),
-                        Expanded(
-                          flex: 1,
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              HapticFeedback.lightImpact();
+                        FFButtonWidget(
+                          onPressed: () async {
+                            HapticFeedback.lightImpact();
 
-                              context.pushNamed(SetGoalPageWidget.routeName);
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 54.0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.0),
-                                border: Border.all(
-                                  color: Color(0xFFE5C185),
-                                  width: 1.2,
-                                ),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment:
-                                    (FFMainAxisAlignment.center).flutterValue,
-                                crossAxisAlignment:
-                                    (FFCrossAxisAlignment.center).flutterValue,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  Icon(
-                                    Icons.flag,
-                                    color: Color(0xFFE5C185),
-                                    size: 20.0,
-                                  ),
-                                  Text(
-                                    'Set Goal',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFFE5C185),
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ].divide(SizedBox(width: 8.0)),
-                              ),
+                            context.pushNamed(SetGoalPageWidget.routeName);
+                          },
+                          text: 'Set Goal',
+                          icon: Icon(
+                            Icons.flag,
+                            size: 20.0,
+                          ),
+                          options: FFButtonOptions(
+                            width: double.infinity,
+                            height: 54.0,
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconColor: FlutterFlowTheme.of(context).primary,
+                            color: Colors.transparent,
+                            textStyle: TextStyle(
+                              color: FlutterFlowTheme.of(context).primary,
                             ),
+                            elevation: 0.0,
+                            borderSide: BorderSide(
+                              color: FlutterFlowTheme.of(context).primary,
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(16.0),
                           ),
                         ),
                       ].divide(SizedBox(width: 12.0)),
@@ -589,49 +496,26 @@ class _MicroSavingsLedgerPageWidgetState
                             Container(
                               child: custom_widgets.RoundUpWeekText(),
                             ),
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
+                            FFButtonWidget(
+                              onPressed: () async {
                                 HapticFeedback.lightImpact();
 
                                 context.pushNamed(RoundUpPageWidget.routeName);
                               },
-                              child: Container(
+                              text: 'Set up Round-Ups',
+                              options: FFButtonOptions(
                                 width: double.infinity,
                                 height: 50.0,
-                                decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  borderRadius: BorderRadius.circular(16.0),
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).primary,
+                                textStyle: TextStyle(
+                                  color: FlutterFlowTheme.of(context)
+                                      .primaryBackground,
                                 ),
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Text(
-                                  'Set up Round-Ups',
-                                  style: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                        color: Color(0xFF0A0E29),
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                ),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                             ),
                           ].divide(SizedBox(height: 8.0)),

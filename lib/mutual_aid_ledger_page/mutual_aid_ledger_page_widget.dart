@@ -435,68 +435,35 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           (FFCrossAxisAlignment.start).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        InkWell(
-                          splashColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () async {
+                        FFButtonWidget(
+                          onPressed: () async {
                             HapticFeedback.lightImpact();
                             _model.showEntryForm = !_model.showEntryForm!;
                             safeSetState(() {});
                           },
-                          child: Container(
+                          text: 'Add entry',
+                          icon: Icon(
+                            Icons.add,
+                            size: 20.0,
+                          ),
+                          options: FFButtonOptions(
                             width: double.infinity,
                             height: 48.0,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16.0),
-                              border: Border.all(
-                                color: FlutterFlowTheme.of(context).primary,
-                                width: 1.2,
-                              ),
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconColor: FlutterFlowTheme.of(context).primary,
+                            color: Colors.transparent,
+                            textStyle: TextStyle(
+                              color: FlutterFlowTheme.of(context).primary,
                             ),
-                            alignment: AlignmentDirectional(0.0, 0.0),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.center).flutterValue,
-                              crossAxisAlignment:
-                                  (FFCrossAxisAlignment.center).flutterValue,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Icon(
-                                  Icons.add,
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  size: 20.0,
-                                ),
-                                Text(
-                                  'Add entry',
-                                  style: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                ),
-                              ].divide(SizedBox(width: 8.0)),
+                            elevation: 0.0,
+                            borderSide: BorderSide(
+                              color: FlutterFlowTheme.of(context).primary,
+                              width: 1.0,
                             ),
+                            borderRadius: BorderRadius.circular(16.0),
                           ),
                         ),
                         if (_model.showEntryForm ?? true)
@@ -1019,12 +986,8 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                         .entryNoteFieldTextControllerValidator
                                         .asValidator(context),
                                   ),
-                                  InkWell(
-                                    splashColor: Colors.transparent,
-                                    focusColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
-                                    highlightColor: Colors.transparent,
-                                    onTap: () async {
+                                  FFButtonWidget(
+                                    onPressed: () async {
                                       HapticFeedback.lightImpact();
                                       if (_model.entryAmount == 0.0) {
                                         ScaffoldMessenger.of(context)
@@ -1084,45 +1047,22 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
 
                                       safeSetState(() {});
                                     },
-                                    child: Container(
+                                    text: 'Save entry',
+                                    options: FFButtonOptions(
                                       width: double.infinity,
                                       height: 50.0,
-                                      decoration: BoxDecoration(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
+                                      textStyle: TextStyle(
                                         color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        borderRadius:
-                                            BorderRadius.circular(16.0),
+                                            .primaryBackground,
                                       ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Text(
-                                        'Save entry',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontStyle,
-                                              ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                      ),
+                                      borderRadius: BorderRadius.circular(16.0),
                                     ),
                                   ),
                                 ].divide(SizedBox(height: 12.0)),
@@ -1711,49 +1651,27 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                         Container(
                           height: 10.0,
                         ),
-                        InkWell(
-                          splashColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () async {
+                        FFButtonWidget(
+                          onPressed: () async {
                             HapticFeedback.mediumImpact();
 
                             context
                                 .pushNamed(SendLoveTokenPageWidget.routeName);
                           },
-                          child: Container(
+                          text: 'Send a love token',
+                          options: FFButtonOptions(
                             width: double.infinity,
                             height: 52.0,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFE5C185),
-                              borderRadius: BorderRadius.circular(16.0),
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: Color(0xFFE5C185),
+                            textStyle: TextStyle(
+                              color: FlutterFlowTheme.of(context)
+                                  .primaryBackground,
                             ),
-                            alignment: AlignmentDirectional(0.0, 0.0),
-                            child: Text(
-                              'Send a love token',
-                              style: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryBackground,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                            ),
+                            borderRadius: BorderRadius.circular(16.0),
                           ),
                         ),
                         Row(
@@ -2280,83 +2198,31 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                     Container(
                       height: 22.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
                         HapticFeedback.mediumImpact();
 
                         context.pushNamed(SendLoveTokenPageWidget.routeName);
                       },
-                      child: Container(
+                      text: 'Give Support',
+                      icon: Icon(
+                        Icons.favorite,
+                        size: 20.0,
+                      ),
+                      options: FFButtonOptions(
                         width: double.infinity,
                         height: 54.0,
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 18.0,
-                              color: Color(0x40E5C185),
-                              offset: Offset(
-                                0.0,
-                                6.0,
-                              ),
-                              spreadRadius: 0.0,
-                            )
-                          ],
-                          gradient: LinearGradient(
-                            colors: [
-                              FlutterFlowTheme.of(context).primary,
-                              FlutterFlowTheme.of(context).secondary
-                            ],
-                            stops: [0.0, 1.0],
-                            begin: AlignmentDirectional(1.0, 0.0),
-                            end: AlignmentDirectional(-1.0, 0),
-                          ),
-                          borderRadius: BorderRadius.circular(16.0),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconColor:
+                            FlutterFlowTheme.of(context).primaryBackground,
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle: TextStyle(
+                          color: FlutterFlowTheme.of(context).primaryBackground,
                         ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.center).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.volunteer_activism,
-                              color: FlutterFlowTheme.of(context)
-                                  .primaryBackground,
-                              size: 20.0,
-                            ),
-                            Text(
-                              'Give Support',
-                              style: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: FlutterFlowTheme.of(context)
-                                        .primaryBackground,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                            ),
-                          ].divide(SizedBox(width: 8.0)),
-                        ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                     Container(

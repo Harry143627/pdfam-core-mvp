@@ -1133,12 +1133,8 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     Container(
                       height: 24.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
                         HapticFeedback.lightImpact();
 
                         var trustedPersonsRecordReference =
@@ -1178,36 +1174,19 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
 
                         safeSetState(() {});
                       },
-                      child: Container(
+                      text: 'Save Trusted Person',
+                      options: FFButtonOptions(
                         width: double.infinity,
                         height: 54.0,
-                        decoration: BoxDecoration(
-                          color: FlutterFlowTheme.of(context).primary,
-                          borderRadius: BorderRadius.circular(16.0),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle: TextStyle(
+                          color: FlutterFlowTheme.of(context).primaryBackground,
                         ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Text(
-                          'Save Trusted Person',
-                          style:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFF0A0E29),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                        ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                     Container(

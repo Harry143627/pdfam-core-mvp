@@ -20,7 +20,7 @@ class ResetMePageModel extends FlutterFlowModel<ResetMePageWidget> {
 
   // Stores action output result for [Custom Action - resetMeCalmSound] action in CloseBtn widget.
   bool? resetMeCalmSoundResult2;
-  // Stores action output result for [Custom Action - resetMeCalmSound] action in CalmerBtn widget.
+  // Stores action output result for [Custom Action - resetMeCalmSound] action in Btn_calmer widget.
   bool? resetMeCalmSoundResult3;
 
   @override

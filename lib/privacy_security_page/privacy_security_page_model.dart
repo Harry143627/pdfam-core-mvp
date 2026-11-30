@@ -37,9 +37,9 @@ class PrivacySecurityPageModel
   bool? twoStepSwitchValue;
   // State field(s) for viewerCountsOnlySwitch widget.
   bool? viewerCountsOnlySwitchValue;
-  // Stores action output result for [Firestore Query - Query a collection] action in DeleteAccountBtn widget.
+  // Stores action output result for [Firestore Query - Query a collection] action in Btn_deleteacct widget.
   UsernamesRecord? myUsername;
-  // Stores action output result for [Firestore Query - Query a collection] action in DeleteAccountBtn widget.
+  // Stores action output result for [Firestore Query - Query a collection] action in Btn_deleteacct widget.
   PublicProfilesRecord? myPublic;
 
   @override

@@ -1781,58 +1781,34 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Expanded(
-                          flex: 1,
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              HapticFeedback.lightImpact();
-                              if (_model.step == 1) {
-                                context.pop();
-                              } else {
-                                _model.step = _model.step! + -1;
-                                safeSetState(() {});
-                              }
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: 54.0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.0),
-                                border: Border.all(
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  width: 1.2,
-                                ),
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Text(
-                                'Back',
-                                style: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                      color:
-                                          FlutterFlowTheme.of(context).primary,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                              ),
+                        FFButtonWidget(
+                          onPressed: () async {
+                            HapticFeedback.lightImpact();
+                            if (_model.step == 1) {
+                              context.pop();
+                            } else {
+                              _model.step = _model.step! + -1;
+                              safeSetState(() {});
+                            }
+                          },
+                          text: 'Back',
+                          options: FFButtonOptions(
+                            width: double.infinity,
+                            height: 54.0,
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: Colors.transparent,
+                            textStyle: TextStyle(
+                              color: FlutterFlowTheme.of(context).primary,
                             ),
+                            elevation: 0.0,
+                            borderSide: BorderSide(
+                              color: FlutterFlowTheme.of(context).primary,
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(16.0),
                           ),
                         ),
                         Container(

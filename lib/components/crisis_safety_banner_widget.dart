@@ -4,6 +4,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'crisis_safety_banner_model.dart';
@@ -89,6 +90,7 @@ class _CrisisSafetyBannerWidgetState extends State<CrisisSafetyBannerWidget> {
                   flex: 1,
                   child: FFButtonWidget(
                     onPressed: () async {
+                      HapticFeedback.lightImpact();
                       await launchURL('tel:911');
                     },
                     text: 'Call 911',
@@ -111,6 +113,7 @@ class _CrisisSafetyBannerWidgetState extends State<CrisisSafetyBannerWidget> {
                   flex: 1,
                   child: FFButtonWidget(
                     onPressed: () async {
+                      HapticFeedback.lightImpact();
                       await launchURL('tel:988');
                     },
                     text: 'Call 988',

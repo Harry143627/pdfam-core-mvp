@@ -44,9 +44,9 @@ class AddSavingsPageModel extends FlutterFlowModel<AddSavingsPageWidget> {
   // State field(s) for FrequencyDropdown widget.
   String? frequencyDropdownValue;
   FormFieldController<String>? frequencyDropdownValueController;
-  // Stores action output result for [Backend Call - Read Document] action in AddSavingsBtn widget.
+  // Stores action output result for [Backend Call - Read Document] action in Btn_addtosav widget.
   UsersRecord? meDoc;
-  // Stores action output result for [Backend Call - Create Document] action in AddSavingsBtn widget.
+  // Stores action output result for [Backend Call - Create Document] action in Btn_addtosav widget.
   SavingsDepositsRecord? document;
 
   @override

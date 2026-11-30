@@ -3,7 +3,6 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
-import '/index.dart';
 import 'insurance_marketplace_page_widget.dart'
     show InsuranceMarketplacePageWidget;
 import 'package:flutter/material.dart';

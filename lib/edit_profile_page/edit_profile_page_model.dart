@@ -52,15 +52,15 @@ class EditProfilePageModel extends FlutterFlowModel<EditProfilePageWidget> {
   FocusNode? emailFieldFocusNode;
   TextEditingController? emailFieldTextController;
   String? Function(BuildContext, String?)? emailFieldTextControllerValidator;
-  // Stores action output result for [Backend Call - Read Document] action in SaveProfileBtn widget.
+  // Stores action output result for [Backend Call - Read Document] action in Btn_saveprofile widget.
   UsersRecord? me2;
-  // Stores action output result for [Firestore Query - Query a collection] action in SaveProfileBtn widget.
+  // Stores action output result for [Firestore Query - Query a collection] action in Btn_saveprofile widget.
   List<UsernamesRecord>? taken;
-  // Stores action output result for [Firestore Query - Query a collection] action in SaveProfileBtn widget.
+  // Stores action output result for [Firestore Query - Query a collection] action in Btn_saveprofile widget.
   UsernamesRecord? oldName;
-  // Stores action output result for [Backend Call - Create Document] action in SaveProfileBtn widget.
+  // Stores action output result for [Backend Call - Create Document] action in Btn_saveprofile widget.
   UsernamesRecord? document;
-  // Stores action output result for [Firestore Query - Query a collection] action in SaveProfileBtn widget.
+  // Stores action output result for [Firestore Query - Query a collection] action in Btn_saveprofile widget.
   PublicProfilesRecord? myPublic;
 
   @override

@@ -917,12 +917,8 @@ class _PostNeedOnboardingPageWidgetState
                             Container(
                               height: 12.0,
                             ),
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
+                            FFButtonWidget(
+                              onPressed: () async {
                                 HapticFeedback.lightImpact();
                                 final selectedFiles = await selectFiles(
                                   allowedExtensions: ['pdf'],
@@ -978,48 +974,24 @@ class _PostNeedOnboardingPageWidgetState
                                 _model.fileAttached = true;
                                 safeSetState(() {});
                               },
-                              child: Container(
+                              text: 'Choose File',
+                              options: FFButtonOptions(
+                                width: double.infinity,
                                 height: 54.0,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16.0),
-                                  border: Border.all(
-                                    color: FlutterFlowTheme.of(context).primary,
-                                    width: 1.2,
-                                  ),
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: Colors.transparent,
+                                textStyle: TextStyle(
+                                  color: FlutterFlowTheme.of(context).primary,
                                 ),
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      32.0, 0.0, 32.0, 0.0),
-                                  child: Text(
-                                    'Choose File',
-                                    style: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .fontStyle,
-                                          ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                  ),
+                                elevation: 0.0,
+                                borderSide: BorderSide(
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  width: 1.0,
                                 ),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                             ),
                           ].divide(SizedBox(height: 4.0)),

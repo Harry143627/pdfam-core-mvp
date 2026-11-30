@@ -254,51 +254,27 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                         .fontStyle,
                                   ),
                             ),
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
+                            FFButtonWidget(
+                              onPressed: () async {
                                 HapticFeedback.lightImpact();
 
                                 context.pushNamed(
                                     ProtectionHubPageWidget.routeName);
                               },
-                              child: Container(
+                              text: 'Open Protection',
+                              options: FFButtonOptions(
                                 width: double.infinity,
                                 height: 52.0,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFE5C185),
-                                  borderRadius: BorderRadius.circular(16.0),
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: Color(0xFFE5C185),
+                                textStyle: TextStyle(
+                                  color: FlutterFlowTheme.of(context)
+                                      .primaryBackground,
                                 ),
-                                alignment: AlignmentDirectional(0.0, 0.0),
-                                child: Text(
-                                  'Open Protection',
-                                  style: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .override(
-                                        font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .titleSmall
-                                                  .fontStyle,
-                                        ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryBackground,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                ),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                             ),
                           ].divide(SizedBox(height: 12.0)),

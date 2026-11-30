@@ -671,12 +671,8 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                         ),
                       ),
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
                         HapticFeedback.mediumImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
@@ -731,39 +727,24 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
 
                         safeSetState(() {});
                       },
-                      child: Container(
+                      text: 'Delete Account',
+                      options: FFButtonOptions(
                         width: double.infinity,
                         height: 54.0,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16.0),
-                          border: Border.all(
-                            color: FlutterFlowTheme.of(context).error,
-                            width: 1.2,
-                          ),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: Colors.transparent,
+                        textStyle: TextStyle(
+                          color: FlutterFlowTheme.of(context).error,
                         ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Text(
-                          'Delete Account',
-                          style:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: FlutterFlowTheme.of(context).error,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
+                        elevation: 0.0,
+                        borderSide: BorderSide(
+                          color: FlutterFlowTheme.of(context).error,
+                          width: 1.0,
                         ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                   ].divide(SizedBox(height: 14.0)),

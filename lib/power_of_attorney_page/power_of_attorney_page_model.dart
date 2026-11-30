@@ -52,7 +52,7 @@ class PowerOfAttorneyPageModel
   // State field(s) for AuthorityDropdown widget.
   String? authorityDropdownValue;
   FormFieldController<String>? authorityDropdownValueController;
-  // Stores action output result for [Backend Call - Create Document] action in GoldButtonInline widget.
+  // Stores action output result for [Backend Call - Create Document] action in Btn_poasave widget.
   TrustedPersonsRecord? document;
 
   @override

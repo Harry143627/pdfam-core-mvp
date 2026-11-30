@@ -599,14 +599,13 @@ class FFRoute {
                 )
               : builder(context, ffParams);
           final child = appStateNotifier.loading
-              ? Center(
-                  child: SizedBox(
-                    width: 50.0,
-                    height: 50.0,
-                    child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        FlutterFlowTheme.of(context).primary,
-                      ),
+              ? Container(
+                  color: Color(0xFF0B1033),
+                  child: Center(
+                    child: Image.asset(
+                      'assets/images/pdfam_logo_login.png',
+                      width: MediaQuery.sizeOf(context).width * 0.4,
+                      fit: BoxFit.scaleDown,
                     ),
                   ),
                 )

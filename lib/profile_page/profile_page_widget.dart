@@ -244,28 +244,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     Container(
                       width: double.infinity,
                       alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Text(
-                        'Member since 2026',
-                        textAlign: TextAlign.center,
-                        style: FlutterFlowTheme.of(context).bodySmall.override(
-                              font: GoogleFonts.inter(
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .bodySmall
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .bodySmall
-                                    .fontStyle,
-                              ),
-                              color: FlutterFlowTheme.of(context).secondaryText,
-                              letterSpacing: 0.0,
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .fontStyle,
-                            ),
-                      ),
                     ),
                     Container(
                       width: double.infinity,
@@ -592,12 +570,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                                   .fontStyle,
                                         ),
                                   ),
-                                  InkWell(
-                                    splashColor: Colors.transparent,
-                                    focusColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
-                                    highlightColor: Colors.transparent,
-                                    onTap: () async {
+                                  FFButtonWidget(
+                                    onPressed: () async {
                                       HapticFeedback.mediumImpact();
                                       _model.onbJson =
                                           await actions.startPayoutOnboarding();
@@ -623,52 +597,25 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
 
                                       safeSetState(() {});
                                     },
-                                    child: Container(
+                                    text: 'Activate payouts',
+                                    options: FFButtonOptions(
                                       width: double.infinity,
                                       height: 52.0,
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFE5C185),
-                                        borderRadius:
-                                            BorderRadius.circular(16.0),
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color: Color(0xFFE5C185),
+                                      textStyle: TextStyle(
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryBackground,
                                       ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Text(
-                                        'Activate payouts',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontStyle,
-                                              ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryBackground,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                      ),
+                                      borderRadius: BorderRadius.circular(16.0),
                                     ),
                                   ),
-                                  InkWell(
-                                    splashColor: Colors.transparent,
-                                    focusColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
-                                    highlightColor: Colors.transparent,
-                                    onTap: () async {
+                                  FFButtonWidget(
+                                    onPressed: () async {
                                       HapticFeedback.lightImpact();
                                       _model.refreshJson = await actions
                                           .refreshPayoutStatusDetail();
@@ -720,45 +667,27 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
 
                                       safeSetState(() {});
                                     },
-                                    child: Container(
+                                    text: 'Refresh status',
+                                    options: FFButtonOptions(
                                       width: double.infinity,
                                       height: 48.0,
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(16.0),
-                                        border: Border.all(
-                                          color: Color(0xFFE5C185),
-                                          width: 1.2,
-                                        ),
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color: Colors.transparent,
+                                      textStyle: TextStyle(
+                                        color: FlutterFlowTheme.of(context)
+                                            .primary,
                                       ),
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Text(
-                                        'Refresh status',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleSmall
-                                                        .fontStyle,
-                                              ),
-                                              color: Color(0xFFE5C185),
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
+                                      elevation: 0.0,
+                                      borderSide: BorderSide(
+                                        color: FlutterFlowTheme.of(context)
+                                            .primary,
+                                        width: 1.0,
                                       ),
+                                      borderRadius: BorderRadius.circular(16.0),
                                     ),
                                   ),
                                 ].divide(SizedBox(height: 12.0)),
@@ -2192,12 +2121,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     Container(
                       height: 16.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
+                    FFButtonWidget(
+                      onPressed: () async {
                         HapticFeedback.mediumImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
@@ -2234,56 +2159,29 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                               LoginPageWidget.routeName, context.mounted);
                         }
                       },
-                      child: Container(
+                      text: 'Log Out',
+                      icon: Icon(
+                        Icons.logout,
+                        size: 20.0,
+                      ),
+                      options: FFButtonOptions(
                         width: double.infinity,
                         height: 50.0,
-                        decoration: BoxDecoration(
-                          color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(16.0),
-                          border: Border.all(
-                            color: Color(0xFFE5C185),
-                            width: 1.5,
-                          ),
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        iconColor: Color(0xFFE5C185),
+                        color: Colors.transparent,
+                        textStyle: TextStyle(
+                          color: Color(0xFFE5C185),
                         ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.center).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.logout,
-                              color: Color(0xFFE5C185),
-                              size: 20.0,
-                            ),
-                            Text(
-                              'Log Out',
-                              style: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFE5C185),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                            ),
-                          ].divide(SizedBox(width: 8.0)),
+                        elevation: 0.0,
+                        borderSide: BorderSide(
+                          color: Color(0xFFE5C185),
+                          width: 1.0,
                         ),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ),
                     Container(
