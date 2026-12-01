@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String kPdfamOnboardingKey = 'pdfam_onboarding_seen';
@@ -48,7 +49,7 @@ class _OnboardingGateState extends State<OnboardingGate> {
   @override
   void initState() {
     super.initState();
-    _check();
+    if (!kDemoMode) _check();
   }
 
   Future<void> _check() async {
