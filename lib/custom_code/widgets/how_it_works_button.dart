@@ -24,35 +24,38 @@ class HowItWorksButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    return PdfamTapEffect(
-      onTap: () {
-        showModalBottomSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          backgroundColor: theme.primaryBackground,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: PdfamTapEffect(
+        onTap: () {
+          showModalBottomSheet<void>(
+            context: context,
+            isScrollControlled: true,
+            useSafeArea: true,
+            backgroundColor: theme.primaryBackground,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            builder: (_) => const HowItWorksSheet(),
+          );
+        },
+        borderRadius: 999.0,
+        child: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: theme.tertiary,
+            border: Border.all(color: theme.primary.withOpacity(0.6)),
           ),
-          builder: (_) => const HowItWorksSheet(),
-        );
-      },
-      borderRadius: 999.0,
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: theme.tertiary,
-          border: Border.all(color: theme.primary.withOpacity(0.6)),
+          alignment: Alignment.center,
+          child: Text('?',
+              style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: theme.primary)),
         ),
-        alignment: Alignment.center,
-        child: Text('?',
-            style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: theme.primary)),
       ),
     );
   }

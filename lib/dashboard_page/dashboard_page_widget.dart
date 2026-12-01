@@ -111,6 +111,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                       child: custom_widgets.QuickSendLove(),
                     ),
                     Container(
+                      child: custom_widgets.LoveTokenBalanceCard(),
+                    ),
+                    Container(
                       child: custom_widgets.OnboardingGate(),
                     ),
                     Container(

@@ -24,8 +24,6 @@ class ProtectionHubPageModel extends FlutterFlowModel<ProtectionHubPageWidget> {
 
   // Stores action output result for [Backend Call - Read Document] action in ProtectionHubPage widget.
   UsersRecord? me;
-  // State field(s) for ProtectionSwitch widget.
-  bool? protectionSwitchValue;
 
   @override
   void initState(BuildContext context) {}

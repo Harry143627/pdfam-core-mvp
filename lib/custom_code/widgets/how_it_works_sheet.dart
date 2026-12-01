@@ -23,7 +23,7 @@ class HowItWorksSheet extends StatelessWidget {
     ],
     [
       'How to receive Love Tokens',
-      'Go to Protection, turn on Financial Activation, then set up payouts. Members can then send to your @handle.',
+      'Open Profile and tap Set up payouts. Confirm your details and link your bank with Stripe. Love Tokens then arrive in your bank automatically.',
     ],
     [
       'Cherished Moments and Vault',
