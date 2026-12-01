@@ -126,10 +126,14 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
             children: [
               Icon(icon, color: theme.primary, size: 18),
               const SizedBox(width: 6),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(label,
-                    style: _t(13, theme.primaryText, w: FontWeight.w600)),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: _t(13, theme.primaryText, w: FontWeight.w600)),
+                ),
               ),
             ],
           ),
@@ -164,8 +168,8 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
             const SizedBox(height: 12),
             Row(
               children: [
-                _linkBtn(theme, Icons.language, 'Visit our website',
-                    'https://pdfam.app'),
+                _linkBtn(
+                    theme, Icons.language, 'Our Website', 'https://pdfam.app'),
                 const SizedBox(width: 10),
                 _linkBtn(theme, Icons.mail_outline, 'Email us',
                     'mailto:pdfaminc@gmail.com?subject=PDFAM%20Support'),

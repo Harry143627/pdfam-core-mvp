@@ -135,30 +135,6 @@ class _MicroSavingsLedgerPageWidgetState
                     ),
                     Container(
                       width: double.infinity,
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 24.0,
-                            color: Color(0x33E5C185),
-                            offset: Offset(
-                              0.0,
-                              8.0,
-                            ),
-                            spreadRadius: 0.0,
-                          )
-                        ],
-                        gradient: LinearGradient(
-                          colors: [Color(0xFF1B2350), Color(0xFF12183D)],
-                          stops: [0.0, 1.0],
-                          begin: AlignmentDirectional(0.0, 1.0),
-                          end: AlignmentDirectional(0, -1.0),
-                        ),
-                        borderRadius: BorderRadius.circular(20.0),
-                        border: Border.all(
-                          color: Color(0x59E5C185),
-                          width: 1.0,
-                        ),
-                      ),
                       child: StreamBuilder<List<UsersRecord>>(
                         stream: queryUsersRecord(
                           queryBuilder: (usersRecord) => usersRecord.where(
@@ -195,6 +171,30 @@ class _MicroSavingsLedgerPageWidgetState
 
                           return Container(
                             width: double.infinity,
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  blurRadius: 24.0,
+                                  color: Color(0x33E5C185),
+                                  offset: Offset(
+                                    0.0,
+                                    8.0,
+                                  ),
+                                  spreadRadius: 0.0,
+                                )
+                              ],
+                              gradient: LinearGradient(
+                                colors: [Color(0xFF1B2350), Color(0xFF12183D)],
+                                stops: [0.0, 1.0],
+                                begin: AlignmentDirectional(0.0, 1.0),
+                                end: AlignmentDirectional(0, -1.0),
+                              ),
+                              borderRadius: BorderRadius.circular(20.0),
+                              border: Border.all(
+                                color: Color(0x59E5C185),
+                                width: 1.0,
+                              ),
+                            ),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               mainAxisAlignment:

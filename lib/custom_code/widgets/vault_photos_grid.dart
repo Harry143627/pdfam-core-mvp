@@ -177,8 +177,16 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
             children: [
               Icon(icon, color: theme.primaryBackground, size: 20),
               const SizedBox(width: 6),
-              Text(label,
-                  style: _t(14, theme.primaryBackground, w: FontWeight.w700)),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style:
+                          _t(14, theme.primaryBackground, w: FontWeight.w700)),
+                ),
+              ),
             ],
           ),
         ),
@@ -257,8 +265,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                   _addBtn(theme, Icons.add_photo_alternate_outlined,
                       'Add photo', _addPhoto),
                   const SizedBox(width: 12),
-                  _addBtn(
-                      theme, Icons.upload_file, 'Add document', _addDocument),
+                  _addBtn(theme, Icons.upload_file, 'Add doc', _addDocument),
                 ],
               ),
               if (_progress != null) ...[

@@ -555,7 +555,7 @@ class _PartnerDirectoryPageWidgetState
                     flex: 1,
                     child: Padding(
                       padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 160.0),
+                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 120.0),
                       child: StreamBuilder<List<PartnerDirectoryRecord>>(
                         stream: queryPartnerDirectoryRecord(
                           queryBuilder: (partnerDirectoryRecord) =>
