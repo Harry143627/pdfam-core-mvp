@@ -29,6 +29,8 @@ class ProfilePageModel extends FlutterFlowModel<ProfilePageWidget> {
   UsersRecord? me;
   // Stores action output result for [Custom Action - refreshPayoutStatus] action in ProfilePage widget.
   bool? verifiedNow;
+  // Stores action output result for [Custom Action - demoGuard] action in Btn_logout widget.
+  bool? demoBlocked;
 
   @override
   void initState(BuildContext context) {}

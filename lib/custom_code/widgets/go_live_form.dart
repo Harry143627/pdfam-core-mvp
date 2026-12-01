@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:go_router/go_router.dart';
@@ -97,6 +98,10 @@ class _GoLiveFormState extends State<GoLiveForm> {
   }
 
   Future<void> _start() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final title = _title.text.trim();
     if (title.length < 3 || title.length > 80) {
       setState(() => _error = 'Title must be 3 to 80 characters.');

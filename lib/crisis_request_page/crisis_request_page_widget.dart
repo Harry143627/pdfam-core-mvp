@@ -8,6 +8,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -1641,6 +1642,13 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.lightImpact();
                         if (_model.requestType == '') {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -1816,6 +1824,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                                                         getCurrentTimestamp,
                                                   ),
                                                   crisisRequestsRecordReference);
+                                          _shouldSetState = true;
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
@@ -1841,7 +1850,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           }
                         }
 
-                        safeSetState(() {});
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Submit request',
                       options: FFButtonOptions(

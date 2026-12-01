@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'crisis_admin_detail_page_widget.dart' show CrisisAdminDetailPageWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -50,6 +51,12 @@ class CrisisAdminDetailPageModel
   TextEditingController? voucherValueFieldTextController;
   String? Function(BuildContext, String?)?
       voucherValueFieldTextControllerValidator;
+  // Stores action output result for [Custom Action - demoGuard] action in MarkInReviewBtn widget.
+  bool? demoBlocked;
+  // Stores action output result for [Custom Action - demoGuard] action in ApproveBtn widget.
+  bool? demoBlocked2;
+  // Stores action output result for [Custom Action - demoGuard] action in CloseBtn widget.
+  bool? demoBlocked3;
 
   @override
   void initState(BuildContext context) {

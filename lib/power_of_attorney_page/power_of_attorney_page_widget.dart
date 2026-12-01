@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
@@ -1135,6 +1136,13 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.lightImpact();
 
                         var trustedPersonsRecordReference =
@@ -1161,6 +1169,7 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                                   createdAt: getCurrentTimestamp,
                                 ),
                                 trustedPersonsRecordReference);
+                        _shouldSetState = true;
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
@@ -1171,8 +1180,7 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                           ),
                         );
                         context.pop();
-
-                        safeSetState(() {});
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Save Trusted Person',
                       options: FFButtonOptions(

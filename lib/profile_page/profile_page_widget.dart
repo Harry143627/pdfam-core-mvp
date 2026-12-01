@@ -1602,6 +1602,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.mediumImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
@@ -1637,6 +1644,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           context.goNamedAuth(
                               LoginPageWidget.routeName, context.mounted);
                         }
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Log Out',
                       icon: Icon(

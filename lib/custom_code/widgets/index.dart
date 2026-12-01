@@ -36,3 +36,4 @@ export '/custom_code/widgets/pdfam_tap_effect.dart' show PdfamTapEffect;
 export '/custom_code/widgets/get_paid_card.dart' show GetPaidCard;
 export '/custom_code/widgets/love_token_balance_card.dart'
     show LoveTokenBalanceCard;
+export '/custom_code/widgets/demo_bootstrap.dart' show DemoBootstrap;

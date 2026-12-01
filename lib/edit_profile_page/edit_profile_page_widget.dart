@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
@@ -180,6 +181,14 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
+                                  var _shouldSetState = false;
+                                  _model.demoBlocked =
+                                      await actions.demoGuard();
+                                  _shouldSetState = true;
+                                  if (_model.demoBlocked!) {
+                                    if (_shouldSetState) safeSetState(() {});
+                                    return;
+                                  }
                                   HapticFeedback.lightImpact();
                                   final selectedMedia =
                                       await selectMediaWithSourceBottomSheet(
@@ -244,6 +253,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                                       duration: Duration(milliseconds: 2500),
                                     ),
                                   );
+                                  if (_shouldSetState) safeSetState(() {});
                                 },
                                 child: Container(
                                   width: 96.0,
@@ -573,6 +583,12 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                           FFButtonWidget(
                             onPressed: () async {
                               var _shouldSetState = false;
+                              _model.demoBlocked2 = await actions.demoGuard();
+                              _shouldSetState = true;
+                              if (_model.demoBlocked2!) {
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
                               HapticFeedback.lightImpact();
                               if (_model.usernameFieldTextController.text ==
                                       null ||

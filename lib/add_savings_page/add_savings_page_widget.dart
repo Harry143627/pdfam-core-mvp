@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
@@ -779,6 +780,13 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                           ),
                           FFButtonWidget(
                             onPressed: () async {
+                              var _shouldSetState = false;
+                              _model.demoBlocked = await actions.demoGuard();
+                              _shouldSetState = true;
+                              if (_model.demoBlocked!) {
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
                               HapticFeedback.lightImpact();
                               if (_model.formKey.currentState == null ||
                                   !_model.formKey.currentState!.validate()) {
@@ -798,6 +806,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 _model.meDoc =
                                     await UsersRecord.getDocumentOnce(
                                         currentUserReference!);
+                                _shouldSetState = true;
 
                                 var savingsDepositsRecordReference =
                                     SavingsDepositsRecord.collection.doc();
@@ -817,6 +826,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                           createdAt: getCurrentTimestamp,
                                         ),
                                         savingsDepositsRecordReference);
+                                _shouldSetState = true;
 
                                 await currentUserReference!
                                     .update(createUsersRecordData(
@@ -836,7 +846,7 @@ class _AddSavingsPageWidgetState extends State<AddSavingsPageWidget> {
                                 context.pop();
                               }
 
-                              safeSetState(() {});
+                              if (_shouldSetState) safeSetState(() {});
                             },
                             text: 'Add to Savings',
                             options: FFButtonOptions(

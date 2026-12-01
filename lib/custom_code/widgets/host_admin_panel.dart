@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -79,6 +80,10 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
   }
 
   Future<void> _review(String id, bool approve) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     if (_busy) return;
     setState(() => _busy = true);
     final raw = await reviewHostApplication(id, approve, _note.text.trim());

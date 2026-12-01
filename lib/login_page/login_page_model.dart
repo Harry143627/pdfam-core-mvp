@@ -30,8 +30,8 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
   String? Function(BuildContext, String?)? passwordFieldTextControllerValidator;
   // Stores action output result for [Custom Action - sendPasswordReset] action in Row widget.
   String? resetError;
-  // State field(s) for ActivationSwitch widget.
-  bool? activationSwitchValue;
+  // Stores action output result for [Custom Action - demoGuard] action in SignInButton widget.
+  bool? demoBlocked;
   // Stores action output result for [Backend Call - Read Document] action in SignInButton widget.
   UsersRecord? me;
 

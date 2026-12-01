@@ -19,7 +19,7 @@ class HowItWorksSheet extends StatelessWidget {
   static const List<List<String>> _items = [
     [
       'How to send a Love Token',
-      'Tap Send Love, enter the member\'s @handle, choose an amount, then pay securely with Stripe. You don\'t need Financial Activation to send.',
+      'Tap Send Love, enter the member\'s @handle, choose an amount, then pay securely with Stripe. Sending needs no setup.',
     ],
     [
       'How to receive Love Tokens',

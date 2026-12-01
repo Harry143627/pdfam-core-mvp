@@ -37,6 +37,8 @@ class PrivacySecurityPageModel
   bool? twoStepSwitchValue;
   // State field(s) for viewerCountsOnlySwitch widget.
   bool? viewerCountsOnlySwitchValue;
+  // Stores action output result for [Custom Action - demoGuard] action in Btn_deleteacct widget.
+  bool? demoBlocked;
   // Stores action output result for [Firestore Query - Query a collection] action in Btn_deleteacct widget.
   UsernamesRecord? myUsername;
   // Stores action output result for [Firestore Query - Query a collection] action in Btn_deleteacct widget.

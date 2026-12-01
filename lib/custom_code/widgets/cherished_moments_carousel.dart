@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'dart:async';
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -84,6 +85,10 @@ class PdfamVaultPhotoViewer extends StatelessWidget {
   final DocumentSnapshot<Map<String, dynamic>> doc;
 
   Future<void> _delete(BuildContext context) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -190,6 +195,10 @@ class _CherishedMomentsCarouselState extends State<CherishedMomentsCarousel> {
           fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
 
   Future<void> _add() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     if (_progress != null) return;
     setState(() => _progress = 0);
     await pdfamPickAndUploadPhoto(

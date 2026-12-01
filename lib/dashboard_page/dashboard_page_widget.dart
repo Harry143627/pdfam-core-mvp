@@ -95,6 +95,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
+                    Container(
+                      child: custom_widgets.DemoBootstrap(),
+                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: (FFMainAxisAlignment.end).flutterValue,

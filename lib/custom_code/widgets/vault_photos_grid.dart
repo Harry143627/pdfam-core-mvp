@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import '/custom_code/widgets/cherished_moments_carousel.dart';
 import 'dart:io' show File;
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -65,6 +66,10 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
   }
 
   Future<void> _addPhoto() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     if (_progress != null) return;
     setState(() {
       _progress = 0;
@@ -81,6 +86,10 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
   }
 
   Future<void> _addDocument() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final uid = _uid;
     if (uid == null || _progress != null) return;
     final messenger = ScaffoldMessenger.of(context);
@@ -133,6 +142,10 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
   }
 
   Future<void> _deleteDoc(DocumentSnapshot<Map<String, dynamic>> d) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(

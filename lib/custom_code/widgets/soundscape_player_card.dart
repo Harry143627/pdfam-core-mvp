@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import '/custom_code/actions/soundscape_stop_all.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -172,6 +173,10 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
   }
 
   Future<void> _toggleFavorite(Map<String, dynamic>? track) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final uid = _uid;
     if (uid == null || track == null) return;
     final id = track['id'].toString();

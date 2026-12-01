@@ -4,6 +4,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -919,6 +920,13 @@ class _PostNeedOnboardingPageWidgetState
                             ),
                             FFButtonWidget(
                               onPressed: () async {
+                                var _shouldSetState = false;
+                                _model.demoBlocked = await actions.demoGuard();
+                                _shouldSetState = true;
+                                if (_model.demoBlocked!) {
+                                  if (_shouldSetState) safeSetState(() {});
+                                  return;
+                                }
                                 HapticFeedback.lightImpact();
                                 final selectedFiles = await selectFiles(
                                   allowedExtensions: ['pdf'],
@@ -973,6 +981,7 @@ class _PostNeedOnboardingPageWidgetState
 
                                 _model.fileAttached = true;
                                 safeSetState(() {});
+                                if (_shouldSetState) safeSetState(() {});
                               },
                               text: 'Choose File',
                               options: FFButtonOptions(

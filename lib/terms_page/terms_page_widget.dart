@@ -291,7 +291,7 @@ class _TermsPageWidgetState extends State<TermsPageWidget> {
                               ),
                         ),
                         Text(
-                          'Insurance, savings, payments and Power of Attorney tools are available only after Financial Activation. Insurance plans are provided by partner carriers, not by PDFAM.',
+                          'To receive Love Tokens, tap Set up payouts and link your bank with Stripe. Sending needs no setup. Insurance plans are provided by partner carriers, not by PDFAM.',
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
                               .override(

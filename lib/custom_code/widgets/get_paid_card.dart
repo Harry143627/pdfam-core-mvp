@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -85,6 +86,10 @@ class _GetPaidCardState extends State<GetPaidCard> with WidgetsBindingObserver {
   }
 
   Future<void> _start() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     setState(() => _message = null);
     try {
       final res = await FirebaseFunctions.instanceFor(region: 'us-central1')

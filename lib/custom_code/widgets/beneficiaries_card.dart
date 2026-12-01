@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -45,6 +46,10 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
           fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
 
   Future<void> _remove(DocumentSnapshot<Map<String, dynamic>> d) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -279,6 +284,10 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
   }
 
   Future<void> _save() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final name = _name.text.trim();
     final h =
         _handle.text.trim().replaceFirst(RegExp(r'^@+'), '').toLowerCase();

@@ -45,10 +45,10 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
   late bool confirmPasswordFieldVisibility;
   String? Function(BuildContext, String?)?
       confirmPasswordFieldTextControllerValidator;
-  // State field(s) for ActivationSwitch widget.
-  bool? activationSwitchValue;
   // State field(s) for TermsCheck widget.
   bool? termsCheckValue;
+  // Stores action output result for [Custom Action - demoGuard] action in CreateAccountButton widget.
+  bool? demoBlocked;
   // Stores action output result for [Firestore Query - Query a collection] action in CreateAccountButton widget.
   List<UsernamesRecord>? taken;
   // Stores action output result for [Backend Call - Create Document] action in CreateAccountButton widget.

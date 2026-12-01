@@ -4,6 +4,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'post_need_onboarding_page_widget.dart'
     show PostNeedOnboardingPageWidget;
@@ -40,6 +41,8 @@ class PostNeedOnboardingPageModel
   FocusNode? zipFieldFocusNode;
   TextEditingController? zipFieldTextController;
   String? Function(BuildContext, String?)? zipFieldTextControllerValidator;
+  // Stores action output result for [Custom Action - demoGuard] action in Btn_choosefile widget.
+  bool? demoBlocked;
   bool isDataUploading_verificationDoc = false;
   FFUploadedFile uploadedLocalFile_verificationDoc =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');

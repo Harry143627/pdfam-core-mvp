@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'edit_profile_page_widget.dart' show EditProfilePageWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -27,6 +28,8 @@ class EditProfilePageModel extends FlutterFlowModel<EditProfilePageWidget> {
   final formKey = GlobalKey<FormState>();
   // Stores action output result for [Backend Call - Read Document] action in EditProfilePage widget.
   UsersRecord? me;
+  // Stores action output result for [Custom Action - demoGuard] action in AvatarPicker widget.
+  bool? demoBlocked;
   bool isDataUploading_profilePhoto = false;
   FFUploadedFile uploadedLocalFile_profilePhoto =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
@@ -52,6 +55,8 @@ class EditProfilePageModel extends FlutterFlowModel<EditProfilePageWidget> {
   FocusNode? emailFieldFocusNode;
   TextEditingController? emailFieldTextController;
   String? Function(BuildContext, String?)? emailFieldTextControllerValidator;
+  // Stores action output result for [Custom Action - demoGuard] action in Btn_saveprofile widget.
+  bool? demoBlocked2;
   // Stores action output result for [Backend Call - Read Document] action in Btn_saveprofile widget.
   UsersRecord? me2;
   // Stores action output result for [Firestore Query - Query a collection] action in Btn_saveprofile widget.

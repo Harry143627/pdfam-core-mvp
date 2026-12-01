@@ -272,7 +272,7 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
                                     Expanded(
                                       flex: 1,
                                       child: Text(
-                                        'What is Financial Activation?',
+                                        'How do I receive Love Tokens?',
                                         style: FlutterFlowTheme.of(context)
                                             .titleSmall
                                             .override(
@@ -311,7 +311,7 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
                                 ),
                                 if (_model.faq0 ?? true)
                                   Text(
-                                    'It\'s a switch that unlocks insurance, savings, payments and Power of Attorney tools. You can turn it on or off anytime.',
+                                    'To receive Love Tokens, tap Set up payouts and link your bank with Stripe. Sending needs no setup.',
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(

@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'power_of_attorney_page_widget.dart' show PowerOfAttorneyPageWidget;
 import 'package:easy_debounce/easy_debounce.dart';
@@ -52,6 +53,8 @@ class PowerOfAttorneyPageModel
   // State field(s) for AuthorityDropdown widget.
   String? authorityDropdownValue;
   FormFieldController<String>? authorityDropdownValueController;
+  // Stores action output result for [Custom Action - demoGuard] action in Btn_poasave widget.
+  bool? demoBlocked;
   // Stores action output result for [Backend Call - Create Document] action in Btn_poasave widget.
   TrustedPersonsRecord? document;
 

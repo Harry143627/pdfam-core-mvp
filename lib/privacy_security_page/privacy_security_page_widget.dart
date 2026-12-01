@@ -673,6 +673,13 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.mediumImpact();
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
@@ -707,6 +714,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                             ),
                             singleRecord: true,
                           ).then((s) => s.firstOrNull);
+                          _shouldSetState = true;
                           await _model.myUsername!.reference.delete();
                           _model.myPublic = await queryPublicProfilesRecordOnce(
                             queryBuilder: (publicProfilesRecord) =>
@@ -716,6 +724,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                             ),
                             singleRecord: true,
                           ).then((s) => s.firstOrNull);
+                          _shouldSetState = true;
                           await _model.myPublic!.reference.delete();
                           await currentUserReference!.delete();
                           await authManager.deleteUser(context);
@@ -724,8 +733,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
 
                           context.goNamed(LoginPageWidget.routeName);
                         }
-
-                        safeSetState(() {});
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Delete Account',
                       options: FFButtonOptions(

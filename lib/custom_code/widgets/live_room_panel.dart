@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -186,6 +187,10 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
   // ---------- actions ----------
 
   Future<void> _sendHeart() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     if (!_isLive || _isRemoved) return;
     _spawnHeart();
     final res = _decode(await sendLiveHeart(_sid));
@@ -197,12 +202,20 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
   }
 
   Future<void> _toggleHand() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final next = !_hasRaised;
     await _run(raiseHand(_sid, next),
         ok: next ? 'Hand raised. The host will see it.' : 'Hand lowered.');
   }
 
   Future<void> _sendChat() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final text = _chat.text.trim();
     if (text.isEmpty || _sending || _me.isEmpty) return;
     if (text.length > 300) {
@@ -230,6 +243,10 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
   }
 
   Future<void> _sendToken(int cents) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final featured = (_s['featured_handle'] ?? '').toString().trim();
     final recipient =
         featured.isNotEmpty ? featured : (_s['host_handle'] ?? '').toString();
@@ -260,6 +277,10 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
   }
 
   Future<void> _confirmEnd() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final yes = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(

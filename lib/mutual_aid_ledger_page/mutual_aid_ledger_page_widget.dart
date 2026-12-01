@@ -988,6 +988,15 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
+                                      var _shouldSetState = false;
+                                      _model.demoBlocked =
+                                          await actions.demoGuard();
+                                      _shouldSetState = true;
+                                      if (_model.demoBlocked!) {
+                                        if (_shouldSetState)
+                                          safeSetState(() {});
+                                        return;
+                                      }
                                       HapticFeedback.lightImpact();
                                       if (_model.entryAmount == 0.0) {
                                         ScaffoldMessenger.of(context)
@@ -1030,6 +1039,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                       getCurrentTimestamp,
                                                 ),
                                                 mutualAidTransactionsRecordReference);
+                                        _shouldSetState = true;
                                         _model.showEntryForm = false;
                                         safeSetState(() {});
                                         ScaffoldMessenger.of(context)
@@ -1045,7 +1055,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                         );
                                       }
 
-                                      safeSetState(() {});
+                                      if (_shouldSetState) safeSetState(() {});
                                     },
                                     text: 'Save entry',
                                     options: FFButtonOptions(
@@ -1714,11 +1724,19 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 size: 22.0,
                               ),
                               onPressed: () async {
+                                var _shouldSetState = false;
+                                _model.demoBlocked2 = await actions.demoGuard();
+                                _shouldSetState = true;
+                                if (_model.demoBlocked2!) {
+                                  if (_shouldSetState) safeSetState(() {});
+                                  return;
+                                }
                                 HapticFeedback.lightImpact();
                                 _model.confirmLoveTokenPaymentResult2 =
                                     await actions.confirmLoveTokenPayment(
                                   '',
                                 );
+                                _shouldSetState = true;
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
@@ -1728,8 +1746,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                     duration: Duration(milliseconds: 4000),
                                   ),
                                 );
-
-                                safeSetState(() {});
+                                if (_shouldSetState) safeSetState(() {});
                               },
                             ),
                           ],

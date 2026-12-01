@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
@@ -59,6 +60,10 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
   }
 
   Future<void> _send() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final text = _msg.text.trim();
     if (text.isEmpty) {
       setState(() => _error = 'Please write a short message first.');

@@ -34,3 +34,4 @@ export '/custom_code/actions/exchange_plaid_public_token.dart'
 export '/custom_code/actions/sync_round_ups.dart' show syncRoundUps;
 export '/custom_code/actions/unlink_bank.dart' show unlinkBank;
 export '/custom_code/actions/send_password_reset.dart' show sendPasswordReset;
+export '/custom_code/actions/demo_guard.dart' show demoGuard;

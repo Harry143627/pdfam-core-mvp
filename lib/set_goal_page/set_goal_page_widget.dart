@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
@@ -357,6 +358,13 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                           ),
                           FFButtonWidget(
                             onPressed: () async {
+                              var _shouldSetState = false;
+                              _model.demoBlocked = await actions.demoGuard();
+                              _shouldSetState = true;
+                              if (_model.demoBlocked!) {
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
                               HapticFeedback.lightImpact();
                               if (_model.formKey.currentState == null ||
                                   !_model.formKey.currentState!.validate()) {
@@ -388,6 +396,8 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                                 );
                                 context.pop();
                               }
+
+                              if (_shouldSetState) safeSetState(() {});
                             },
                             text: 'Save Goal',
                             options: FFButtonOptions(

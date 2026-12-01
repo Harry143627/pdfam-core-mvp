@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'set_goal_page_widget.dart' show SetGoalPageWidget;
 import 'package:easy_debounce/easy_debounce.dart';
@@ -55,6 +56,8 @@ class SetGoalPageModel extends FlutterFlowModel<SetGoalPageWidget> {
   // State field(s) for TargetDateDropdown widget.
   String? targetDateDropdownValue;
   FormFieldController<String>? targetDateDropdownValueController;
+  // Stores action output result for [Custom Action - demoGuard] action in Btn_savegoal widget.
+  bool? demoBlocked;
 
   @override
   void initState(BuildContext context) {

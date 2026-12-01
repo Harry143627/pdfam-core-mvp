@@ -8,6 +8,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'crisis_request_page_widget.dart' show CrisisRequestPageWidget;
@@ -83,6 +84,8 @@ class CrisisRequestPageModel extends FlutterFlowModel<CrisisRequestPageWidget> {
       contactTimeFieldTextControllerValidator;
   // State field(s) for ConsentCheckbox widget.
   bool? consentCheckboxValue;
+  // Stores action output result for [Custom Action - demoGuard] action in SubmitCrisisBtn widget.
+  bool? demoBlocked;
   // Stores action output result for [Backend Call - Create Document] action in SubmitCrisisBtn widget.
   CrisisRequestsRecord? document;
 

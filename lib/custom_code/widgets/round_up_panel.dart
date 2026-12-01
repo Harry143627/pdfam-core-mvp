@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:plaid_flutter/plaid_flutter.dart';
@@ -126,6 +127,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
 
   // ---- Plaid Link ----
   Future<void> _startLink() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     if (_linking) return;
     if (kIsWeb) {
       setState(() => _error = 'Bank linking is available in the mobile app.');
@@ -180,6 +185,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
   }
 
   Future<void> _sync() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     if (_syncing) return;
     setState(() {
       _syncing = true;
@@ -198,6 +207,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
   }
 
   Future<void> _unlink(String itemId, String institution) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -231,6 +244,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
   }
 
   Future<void> _setUser(Map<String, dynamic> data) async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final uid = _uid;
     if (uid == null) return;
     try {

@@ -1843,6 +1843,13 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                         if (!_model.busy!)
                           FFButtonWidget(
                             onPressed: () async {
+                              var _shouldSetState = false;
+                              _model.demoBlocked = await actions.demoGuard();
+                              _shouldSetState = true;
+                              if (_model.demoBlocked!) {
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
                               HapticFeedback.mediumImpact();
                               if (!_model.recipientFound!) {
                                 ScaffoldMessenger.of(context).showSnackBar(
@@ -1887,6 +1894,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                       _model.note,
                                       _model.coverFee,
                                     );
+                                    _shouldSetState = true;
                                     _model.busy = false;
                                     safeSetState(() {});
                                     if (!(functions.jsonText(
@@ -1923,7 +1931,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                 }
                               }
 
-                              safeSetState(() {});
+                              if (_shouldSetState) safeSetState(() {});
                             },
                             text: 'Continue to secure checkout',
                             options: FFButtonOptions(

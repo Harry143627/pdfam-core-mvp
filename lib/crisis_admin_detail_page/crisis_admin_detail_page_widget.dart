@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:easy_debounce/easy_debounce.dart';
@@ -1293,6 +1294,13 @@ class _CrisisAdminDetailPageWidgetState
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.lightImpact();
 
                         await widget!.request!.reference
@@ -1312,6 +1320,7 @@ class _CrisisAdminDetailPageWidgetState
                           ),
                         );
                         context.pop();
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Mark In review',
                       options: FFButtonOptions(
@@ -1335,6 +1344,13 @@ class _CrisisAdminDetailPageWidgetState
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked2 = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked2!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.lightImpact();
                         if (_model.voucherService == '') {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -1395,6 +1411,8 @@ class _CrisisAdminDetailPageWidgetState
                             }
                           }
                         }
+
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Approve',
                       options: FFButtonOptions(
@@ -1413,6 +1431,13 @@ class _CrisisAdminDetailPageWidgetState
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked3 = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked3!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.lightImpact();
 
                         await widget!.request!.reference
@@ -1432,6 +1457,7 @@ class _CrisisAdminDetailPageWidgetState
                           ),
                         );
                         context.pop();
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Close',
                       options: FFButtonOptions(

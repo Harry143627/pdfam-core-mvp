@@ -406,7 +406,7 @@ class _PrivacyPolicyPageWidgetState extends State<PrivacyPolicyPageWidget> {
                               ),
                         ),
                         Text(
-                          'You can update your details, turn off Financial Activation, or ask us to delete your account at any time.',
+                          'You can update your details or ask us to delete your account at any time.',
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
                               .override(

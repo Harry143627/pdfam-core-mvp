@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -88,6 +89,10 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
   }
 
   Future<void> _submit() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
     final reason = _reason.text.trim();
     if (reason.isEmpty) {
       setState(() => _error = 'Please tell us why you want to host.');

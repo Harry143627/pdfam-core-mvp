@@ -4,6 +4,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -284,6 +285,13 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
+                        var _shouldSetState = false;
+                        _model.demoBlocked = await actions.demoGuard();
+                        _shouldSetState = true;
+                        if (_model.demoBlocked!) {
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
+                        }
                         HapticFeedback.mediumImpact();
                         if (_model.emailFieldTextController.text == null ||
                             _model.emailFieldTextController.text == '') {
@@ -296,6 +304,7 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                               duration: Duration(milliseconds: 4000),
                             ),
                           );
+                          if (_shouldSetState) safeSetState(() {});
                           return;
                         }
                         if (_model.emailFieldTextController.text.isEmpty) {
@@ -328,6 +337,8 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                         );
 
                         context.goNamed(LoginPageWidget.routeName);
+
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'Send Reset Link',
                       options: FFButtonOptions(
