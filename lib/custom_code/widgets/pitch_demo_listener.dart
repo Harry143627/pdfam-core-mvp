@@ -15,6 +15,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import '/flutter_flow/nav/nav.dart' show appNavigatorKey;
 
 // ---------------------------------------------------------------------------
@@ -88,6 +89,14 @@ const Map<String, String> kPitchBeneficiaryOf = {
 /// Set by the demo redirect; consumed by QuickSendLove to focus its field.
 bool pitchFocusSendPending = false;
 final ValueNotifier<int> pitchFocusSendTick = ValueNotifier<int>(0);
+
+/// Go to the Home tab even when another tab is showing. Tab switches keep the
+/// same router location, so a plain goNamed('DashboardPage') would be ignored;
+/// hop through another tab route first so NavBarPage is rebuilt on Home.
+void pitchGoHome(GoRouter router) {
+  router.goNamed('VaultPage');
+  router.goNamed('DashboardPage');
+}
 
 bool? _pitchCache;
 String? _pitchCacheUid;

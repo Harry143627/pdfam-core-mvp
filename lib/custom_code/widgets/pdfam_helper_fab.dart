@@ -15,6 +15,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 import '/flutter_flow/nav/nav.dart' show appNavigatorKey;
 import '/custom_code/actions/demo_guard.dart';
+import '/custom_code/widgets/pitch_demo_listener.dart';
 
 /// Zero-size host that floats a round gold "PDFAM Helper" button above the
 /// bottom nav bar (via the root overlay) for as long as its page is the
@@ -212,7 +213,9 @@ class _HelperSheet extends StatelessWidget {
   void _go(BuildContext context, _HelpItem it) {
     final router = GoRouter.of(context);
     Navigator.of(context).pop();
-    if (it.tab) {
+    if (it.route == 'DashboardPage') {
+      pitchGoHome(router);
+    } else if (it.tab) {
       router.goNamed(it.route);
     } else {
       router.pushNamed(it.route);

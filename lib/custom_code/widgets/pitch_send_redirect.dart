@@ -42,7 +42,7 @@ class _PitchSendRedirectState extends State<PitchSendRedirect> {
     final pitch = pitchIsDemoSync() || await pitchIsDemoAccount();
     if (!pitch || !mounted) return;
     pitchFocusSendPending = true;
-    context.goNamed('DashboardPage');
+    pitchGoHome(GoRouter.of(context));
     pitchFocusSendTick.value++;
   }
 
