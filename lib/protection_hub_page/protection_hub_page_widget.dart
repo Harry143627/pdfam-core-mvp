@@ -99,6 +99,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
+                    Container(
+                      child: custom_widgets.PitchDemoListener(),
+                    ),
                     Text(
                       'Protection',
                       style:
@@ -112,7 +115,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: Colors.white,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -373,7 +378,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,

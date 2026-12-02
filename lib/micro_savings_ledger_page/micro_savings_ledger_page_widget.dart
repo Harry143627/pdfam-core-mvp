@@ -121,7 +121,9 @@ class _MicroSavingsLedgerPageWidgetState
                                       .fontStyle,
                                 ),
                                 color: Colors.white,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -247,7 +249,10 @@ class _MicroSavingsLedgerPageWidgetState
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .primary,
-                                        letterSpacing: 0.0,
+                                        letterSpacing:
+                                            FlutterFlowTheme.of(context)
+                                                .headlineSmall
+                                                .letterSpacing,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .headlineSmall
                                             .fontWeight,
@@ -460,7 +465,9 @@ class _MicroSavingsLedgerPageWidgetState
                                     ),
                                     color: FlutterFlowTheme.of(context)
                                         .primaryText,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,
@@ -537,7 +544,9 @@ class _MicroSavingsLedgerPageWidgetState
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,

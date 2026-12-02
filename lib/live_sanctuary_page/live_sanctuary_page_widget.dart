@@ -82,6 +82,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
+                    Container(
+                      child: custom_widgets.PitchDemoListener(),
+                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment:
@@ -108,7 +111,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                   ),
                                   color: Colors.white,
                                   fontSize: 22.0,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .headlineMedium
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .headlineMedium
                                       .fontWeight,
@@ -185,7 +190,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,
@@ -907,7 +914,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,

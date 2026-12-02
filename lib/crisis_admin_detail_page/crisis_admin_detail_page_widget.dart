@@ -153,7 +153,9 @@ class _CrisisAdminDetailPageWidgetState
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -1254,7 +1256,9 @@ class _CrisisAdminDetailPageWidgetState
                                         .fontStyle,
                                   ),
                                   color: FlutterFlowTheme.of(context).primary,
-                                  letterSpacing: 0.0,
+                                  letterSpacing: FlutterFlowTheme.of(context)
+                                      .titleMedium
+                                      .letterSpacing,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .titleMedium
                                       .fontWeight,

@@ -157,7 +157,9 @@ class _EmergencyInterventionPageWidgetState
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -228,7 +230,9 @@ class _EmergencyInterventionPageWidgetState
                                     ),
                                     color: FlutterFlowTheme.of(context)
                                         .primaryText,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,
@@ -471,7 +475,10 @@ class _EmergencyInterventionPageWidgetState
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .primaryText,
-                                          letterSpacing: 0.0,
+                                          letterSpacing:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleMedium
+                                                  .letterSpacing,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .titleMedium
@@ -677,7 +684,9 @@ class _EmergencyInterventionPageWidgetState
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -783,7 +792,10 @@ class _EmergencyInterventionPageWidgetState
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .primaryText,
-                                        letterSpacing: 0.0,
+                                        letterSpacing:
+                                            FlutterFlowTheme.of(context)
+                                                .titleMedium
+                                                .letterSpacing,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .fontWeight,

@@ -120,7 +120,9 @@ class _NotificationsPageWidgetState extends State<NotificationsPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -481,7 +483,9 @@ class _NotificationsPageWidgetState extends State<NotificationsPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,

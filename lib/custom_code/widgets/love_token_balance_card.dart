@@ -13,6 +13,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '/custom_code/widgets/pitch_demo_listener.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Love Token balance: total received, available / on the way to the bank,
@@ -62,6 +63,7 @@ class _LoveTokenBalanceCardState extends State<LoveTokenBalanceCard>
 
   Future<void> _load() async {
     if (FirebaseAuth.instance.currentUser == null) return;
+    if (pitchIsDemoSync()) return;
     if (mounted) setState(() => _loading = true);
     try {
       final res = await FirebaseFunctions.instanceFor(region: 'us-central1')
@@ -121,7 +123,7 @@ class _LoveTokenBalanceCardState extends State<LoveTokenBalanceCard>
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    if (FirebaseAuth.instance.currentUser == null)
+    if (FirebaseAuth.instance.currentUser == null || pitchIsDemoSync())
       return const SizedBox.shrink();
     final received = _n('receivedCents');
     final verified = _d?['verified'] == true;

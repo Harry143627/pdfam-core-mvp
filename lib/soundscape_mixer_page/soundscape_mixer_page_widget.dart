@@ -73,6 +73,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
+                    Container(
+                      child: custom_widgets.PitchDemoListener(),
+                    ),
                     Text(
                       'Soundscape Mixer',
                       style:
@@ -86,7 +89,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: Colors.white,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -245,7 +250,10 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                                                   .fontStyle,
                                         ),
                                         color: Colors.white,
-                                        letterSpacing: 0.0,
+                                        letterSpacing:
+                                            FlutterFlowTheme.of(context)
+                                                .titleMedium
+                                                .letterSpacing,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .fontWeight,

@@ -122,7 +122,9 @@ class _PartnerDirectoryPageWidgetState
                                 .fontStyle,
                           ),
                           color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
+                          letterSpacing: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .letterSpacing,
                           fontWeight: FlutterFlowTheme.of(context)
                               .headlineMedium
                               .fontWeight,
@@ -670,8 +672,10 @@ class _PartnerDirectoryPageWidgetState
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
                                                                       .primaryText,
-                                                                  letterSpacing:
-                                                                      0.0,
+                                                                  letterSpacing: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleMedium
+                                                                      .letterSpacing,
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
@@ -724,8 +728,10 @@ class _PartnerDirectoryPageWidgetState
                                                                   ),
                                                                   color: Color(
                                                                       0xFF3DDC84),
-                                                                  letterSpacing:
-                                                                      0.0,
+                                                                  letterSpacing: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelSmall
+                                                                      .letterSpacing,
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .labelSmall

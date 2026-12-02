@@ -125,7 +125,9 @@ class _MyCrisisRequestsPageWidgetState
                                 .fontStyle,
                           ),
                           color: FlutterFlowTheme.of(context).primaryText,
-                          letterSpacing: 0.0,
+                          letterSpacing: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .letterSpacing,
                           fontWeight: FlutterFlowTheme.of(context)
                               .headlineMedium
                               .fontWeight,
@@ -270,8 +272,10 @@ class _MyCrisisRequestsPageWidgetState
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
                                                                       .primaryText,
-                                                                  letterSpacing:
-                                                                      0.0,
+                                                                  letterSpacing: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleMedium
+                                                                      .letterSpacing,
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium

@@ -123,7 +123,9 @@ class _VaultCollectionPageWidgetState extends State<VaultCollectionPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -216,7 +218,9 @@ class _VaultCollectionPageWidgetState extends State<VaultCollectionPageWidget> {
                                     .fontStyle,
                               ),
                               color: FlutterFlowTheme.of(context).primaryText,
-                              letterSpacing: 0.0,
+                              letterSpacing: FlutterFlowTheme.of(context)
+                                  .titleMedium
+                                  .letterSpacing,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .titleMedium
                                   .fontWeight,

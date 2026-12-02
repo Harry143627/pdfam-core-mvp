@@ -118,7 +118,9 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -208,7 +210,9 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -898,7 +902,9 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
                                     ),
                                     color: FlutterFlowTheme.of(context)
                                         .primaryText,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,

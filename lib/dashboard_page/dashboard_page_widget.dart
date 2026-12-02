@@ -114,7 +114,19 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                       child: custom_widgets.QuickSendLove(),
                     ),
                     Container(
+                      child: custom_widgets.PitchBalanceCard(),
+                    ),
+                    Container(
+                      child: custom_widgets.PitchDemoListener(),
+                    ),
+                    Container(
                       child: custom_widgets.LoveTokenBalanceCard(),
+                    ),
+                    Container(
+                      child: custom_widgets.MicroInsuranceCard(),
+                    ),
+                    Container(
+                      height: 16.0,
                     ),
                     Container(
                       child: custom_widgets.OnboardingGate(),
@@ -183,7 +195,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                           .fontStyle,
                                     ),
                                     color: Color(0xFF0A0E29),
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleLarge
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleLarge
                                         .fontWeight,
@@ -250,28 +264,8 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                               (FFCrossAxisAlignment.start).flutterValue,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Text(
-                              'Welcome back,',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
+                            Container(
+                              child: custom_widgets.PitchWelcomeText(),
                             ),
                             AuthUserStreamWidget(
                               builder: (context) => Text(
@@ -292,7 +286,10 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                             .fontStyle,
                                       ),
                                       color: Colors.white,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .headlineMedium
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .headlineMedium
                                           .fontWeight,
@@ -349,7 +346,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -379,7 +378,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -420,7 +421,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -434,6 +437,9 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                     ),
                     Container(
                       child: custom_widgets.DashboardLiveNow(),
+                    ),
+                    Container(
+                      child: custom_widgets.PartnerOffersSection(),
                     ),
                   ],
                 ),

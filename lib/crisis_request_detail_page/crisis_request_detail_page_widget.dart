@@ -132,7 +132,9 @@ class _CrisisRequestDetailPageWidgetState
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -227,7 +229,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color: FlutterFlowTheme.of(context)
                                           .secondaryText,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .labelSmall
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .labelSmall
                                           .fontWeight,
@@ -285,7 +290,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color: FlutterFlowTheme.of(context)
                                           .secondaryText,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .labelSmall
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .labelSmall
                                           .fontWeight,
@@ -347,7 +355,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color: FlutterFlowTheme.of(context)
                                           .secondaryText,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .labelSmall
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .labelSmall
                                           .fontWeight,
@@ -405,7 +416,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color: FlutterFlowTheme.of(context)
                                           .secondaryText,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .labelSmall
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .labelSmall
                                           .fontWeight,
@@ -458,7 +472,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .titleMedium
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .titleMedium
                                           .fontWeight,
@@ -507,7 +524,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color: FlutterFlowTheme.of(context)
                                           .primaryText,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .titleMedium
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .titleMedium
                                           .fontWeight,
@@ -531,7 +551,10 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .headlineSmall
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .headlineSmall
                                           .fontWeight,

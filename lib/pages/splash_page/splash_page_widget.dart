@@ -146,7 +146,9 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                             ),
                             color: Color(0xFFA0A5C2),
                             fontSize: 14.0,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .labelSmall
+                                .letterSpacing,
                             fontWeight: FontWeight.w600,
                             fontStyle: FlutterFlowTheme.of(context)
                                 .labelSmall

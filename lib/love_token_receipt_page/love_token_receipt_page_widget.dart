@@ -142,7 +142,9 @@ class _LoveTokenReceiptPageWidgetState
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .fontWeight,
@@ -574,7 +576,10 @@ class _LoveTokenReceiptPageWidgetState
                                                     .fontStyle,
                                           ),
                                           color: Color(0xFFE5C185),
-                                          letterSpacing: 0.0,
+                                          letterSpacing:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleMedium
+                                                  .letterSpacing,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .titleMedium

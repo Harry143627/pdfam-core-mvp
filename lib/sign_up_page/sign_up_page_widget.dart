@@ -143,7 +143,9 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: Colors.white,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineSmall
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .fontWeight,
@@ -503,8 +505,13 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         ),
                         suffixIcon: InkWell(
                           onTap: () async {
-                            safeSetState(() => _model.passwordFieldVisibility =
-                                !_model.passwordFieldVisibility);
+                            await ffTogglePasswordVisibility(
+                              _model.passwordFieldFocusNode,
+                              _model.passwordFieldTextController,
+                              () => safeSetState(() =>
+                                  _model.passwordFieldVisibility =
+                                      !_model.passwordFieldVisibility),
+                            );
                           },
                           focusNode:
                               _model.passwordFieldPasswordVisibilityFocusNode
@@ -590,9 +597,13 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         ),
                         suffixIcon: InkWell(
                           onTap: () async {
-                            safeSetState(() =>
-                                _model.confirmPasswordFieldVisibility =
-                                    !_model.confirmPasswordFieldVisibility);
+                            await ffTogglePasswordVisibility(
+                              _model.confirmPasswordFieldFocusNode,
+                              _model.confirmPasswordFieldTextController,
+                              () => safeSetState(() =>
+                                  _model.confirmPasswordFieldVisibility =
+                                      !_model.confirmPasswordFieldVisibility),
+                            );
                           },
                           focusNode: _model
                               .confirmPasswordFieldPasswordVisibilityFocusNode

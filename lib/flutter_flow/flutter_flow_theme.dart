@@ -225,6 +225,7 @@ class ThemeTypography extends Typography {
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 24.0,
+        letterSpacing: 0.2,
       );
   String get headlineSmallFamily => 'Inter';
   bool get headlineSmallIsCustom => false;
@@ -232,6 +233,7 @@ class ThemeTypography extends Typography {
         color: theme.primaryText,
         fontWeight: FontWeight.bold,
         fontSize: 30.0,
+        letterSpacing: 0.2,
       );
   String get titleLargeFamily => 'Inter';
   bool get titleLargeIsCustom => false;
@@ -239,6 +241,7 @@ class ThemeTypography extends Typography {
         color: theme.primaryText,
         fontWeight: FontWeight.bold,
         fontSize: 20.0,
+        letterSpacing: 0.5,
       );
   String get titleMediumFamily => 'Inter';
   bool get titleMediumIsCustom => false;
@@ -246,6 +249,7 @@ class ThemeTypography extends Typography {
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 18.0,
+        letterSpacing: 0.2,
       );
   String get titleSmallFamily => 'Inter';
   bool get titleSmallIsCustom => false;
@@ -274,6 +278,7 @@ class ThemeTypography extends Typography {
         color: theme.secondaryText,
         fontWeight: FontWeight.normal,
         fontSize: 12.0,
+        letterSpacing: 1.0,
       );
   String get bodyLargeFamily => 'Inter';
   bool get bodyLargeIsCustom => false;

@@ -208,7 +208,9 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                     ),
                                     color: FlutterFlowTheme.of(context)
                                         .primaryText,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,
@@ -500,7 +502,9 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                     ),
                                     color: FlutterFlowTheme.of(context)
                                         .primaryText,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,

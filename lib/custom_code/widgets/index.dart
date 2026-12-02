@@ -37,3 +37,9 @@ export '/custom_code/widgets/get_paid_card.dart' show GetPaidCard;
 export '/custom_code/widgets/love_token_balance_card.dart'
     show LoveTokenBalanceCard;
 export '/custom_code/widgets/demo_bootstrap.dart' show DemoBootstrap;
+export '/custom_code/widgets/pitch_demo_listener.dart' show PitchDemoListener;
+export '/custom_code/widgets/pitch_balance_card.dart' show PitchBalanceCard;
+export '/custom_code/widgets/pitch_welcome_text.dart' show PitchWelcomeText;
+export '/custom_code/widgets/partner_offers_section.dart'
+    show PartnerOffersSection;
+export '/custom_code/widgets/micro_insurance_card.dart' show MicroInsuranceCard;

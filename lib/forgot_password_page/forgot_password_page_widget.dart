@@ -168,7 +168,9 @@ class _ForgotPasswordPageWidgetState extends State<ForgotPasswordPageWidget> {
                                     .fontStyle,
                               ),
                               color: FlutterFlowTheme.of(context).primaryText,
-                              letterSpacing: 0.0,
+                              letterSpacing: FlutterFlowTheme.of(context)
+                                  .headlineSmall
+                                  .letterSpacing,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .headlineSmall
                                   .fontWeight,

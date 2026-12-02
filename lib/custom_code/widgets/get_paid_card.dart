@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pitch_demo_listener.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -144,7 +145,7 @@ class _GetPaidCardState extends State<GetPaidCard> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    if (FirebaseAuth.instance.currentUser == null)
+    if (FirebaseAuth.instance.currentUser == null || pitchIsDemoSync())
       return const SizedBox.shrink();
     final children = <Widget>[];
     const green = Color(0xFF3DDC84);

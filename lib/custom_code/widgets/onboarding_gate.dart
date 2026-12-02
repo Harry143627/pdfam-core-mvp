@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pitch_demo_listener.dart';
+import '/custom_code/widgets/partner_offers_section.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -56,6 +58,7 @@ class _OnboardingGateState extends State<OnboardingGate> {
     try {
       final prefs = await SharedPreferences.getInstance();
       if (prefs.getBool(kPdfamOnboardingKey) == true) return;
+      if (await pitchIsDemoAccount()) return;
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
       await showPdfamWelcomeSlides(context);
@@ -165,6 +168,10 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                             textAlign: TextAlign.center,
                             style: _t(16, theme.secondaryText)
                                 .copyWith(height: 1.5)),
+                        if (i == _slides.length - 1) ...[
+                          const SizedBox(height: 24),
+                          const AdsPrefSwitch(),
+                        ],
                       ],
                     ),
                   );

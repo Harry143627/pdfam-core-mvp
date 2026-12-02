@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '/custom_code/widgets/partner_offers_section.dart';
 
 /// Profile/Settings extras (Apple requirements): copy/share @handle, privacy
 /// policy, terms, and in-app account deletion.
@@ -163,6 +164,25 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8, left: 4),
+              child: Text('Privacy & Preferences',
+                  style: _t(16, theme.primaryText, w: FontWeight.w700)),
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 16),
+            decoration: BoxDecoration(
+              color: theme.secondaryBackground,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white.withOpacity(0.06)),
+            ),
+            child: const AdsPrefSwitch(),
+          ),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),

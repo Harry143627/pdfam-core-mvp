@@ -151,7 +151,9 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineSmall
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .fontWeight,
@@ -861,7 +863,10 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .primaryText,
-                                              letterSpacing: 0.0,
+                                              letterSpacing:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleMedium
+                                                      .letterSpacing,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
                                                       .titleMedium

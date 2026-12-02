@@ -128,7 +128,9 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .titleMedium
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .titleMedium
                                     .fontWeight,
@@ -246,7 +248,10 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .primaryText,
-                                          letterSpacing: 0.0,
+                                          letterSpacing:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleMedium
+                                                  .letterSpacing,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .titleMedium
@@ -375,7 +380,9 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                       .fontStyle,
                                 ),
                                 color: FlutterFlowTheme.of(context).primary,
-                                letterSpacing: 0.0,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineSmall
+                                    .letterSpacing,
                                 fontWeight: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .fontWeight,
@@ -707,7 +714,9 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -903,7 +912,9 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -1126,7 +1137,10 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .primaryText,
-                                        letterSpacing: 0.0,
+                                        letterSpacing:
+                                            FlutterFlowTheme.of(context)
+                                                .titleMedium
+                                                .letterSpacing,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .fontWeight,
@@ -1158,7 +1172,10 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .primary,
-                                        letterSpacing: 0.0,
+                                        letterSpacing:
+                                            FlutterFlowTheme.of(context)
+                                                .titleMedium
+                                                .letterSpacing,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .fontWeight,

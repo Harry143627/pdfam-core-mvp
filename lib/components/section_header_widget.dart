@@ -65,7 +65,8 @@ class _SectionHeaderWidgetState extends State<SectionHeaderWidget> {
                   fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                 ),
                 color: Colors.white,
-                letterSpacing: 0.0,
+                letterSpacing:
+                    FlutterFlowTheme.of(context).titleMedium.letterSpacing,
                 fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
                 fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
               ),

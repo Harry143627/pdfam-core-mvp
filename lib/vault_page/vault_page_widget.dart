@@ -74,6 +74,9 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
+                    Container(
+                      child: custom_widgets.PitchDemoListener(),
+                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment:
@@ -106,7 +109,10 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                             .fontStyle,
                                       ),
                                       color: Colors.white,
-                                      letterSpacing: 0.0,
+                                      letterSpacing:
+                                          FlutterFlowTheme.of(context)
+                                              .headlineMedium
+                                              .letterSpacing,
                                       fontWeight: FlutterFlowTheme.of(context)
                                           .headlineMedium
                                           .fontWeight,
@@ -276,7 +282,9 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                           .fontStyle,
                                     ),
                                     color: Colors.white,
-                                    letterSpacing: 0.0,
+                                    letterSpacing: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .letterSpacing,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .fontWeight,
@@ -327,7 +335,9 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                   .fontStyle,
                             ),
                             color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: 0.0,
+                            letterSpacing: FlutterFlowTheme.of(context)
+                                .titleMedium
+                                .letterSpacing,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .titleMedium
                                 .fontWeight,
@@ -431,7 +441,10 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                                       .fontStyle,
                                             ),
                                             color: Colors.white,
-                                            letterSpacing: 0.0,
+                                            letterSpacing:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .letterSpacing,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .titleMedium
@@ -532,7 +545,10 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                                       .fontStyle,
                                             ),
                                             color: Colors.white,
-                                            letterSpacing: 0.0,
+                                            letterSpacing:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .letterSpacing,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .titleMedium
@@ -646,7 +662,10 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                                       .fontStyle,
                                             ),
                                             color: Colors.white,
-                                            letterSpacing: 0.0,
+                                            letterSpacing:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .letterSpacing,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .titleMedium
@@ -749,7 +768,10 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                             ),
                                             color: Colors.white,
                                             fontSize: 14.0,
-                                            letterSpacing: 0.0,
+                                            letterSpacing:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .letterSpacing,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .titleMedium

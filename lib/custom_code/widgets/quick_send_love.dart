@@ -10,8 +10,11 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:go_router/go_router.dart';
+import '/custom_code/widgets/pitch_demo_listener.dart';
 
 /// Sanctuary home "Send Love" card: @handle search -> match -> opens
 /// SendLoveTokenPage with the recipient pre-selected (amount -> pay next).
@@ -34,6 +37,8 @@ class _QuickSendLoveState extends State<QuickSendLove> {
   bool _busy = false;
   String _message = '';
   Map<String, dynamic>? _match;
+  PitchLegacy? _pitchLegacy;
+  int _pitchCents = 5000;
 
   @override
   void dispose() {
@@ -58,7 +63,22 @@ class _QuickSendLoveState extends State<QuickSendLove> {
       _busy = true;
       _message = '';
       _match = null;
+      _pitchLegacy = null;
     });
+    if (await pitchIsDemoAccount()) {
+      final l = kPitchLegacy[h];
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _pitchCents = 5000;
+        if (l != null) {
+          _pitchLegacy = l;
+        } else {
+          _message = 'No member with that @handle';
+        }
+      });
+      return;
+    }
     try {
       final res = await FirebaseFunctions.instanceFor(region: 'us-central1')
           .httpsCallable('lookupHandle')
@@ -93,6 +113,286 @@ class _QuickSendLoveState extends State<QuickSendLove> {
         'preAvatar': (m['profile_image_url'] ?? '').toString(),
         'preVerified': (m['verified'] == true).toString(),
       },
+    );
+  }
+
+  Future<void> _pitchConfirm() async {
+    final l = _pitchLegacy;
+    if (l == null) return;
+    final cents = _pitchCents;
+    final theme = FlutterFlowTheme.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) {
+        bool sending = false;
+        return StatefulBuilder(builder: (ctx, setSheet) {
+          Widget row(String a, String b, {bool bold = false}) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(a,
+                          style: _t(bold ? 15 : 14,
+                              bold ? Colors.white : theme.secondaryText,
+                              w: bold ? FontWeight.w700 : FontWeight.w400)),
+                    ),
+                    Text(b,
+                        style: _t(
+                            bold ? 16 : 14, bold ? kPitchGold : Colors.white,
+                            w: FontWeight.w700)),
+                  ],
+                ),
+              );
+          return Container(
+            padding: EdgeInsets.fromLTRB(
+                20, 18, 20, 20 + MediaQuery.of(ctx).viewPadding.bottom),
+            decoration: const BoxDecoration(
+              color: Color(0xFF1A1F42),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(2)),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text('Confirm Love Token',
+                    style: _t(18, Colors.white, w: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text('In memory of ${l.name} ${l.handle}',
+                    style: _t(13, theme.secondaryText)),
+                const SizedBox(height: 12),
+                row('Love Token', pitchMoney(cents)),
+                row('PDFAM fee', '\$0.00'),
+                const Divider(color: Colors.white24, height: 18),
+                row('${l.beneficiaryName} receives', pitchMoney(cents),
+                    bold: true),
+                const SizedBox(height: 14),
+                GestureDetector(
+                  onTap: sending
+                      ? null
+                      : () async {
+                          setSheet(() => sending = true);
+                          final ok = await _pitchSend(l, cents);
+                          if (ctx.mounted) Navigator.of(ctx).pop();
+                          if (ok) await _pitchSuccess(l, cents);
+                        },
+                  child: Container(
+                    width: double.infinity,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                          colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)]),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    alignment: Alignment.center,
+                    child: sending
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2.4, color: kPitchNavy))
+                        : Text('Send Love',
+                            style: _t(16, kPitchNavy, w: FontWeight.w800)),
+                  ),
+                ),
+              ],
+            ),
+          );
+        });
+      },
+    );
+  }
+
+  Future<bool> _pitchSend(PitchLegacy l, int cents) async {
+    try {
+      await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('pitchDemoSend')
+          .call(<String, dynamic>{'handle': l.handle, 'amount_cents': cents});
+      return true;
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
+            content: Text('Could not send right now. Please try again.')));
+      }
+      return false;
+    }
+  }
+
+  Future<void> _pitchSuccess(PitchLegacy l, int cents) async {
+    if (!mounted) return;
+    HapticFeedback.mediumImpact();
+    final nav = Navigator.of(context, rootNavigator: true);
+    bool open = true;
+    Timer(const Duration(milliseconds: 2800), () {
+      if (open && nav.canPop()) nav.pop();
+    });
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Delivered',
+      barrierColor: Colors.black87,
+      transitionDuration: const Duration(milliseconds: 250),
+      pageBuilder: (ctx, a1, a2) => Center(
+        child: Material(
+          color: Colors.transparent,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 1100),
+            curve: Curves.elasticOut,
+            builder: (ctx, v, _) => Opacity(
+              opacity: v.clamp(0.0, 1.0),
+              child: Transform.scale(
+                scale: 0.6 + 0.4 * v,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                            colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight),
+                        boxShadow: [
+                          BoxShadow(
+                              color: kPitchGold.withOpacity(0.7),
+                              blurRadius: 50 * v,
+                              spreadRadius: 10 * v),
+                        ],
+                      ),
+                      child: const Icon(Icons.favorite,
+                          color: kPitchNavy, size: 58),
+                    ),
+                    const SizedBox(height: 24),
+                    Text('Delivered instantly to ${l.beneficiaryName}',
+                        textAlign: TextAlign.center,
+                        style: _t(22, kPitchGold, w: FontWeight.w800)),
+                    const SizedBox(height: 8),
+                    Text(
+                        '${pitchMoney(cents)} Love Token \u00B7 PDFAM fee \$0.00',
+                        textAlign: TextAlign.center,
+                        style: _t(14, Colors.white70)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    open = false;
+  }
+
+  Widget _pitchCard(PitchLegacy l, Color navy, Object? _unused) {
+    final theme = FlutterFlowTheme.of(context);
+    Widget chip(int cents) {
+      final sel = _pitchCents == cents;
+      return Expanded(
+        child: GestureDetector(
+          onTap: () => setState(() => _pitchCents = cents),
+          child: Container(
+            height: 38,
+            margin: const EdgeInsets.only(right: 6),
+            decoration: BoxDecoration(
+              color: sel ? kPitchGold : Colors.white10,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            alignment: Alignment.center,
+            child: Text(pitchMoney(cents).replaceAll('.00', ''),
+                style: _t(14, sel ? kPitchNavy : Colors.white,
+                    w: FontWeight.w700)),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: navy,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: kPitchGold.withOpacity(0.5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: kPitchGold, width: 2),
+                  image: DecorationImage(
+                      image: NetworkImage(l.photo), fit: BoxFit.cover),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.name,
+                        style: _t(17, Colors.white, w: FontWeight.w700)),
+                    Text(l.handle,
+                        style: _t(14, kPitchGold, w: FontWeight.w600)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(l.bio, style: _t(12.5, theme.secondaryText)),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const Icon(Icons.verified, color: kPitchGold, size: 16),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text('Verified Beneficiary: ${l.beneficiaryName}',
+                    style: _t(13, Colors.white, w: FontWeight.w600)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(children: [chip(2500), chip(5000), chip(10000), chip(25000)]),
+          const SizedBox(height: 12),
+          PdfamTapEffect(
+            onTap: _pitchConfirm,
+            borderRadius: 12.0,
+            haptic: 'medium',
+            child: Container(
+              width: double.infinity,
+              height: 48,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                    colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)]),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              alignment: Alignment.center,
+              child: Text('Send Love ${pitchMoney(_pitchCents)}',
+                  style: _t(15, kPitchNavy, w: FontWeight.w800)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -154,8 +454,11 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => _find(),
                       onChanged: (_) {
-                        if (_match != null || _message.isNotEmpty) {
+                        if (_match != null ||
+                            _pitchLegacy != null ||
+                            _message.isNotEmpty) {
                           setState(() {
+                            _pitchLegacy = null;
                             _match = null;
                             _message = '';
                           });
@@ -199,6 +502,10 @@ class _QuickSendLoveState extends State<QuickSendLove> {
             if (_message.isNotEmpty) ...[
               const SizedBox(height: 10),
               Text(_message, style: _t(13, navy, w: FontWeight.w600)),
+            ],
+            if (_pitchLegacy != null) ...[
+              const SizedBox(height: 12),
+              _pitchCard(_pitchLegacy!, navy, null),
             ],
             if (m != null) ...[
               const SizedBox(height: 12),

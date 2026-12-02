@@ -116,7 +116,9 @@ class _PaymentSuccessPageWidgetState extends State<PaymentSuccessPageWidget> {
                                     .fontStyle,
                               ),
                               color: FlutterFlowTheme.of(context).primaryText,
-                              letterSpacing: 0.0,
+                              letterSpacing: FlutterFlowTheme.of(context)
+                                  .headlineMedium
+                                  .letterSpacing,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .headlineMedium
                                   .fontWeight,
