@@ -91,11 +91,31 @@ bool pitchFocusSendPending = false;
 final ValueNotifier<int> pitchFocusSendTick = ValueNotifier<int>(0);
 
 /// Go to the Home tab even when another tab is showing. Tab switches keep the
-/// same router location, so a plain goNamed('DashboardPage') would be ignored;
-/// hop through another tab route first so NavBarPage is rebuilt on Home.
+/// same router location, so goNamed alone cannot change tabs: clear the stack,
+/// then press the bottom bar's Home item (tab 0) if another tab is selected.
 void pitchGoHome(GoRouter router) {
-  router.goNamed('VaultPage');
   router.goNamed('DashboardPage');
+  for (final ms in const [250, 700, 1400]) {
+    Timer(Duration(milliseconds: ms), _pitchSelectHomeTab);
+  }
+}
+
+void _pitchSelectHomeTab() {
+  BottomNavigationBar? bar;
+  void visit(Element e) {
+    if (bar != null) return;
+    final w = e.widget;
+    if (w is BottomNavigationBar) {
+      bar = w;
+      return;
+    }
+    e.visitChildren(visit);
+  }
+
+  WidgetsBinding.instance.rootElement?.visitChildren(visit);
+  final b = bar;
+  if (b == null) return;
+  if (b.currentIndex != 0) b.onTap?.call(0);
 }
 
 bool? _pitchCache;
