@@ -114,10 +114,16 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                       child: custom_widgets.QuickSendLove(),
                     ),
                     Container(
+                      height: 16.0,
+                    ),
+                    Container(
                       child: custom_widgets.PitchBalanceCard(),
                     ),
                     Container(
                       child: custom_widgets.PitchDemoListener(),
+                    ),
+                    Container(
+                      child: custom_widgets.PdfamHelperFab(),
                     ),
                     Container(
                       child: custom_widgets.LoveTokenBalanceCard(),

@@ -43,3 +43,5 @@ export '/custom_code/widgets/pitch_welcome_text.dart' show PitchWelcomeText;
 export '/custom_code/widgets/partner_offers_section.dart'
     show PartnerOffersSection;
 export '/custom_code/widgets/micro_insurance_card.dart' show MicroInsuranceCard;
+export '/custom_code/widgets/pdfam_helper_fab.dart' show PdfamHelperFab;
+export '/custom_code/widgets/pitch_send_redirect.dart' show PitchSendRedirect;

@@ -77,6 +77,9 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                     Container(
                       child: custom_widgets.PitchDemoListener(),
                     ),
+                    Container(
+                      child: custom_widgets.PdfamHelperFab(),
+                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment:

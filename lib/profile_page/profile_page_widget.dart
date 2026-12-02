@@ -107,6 +107,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
+                    Container(
+                      child: custom_widgets.PdfamHelperFab(),
+                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment:

@@ -85,6 +85,10 @@ const Map<String, String> kPitchBeneficiaryOf = {
   'arjun.pitch@pdfam.app': '@PriyaPatelLegacy',
 };
 
+/// Set by the demo redirect; consumed by QuickSendLove to focus its field.
+bool pitchFocusSendPending = false;
+final ValueNotifier<int> pitchFocusSendTick = ValueNotifier<int>(0);
+
 bool? _pitchCache;
 String? _pitchCacheUid;
 

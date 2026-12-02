@@ -76,6 +76,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     Container(
                       child: custom_widgets.PitchDemoListener(),
                     ),
+                    Container(
+                      child: custom_widgets.PdfamHelperFab(),
+                    ),
                     Text(
                       'Soundscape Mixer',
                       style:

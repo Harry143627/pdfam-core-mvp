@@ -38,10 +38,30 @@ class _QuickSendLoveState extends State<QuickSendLove> {
   String _message = '';
   Map<String, dynamic>? _match;
   PitchLegacy? _pitchLegacy;
+  final FocusNode _focus = FocusNode();
   int _pitchCents = 5000;
 
   @override
+  void initState() {
+    super.initState();
+    pitchFocusSendTick.addListener(_focusNow);
+    if (pitchFocusSendPending) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusNow());
+    }
+  }
+
+  void _focusNow() {
+    if (!mounted || !pitchFocusSendPending) return;
+    pitchFocusSendPending = false;
+    Scrollable.ensureVisible(context,
+        alignment: 0.1, duration: const Duration(milliseconds: 250));
+    _focus.requestFocus();
+  }
+
+  @override
   void dispose() {
+    pitchFocusSendTick.removeListener(_focusNow);
+    _focus.dispose();
     _ctrl.dispose();
     super.dispose();
   }
@@ -450,6 +470,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     alignment: Alignment.center,
                     child: TextField(
                       controller: _ctrl,
+                      focusNode: _focus,
                       autocorrect: false,
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => _find(),

@@ -27,67 +27,71 @@ class MicroInsuranceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    return SizedBox(
-      width: width ?? double.infinity,
-      child: PdfamTapEffect(
-        onTap: () => context.pushNamed('InsuranceMarketplacePage'),
-        borderRadius: 18.0,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: theme.secondaryBackground,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: theme.primary.withOpacity(0.6)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: theme.primary.withOpacity(0.15),
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: SizedBox(
+        width: width ?? double.infinity,
+        child: PdfamTapEffect(
+          onTap: () => context.pushNamed('InsuranceMarketplacePage'),
+          borderRadius: 18.0,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: theme.secondaryBackground,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: theme.primary.withOpacity(0.6)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: theme.primary.withOpacity(0.15),
+                  ),
+                  child: Icon(Icons.shield_outlined,
+                      color: theme.primary, size: 24),
                 ),
-                child:
-                    Icon(Icons.shield_outlined, color: theme.primary, size: 24),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Micro-Life Insurance',
-                        style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: theme.primaryText)),
-                    const SizedBox(height: 2),
-                    Text('Protect your family with simple, affordable coverage',
-                        style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 12.5,
-                            color: theme.secondaryText)),
-                  ],
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Micro-Life Insurance',
+                          style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: theme.primaryText)),
+                      const SizedBox(height: 2),
+                      Text(
+                          'Protect your family with simple, affordable coverage',
+                          style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 12.5,
+                              color: theme.secondaryText)),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(
-                  color: theme.primary,
-                  borderRadius: BorderRadius.circular(10),
+                const SizedBox(width: 10),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: theme.primary,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text('See plans',
+                      style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: theme.primaryBackground)),
                 ),
-                child: Text('See plans',
-                    style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: theme.primaryBackground)),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -102,6 +102,9 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                     Container(
                       child: custom_widgets.PitchDemoListener(),
                     ),
+                    Container(
+                      child: custom_widgets.PdfamHelperFab(),
+                    ),
                     Text(
                       'Protection',
                       style:
