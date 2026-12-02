@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'dart:async';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 import '/flutter_flow/nav/nav.dart' show appNavigatorKey;
@@ -56,20 +57,12 @@ class _PdfamHelperFabState extends State<PdfamHelperFab> {
     final entry = OverlayEntry(
       builder: (ctx) {
         final mq = MediaQuery.of(ctx);
-        Widget fab = Positioned(
+        const btn = _HelperButton();
+        return Positioned(
           right: 16,
           bottom: mq.padding.bottom + 56 + 16,
-          child: const _HelperButton(),
-        );
-        if (route == null) return fab;
-        // Hide while another route (page, dialog, sheet) covers this page.
-        return AnimatedBuilder(
-          animation: route.secondaryAnimation ?? kAlwaysDismissedAnimation,
-          builder: (_, __) {
-            final v = route.secondaryAnimation?.value ?? 0.0;
-            if (v > 0.0) return const SizedBox.shrink();
-            return fab;
-          },
+          // Hide while another route (page, dialog, sheet) is on top.
+          child: route == null ? btn : _FabGate(route: route, child: btn),
         );
       },
     );
@@ -89,6 +82,39 @@ class _PdfamHelperFabState extends State<PdfamHelperFab> {
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+class _FabGate extends StatefulWidget {
+  const _FabGate({required this.route, required this.child});
+  final ModalRoute<dynamic> route;
+  final Widget child;
+
+  @override
+  State<_FabGate> createState() => _FabGateState();
+}
+
+class _FabGateState extends State<_FabGate> {
+  Timer? _t;
+  bool _show = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer.periodic(const Duration(milliseconds: 120), (_) {
+      final v = widget.route.isCurrent;
+      if (v != _show && mounted) setState(() => _show = v);
+    });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _show ? widget.child : const SizedBox.shrink();
 }
 
 class _HelperButton extends StatelessWidget {
