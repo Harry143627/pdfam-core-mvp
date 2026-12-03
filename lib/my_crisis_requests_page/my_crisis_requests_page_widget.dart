@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
@@ -135,6 +136,17 @@ class _MyCrisisRequestsPageWidgetState
                               .headlineMedium
                               .fontStyle,
                         ),
+                  ),
+                  Container(
+                    child: custom_widgets.PdfamEmptyState(
+                      title: 'No requests yet',
+                      message:
+                          'When you submit a crisis request you can follow its status here. Your requests are private and reviewed by the PDFAM team.',
+                      buttonLabel: 'Back to Protection',
+                      buttonRoute: 'ProtectionHubPage',
+                      ownerCollection: 'crisisRequests',
+                      ownerField: 'owner_uid',
+                    ),
                   ),
                   Expanded(
                     flex: 1,

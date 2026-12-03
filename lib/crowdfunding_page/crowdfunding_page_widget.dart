@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -140,26 +141,14 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
                         ),
                       ],
                     ),
-                    Text(
-                      'No community campaigns yet. Campaigns started by members will appear here.',
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            font: GoogleFonts.inter(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontStyle,
-                            ),
-                            color: FlutterFlowTheme.of(context).secondaryText,
-                            letterSpacing: 0.0,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontStyle,
-                          ),
+                    Container(
+                      child: custom_widgets.PdfamEmptyState(
+                        title: 'No community campaigns yet',
+                        message:
+                            'Campaigns started by members will appear here. Check back soon.',
+                        buttonLabel: 'Back to Home',
+                        buttonRoute: 'DashboardPage',
+                      ),
                     ),
                   ],
                 ),

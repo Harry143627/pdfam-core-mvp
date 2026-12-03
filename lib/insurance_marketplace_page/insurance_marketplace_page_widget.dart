@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -162,43 +163,15 @@ class _InsuranceMarketplacePageWidgetState
                     Container(
                       height: 16.0,
                     ),
-                    if (_model.planFilter == 'health')
-                      Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                          borderRadius: BorderRadius.circular(16.0),
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.all(18.0),
-                          child: Text(
-                            'Insurance plans are coming soon. We are partnering with licensed carriers to bring simple, affordable coverage. Nothing is for sale yet.',
-                            textAlign: TextAlign.center,
-                            style: FlutterFlowTheme.of(context)
-                                .titleSmall
-                                .override(
-                                  font: GoogleFonts.inter(
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .fontStyle,
-                                  ),
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryText,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .fontStyle,
-                                ),
-                          ),
-                        ),
+                    Container(
+                      child: custom_widgets.PdfamEmptyState(
+                        title: 'Coverage plans are coming soon',
+                        message:
+                            'We are partnering with licensed carriers to bring simple, affordable coverage. Nothing is for sale yet, and you will not be charged. In the meantime, you can set up your protection tools.',
+                        buttonLabel: 'Explore Protection',
+                        buttonRoute: 'ProtectionHubPage',
                       ),
+                    ),
                   ],
                 ),
               ),
