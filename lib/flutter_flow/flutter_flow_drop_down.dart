@@ -133,26 +133,49 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
     ..addListener(() => setState(() => _isFocused = _focusNode.hasFocus));
   bool _isFocused = false;
 
+  // The controller the listener is currently attached to.
+  Listenable? _subscribedController;
+
   @override
   void initState() {
     super.initState();
+    _subscribe();
+  }
+
+  // Flutter can reuse this State for a different dropdown (e.g. two dropdowns
+  // swapped by a Conditional Builder), so move the listener to the new
+  // controller when it changes.
+  @override
+  void didUpdateWidget(FlutterFlowDropDown<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final currentController =
+        isMultiSelect ? widget.multiSelectController : widget.controller;
+    if (!identical(currentController, _subscribedController)) {
+      _unsubscribe();
+      _subscribe();
+    }
+  }
+
+  void _subscribe() {
     if (isMultiSelect) {
       _listener =
           () => widget.onMultiSelectChanged!(multiSelectController.value);
-      multiSelectController.addListener(_listener);
+      _subscribedController = multiSelectController;
     } else {
       _listener = () => widget.onChanged!(controller.value);
-      controller.addListener(_listener);
+      _subscribedController = controller;
     }
+    _subscribedController!.addListener(_listener);
+  }
+
+  void _unsubscribe() {
+    _subscribedController?.removeListener(_listener);
+    _subscribedController = null;
   }
 
   @override
   void dispose() {
-    if (isMultiSelect) {
-      multiSelectController.removeListener(_listener);
-    } else {
-      controller.removeListener(_listener);
-    }
+    _unsubscribe();
     _focusNode.dispose();
     super.dispose();
   }

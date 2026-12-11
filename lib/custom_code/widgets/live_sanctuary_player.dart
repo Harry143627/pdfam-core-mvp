@@ -195,9 +195,12 @@ class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
   Widget _background() {
     final v = _video;
     if (v != null && v.value.isInitialized) {
-      return SizedBox.expand(
+      return Container(
+        color: _navy,
+        alignment: Alignment.center,
         child: FittedBox(
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
+          alignment: Alignment.center,
           clipBehavior: Clip.hardEdge,
           child: SizedBox(
             width: v.value.size.width,
