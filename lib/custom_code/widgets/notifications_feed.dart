@@ -18,15 +18,44 @@ import 'package:go_router/go_router.dart';
 
 /// Newest-first notifications with unread dots. Tap marks read and opens the
 /// linked member's profile.
-class NotificationsFeed extends StatelessWidget {
+class NotificationsFeed extends StatefulWidget {
   const NotificationsFeed({super.key, this.width, this.height});
 
   final double? width;
   final double? height;
 
+  @override
+  State<NotificationsFeed> createState() => _NotificationsFeedState();
+}
+
+class _NotificationsFeedState extends State<NotificationsFeed> {
   static const _gold = Color(0xFFE5C185);
   static const _card = Color(0xFF1B2350);
   static const _muted = Color(0xFFA0A5C2);
+  Set<String> _blocked = {};
+  StreamSubscription? _sub;
+
+  @override
+  void initState() {
+    super.initState();
+    final me = FirebaseAuth.instance.currentUser?.uid ?? '';
+    if (me.isNotEmpty) {
+      _sub = FirebaseFirestore.instance
+          .collection('users')
+          .doc(me)
+          .collection('blocked')
+          .snapshots()
+          .listen((s) {
+        if (mounted) setState(() => _blocked = s.docs.map((d) => d.id).toSet());
+      }, onError: (_) {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +77,10 @@ class NotificationsFeed extends StatelessWidget {
         if (!snap.hasData) {
           return const Center(child: CircularProgressIndicator(color: _gold));
         }
-        final docs = snap.data!.docs;
+        final docs = snap.data!.docs
+            .where((d) =>
+                !_blocked.contains((d.data()['from_uid'] ?? '').toString()))
+            .toList();
         if (docs.isEmpty) {
           return const Text(
               'No notifications yet. Follow requests and updates will appear here.',

@@ -14,6 +14,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:go_router/go_router.dart';
 
 /// Follow requests / Followers / Following lists with approve, decline,
@@ -72,9 +73,17 @@ class _FollowsPanelState extends State<FollowsPanel> {
   Future<void> _run(Future<void> Function() f) async {
     try {
       await f();
+    } on FirebaseFunctionsException catch (e) {
+      _snack(e.message ?? 'Could not update. Please try again.');
     } catch (_) {
       _snack('Could not update. Please try again.');
     }
+  }
+
+  Future<void> _fn(String name, Map<String, dynamic> data) async {
+    await FirebaseFunctions.instanceFor(region: 'us-central1')
+        .httpsCallable(name)
+        .call(data);
   }
 
   Future<void> _block(String uid) async {
@@ -102,7 +111,7 @@ class _FollowsPanelState extends State<FollowsPanel> {
           .collection('blocked')
           .doc(uid)
           .set(<String, dynamic>{'created_at': FieldValue.serverTimestamp()});
-      await _mine.doc(uid).delete();
+      await _fn('unfollowOrRemove', {'otherUid': uid});
     });
   }
 
@@ -189,10 +198,15 @@ class _FollowsPanelState extends State<FollowsPanel> {
         _mine.where('status', isEqualTo: 'pending').snapshots(),
         'No follow requests.',
         (d) => _tile(d.id, d.data(), [
-          _chip('Approve',
-              () => _run(() => d.reference.update({'status': 'approved'})),
+          _chip(
+              'Approve',
+              () => _run(() =>
+                  _fn('respondFollow', {'followerUid': d.id, 'approve': true})),
               filled: true),
-          _chip('Decline', () => _run(() => d.reference.delete())),
+          _chip(
+              'Decline',
+              () => _run(() => _fn(
+                  'respondFollow', {'followerUid': d.id, 'approve': false}))),
           _chip('Block', () => _block(d.id)),
         ]),
       );
@@ -201,7 +215,8 @@ class _FollowsPanelState extends State<FollowsPanel> {
         _mine.where('status', isEqualTo: 'approved').snapshots(),
         'No followers yet.',
         (d) => _tile(d.id, d.data(), [
-          _chip('Remove', () => _run(() => d.reference.delete())),
+          _chip('Remove',
+              () => _run(() => _fn('unfollowOrRemove', {'otherUid': d.id}))),
           _chip('Block', () => _block(d.id)),
         ]),
       );
@@ -214,12 +229,7 @@ class _FollowsPanelState extends State<FollowsPanel> {
               (d.data()['status'] ?? '') == 'approved'
                   ? 'Unfollow'
                   : 'Cancel request',
-              () => _run(() => _db
-                  .collection('users')
-                  .doc(d.id)
-                  .collection('followers')
-                  .doc(_me)
-                  .delete())),
+              () => _run(() => _fn('unfollowOrRemove', {'otherUid': d.id}))),
         ]),
       );
     }

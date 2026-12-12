@@ -47,8 +47,19 @@ class _PublicProfileViewState extends State<PublicProfileView> {
   bool _loading = true;
   String _error = '';
   bool _busy = false;
+  bool _iBlocked = false;
+  StreamSubscription? _blockSub;
 
   String get _me => FirebaseAuth.instance.currentUser?.uid ?? '';
+
+  DocumentReference<Map<String, dynamic>> _blockDoc2(String other) =>
+      _db.collection('users').doc(_me).collection('blocked').doc(other);
+
+  @override
+  void dispose() {
+    _blockSub?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -94,6 +105,11 @@ class _PublicProfileViewState extends State<PublicProfileView> {
       if (uid.isEmpty) _error = 'Could not load this profile.';
     }
     if (!mounted) return;
+    if (uid.isNotEmpty && uid != _me) {
+      _blockSub = _blockDoc2(uid).snapshots().listen((d) {
+        if (mounted) setState(() => _iBlocked = d.exists);
+      }, onError: (_) {});
+    }
     setState(() {
       _uid = uid;
       _handle =
@@ -111,21 +127,22 @@ class _PublicProfileViewState extends State<PublicProfileView> {
   DocumentReference<Map<String, dynamic>> get _myFollowDoc =>
       _db.collection('users').doc(_uid).collection('followers').doc(_me);
 
+  Future<void> _callFn(String fn, Map<String, dynamic> data, String err) async {
+    try {
+      await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable(fn)
+          .call(data);
+    } on FirebaseFunctionsException catch (e) {
+      _snack(e.message ?? err);
+    } catch (_) {
+      _snack(err);
+    }
+  }
+
   Future<void> _follow() async {
     setState(() => _busy = true);
-    try {
-      final mine = await _db.collection('users').doc(_me).get();
-      final h = (mine.data()?['user_handle'] ?? '').toString();
-      final n = (mine.data()?['display_name'] ?? '').toString();
-      await _myFollowDoc.set(<String, dynamic>{
-        'status': 'pending',
-        'created_at': FieldValue.serverTimestamp(),
-        'follower_handle': h,
-        'follower_name': n,
-      });
-    } catch (_) {
-      _snack('Could not send your follow request.');
-    }
+    await _callFn('requestFollow', <String, dynamic>{'targetHandle': _handle},
+        'Could not send your follow request.');
     if (mounted) setState(() => _busy = false);
   }
 
@@ -145,8 +162,42 @@ class _PublicProfileViewState extends State<PublicProfileView> {
       ),
     );
     if (ok != true) return;
+    await _callFn('unfollowOrRemove', <String, dynamic>{'otherUid': _uid},
+        'Could not update. Please try again.');
+  }
+
+  DocumentReference<Map<String, dynamic>> get _blockDoc =>
+      _db.collection('users').doc(_me).collection('blocked').doc(_uid);
+
+  Future<void> _toggleBlock() async {
     try {
-      await _myFollowDoc.delete();
+      if (_iBlocked) {
+        await _blockDoc.delete();
+        _snack('Unblocked');
+      } else {
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text('Block $_handle?'),
+            content: const Text(
+                'They will be removed from your followers and cannot follow you.'),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('Cancel')),
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('Block')),
+            ],
+          ),
+        );
+        if (ok != true) return;
+        await _blockDoc
+            .set(<String, dynamic>{'created_at': FieldValue.serverTimestamp()});
+        await _callFn('unfollowOrRemove', <String, dynamic>{'otherUid': _uid},
+            'Blocked, but could not clear follows.');
+        _snack('Blocked');
+      }
     } catch (_) {
       _snack('Could not update. Please try again.');
     }
@@ -330,7 +381,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                 const SizedBox(height: 16),
                 Row(children: [
                   _button('Send Love', _sendLove, icon: Icons.favorite),
-                  if (!isOwner) ...[
+                  if (!isOwner && !_iBlocked) ...[
                     const SizedBox(width: 12),
                     if (status == 'approved')
                       _button('Following',
@@ -345,7 +396,19 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                           filled: false),
                   ],
                 ]),
-                if (canSee)
+                if (!isOwner)
+                  TextButton(
+                    onPressed: _toggleBlock,
+                    child: Text(_iBlocked ? 'Unblock' : 'Block',
+                        style: _t(13, Colors.redAccent, w: FontWeight.w600)),
+                  ),
+                if (_iBlocked)
+                  _section(
+                      'Blocked',
+                      Text(
+                          'You blocked this member. Unblock to follow them again.',
+                          style: _t(14, _muted)))
+                else if (canSee)
                   _content()
                 else
                   _section(

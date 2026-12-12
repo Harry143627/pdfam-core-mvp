@@ -105,6 +105,25 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            context
+                                .pushNamed(NotificationsPageWidget.routeName);
+                          },
+                          child: Container(
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 6.0, 18.0, 0.0),
+                              child: Container(
+                                child: custom_widgets.NotificationBell(),
+                              ),
+                            ),
+                          ),
+                        ),
                         Container(
                           child: custom_widgets.HowItWorksButton(),
                         ),

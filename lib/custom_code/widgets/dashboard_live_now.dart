@@ -161,6 +161,15 @@ class _LiveGate {
     final me = FirebaseAuth.instance.currentUser?.uid ?? '';
     if (owner.isEmpty || owner == me) return true;
     try {
+      if (me.isNotEmpty) {
+        final b = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(me)
+            .collection('blocked')
+            .doc(owner)
+            .get();
+        if (b.exists) return false;
+      }
       final s = await FirebaseFirestore.instance
           .collection('profileSettings')
           .doc(owner)
