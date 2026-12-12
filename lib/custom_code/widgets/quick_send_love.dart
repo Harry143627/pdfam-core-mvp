@@ -578,6 +578,26 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                             style: _t(15, navy, w: FontWeight.w700)),
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    PdfamTapEffect(
+                      onTap: () => context.pushNamed('PublicProfilePage',
+                          queryParameters: <String, String>{
+                            'targetUid': (m['uid'] ?? '').toString(),
+                            'targetHandle': (m['handle'] ?? '').toString(),
+                          }),
+                      borderRadius: 12.0,
+                      child: Container(
+                        width: double.infinity,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: theme.primary),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text('View profile',
+                            style: _t(14, theme.primary, w: FontWeight.w700)),
+                      ),
+                    ),
                   ],
                 ),
               ),

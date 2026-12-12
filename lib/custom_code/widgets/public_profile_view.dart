@@ -203,6 +203,13 @@ class _PublicProfileViewState extends State<PublicProfileView> {
     }
   }
 
+  Future<void> _respond(bool approve) async {
+    await _callFn(
+        'respondFollow',
+        <String, dynamic>{'followerUid': _uid, 'approve': approve},
+        'Could not update. Please try again.');
+  }
+
   void _sendLove() {
     context.pushNamed('SendLoveTokenPage', queryParameters: <String, String>{
       'preselected': 'true',
@@ -396,6 +403,29 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                           filled: false),
                   ],
                 ]),
+                if (!isOwner)
+                  StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                    stream: _db
+                        .collection('users')
+                        .doc(_me)
+                        .collection('followers')
+                        .doc(_uid)
+                        .snapshots(),
+                    builder: (c, rs) {
+                      final pending = !rs.hasError &&
+                          rs.data?.data()?['status'] == 'pending';
+                      if (!pending) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Row(children: [
+                          _button('Approve request', () => _respond(true)),
+                          const SizedBox(width: 12),
+                          _button('Decline', () => _respond(false),
+                              filled: false),
+                        ]),
+                      );
+                    },
+                  ),
                 if (!isOwner)
                   TextButton(
                     onPressed: _toggleBlock,
