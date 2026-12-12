@@ -305,6 +305,14 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                                     ),
                               ),
                             ),
+                            Container(
+                              child: custom_widgets.TierBadge(
+                                uid: '',
+                              ),
+                            ),
+                            Container(
+                              child: custom_widgets.PendingEmployerRedeem(),
+                            ),
                           ],
                         ),
                         InkWell(

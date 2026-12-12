@@ -21,5 +21,5 @@ int? loveChargeCents(
 ) {
   final a = amountCents ?? 0;
   final f = ((a * 4) / 100).round();
-  return coverFee == true ? a + f : a;
+  return a + f;
 }

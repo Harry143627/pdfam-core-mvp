@@ -56,8 +56,6 @@ class SendLoveTokenPageModel extends FlutterFlowModel<SendLoveTokenPageWidget> {
   FocusNode? noteFieldFocusNode;
   TextEditingController? noteFieldTextController;
   String? Function(BuildContext, String?)? noteFieldTextControllerValidator;
-  // State field(s) for Toggle widget.
-  bool? toggleValue;
   // Stores action output result for [Custom Action - demoGuard] action in CheckoutButton widget.
   bool? demoBlocked;
   // Stores action output result for [Custom Action - createLoveTokenCheckout] action in CheckoutButton widget.

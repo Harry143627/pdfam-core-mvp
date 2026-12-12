@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
@@ -173,7 +174,8 @@ class _LiveNowSectionState extends State<LiveNowSection> {
         .collection('liveSessions')
         .where('status', isEqualTo: 'live')
         .orderBy('started_at', descending: true)
-        .snapshots();
+        .snapshots()
+        .asyncMap((s) => _LiveGate.filterLive(s.docs));
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +223,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
           ],
         ),
         const SizedBox(height: 12),
-        StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+        StreamBuilder<List<QueryDocumentSnapshot<Map<String, dynamic>>>>(
           stream: stream,
           builder: (context, snap) {
             if (snap.hasError) {
@@ -237,7 +239,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                 child: Center(child: CircularProgressIndicator(color: _gold)),
               );
             }
-            final docs = snap.data!.docs;
+            final docs = snap.data!;
             if (docs.isEmpty) {
               return Container(
                 width: double.infinity,
@@ -260,5 +262,41 @@ class _LiveNowSectionState extends State<LiveNowSection> {
         ),
       ],
     );
+  }
+}
+
+class _LiveGate {
+  static Future<bool> _can(String owner) async {
+    final me = FirebaseAuth.instance.currentUser?.uid ?? '';
+    if (owner.isEmpty || owner == me) return true;
+    try {
+      final s = await FirebaseFirestore.instance
+          .collection('profileSettings')
+          .doc(owner)
+          .get();
+      if (!(s.exists && s.data()?['is_private'] == true)) return true;
+      if (me.isEmpty) return false;
+      final f = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(owner)
+          .collection('followers')
+          .doc(me)
+          .get();
+      return f.exists && f.data()?['status'] == 'approved';
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> filterLive(
+      List<QueryDocumentSnapshot<Map<String, dynamic>>> docs) async {
+    final cache = <String, bool>{};
+    final out = <QueryDocumentSnapshot<Map<String, dynamic>>>[];
+    for (final d in docs) {
+      final host = (d.data()['host_uid'] ?? '').toString();
+      cache[host] ??= await _can(host);
+      if (cache[host] == true) out.add(d);
+    }
+    return out;
   }
 }

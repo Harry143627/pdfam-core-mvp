@@ -299,7 +299,7 @@ class _TermsPageWidgetState extends State<TermsPageWidget> {
                               ),
                         ),
                         Text(
-                          'To receive Love Tokens, tap Set up payouts and link your bank with Stripe. Sending needs no setup. Insurance plans are provided by partner carriers, not by PDFAM.',
+                          'To receive Love Tokens, tap Set up payouts and link your bank with Stripe. Sending needs no setup. PDFAM adds a 4% fee paid by the sender, so families receive 100% of every Love Token. Insurance plans are provided by partner carriers, not by PDFAM.',
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
                               .override(

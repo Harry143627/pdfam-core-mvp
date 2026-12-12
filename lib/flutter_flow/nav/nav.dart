@@ -415,6 +415,30 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: RoundUpPageWidget.routeName,
           path: RoundUpPageWidget.routePath,
           builder: (context, params) => RoundUpPageWidget(),
+        ),
+        FFRoute(
+          name: PublicProfilePageWidget.routeName,
+          path: PublicProfilePageWidget.routePath,
+          builder: (context, params) => PublicProfilePageWidget(
+            targetUid: params.getParam(
+              'targetUid',
+              ParamType.String,
+            ),
+            targetHandle: params.getParam(
+              'targetHandle',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: FollowsPageWidget.routeName,
+          path: FollowsPageWidget.routePath,
+          builder: (context, params) => FollowsPageWidget(),
+        ),
+        FFRoute(
+          name: AdminTierPageWidget.routeName,
+          path: AdminTierPageWidget.routePath,
+          builder: (context, params) => AdminTierPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

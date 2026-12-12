@@ -697,6 +697,9 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                     Container(
                       height: 24.0,
                     ),
+                    Container(
+                      child: custom_widgets.EmployerCodeField(),
+                    ),
                     FFButtonWidget(
                       onPressed: () async {
                         var _shouldSetState = false;

@@ -19,7 +19,5 @@ int? loveNetCents(
   int? amountCents,
   bool? coverFee,
 ) {
-  final a = amountCents ?? 0;
-  final f = ((a * 4) / 100).round();
-  return coverFee == true ? a : a - f;
+  return amountCents ?? 0;
 }

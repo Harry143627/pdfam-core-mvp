@@ -86,7 +86,6 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
     _model.noteFieldTextController ??= TextEditingController();
     _model.noteFieldFocusNode ??= FocusNode();
 
-    _model.toggleValue = _model.coverFee!;
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -653,6 +652,13 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                           ),
                                         ].divide(SizedBox(width: 12.0)),
                                       ),
+                                    ),
+                                  ),
+                                if (_model.recipientFound ?? true)
+                                  Container(
+                                    child: custom_widgets.ProfileLinkButton(
+                                      handle: _model.recipientHandle,
+                                      uid: _model.recipientUid,
                                     ),
                                   ),
                                 if (_model.recipientFound!
@@ -1416,82 +1422,6 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                       .noteFieldTextControllerValidator
                                       .asValidator(context),
                                 ),
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.center)
-                                          .flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    Expanded(
-                                      flex: 1,
-                                      child: Container(
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 12.0, 0.0),
-                                          child: Text(
-                                            'Cover the 4% PDFAM fee so they receive the full amount',
-                                            maxLines: 3,
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: Colors.white,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                            overflow: TextOverflow.clip,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Switch(
-                                      value: _model.toggleValue!,
-                                      onChanged: (newValue) async {
-                                        safeSetState(() =>
-                                            _model.toggleValue = newValue!);
-                                        if (newValue!) {
-                                          _model.coverFee = _model.toggleValue;
-                                          safeSetState(() {});
-                                        } else {
-                                          _model.coverFee = _model.toggleValue;
-                                          safeSetState(() {});
-                                        }
-                                      },
-                                      activeColor:
-                                          FlutterFlowTheme.of(context).primary,
-                                      activeTrackColor:
-                                          FlutterFlowTheme.of(context).accent1,
-                                      inactiveTrackColor:
-                                          FlutterFlowTheme.of(context)
-                                              .primaryBackground,
-                                      inactiveThumbColor:
-                                          FlutterFlowTheme.of(context)
-                                              .secondaryText,
-                                    ),
-                                  ],
-                                ),
                               ].divide(SizedBox(height: 12.0)),
                             ),
                           ),
@@ -1528,7 +1458,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                   textBaseline: TextBaseline.alphabetic,
                                   children: [
                                     Text(
-                                      'Love token',
+                                      'Love Token',
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -1597,7 +1527,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                   textBaseline: TextBaseline.alphabetic,
                                   children: [
                                     Text(
-                                      'PDFAM platform fee (4%)',
+                                      'PDFAM fee (4%) · paid by you',
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -1666,7 +1596,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                   textBaseline: TextBaseline.alphabetic,
                                   children: [
                                     Text(
-                                      'They receive',
+                                      'Recipient receives',
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -1740,7 +1670,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                                   textBaseline: TextBaseline.alphabetic,
                                   children: [
                                     Text(
-                                      'You pay',
+                                      'Total',
                                       style: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
@@ -1983,7 +1913,7 @@ class _SendLoveTokenPageWidgetState extends State<SendLoveTokenPageWidget> {
                             ],
                           ),
                         Text(
-                          'Test mode: use card 4242 4242 4242 4242, any future date, any CVC.',
+                          'PDFAM adds a 4% fee paid by the sender, so families receive 100% of every Love Token.',
                           textAlign: TextAlign.center,
                           style:
                               FlutterFlowTheme.of(context).bodySmall.override(

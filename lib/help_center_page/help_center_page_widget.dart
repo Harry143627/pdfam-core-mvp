@@ -315,7 +315,7 @@ class _HelpCenterPageWidgetState extends State<HelpCenterPageWidget> {
                                 ),
                                 if (_model.faq0 ?? true)
                                   Text(
-                                    'To receive Love Tokens, tap Set up payouts and link your bank with Stripe. Sending needs no setup.',
+                                    'To receive Love Tokens, tap Set up payouts and link your bank with Stripe. Sending needs no setup. PDFAM adds a 4% fee paid by the sender, so families receive 100% of every Love Token.',
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(

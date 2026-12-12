@@ -76,3 +76,7 @@ export '/apply_to_host_page/apply_to_host_page_widget.dart'
 export '/host_applications_admin_page/host_applications_admin_page_widget.dart'
     show HostApplicationsAdminPageWidget;
 export '/round_up_page/round_up_page_widget.dart' show RoundUpPageWidget;
+export '/public_profile_page/public_profile_page_widget.dart'
+    show PublicProfilePageWidget;
+export '/follows_page/follows_page_widget.dart' show FollowsPageWidget;
+export '/admin_tier_page/admin_tier_page_widget.dart' show AdminTierPageWidget;

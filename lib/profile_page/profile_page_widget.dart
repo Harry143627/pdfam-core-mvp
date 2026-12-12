@@ -344,6 +344,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       ),
                     ),
                     Container(
+                      child: custom_widgets.TierBadge(
+                        uid: '',
+                      ),
+                    ),
+                    Container(
                       height: 10.0,
                     ),
                     Row(
@@ -1606,6 +1611,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     ),
                     Container(
                       height: 16.0,
+                    ),
+                    Container(
+                      child: custom_widgets.PrivacyAccountPanel(),
                     ),
                     Container(
                       child: custom_widgets.AccountSettingsCard(),
