@@ -439,6 +439,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: AdminTierPageWidget.routeName,
           path: AdminTierPageWidget.routePath,
           builder: (context, params) => AdminTierPageWidget(),
+        ),
+        FFRoute(
+          name: ProfileStudioPageWidget.routeName,
+          path: ProfileStudioPageWidget.routePath,
+          builder: (context, params) => ProfileStudioPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

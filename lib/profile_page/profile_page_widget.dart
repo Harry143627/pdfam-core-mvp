@@ -1613,6 +1613,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       height: 16.0,
                     ),
                     Container(
+                      child: custom_widgets.EditPageButton(),
+                    ),
+                    Container(
                       child: custom_widgets.PrivacyAccountPanel(),
                     ),
                     Container(

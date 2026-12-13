@@ -128,6 +128,9 @@ class _AdminTierPageWidgetState extends State<AdminTierPageWidget> {
                     Container(
                       child: custom_widgets.AdminTierPanel(),
                     ),
+                    Container(
+                      child: custom_widgets.AdminReportsPanel(),
+                    ),
                   ].divide(SizedBox(height: 14.0)),
                 ),
               ),

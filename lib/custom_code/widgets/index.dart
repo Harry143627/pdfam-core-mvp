@@ -58,3 +58,7 @@ export '/custom_code/widgets/employer_code_field.dart' show EmployerCodeField;
 export '/custom_code/widgets/pending_employer_redeem.dart'
     show PendingEmployerRedeem;
 export '/custom_code/widgets/profile_link_button.dart' show ProfileLinkButton;
+export '/custom_code/widgets/profile_sections.dart' show ProfileSections;
+export '/custom_code/widgets/profile_studio.dart' show ProfileStudio;
+export '/custom_code/widgets/admin_reports_panel.dart' show AdminReportsPanel;
+export '/custom_code/widgets/edit_page_button.dart' show EditPageButton;

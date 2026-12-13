@@ -196,6 +196,11 @@ class _PublicProfileViewState extends State<PublicProfileView> {
             .set(<String, dynamic>{'created_at': FieldValue.serverTimestamp()});
         await _callFn('unfollowOrRemove', <String, dynamic>{'otherUid': _uid},
             'Blocked, but could not clear follows.');
+        try {
+          await FirebaseFunctions.instanceFor(region: 'us-central1')
+              .httpsCallable('removeFromLegacyCircle')
+              .call(<String, dynamic>{'memberUid': _uid});
+        } catch (_) {}
         _snack('Blocked');
       }
     } catch (_) {
@@ -266,18 +271,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
 
   Widget _content() {
     return Column(children: [
-      _section(
-        'About',
-        StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-          stream: _db.collection('profileDetails').doc(_uid).snapshots(),
-          builder: (c, s) {
-            final bio =
-                s.hasError ? '' : (s.data?.data()?['bio'] ?? '').toString();
-            return Text(bio.trim().isEmpty ? 'No bio yet.' : bio,
-                style: _t(14, bio.trim().isEmpty ? _muted : Colors.white));
-          },
-        ),
-      ),
+      ProfileSections(uid: _uid, handle: _handle),
       _section(
         'Cherished Moments',
         StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
@@ -403,6 +397,15 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                           filled: false),
                   ],
                 ]),
+                if (isOwner)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Row(children: [
+                      _button('Edit page',
+                          () => context.pushNamed('ProfileStudioPage'),
+                          filled: false, icon: Icons.edit),
+                    ]),
+                  ),
                 if (!isOwner)
                   StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
                     stream: _db
