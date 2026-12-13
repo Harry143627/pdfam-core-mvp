@@ -208,41 +208,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       height: 14.0,
                     ),
                     Container(
-                      width: double.infinity,
-                      alignment: AlignmentDirectional(0.0, 0.0),
-                      child: AuthUserStreamWidget(
-                        builder: (context) => Text(
-                          valueOrDefault<String>(
-                            valueOrDefault(currentUserDocument?.userHandle, ''),
-                            '@member',
-                          ),
-                          textAlign: TextAlign.center,
-                          style: FlutterFlowTheme.of(context)
-                              .headlineMedium
-                              .override(
-                                font: GoogleFonts.inter(
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .headlineMedium
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .headlineMedium
-                                      .fontStyle,
-                                ),
-                                color: FlutterFlowTheme.of(context).primaryText,
-                                letterSpacing: FlutterFlowTheme.of(context)
-                                    .headlineMedium
-                                    .letterSpacing,
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .headlineMedium
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .headlineMedium
-                                    .fontStyle,
-                              ),
-                        ),
-                      ),
-                    ),
-                    Container(
                       height: 4.0,
                     ),
                     Container(

@@ -148,9 +148,6 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                       child: custom_widgets.LoveTokenBalanceCard(),
                     ),
                     Container(
-                      child: custom_widgets.MicroInsuranceCard(),
-                    ),
-                    Container(
                       height: 16.0,
                     ),
                     Container(

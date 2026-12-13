@@ -34,10 +34,6 @@ class HowItWorksSheet extends StatelessWidget {
       'Play healing music and mix calming sounds. Use Connect Your Music to open your own Apple Music, Spotify or YouTube.',
     ],
     [
-      'Round-Ups with Plaid',
-      'Link a bank or card with Plaid and round up everyday purchases into savings. PDFAM never sees your bank login.',
-    ],
-    [
       'Crisis Intercept',
       'For urgent help from the PDFAM team. In an emergency, call 911 or 988.',
     ],

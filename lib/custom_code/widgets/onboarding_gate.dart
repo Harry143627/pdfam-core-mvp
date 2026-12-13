@@ -92,7 +92,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
     ],
     [
       'Protect your legacy',
-      'Save cherished moments and documents in your private Vault, play healing music, and build savings with round-ups.',
+      'Save cherished moments and documents in your private Vault and keep your beneficiaries ready for when your family needs support.',
     ],
   ];
   static const List<IconData> _icons = [
@@ -141,38 +141,44 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                 itemCount: _slides.length,
                 onPageChanged: (i) => setState(() => _page = i),
                 itemBuilder: (context, i) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 112,
-                          height: 112,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: theme.primary.withOpacity(0.14),
-                            border: Border.all(
-                                color: theme.primary.withOpacity(0.5)),
-                          ),
-                          child:
-                              Icon(_icons[i], color: theme.primary, size: 52),
+                  return LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
+                      child: ConstrainedBox(
+                        constraints:
+                            BoxConstraints(minHeight: box.maxHeight - 24),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 112,
+                              height: 112,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: theme.primary.withOpacity(0.14),
+                                border: Border.all(
+                                    color: theme.primary.withOpacity(0.5)),
+                              ),
+                              child: Icon(_icons[i],
+                                  color: theme.primary, size: 52),
+                            ),
+                            const SizedBox(height: 32),
+                            Text(_slides[i][0],
+                                textAlign: TextAlign.center,
+                                style: _t(26, theme.primaryText,
+                                    w: FontWeight.w700)),
+                            const SizedBox(height: 14),
+                            Text(_slides[i][1],
+                                textAlign: TextAlign.center,
+                                style: _t(16, theme.secondaryText)
+                                    .copyWith(height: 1.5)),
+                            if (i == _slides.length - 1) ...[
+                              const SizedBox(height: 24),
+                              const AdsPrefSwitch(),
+                            ],
+                          ],
                         ),
-                        const SizedBox(height: 32),
-                        Text(_slides[i][0],
-                            textAlign: TextAlign.center,
-                            style:
-                                _t(26, theme.primaryText, w: FontWeight.w700)),
-                        const SizedBox(height: 14),
-                        Text(_slides[i][1],
-                            textAlign: TextAlign.center,
-                            style: _t(16, theme.secondaryText)
-                                .copyWith(height: 1.5)),
-                        if (i == _slides.length - 1) ...[
-                          const SizedBox(height: 24),
-                          const AdsPrefSwitch(),
-                        ],
-                      ],
+                      ),
                     ),
                   );
                 },

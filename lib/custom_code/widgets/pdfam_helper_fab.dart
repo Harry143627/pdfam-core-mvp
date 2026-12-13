@@ -197,10 +197,6 @@ const List<_HelpItem> _kHelp = [
       'VaultPage',
       tab: true),
   _HelpItem(
-      'How do Round-Ups work?',
-      'Link a bank or card in Round-Ups, then tap Sync. We round each purchase up to the next dollar and add the change to your savings.',
-      'RoundUpPage'),
-  _HelpItem(
       'I need urgent help',
       'If you are in danger call 911. For emotional crisis call or text 988. For other help use Request help in Protection.',
       'ProtectionHubPage',
