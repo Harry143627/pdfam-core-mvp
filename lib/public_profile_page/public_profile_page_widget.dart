@@ -75,38 +75,6 @@ class _PublicProfilePageWidgetState extends State<PublicProfilePageWidget> {
                 crossAxisAlignment: (FFCrossAxisAlignment.center).flutterValue,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
-                    crossAxisAlignment:
-                        (FFCrossAxisAlignment.center).flutterValue,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      InkWell(
-                        splashColor: Colors.transparent,
-                        focusColor: Colors.transparent,
-                        hoverColor: Colors.transparent,
-                        highlightColor: Colors.transparent,
-                        onTap: () async {
-                          context.pop();
-                        },
-                        child: Container(
-                          width: 40.0,
-                          height: 40.0,
-                          decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context).tertiary,
-                            borderRadius: BorderRadius.circular(20.0),
-                          ),
-                          alignment: AlignmentDirectional(0.0, 0.0),
-                          child: Icon(
-                            Icons.arrow_back_ios_new,
-                            color: FlutterFlowTheme.of(context).primary,
-                            size: 18.0,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
                   Expanded(
                     flex: 1,
                     child: Container(

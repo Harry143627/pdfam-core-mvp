@@ -277,14 +277,12 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(title,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                   style: _t(16, theme.primaryText,
                                       w: FontWeight.w600)),
                               const SizedBox(height: 2),
                               Text(subtitle,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                   style: _t(12, theme.secondaryText)),
                               if (isFav) ...[
                                 const SizedBox(height: 4),

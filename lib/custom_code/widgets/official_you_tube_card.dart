@@ -68,6 +68,12 @@ class _OfficialYouTubeCardState extends State<OfficialYouTubeCard> {
           .toList();
       items.sort((a, b) => ((a['sort_order'] ?? 0) as num)
           .compareTo((b['sort_order'] ?? 0) as num));
+      final featured = items.indexWhere((m) => (m['title'] ?? '')
+          .toString()
+          .toLowerCase()
+          .replaceAll(',', '')
+          .contains('tell me how is heaven'));
+      if (featured > 0) items.insert(0, items.removeAt(featured));
       if (mounted) setState(() => _videos = items);
     } catch (_) {}
   }
@@ -187,15 +193,11 @@ class _YouTubeItem extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: _t(16, theme.primaryText, w: FontWeight.w600)),
           if (artist.isNotEmpty) ...[
             const SizedBox(height: 2),
-            Text(artist,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: _t(12, theme.secondaryText)),
+            Text(artist, softWrap: true, style: _t(12, theme.secondaryText)),
           ],
           const SizedBox(height: 4),
           Text("Official video on May the Lord Studio's YouTube channel",

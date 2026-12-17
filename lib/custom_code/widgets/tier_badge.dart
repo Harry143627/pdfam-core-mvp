@@ -96,7 +96,7 @@ class TierBadge extends StatelessWidget {
           bg = const Color(0xFFE5C185);
           fg = const Color(0xFF0B1030);
           border = const Color(0xFFE5C185);
-        } else if (tier == 'employer') {
+        } else if (tier == 'employer' || tier == 'employer_sponsored') {
           label = employer.isEmpty
               ? 'Employer-Sponsored'
               : 'Employer-Sponsored · $employer';

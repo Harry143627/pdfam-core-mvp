@@ -105,6 +105,12 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
+                        Expanded(
+                          flex: 1,
+                          child: Container(
+                            child: custom_widgets.HomePortrait(),
+                          ),
+                        ),
                         InkWell(
                           splashColor: Colors.transparent,
                           focusColor: Colors.transparent,
@@ -125,9 +131,15 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                           ),
                         ),
                         Container(
+                          child: custom_widgets.HelpHeadsetButton(),
+                        ),
+                        Container(
                           child: custom_widgets.HowItWorksButton(),
                         ),
                       ],
+                    ),
+                    Container(
+                      child: custom_widgets.HomeIntro(),
                     ),
                     Container(
                       child: custom_widgets.QuickSendLove(),
@@ -140,9 +152,6 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                     ),
                     Container(
                       child: custom_widgets.PitchDemoListener(),
-                    ),
-                    Container(
-                      child: custom_widgets.PdfamHelperFab(),
                     ),
                     Container(
                       child: custom_widgets.LoveTokenBalanceCard(),
@@ -269,97 +278,6 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                     ),
                     Container(
                       height: 24.0,
-                    ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment:
-                          (FFMainAxisAlignment.spaceBetween).flutterValue,
-                      crossAxisAlignment:
-                          (FFCrossAxisAlignment.center).flutterValue,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.start).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.start).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Container(
-                              child: custom_widgets.PitchWelcomeText(),
-                            ),
-                            AuthUserStreamWidget(
-                              builder: (context) => Text(
-                                valueOrDefault<String>(
-                                  valueOrDefault(
-                                      currentUserDocument?.userHandle, ''),
-                                  '@member',
-                                ),
-                                style: FlutterFlowTheme.of(context)
-                                    .headlineMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .headlineMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .headlineMedium
-                                            .fontStyle,
-                                      ),
-                                      color: Colors.white,
-                                      letterSpacing:
-                                          FlutterFlowTheme.of(context)
-                                              .headlineMedium
-                                              .letterSpacing,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .headlineMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .headlineMedium
-                                          .fontStyle,
-                                    ),
-                              ),
-                            ),
-                            Container(
-                              child: custom_widgets.TierBadge(
-                                uid: '',
-                              ),
-                            ),
-                            Container(
-                              child: custom_widgets.PendingEmployerRedeem(),
-                            ),
-                          ],
-                        ),
-                        InkWell(
-                          splashColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () async {
-                            HapticFeedback.lightImpact();
-
-                            context.pushNamed(ProfilePageWidget.routeName);
-                          },
-                          child: Container(
-                            width: 44.0,
-                            height: 44.0,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(22.0),
-                              border: Border.all(
-                                color: Color(0xFFE5C185),
-                                width: 1.5,
-                              ),
-                            ),
-                            alignment: AlignmentDirectional(0.0, 0.0),
-                            child: Icon(
-                              Icons.person,
-                              color: FlutterFlowTheme.of(context).primary,
-                              size: 24.0,
-                            ),
-                          ),
-                        ),
-                      ],
                     ),
                     Container(
                       height: 28.0,

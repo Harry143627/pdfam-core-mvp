@@ -273,8 +273,8 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
               onTap: () => _togglePlayMix(playing),
               borderRadius: 22.0,
               child: Container(
-                height: 44,
-                padding: const EdgeInsets.symmetric(horizontal: 18),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
                 decoration: BoxDecoration(
                   color: theme.primary,
                   borderRadius: BorderRadius.circular(22),
@@ -287,8 +287,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(playing ? 'Pause' : 'Play ' + _category,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          softWrap: true,
                           style: _t(14, theme.primaryBackground,
                               w: FontWeight.w600)),
                     ),
@@ -352,8 +351,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text((l['title'] ?? 'Sound layer').toString(),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                   style: _t(15, theme.primaryText,
                                       w: FontWeight.w600)),
                               Text(
@@ -362,8 +360,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                                       : (available
                                           ? (l['artist_label'] ?? '').toString()
                                           : 'Not available yet'),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                   style: _t(
                                       12,
                                       failed
@@ -499,10 +496,23 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
               Icon(Icons.format_quote, color: theme.primary, size: 28),
               const SizedBox(height: 6),
               Text(reflection[0],
-                  style: _t(17, theme.primaryText, w: FontWeight.w600)
-                      .copyWith(fontStyle: FontStyle.italic)),
+                  style: _t(17, theme.primaryText, w: FontWeight.w600).copyWith(
+                      fontStyle: FontStyle.italic,
+                      color: _category == 'Christian'
+                          ? const Color(0xFFFFE3AB)
+                          : theme.primaryText,
+                      shadows: _category == 'Christian'
+                          ? const [
+                              Shadow(color: Color(0x88FFBD60), blurRadius: 14)
+                            ]
+                          : null)),
               const SizedBox(height: 4),
-              Text(reflection[1], style: _t(12, theme.secondaryText)),
+              Text('(${reflection[1]})',
+                  style: _t(
+                      13,
+                      _category == 'Christian'
+                          ? theme.primary
+                          : theme.secondaryText)),
             ],
           ),
         ),

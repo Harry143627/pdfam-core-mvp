@@ -107,9 +107,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Container(
-                      child: custom_widgets.PdfamHelperFab(),
-                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment:
@@ -168,8 +165,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                               ),
                         ),
                         Container(
-                          width: 40.0,
-                          height: 40.0,
+                          child: custom_widgets.HelpHeadsetButton(),
                         ),
                       ],
                     ),
@@ -309,9 +305,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       ),
                     ),
                     Container(
-                      child: custom_widgets.TierBadge(
-                        uid: '',
-                      ),
+                      child: custom_widgets.CenteredTierBadge(),
                     ),
                     Container(
                       height: 10.0,
@@ -360,16 +354,41 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       ],
                     ),
                     Container(
+                      height: 16.0,
+                    ),
+                    Container(
+                      child: custom_widgets.PreviewMyPageButton(),
+                    ),
+                    Container(
+                      height: 12.0,
+                    ),
+                    Container(
+                      child: custom_widgets.EditPageButton(),
+                    ),
+                    Container(
                       height: 24.0,
                     ),
                     Container(
-                      child: custom_widgets.LoveTokenBalanceCard(),
+                      child: custom_widgets.PrivacyAccountPanel(),
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.center).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Container(
+                          height: 20.0,
+                        ),
+                        Container(
+                          child: custom_widgets.LoveTokenBalanceCard(),
+                        ),
+                      ],
                     ),
                     Container(
                       child: custom_widgets.GetPaidCard(),
-                    ),
-                    Container(
-                      height: 20.0,
                     ),
                     Container(
                       height: 24.0,
@@ -1575,13 +1594,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       child: custom_widgets.ContactSupportCard(),
                     ),
                     Container(
-                      height: 16.0,
-                    ),
-                    Container(
-                      child: custom_widgets.EditPageButton(),
-                    ),
-                    Container(
-                      child: custom_widgets.PrivacyAccountPanel(),
+                      height: 24.0,
                     ),
                     Container(
                       child: custom_widgets.AccountSettingsCard(),

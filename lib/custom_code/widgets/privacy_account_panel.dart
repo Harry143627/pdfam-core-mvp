@@ -16,7 +16,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '/custom_code/widgets/plan_comparison.dart';
 
 /// Account Settings: private profile switch, bio, follows, Legacy+ and employer code.
 class PrivacyAccountPanel extends StatefulWidget {
@@ -39,7 +39,7 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
   bool _isAdmin = false;
   bool _bioLoaded = false;
   bool _busyBio = false;
-  bool _busyUp = false;
+
   bool _busyCode = false;
   String _codeMsg = '';
   bool _codeOk = false;
@@ -109,27 +109,6 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
       _snack('Could not save your bio.');
     }
     if (mounted) setState(() => _busyBio = false);
-  }
-
-  Future<void> _upgrade() async {
-    setState(() => _busyUp = true);
-    try {
-      final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
-          .httpsCallable('createLegacyPlusCheckout')
-          .call();
-      final url =
-          (Map<String, dynamic>.from(r.data as Map)['url'] ?? '').toString();
-      if (url.isEmpty) {
-        _snack('Could not start checkout.');
-      } else {
-        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-      }
-    } on FirebaseFunctionsException catch (e) {
-      _snack(e.message ?? 'Could not start checkout.');
-    } catch (_) {
-      _snack('Could not start checkout.');
-    }
-    if (mounted) setState(() => _busyUp = false);
   }
 
   Future<void> _redeem() async {
@@ -246,34 +225,25 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [
+                Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
                   Text('Your plan',
                       style: _t(15, Colors.white, w: FontWeight.w600)),
                   const SizedBox(width: 10),
                   TierBadge(uid: _me),
                 ]),
                 const SizedBox(height: 12),
-                if (tier == 'legacy_plus')
-                  Row(children: [
-                    const Icon(Icons.verified, color: _gold, size: 20),
-                    const SizedBox(width: 8),
-                    Text('Legacy+ active',
-                        style: _t(15, _gold, w: FontWeight.w700)),
-                  ])
-                else ...[
-                  SizedBox(
+                SizedBox(
                     width: double.infinity,
                     child: _goldBtn(
-                        _busyUp
-                            ? 'Opening checkout...'
-                            : 'Upgrade to Legacy+ · \$9.99/month',
-                        _busyUp ? null : _upgrade,
-                        wide: true),
-                  ),
-                  const SizedBox(height: 8),
-                  Text("You'll complete payment securely on the web.",
-                      style: _t(12.5, _muted)),
-                ],
+                        pdfamHasPlus(tier)
+                            ? 'Manage plan'
+                            : 'Upgrade to Legacy+',
+                        () => pdfamPlans(context),
+                        wide: true)),
+                TextButton(
+                    onPressed: () => pdfamPlans(context),
+                    child: const Text('Choose Your Plan',
+                        style: TextStyle(color: _gold))),
               ]);
         },
       )),

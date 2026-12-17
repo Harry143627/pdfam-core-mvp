@@ -82,3 +82,5 @@ export '/follows_page/follows_page_widget.dart' show FollowsPageWidget;
 export '/admin_tier_page/admin_tier_page_widget.dart' show AdminTierPageWidget;
 export '/profile_studio_page/profile_studio_page_widget.dart'
     show ProfileStudioPageWidget;
+export '/choose_your_plan_page/choose_your_plan_page_widget.dart'
+    show ChooseYourPlanPageWidget;

@@ -123,6 +123,9 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                 ),
                           ),
                         ),
+                        Container(
+                          child: custom_widgets.HelpHeadsetButton(),
+                        ),
                       ].divide(SizedBox(width: 8.0)),
                     ),
                     Container(

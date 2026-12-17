@@ -16,11 +16,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 /// "My Beneficiaries / Legacy contacts": users/{uid}/beneficiaries.
 class BeneficiariesCard extends StatefulWidget {
-  const BeneficiariesCard({
-    super.key,
-    this.width,
-    this.height,
-  });
+  const BeneficiariesCard({super.key, this.width, this.height});
 
   final double? width;
   final double? height;
@@ -43,7 +39,11 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
 
   TextStyle _t(double size, Color color, {FontWeight w = FontWeight.w400}) =>
       TextStyle(
-          fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
+        fontFamily: 'Inter',
+        fontSize: size,
+        color: color,
+        fontWeight: w,
+      );
 
   Future<void> _remove(DocumentSnapshot<Map<String, dynamic>> d) async {
     if (kDemoMode) {
@@ -56,12 +56,16 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
         title: const Text('Remove this contact?'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Remove',
-                  style: TextStyle(color: Colors.redAccent))),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(
+              'Remove',
+              style: TextStyle(color: Colors.redAccent),
+            ),
+          ),
         ],
       ),
     );
@@ -82,141 +86,153 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(ctx).viewInsets.bottom,
+        ),
         child: _AddBeneficiarySheet(col: _col!),
+      ),
+    );
+  }
+
+  Widget portrait(QueryDocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data();
+    final uid = (d['recipient_uid'] ?? '').toString();
+    final name = (d['name'] ?? '').toString().trim();
+    final display = name.isEmpty ? (d['handle'] ?? '').toString() : name;
+    final initials = display
+        .replaceAll('@', '')
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .take(2)
+        .map((w) => w.characters.first)
+        .join()
+        .toUpperCase();
+    return SizedBox(
+      width: 86,
+      child: InkWell(
+        onTap: () => showModalBottomSheet<void>(
+          context: context,
+          backgroundColor: const Color(0xff1b2350),
+          builder: (ctx) => SafeArea(
+            child: ListTile(
+              title: Text(display),
+              subtitle: Text(
+                [
+                  d['handle'],
+                  d['relationship'],
+                ].where((v) => v != null && v != '').join(' · '),
+              ),
+              trailing: IconButton(
+                tooltip: 'Remove',
+                icon: const Icon(
+                  Icons.delete_outline,
+                  color: Colors.redAccent,
+                ),
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  _remove(doc);
+                },
+              ),
+            ),
+          ),
+        ),
+        child: Column(
+          children: [
+            StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+              stream: uid.isEmpty
+                  ? null
+                  : FirebaseFirestore.instance
+                      .collection('publicProfiles')
+                      .doc(uid)
+                      .snapshots(),
+              builder: (ctx, s) {
+                final photo =
+                    (s.data?.data()?['photo_url'] ?? d['photo_url'] ?? '')
+                        .toString();
+                return CircleAvatar(
+                  radius: 31,
+                  backgroundColor: const Color(0xff313b66),
+                  foregroundImage: photo.isEmpty ? null : NetworkImage(photo),
+                  child: Text(
+                    initials.isEmpty ? '?' : initials,
+                    style: _t(18, const Color(0xffE5C185), w: FontWeight.bold),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 6),
+            Text(
+              display,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: _t(13, Colors.white),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = FlutterFlowTheme.of(context);
-    final col = _col;
+    final theme = FlutterFlowTheme.of(context), col = _col;
     if (col == null) return const SizedBox.shrink();
-    return SizedBox(
-      width: widget.width ?? double.infinity,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: theme.secondaryBackground,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.primary.withOpacity(0.35)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text('My beneficiaries',
-                      style: _t(17, theme.primaryText, w: FontWeight.w600)),
-                ),
-                PdfamTapEffect(
-                  onTap: _openAdd,
-                  borderRadius: 12.0,
-                  child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: theme.primary,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.add,
-                            size: 16, color: theme.primaryBackground),
-                        const SizedBox(width: 4),
-                        Text('Add',
-                            style: _t(13, theme.primaryBackground,
-                                w: FontWeight.w700)),
-                      ],
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.secondaryBackground,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'My Beneficiaries',
+            style: _t(18, Colors.white, w: FontWeight.bold),
+          ),
+          const SizedBox(height: 16),
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+            stream: col.snapshots(),
+            builder: (ctx, s) => SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: _openAdd,
+                    child: SizedBox(
+                      width: 74,
+                      child: Column(
+                        children: [
+                          CircleAvatar(
+                            radius: 31,
+                            backgroundColor: theme.primary,
+                            child: Icon(
+                              Icons.add,
+                              size: 28,
+                              color: theme.primaryBackground,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text('+ Add', style: _t(14, theme.primary)),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                  if (s.hasData)
+                    for (final doc in s.data!.docs) portrait(doc),
+                ],
+              ),
             ),
-            const SizedBox(height: 6),
-            Text(
-                'Choose the trusted people who should receive support for your family. Funds are released only after verification. Their details stay private.',
-                style: _t(12, theme.secondaryText).copyWith(height: 1.4)),
-            const SizedBox(height: 12),
-            StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              stream: col.snapshots(),
-              builder: (context, snap) {
-                final docs = snap.data?.docs ?? [];
-                if (docs.isEmpty) {
-                  return Text(
-                      snap.connectionState == ConnectionState.waiting
-                          ? ''
-                          : 'No beneficiaries yet. Tap Add to choose someone you trust.',
-                      style: _t(13, theme.secondaryText));
-                }
-                return Column(
-                  children: [
-                    for (final d in docs)
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: theme.tertiary,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.favorite_border,
-                                color: theme.primary, size: 20),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                      ((d.data()['name'] ?? '')
-                                                  .toString()
-                                                  .isNotEmpty
-                                              ? d.data()['name']
-                                              : d.data()['handle'])
-                                          .toString(),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: _t(14, theme.primaryText,
-                                          w: FontWeight.w600)),
-                                  Text(
-                                      [
-                                        if ((d.data()['handle'] ?? '')
-                                            .toString()
-                                            .isNotEmpty)
-                                          d.data()['handle'].toString(),
-                                        if ((d.data()['relationship'] ?? '')
-                                            .toString()
-                                            .isNotEmpty)
-                                          d.data()['relationship'].toString(),
-                                      ].join(' · '),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: _t(12, theme.secondaryText)),
-                                ],
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: 'Remove',
-                              onPressed: () => _remove(d),
-                              icon: const Icon(Icons.delete_outline,
-                                  color: Colors.redAccent, size: 20),
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'Choose the trusted people who should receive support for your family. Funds are released only after verification. Their details stay private.',
+            style: _t(12, theme.secondaryText).copyWith(height: 1.4),
+          ),
+        ],
       ),
     );
   }
@@ -250,7 +266,11 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
 
   TextStyle _t(double size, Color color, {FontWeight w = FontWeight.w400}) =>
       TextStyle(
-          fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
+        fontFamily: 'Inter',
+        fontSize: size,
+        color: color,
+        fontWeight: w,
+      );
 
   Future<void> _lookup() async {
     final h =
@@ -268,8 +288,10 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
           .limit(1)
           .get();
       if (snap.docs.isEmpty) {
-        setState(() => _msg =
-            'No member with that @handle. You can still save a name instead.');
+        setState(
+          () => _msg =
+              'No member with that @handle. You can still save a name instead.',
+        );
       } else {
         setState(() {
           _foundUid = snap.docs.first.id;
@@ -345,11 +367,15 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Add a beneficiary',
-                style: _t(20, theme.primaryText, w: FontWeight.w700)),
+            Text(
+              'Add a beneficiary',
+              style: _t(20, theme.primaryText, w: FontWeight.w700),
+            ),
             const SizedBox(height: 4),
-            Text('Look up a member by @handle, or just enter a name.',
-                style: _t(12, theme.secondaryText)),
+            Text(
+              'Look up a member by @handle, or just enter a name.',
+              style: _t(12, theme.secondaryText),
+            ),
             const SizedBox(height: 14),
             Row(
               children: [
@@ -374,9 +400,14 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     alignment: Alignment.center,
-                    child: Text('Find',
-                        style: _t(14, theme.primaryBackground,
-                            w: FontWeight.w700)),
+                    child: Text(
+                      'Find',
+                      style: _t(
+                        14,
+                        theme.primaryBackground,
+                        w: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -417,10 +448,18 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2.4, color: theme.primaryBackground))
-                    : Text('Save',
-                        style: _t(15, theme.primaryBackground,
-                            w: FontWeight.w700)),
+                          strokeWidth: 2.4,
+                          color: theme.primaryBackground,
+                        ),
+                      )
+                    : Text(
+                        'Save',
+                        style: _t(
+                          15,
+                          theme.primaryBackground,
+                          w: FontWeight.w700,
+                        ),
+                      ),
               ),
             ),
           ],

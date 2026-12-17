@@ -10,9 +10,11 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import '/custom_code/widgets/pitch_demo_listener.dart';
 
@@ -106,9 +108,15 @@ class _QuickSendLoveState extends State<QuickSendLove> {
       final data = Map<String, dynamic>.from((res.data as Map?) ?? {});
       if (!mounted) return;
       if (data['self'] == true) {
-        setState(() => _message = 'That\'s your own @handle.');
+        // Own @handle: open the Legacy Page preview (never Profile Studio).
+        final me = FirebaseAuth.instance.currentUser?.uid ?? '';
+        context
+            .pushNamed('PublicProfilePage', queryParameters: <String, String>{
+          'targetUid': me,
+          'targetHandle': (data['handle'] ?? h).toString(),
+        });
       } else if (data['found'] == true) {
-        setState(() => _match = data);
+        if (_clean == h) setState(() => _match = data);
       } else {
         setState(() => _message = 'No member with that @handle');
       }
@@ -454,7 +462,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
               ],
             ),
             const SizedBox(height: 4),
-            Text('Support a member privately. Only @handles are shown.',
+            Text('Only registered @handles can receive tokens privately',
                 style: _t(13, navy.withOpacity(0.85))),
             const SizedBox(height: 14),
             Row(
@@ -501,7 +509,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                   onTap: _busy ? null : _find,
                   borderRadius: 12.0,
                   child: Container(
-                    width: 76,
+                    width: 116,
                     height: 48,
                     decoration: BoxDecoration(
                       color: navy,
@@ -514,7 +522,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                             height: 20,
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: theme.primary))
-                        : Text('Find',
+                        : Text('Find Member',
                             style: _t(15, theme.primary, w: FontWeight.w700)),
                   ),
                 ),
@@ -541,18 +549,10 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      children: [
-                        Icon(Icons.person, color: theme.primary, size: 22),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text((m['handle'] ?? '').toString(),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: _t(16, Colors.white, w: FontWeight.w600)),
-                        ),
-                      ],
-                    ),
+                    PdfamMemberCard(
+                        uid: m['uid'].toString(),
+                        handle: m['handle'].toString(),
+                        photo: (m['profile_image_url'] ?? '').toString()),
                     if (!verified) ...[
                       const SizedBox(height: 6),
                       Text(
@@ -574,28 +574,8 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         alignment: Alignment.center,
-                        child: Text('Send Love',
+                        child: Text('Send Love Token',
                             style: _t(15, navy, w: FontWeight.w700)),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    PdfamTapEffect(
-                      onTap: () => context.pushNamed('PublicProfilePage',
-                          queryParameters: <String, String>{
-                            'targetUid': (m['uid'] ?? '').toString(),
-                            'targetHandle': (m['handle'] ?? '').toString(),
-                          }),
-                      borderRadius: 12.0,
-                      child: Container(
-                        width: double.infinity,
-                        height: 42,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: theme.primary),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text('View profile',
-                            style: _t(14, theme.primary, w: FontWeight.w700)),
                       ),
                     ),
                   ],
@@ -607,4 +587,50 @@ class _QuickSendLoveState extends State<QuickSendLove> {
       ),
     );
   }
+}
+
+class PdfamMemberCard extends StatelessWidget {
+  const PdfamMemberCard(
+      {super.key,
+      required this.uid,
+      required this.handle,
+      required this.photo});
+  final String uid, handle, photo;
+  @override
+  Widget build(BuildContext context) =>
+      StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+          stream: FirebaseFirestore.instance
+              .collection('publicProfiles')
+              .doc(uid)
+              .snapshots(),
+          builder: (ctx, s) {
+            final data = s.data?.data();
+            final since = data?['member_since'];
+            final url =
+                photo.isEmpty ? (data?['photo_url'] ?? '').toString() : photo;
+            return Row(children: [
+              CircleAvatar(
+                  radius: 25,
+                  foregroundImage: url.isEmpty ? null : NetworkImage(url),
+                  backgroundColor: const Color(0xff31385a),
+                  child: const Icon(Icons.person, color: Color(0xffE5C185))),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text('@${handle.replaceFirst('@', '')}',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            fontSize: 17)),
+                    Text(
+                        since is Timestamp
+                            ? 'Legacy Member since ${since.toDate().year}'
+                            : 'Legacy Member',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12))
+                  ]))
+            ]);
+          });
 }

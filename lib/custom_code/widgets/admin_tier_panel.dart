@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -66,9 +67,9 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
       _msg = '';
     });
     try {
-      await FirebaseFunctions.instanceFor(region: 'us-central1')
-          .httpsCallable(fn)
-          .call(data);
+      await FirebaseFunctions.instanceFor(
+        region: 'us-central1',
+      ).httpsCallable(fn).call(data);
       _ok = true;
       _msg = okMsg;
     } on FirebaseFunctionsException catch (e) {
@@ -90,8 +91,9 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
         filled: true,
         fillColor: const Color(0xFF0B1030),
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
       );
 
   Widget _box(String title, List<Widget> kids) => Container(
@@ -99,14 +101,18 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
         padding: const EdgeInsets.all(16),
         margin: const EdgeInsets.only(bottom: 14),
         decoration: BoxDecoration(
-            color: _card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withOpacity(0.06))),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: _t(15, Colors.white, w: FontWeight.w700)),
-          const SizedBox(height: 10),
-          ...kids,
-        ]),
+          color: _card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white.withOpacity(0.06)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: _t(15, Colors.white, w: FontWeight.w700)),
+            const SizedBox(height: 10),
+            ...kids,
+          ],
+        ),
       );
 
   Widget _btn(String l, VoidCallback? f) => GestureDetector(
@@ -116,9 +122,13 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
           width: double.infinity,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-              color: _gold, borderRadius: BorderRadius.circular(14)),
-          child: Text(l,
-              style: _t(14, const Color(0xFF0B1030), w: FontWeight.w800)),
+            color: _gold,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text(
+            l,
+            style: _t(14, const Color(0xFF0B1030), w: FontWeight.w800),
+          ),
         ),
       );
 
@@ -133,33 +143,54 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
       return Text('Admins only.', style: _t(15, _muted));
     }
     const white = TextStyle(color: Colors.white);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _box('Set account tier', [
-        TextField(
-            controller: _tHandle, style: white, decoration: _dec('@handle')),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _box('Review and moderation', [
+          for (final link in const {
+            'Review requests': 'CrisisAdminPage',
+            'Host applications & live reports': 'HostApplicationsAdminPage',
+          }.entries)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(link.key, style: _t(15, _gold)),
+              trailing: const Icon(Icons.chevron_right, color: _gold),
+              onTap: () => context.pushNamed(link.value),
+            ),
+        ]),
         _gap(),
-        DropdownButtonFormField<String>(
-          value: _tier,
-          dropdownColor: _card,
-          style: white,
-          decoration: _dec('Tier'),
-          items: const [
-            DropdownMenuItem(value: 'free', child: Text('Free')),
-            DropdownMenuItem(value: 'legacy_plus', child: Text('Legacy+')),
-            DropdownMenuItem(
-                value: 'employer', child: Text('Employer-Sponsored')),
-          ],
-          onChanged: (v) => setState(() => _tier = v ?? 'free'),
-        ),
-        if (_tier == 'employer') ...[
-          _gap(),
+        _box('Set account tier', [
           TextField(
+            controller: _tHandle,
+            style: white,
+            decoration: _dec('@handle'),
+          ),
+          _gap(),
+          DropdownButtonFormField<String>(
+            value: _tier,
+            dropdownColor: _card,
+            style: white,
+            decoration: _dec('Tier'),
+            items: const [
+              DropdownMenuItem(value: 'free', child: Text('Free')),
+              DropdownMenuItem(value: 'legacy_plus', child: Text('Legacy+')),
+              DropdownMenuItem(
+                value: 'employer',
+                child: Text('Employer-Sponsored'),
+              ),
+            ],
+            onChanged: (v) => setState(() => _tier = v ?? 'free'),
+          ),
+          if (_tier == 'employer') ...[
+            _gap(),
+            TextField(
               controller: _tEmployer,
               style: white,
-              decoration: _dec('Employer name')),
-        ],
-        _gap(),
-        _btn(
+              decoration: _dec('Employer name'),
+            ),
+          ],
+          _gap(),
+          _btn(
             _busy ? '...' : 'Set tier',
             _busy
                 ? null
@@ -170,27 +201,31 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
                       'tier': _tier,
                       'employer_name': _tEmployer.text.trim(),
                     },
-                    'Tier updated.')),
-      ]),
-      _box('Create employer code', [
-        TextField(
+                    'Tier updated.'),
+          ),
+        ]),
+        _box('Create employer code', [
+          TextField(
             controller: _cCode,
             textCapitalization: TextCapitalization.characters,
             style: white,
-            decoration: _dec('Code')),
-        _gap(),
-        TextField(
+            decoration: _dec('Code'),
+          ),
+          _gap(),
+          TextField(
             controller: _cEmployer,
             style: white,
-            decoration: _dec('Employer name')),
-        _gap(),
-        TextField(
+            decoration: _dec('Employer name'),
+          ),
+          _gap(),
+          TextField(
             controller: _cMax,
             keyboardType: TextInputType.number,
             style: white,
-            decoration: _dec('Max uses')),
-        _gap(),
-        _btn(
+            decoration: _dec('Max uses'),
+          ),
+          _gap(),
+          _btn(
             _busy ? '...' : 'Create code',
             _busy
                 ? null
@@ -201,34 +236,44 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
                       'employer_name': _cEmployer.text.trim(),
                       'max_uses': int.tryParse(_cMax.text.trim()) ?? 0,
                     },
-                    'Code created.')),
-      ]),
-      _box('Memorial / Mutual Aid mode', [
-        TextField(
-            controller: _mHandle, style: white, decoration: _dec('@handle')),
-        Row(children: [
-          Expanded(child: Text('Mode on', style: _t(14, Colors.white))),
-          Switch(
-              value: _mOn,
-              activeColor: _gold,
-              onChanged: (v) => setState(() => _mOn = v)),
+                    'Code created.'),
+          ),
         ]),
-        _btn(
+        _box('Memorial / Mutual Aid mode', [
+          TextField(
+            controller: _mHandle,
+            style: white,
+            decoration: _dec('@handle'),
+          ),
+          Row(
+            children: [
+              Expanded(child: Text('Mode on', style: _t(14, Colors.white))),
+              Switch(
+                value: _mOn,
+                activeColor: _gold,
+                onChanged: (v) => setState(() => _mOn = v),
+              ),
+            ],
+          ),
+          _btn(
             _busy ? '...' : 'Apply',
             _busy
                 ? null
                 : () => _call(
-                    'setMemorialMode',
-                    {
-                      'handle': _mHandle.text.trim(),
-                      'on': _mOn,
-                    },
-                    _mOn
-                        ? 'Memorial mode turned on.'
-                        : 'Memorial mode turned off.')),
-      ]),
-      if (_msg.isNotEmpty)
-        Text(_msg, style: _t(14, _ok ? Colors.greenAccent : Colors.redAccent)),
-    ]);
+                      'setMemorialMode',
+                      {'handle': _mHandle.text.trim(), 'on': _mOn},
+                      _mOn
+                          ? 'Memorial mode turned on.'
+                          : 'Memorial mode turned off.',
+                    ),
+          ),
+        ]),
+        if (_msg.isNotEmpty)
+          Text(
+            _msg,
+            style: _t(14, _ok ? Colors.greenAccent : Colors.redAccent),
+          ),
+      ],
+    );
   }
 }

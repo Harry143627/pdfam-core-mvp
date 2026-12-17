@@ -9,15 +9,18 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 Future<void> createPublicProfile(String? handle) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null || uid.isEmpty) return;
-  await FirebaseFirestore.instance.collection('publicProfiles').doc(uid).set({
+  final db = FirebaseFirestore.instance;
+  await db.collection('publicProfiles').doc(uid).set({
     'uid': uid,
     'handle': handle ?? '',
-    'member_since': FieldValue.serverTimestamp(),
+    'member_since': FieldValue.serverTimestamp()
   });
+  final ref = db.collection('profileSettings').doc(uid);
+  await ref.set({'onboardingDone': false}, SetOptions(merge: true));
 }

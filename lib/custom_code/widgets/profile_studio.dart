@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/plan_comparison.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -18,11 +19,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:go_router/go_router.dart';
+import '/custom_code/widgets/profile_sections.dart';
 
 /// Profile Studio (owner only): layout toggles + order, bio, interests,
 /// Profile Anthem, Pass-It-On cards, Daily Poll, Story Reels, Legacy Circle.
 class ProfileStudio extends StatefulWidget {
-  const ProfileStudio({super.key, this.width, this.height});
+  const ProfileStudio(
+      {super.key, this.width, this.height, this.replaceSection});
+  final String? replaceSection;
 
   final double? width;
   final double? height;
@@ -35,7 +42,7 @@ const _sGold = Color(0xFFE5C185);
 const _sCard = Color(0xFF1B2350);
 const _sMuted = Color(0xFFA0A5C2);
 const _sNavy = Color(0xFF0B1030);
-const _sKeys = ['bio', 'interests', 'anthem', 'cards', 'polls', 'reels'];
+const _sKeys = ['bio', 'interests', 'reels', 'anthem', 'cards', 'polls'];
 const _sLabels = {
   'bio': 'Bio',
   'interests': 'Interests',
@@ -49,8 +56,9 @@ TextStyle _st(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
 
 class _F {
-  _F(this.label, {this.max = 100, this.lines = 1, String text = ''})
+  _F(this.label, {this.max = 100, this.lines = 1, String text = '', this.hint})
       : c = TextEditingController(text: text);
+  final String? hint;
   final String label;
   final int max;
   final int lines;
@@ -69,6 +77,49 @@ class _ProfileStudioState extends State<ProfileStudio> {
   List<Map<String, dynamic>> _circle = [];
   List<Map<String, dynamic>> _followers = [];
   bool _busy = false;
+  bool _plus = false, _ready = false, _tierKnown = false, _opened = false;
+  bool _locked(String type) =>
+      !_plus && (type == 'anthem' || _items.any((m) => m['type'] == type));
+  Widget _upgrade(String label) => TextButton(
+      style: TextButton.styleFrom(
+          foregroundColor: _sGold,
+          padding: const EdgeInsets.symmetric(horizontal: 5)),
+      onPressed: () => pdfamPlans(context),
+      child: Text(label.isEmpty ? '🔒 Legacy+' : '$label  🔒 Legacy+',
+          style: _st(13, _sGold, w: FontWeight.w700)));
+  void _replace() {
+    if (_opened || widget.replaceSection == null || !_tierKnown || !_ready)
+      return;
+    _opened = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (widget.replaceSection == 'reels') {
+        _newReel(false);
+      } else {
+        _editCard(null);
+      }
+    });
+  }
+
+  Future<void> _create(Map<String, dynamic> data) async {
+    final body = Map<String, dynamic>.from(data);
+    final type = body.remove('type');
+    body.remove('created_at');
+    body.remove('updated_at');
+    await FirebaseFunctions.instanceFor(region: 'us-central1')
+        .httpsCallable('createProfileItem')
+        .call({'type': type, 'payload': body});
+  }
+
+  void _failedCreate(FirebaseFunctionsException e) {
+    if (!mounted) return;
+    _snack(e.message ?? 'Could not save this item.');
+    if (e.code == 'resource-exhausted' || e.code == 'permission-denied')
+      pdfamPlans(context);
+  }
+
+  String _myHandle = '';
+  String _myPhoto = '';
 
   String get _me => FirebaseAuth.instance.currentUser?.uid ?? '';
   DocumentReference<Map<String, dynamic>> get _layoutRef =>
@@ -82,6 +133,25 @@ class _ProfileStudioState extends State<ProfileStudio> {
   void initState() {
     super.initState();
     if (_me.isEmpty) return;
+    _subs.add(_db.collection('accountTiers').doc(_me).snapshots().listen((s) {
+      _set(() {
+        _tierKnown = true;
+        _plus = pdfamHasPlus((s.data()?['tier'] ?? 'free').toString());
+      });
+      _replace();
+    }, onError: (_) {
+      _set(() {
+        _tierKnown = true;
+        _plus = false;
+      });
+      _replace();
+    }));
+    _db.collection('publicProfiles').doc(_me).get().then((p) {
+      _set(() {
+        _myHandle = (p.data()?['handle'] ?? '').toString();
+        _myPhoto = (p.data()?['photo_url'] ?? '').toString();
+      });
+    }).catchError((_) {});
     _subs.add(_layoutRef
         .snapshots()
         .listen((s) => _set(() => _layout = s.data() ?? {}), onError: (_) {}));
@@ -97,10 +167,16 @@ class _ProfileStudioState extends State<ProfileStudio> {
       });
     }, onError: (_) {}));
     _subs.add(_itemsRef.snapshots().listen((s) {
-      _set(() => _items = s.docs
-          .map((d) => <String, dynamic>{...d.data(), '_id': d.id})
-          .toList());
-    }, onError: (_) {}));
+      _set(() {
+        _ready = true;
+        _items = s.docs
+            .map((d) => <String, dynamic>{...d.data(), '_id': d.id})
+            .toList();
+      });
+      _replace();
+    }, onError: (_) {
+      _set(() => _ready = false);
+    }));
     _subs.add(_db
         .collection('users')
         .doc(_me)
@@ -173,12 +249,18 @@ class _ProfileStudioState extends State<ProfileStudio> {
   Map<String, bool> get _shows => {for (final k in _sKeys) k: _on(k)};
 
   Future<void> _toggle(String k, bool v) async {
-    final s = _shows;
-    s[k] = v;
-    await _saveLayout(s, _order);
+    try {
+      await _layoutRef.set({'show_$k': v}, SetOptions(merge: true));
+    } catch (_) {
+      _snack('Could not save this section.');
+    }
   }
 
   Future<void> _move(String k, int delta) async {
+    if (!_plus) {
+      pdfamPlans(context);
+      return;
+    }
     final o = _order;
     final i = o.indexOf(k);
     final j = i + delta;
@@ -211,30 +293,37 @@ class _ProfileStudioState extends State<ProfileStudio> {
       );
 
   Widget _btn(String label, VoidCallback? onTap,
-          {bool filled = true, IconData? icon}) =>
+          {bool filled = true, IconData? icon, bool dim = false}) =>
       GestureDetector(
         onTap: onTap,
-        child: Container(
-          height: 42,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: filled ? _sGold : Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: _sGold),
+        child: Opacity(
+          opacity: dim ? 0.38 : 1,
+          child: Container(
+            height: 42,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: filled ? _sGold : Colors.transparent,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: _sGold),
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (icon != null) ...[
+                Icon(icon, size: 18, color: filled ? _sNavy : _sGold),
+                const SizedBox(width: 6),
+              ],
+              Text(label,
+                  style: _st(14, filled ? _sNavy : _sGold, w: FontWeight.w700)),
+            ]),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (icon != null) ...[
-              Icon(icon, size: 18, color: filled ? _sNavy : _sGold),
-              const SizedBox(width: 6),
-            ],
-            Text(label,
-                style: _st(14, filled ? _sNavy : _sGold, w: FontWeight.w700)),
-          ]),
         ),
       );
 
-  InputDecoration _dec(String label) => InputDecoration(
+  InputDecoration _dec(String label, {String? hint}) => InputDecoration(
         labelText: label,
+        hintText: hint,
+        hintStyle: _st(13, _sMuted.withOpacity(0.7)),
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+        contentPadding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
         labelStyle: _st(13, _sMuted),
         counterStyle: _st(11, _sMuted),
         enabledBorder: OutlineInputBorder(
@@ -278,13 +367,14 @@ class _ProfileStudioState extends State<ProfileStudio> {
     String title,
     List<_F> fields, {
     String vis = 'public',
-    Widget Function(StateSetter set)? extra,
+    Widget Function(StateSetter set, VoidCallback edited)? extra,
     String? Function()? validate,
     String okLabel = 'Save',
     required void Function(String vis) onSave,
   }) async {
     String v = vis;
     String err = '';
+    final errorKey = GlobalKey();
     return showDialog<String>(
       context: context,
       builder: (ctx) => StatefulBuilder(
@@ -294,6 +384,9 @@ class _ProfileStudioState extends State<ProfileStudio> {
           content: SizedBox(
             width: 340,
             child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.only(
+                  top: 12, bottom: MediaQuery.of(ctx).viewInsets.bottom),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 for (final f in fields)
                   Padding(
@@ -304,17 +397,29 @@ class _ProfileStudioState extends State<ProfileStudio> {
                       maxLines: f.lines,
                       minLines: 1,
                       style: _st(14, Colors.white),
-                      decoration: _dec(f.label),
+                      decoration: _dec(f.label, hint: f.hint),
+                      onChanged: (_) {
+                        if (err.isNotEmpty) set(() => err = '');
+                      },
                     ),
                   ),
-                if (extra != null) extra(set),
+                if (extra != null)
+                  extra(set, () {
+                    if (err.isNotEmpty) set(() => err = '');
+                  }),
                 Align(
                     alignment: Alignment.centerLeft,
-                    child: _visChooser(v, (x) => set(() => v = x))),
+                    child: _visChooser(
+                        v,
+                        (x) => set(() {
+                              v = x;
+                              err = '';
+                            }))),
                 if (err.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: Text(err, style: _st(12, Colors.redAccent)),
+                    child: Text(err,
+                        key: errorKey, style: _st(12, Colors.redAccent)),
                   ),
               ]),
             ),
@@ -325,13 +430,20 @@ class _ProfileStudioState extends State<ProfileStudio> {
                 child: const Text('Cancel')),
             TextButton(
               onPressed: () {
+                // Unfocus first so the very first tap always submits.
+                FocusManager.instance.primaryFocus?.unfocus();
                 final e = validate?.call();
                 if (e != null) {
                   set(() => err = e);
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    final target = errorKey.currentContext;
+                    if (target != null)
+                      Scrollable.ensureVisible(target, alignment: 1);
+                  });
                   return;
                 }
                 onSave(v);
-                Navigator.pop(ctx, 'ok');
+                if (ctx.mounted) Navigator.pop(ctx, 'ok');
               },
               child: Text(okLabel),
             ),
@@ -432,8 +544,19 @@ class _ProfileStudioState extends State<ProfileStudio> {
   }
 
   // ---------- anthem ----------
+  /// Adds https:// when the pasted link has no scheme (http becomes https).
+  String _normUrl(String raw) {
+    var t = raw.trim();
+    if (t.isEmpty) return t;
+    if (RegExp(r'^http://', caseSensitive: false).hasMatch(t)) {
+      return 'https://${t.substring(7)}';
+    }
+    if (!RegExp(r'^[a-zA-Z][a-zA-Z0-9+.\-]*://').hasMatch(t)) t = 'https://$t';
+    return t;
+  }
+
   String? _anthemService(String raw) {
-    final u = Uri.tryParse(raw.trim());
+    final u = Uri.tryParse(_normUrl(raw));
     if (u == null || u.scheme != 'https' || u.host.isEmpty) return null;
     final h = u.host.toLowerCase();
     if (h == 'music.apple.com') return 'apple_music';
@@ -444,13 +567,31 @@ class _ProfileStudioState extends State<ProfileStudio> {
     return null;
   }
 
+  Future<void> _openLink(String raw) async {
+    final u = Uri.tryParse(_normUrl(raw));
+    try {
+      if (u == null ||
+          !await launchUrl(u, mode: LaunchMode.externalApplication)) {
+        _snack('This link could not be opened.');
+      }
+    } catch (_) {
+      _snack('This link could not be opened.');
+    }
+  }
+
   Future<void> _editAnthem(Map<String, dynamic>? cur) async {
+    if (cur == null && _locked('anthem')) {
+      pdfamPlans(context);
+      return;
+    }
     final title =
         _F('Song title', max: 80, text: (cur?['title'] ?? '').toString());
     final artist =
         _F('Artist', max: 80, text: (cur?['artist'] ?? '').toString());
-    final url = _F('Apple Music, Spotify or YouTube link',
-        max: 300, text: (cur?['url'] ?? '').toString());
+    final url = _F('Link',
+        max: 300,
+        text: (cur?['url'] ?? '').toString(),
+        hint: 'Paste a YouTube, Spotify or Apple Music link');
     await _form(
       cur == null ? 'Add Profile Anthem' : 'Change Profile Anthem',
       [title, artist, url],
@@ -460,7 +601,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
           return 'Add a title and an artist.';
         }
         if (_anthemService(url.c.text) == null) {
-          return 'Use a link from Apple Music, Spotify or YouTube.';
+          return 'Use a link from YouTube, Spotify or Apple Music.';
         }
         return null;
       },
@@ -470,17 +611,19 @@ class _ProfileStudioState extends State<ProfileStudio> {
           'visibility': vis,
           'title': title.c.text.trim(),
           'artist': artist.c.text.trim(),
-          'url': url.c.text.trim(),
+          'url': _normUrl(url.c.text),
           'service': _anthemService(url.c.text),
           'updated_at': FieldValue.serverTimestamp(),
           if (cur == null) 'created_at': FieldValue.serverTimestamp(),
         };
         try {
           if (cur == null) {
-            await _itemsRef.doc('anthem').set(data);
+            await _create(data);
           } else {
             await _itemsRef.doc('anthem').update(data);
           }
+        } on FirebaseFunctionsException catch (e) {
+          _failedCreate(e);
         } catch (_) {
           _snack('Could not save your anthem.');
         }
@@ -490,6 +633,10 @@ class _ProfileStudioState extends State<ProfileStudio> {
 
   // ---------- cards ----------
   Future<void> _editCard(Map<String, dynamic>? cur) async {
+    if (cur == null && _locked('card')) {
+      pdfamPlans(context);
+      return;
+    }
     final title = _F('Title', max: 60, text: (cur?['title'] ?? '').toString());
     final body = _F('Message',
         max: 600, lines: 5, text: (cur?['body'] ?? '').toString());
@@ -499,7 +646,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
       cur == null ? 'New Pass-It-On card' : 'Edit card',
       [title, body],
       vis: (cur?['visibility'] ?? 'public').toString(),
-      extra: (set) => Padding(
+      extra: (set, edited) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Row(children: [
           _btn(photo != null ? 'Photo chosen' : 'Add photo', () async {
@@ -539,11 +686,13 @@ class _ProfileStudioState extends State<ProfileStudio> {
           };
           if (cur == null) {
             data['created_at'] = FieldValue.serverTimestamp();
-            await _itemsRef.add(data);
+            await _create(data);
           } else {
             if (img.isEmpty) data['image_url'] = FieldValue.delete();
             await _itemsRef.doc(cur['_id'].toString()).update(data);
           }
+        } on FirebaseFunctionsException catch (e) {
+          _failedCreate(e);
         } catch (_) {
           _snack('Could not save the card.');
         }
@@ -569,7 +718,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
     await _form(
       'New daily poll',
       [q],
-      extra: (set) => Column(children: [
+      extra: (set, edited) => Column(children: [
         for (var i = 0; i < opts.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -578,6 +727,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
               maxLength: 40,
               style: _st(14, Colors.white),
               decoration: _dec('Option ${i + 1}'),
+              onChanged: (_) => edited(),
             ),
           ),
         if (opts.length < 4)
@@ -625,6 +775,10 @@ class _ProfileStudioState extends State<ProfileStudio> {
 
   // ---------- reels ----------
   Future<void> _newReel(bool video) async {
+    if (_locked('reel')) {
+      pdfamPlans(context);
+      return;
+    }
     final picker = ImagePicker();
     final XFile? f = video
         ? await picker.pickVideo(
@@ -660,7 +814,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
         setState(() => _busy = true);
         try {
           final url = await _upload(f, 'reels');
-          await _itemsRef.add(<String, dynamic>{
+          await _create(<String, dynamic>{
             'type': 'reel',
             'visibility': vis,
             'media_url': url,
@@ -671,6 +825,8 @@ class _ProfileStudioState extends State<ProfileStudio> {
             'updated_at': FieldValue.serverTimestamp(),
           });
           _snack('Reel added');
+        } on FirebaseFunctionsException catch (e) {
+          _failedCreate(e);
         } catch (_) {
           _snack('Could not upload the reel.');
         }
@@ -696,28 +852,101 @@ class _ProfileStudioState extends State<ProfileStudio> {
   List<Map<String, dynamic>> _ofType(String t) =>
       _items.where((m) => m['type'] == t).toList();
 
-  Widget _row(Widget lead, String title, String sub, List<Widget> actions) =>
-      Padding(
+  Widget _row(Widget lead, String title, String sub, List<Widget> actions,
+          {VoidCallback? onTap}) =>
+      GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(children: [
+            lead,
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _st(14, Colors.white, w: FontWeight.w600)),
+                    if (sub.isNotEmpty)
+                      Text(sub,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: _st(12, _sMuted)),
+                  ]),
+            ),
+            ...actions,
+          ]),
+        ),
+      );
+
+  Widget _thumbBox(String url, IconData fallback) => Padding(
+        padding: const EdgeInsets.only(right: 12),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            width: 48,
+            height: 48,
+            color: _sNavy,
+            child: url.isNotEmpty
+                ? Image.network(url,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) =>
+                        Icon(fallback, color: _sGold, size: 22))
+                : Icon(fallback, color: _sGold, size: 22),
+          ),
+        ),
+      );
+
+  void _openReel(List<Map<String, dynamic>> reels, int i) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => PdfamReelViewer(
+            items: reels,
+            start: i,
+            ownerUid: _me,
+            ownerHandle: _myHandle,
+            ownerPhoto: _myPhoto,
+            isOwner: true)));
+  }
+
+  Widget _reelRow(List<Map<String, dynamic>> reels, int i) {
+    final m = reels[i];
+    final isVideo = m['media_type'] == 'video';
+    final cap = (m['caption'] ?? '').toString().trim();
+    final dur = (m['duration_sec'] as num?)?.toInt() ?? 0;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _openReel(reels, i),
+      child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(children: [
-          lead,
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: PdfamReelThumb(item: m, width: 48, height: 64),
+          ),
           Expanded(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title,
+              Text(cap.isEmpty ? (isVideo ? 'Video reel' : 'Photo reel') : cap,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: _st(14, Colors.white, w: FontWeight.w600)),
-              if (sub.isNotEmpty)
-                Text(sub,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: _st(12, _sMuted)),
+              const SizedBox(height: 2),
+              Text(
+                  isVideo && dur > 0
+                      ? pdfamFmtDur(dur)
+                      : (isVideo ? 'Video' : 'Photo · 0:05'),
+                  style: _st(12, _sMuted)),
             ]),
           ),
-          ...actions,
+          _lockIf(m),
+          _iconBtn(Icons.delete_outline, () => _deleteItem(m, 'reel')),
         ]),
-      );
+      ),
+    );
+  }
 
   Widget _iconBtn(IconData i, VoidCallback? f, {String? tip}) => IconButton(
       visualDensity: VisualDensity.compact,
@@ -744,17 +973,40 @@ class _ProfileStudioState extends State<ProfileStudio> {
     return SingleChildScrollView(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (_busy) const LinearProgressIndicator(color: _sGold),
+        GestureDetector(
+          onTap: () => context
+              .pushNamed('PublicProfilePage', queryParameters: <String, String>{
+            'targetUid': _me,
+            'targetHandle': _myHandle,
+          }),
+          child: Container(
+            width: double.infinity,
+            height: 54,
+            margin: const EdgeInsets.only(bottom: 14),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _sGold,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text('\u{1F441} Preview my page',
+                style: _st(16, _sNavy, w: FontWeight.w800)),
+          ),
+        ),
         _card(
             'Sections',
             [
               for (var i = 0; i < order.length; i++)
                 Row(children: [
-                  _iconBtn(Icons.arrow_upward,
-                      i == 0 ? null : () => _move(order[i], -1),
-                      tip: 'Move up'),
-                  _iconBtn(Icons.arrow_downward,
-                      i == order.length - 1 ? null : () => _move(order[i], 1),
-                      tip: 'Move down'),
+                  if (!_plus)
+                    _upgrade('')
+                  else ...[
+                    _iconBtn(Icons.arrow_upward,
+                        i == 0 ? null : () => _move(order[i], -1),
+                        tip: 'Move up'),
+                    _iconBtn(Icons.arrow_downward,
+                        i == order.length - 1 ? null : () => _move(order[i], 1),
+                        tip: 'Move down'),
+                  ],
                   Expanded(
                       child: Text(_sLabels[order[i]] ?? order[i],
                           style: _st(14, Colors.white, w: FontWeight.w600))),
@@ -808,7 +1060,9 @@ class _ProfileStudioState extends State<ProfileStudio> {
         _card(
             'Profile Anthem',
             [
-              if (anthem.isEmpty)
+              if (anthem.isEmpty && !_plus)
+                _upgrade('Add anthem')
+              else if (anthem.isEmpty)
                 _btn('Add anthem', () => _editAnthem(null),
                     icon: Icons.music_note)
               else
@@ -825,25 +1079,34 @@ class _ProfileStudioState extends State<ProfileStudio> {
                       _iconBtn(Icons.delete_outline,
                           () => _deleteItem(anthem.first, 'anthem'),
                           tip: 'Remove'),
-                    ]),
+                    ],
+                    onTap: () =>
+                        _openLink((anthem.first['url'] ?? '').toString())),
             ],
             hint:
-                'Paste a link from Apple Music, Spotify or YouTube. Nothing is hosted by PDFAM.'),
+                'Paste a YouTube, Spotify or Apple Music link. Nothing is hosted by PDFAM.'),
         _card('Pass-It-On cards', [
+          if (_ready && cards.isEmpty)
+            PdfamSamples(
+                uid: _me, section: 'cards', replace: () => _editCard(null)),
           for (final m in cards)
-            _row(
-                const Padding(
-                    padding: EdgeInsets.only(right: 10),
-                    child: Icon(Icons.style, color: _sGold)),
-                (m['title'] ?? '').toString(),
-                (m['body'] ?? '').toString(),
-                [
-                  _lockIf(m),
-                  _iconBtn(Icons.edit, () => _editCard(m)),
-                  _iconBtn(Icons.delete_outline, () => _deleteItem(m, 'card')),
-                ]),
+            _row(_thumbBox((m['image_url'] ?? '').toString(), Icons.style),
+                (m['title'] ?? '').toString(), (m['body'] ?? '').toString(), [
+              _lockIf(m),
+              _iconBtn(
+                  Icons.ios_share,
+                  () => Share.share(
+                      '${m['title'] ?? ''}\n${m['body'] ?? ''}\n${pdfamPageLink(_myHandle, _me)}'),
+                  tip: 'Share'),
+              _iconBtn(Icons.edit, () => _editCard(m)),
+              _iconBtn(Icons.delete_outline, () => _deleteItem(m, 'card')),
+            ]),
           const SizedBox(height: 6),
-          _btn('New card', () => _editCard(null), icon: Icons.add),
+          if (_locked('card'))
+            _upgrade('New card')
+          else
+            _btn('New card', _ready && !_busy ? () => _editCard(null) : null,
+                icon: Icons.add),
         ]),
         _card(
             'Daily Poll',
@@ -861,38 +1124,36 @@ class _ProfileStudioState extends State<ProfileStudio> {
                           Icons.delete_outline, () => _deleteItem(m, 'poll')),
                     ]),
               const SizedBox(height: 6),
-              _btn('New poll', _newPoll, icon: Icons.add),
+              if (_items
+                  .any((m) => m['type'] == 'poll' && m['date'] == _today)) ...[
+                _btn('New poll', null, icon: Icons.add, dim: true),
+                const SizedBox(height: 6),
+                Text("Today's poll is live", style: _st(12, _sMuted)),
+              ] else
+                _btn('New poll', _newPoll, icon: Icons.add),
             ],
             hint: 'One poll per day. It closes after 24 hours.'),
         _card(
             'Story Reels',
             [
-              for (final m in reels)
-                _row(
-                    Padding(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: Icon(
-                            m['media_type'] == 'video'
-                                ? Icons.videocam
-                                : Icons.image,
-                            color: _sGold)),
-                    (m['caption'] ?? '').toString().isEmpty
-                        ? (m['media_type'] == 'video'
-                            ? 'Video reel'
-                            : 'Photo reel')
-                        : (m['caption'] ?? '').toString(),
-                    '',
-                    [
-                      _lockIf(m),
-                      _iconBtn(
-                          Icons.delete_outline, () => _deleteItem(m, 'reel')),
-                    ]),
+              if (_ready && reels.isEmpty)
+                PdfamSamples(
+                    uid: _me, section: 'reels', replace: () => _newReel(false)),
+              for (var i = 0; i < reels.length; i++) _reelRow(reels, i),
               const SizedBox(height: 6),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                _btn('Add photo', _busy ? null : () => _newReel(false),
-                    icon: Icons.image),
-                _btn('Add video', _busy ? null : () => _newReel(true),
-                    icon: Icons.videocam, filled: false),
+                if (_locked('reel'))
+                  _upgrade('Add photo')
+                else
+                  _btn('Add photo',
+                      _busy || !_ready ? null : () => _newReel(false),
+                      icon: Icons.image),
+                if (_locked('reel'))
+                  _upgrade('Add video')
+                else
+                  _btn('Add video',
+                      _busy || !_ready ? null : () => _newReel(true),
+                      icon: Icons.videocam, filled: false),
               ]),
             ],
             hint: 'Photos or videos up to 30 seconds and 25 MB.'),

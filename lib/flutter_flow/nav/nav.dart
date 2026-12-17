@@ -444,6 +444,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ProfileStudioPageWidget.routeName,
           path: ProfileStudioPageWidget.routePath,
           builder: (context, params) => ProfileStudioPageWidget(),
+        ),
+        FFRoute(
+          name: ChooseYourPlanPageWidget.routeName,
+          path: ChooseYourPlanPageWidget.routePath,
+          builder: (context, params) => ChooseYourPlanPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

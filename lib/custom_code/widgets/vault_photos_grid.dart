@@ -10,6 +10,12 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:cloud_functions/cloud_functions.dart';
+import '/custom_code/widgets/profile_sections.dart';
+import '/custom_code/widgets/plan_comparison.dart';
+import 'package:go_router/go_router.dart';
+import 'dart:convert';
+import 'dart:typed_data';
 import '/custom_code/actions/demo_guard.dart';
 import '/custom_code/widgets/cherished_moments_carousel.dart';
 import 'dart:io' show File;
@@ -25,12 +31,9 @@ import 'package:url_launcher/url_launcher.dart';
 /// users/{uid}/vaultPhotos. Photos -> Storage users/{uid}/vault/photos/...,
 /// documents -> users/{uid}/vault/documents/...
 class VaultPhotosGrid extends StatefulWidget {
-  const VaultPhotosGrid({
-    super.key,
-    this.width,
-    this.height,
-  });
+  const VaultPhotosGrid({super.key, this.width, this.height, this.collection});
 
+  final String? collection;
   final double? width;
   final double? height;
 
@@ -39,23 +42,216 @@ class VaultPhotosGrid extends StatefulWidget {
 }
 
 class _VaultPhotosGridState extends State<VaultPhotosGrid> {
-  static const int _limitBytes = 10 * 1024 * 1024 * 1024; // 10 GB
   double? _progress;
   String _busyLabel = '';
+
+  static const labels = ['Photos', 'Voice Notes', 'Letters', 'Documents'];
+  static const prompts = [
+    'Add your first family photo. Only you can see it.',
+    'Record a short message for someone you love.',
+    'Write a letter to be opened someday.',
+    'Keep important papers safe in one place.',
+  ];
+  static const icons = [
+    Icons.photo_library_outlined,
+    Icons.mic_none,
+    Icons.mail_outline,
+    Icons.description_outlined,
+  ];
+  int group(Map<String, dynamic> d) {
+    if (d['type'] == 'photo') return 0;
+    final path = (d['storage_path'] ?? '').toString().split('/').last;
+    if (d['type'] == 'voice' ||
+        d['type'] == 'voice_note' ||
+        path.startsWith('voice-')) return 1;
+    if (d['type'] == 'letter' || path.startsWith('letter-')) return 2;
+    return 3;
+  }
+
+  Widget tile(FlutterFlowTheme theme, int i, int count) => Expanded(
+        child: Material(
+          color: theme.secondaryBackground,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => context.pushNamed(
+              'VaultCollectionPage',
+              queryParameters: {'collectionName': labels[i]},
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(icons[i], size: 25, color: theme.primary),
+                  const SizedBox(height: 12),
+                  Text(
+                    labels[i],
+                    style: _t(16, theme.primaryText, w: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '$count ${count == 1 ? 'item' : 'items'}',
+                    style: _t(13, theme.secondaryText),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+  Future<void> _letter() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
+    final uid = _uid;
+    if (uid == null || _progress != null) return;
+    String title = '', body = '';
+    final done = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Write a letter'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                maxLength: 80,
+                decoration: const InputDecoration(labelText: 'Title'),
+                onChanged: (v) => title = v.trim(),
+              ),
+              TextField(
+                minLines: 5,
+                maxLines: 12,
+                maxLength: 12000,
+                decoration: const InputDecoration(labelText: 'Letter'),
+                onChanged: (v) => body = v.trim(),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (body.isNotEmpty) Navigator.pop(ctx, true);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (done != true || !mounted || uid != _uid) return;
+    setState(() {
+      _progress = 0;
+      _busyLabel = 'Saving letter';
+    });
+    try {
+      final bytes = Uint8List.fromList(utf8.encode(body));
+      final ref = FirebaseStorage.instance.ref(
+        'users/$uid/vault/documents/letter-${DateTime.now().millisecondsSinceEpoch}.txt',
+      );
+      await pdfamVaultStore(
+        path: ref.fullPath,
+        bytes: bytes.length,
+        name: title.isEmpty ? 'My letter' : title,
+        source: 'vault',
+        put: () => ref.putData(
+          bytes,
+          SettableMetadata(contentType: 'text/plain; charset=utf-8'),
+        ),
+      );
+    } catch (e) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(pdfamVaultError(e))),
+        );
+    } finally {
+      if (mounted) setState(() => _progress = null);
+    }
+  }
 
   String? get _uid => FirebaseAuth.instance.currentUser?.uid;
 
   TextStyle _t(double size, Color color, {FontWeight w = FontWeight.w400}) =>
       TextStyle(
-          fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
+        fontFamily: 'Inter',
+        fontSize: size,
+        color: color,
+        fontWeight: w,
+      );
 
-  String _usedText(int bytes) {
-    if (bytes <= 0) return '0 GB of 10 GB used';
+  static const Color _gold = Color(0xFFE5C185);
+
+  @override
+  void initState() {
+    super.initState();
+    FirebaseFunctions.instanceFor(region: 'us-central1')
+        .httpsCallable('registerVaultUpload')
+        .call({'op': 'sync'}).then((_) {}, onError: (_) {});
+  }
+
+  String _usedText(int bytes, int limit) {
+    final cap = '${limit ~/ (1024 * 1024 * 1024)} GB';
+    if (bytes <= 0) return '0 GB of $cap used';
     const gb = 1024 * 1024 * 1024;
     if (bytes >= gb) {
-      return '${(bytes / gb).toStringAsFixed(1)} GB of 10 GB used';
+      return '${(bytes / gb).toStringAsFixed(1)} GB of $cap used';
     }
-    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB of 10 GB used';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB of $cap used';
+  }
+
+  Widget _usageBar(FlutterFlowTheme theme, String uid, int fallback) {
+    final db = FirebaseFirestore.instance;
+    return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+      stream: db.collection('accountTiers').doc(uid).snapshots(),
+      builder: (context, t) =>
+          StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+        stream: db
+            .collection('users')
+            .doc(uid)
+            .collection('meta')
+            .doc('vaultUsage')
+            .snapshots(),
+        builder: (context, u) {
+          final plus =
+              pdfamHasPlus((t.data?.data()?['tier'] ?? 'free').toString());
+          final limit = (plus ? 25 : 1) * 1024 * 1024 * 1024;
+          final used =
+              ((u.data?.data()?['bytesUsed'] as num?)?.toInt()) ?? fallback;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  minHeight: 5,
+                  color: _gold,
+                  backgroundColor: theme.tertiary,
+                  value: (used / limit).clamp(0.0, 1.0),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Row(children: [
+                Expanded(
+                    child: Text(_usedText(used, limit),
+                        style: _t(12, theme.secondaryText))),
+                if (!plus)
+                  GestureDetector(
+                    onTap: () => pdfamPlans(context),
+                    child: Text('Upgrade for 25 GB',
+                        style: _t(12, _gold, w: FontWeight.w700)),
+                  ),
+              ]),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   String _sizeText(int bytes) {
@@ -94,49 +290,49 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     if (uid == null || _progress != null) return;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final res = await FilePicker.platform.pickFiles(withData: kIsWeb);
+      final audio = widget.collection == 'Voice Notes';
+      final res = await FilePicker.platform.pickFiles(
+        type: audio ? FileType.audio : FileType.any,
+        withData: kIsWeb,
+      );
       if (res == null || res.files.isEmpty) return;
       final f = res.files.first;
-      final path = f.path;
+      final path = kIsWeb ? null : f.path;
       if (!kIsWeb && path == null) return;
       if (kIsWeb && f.bytes == null) return;
       if (f.size > kPdfamMaxUploadBytes) {
         messenger.showSnackBar(
-            const SnackBar(content: Text('Files must be 15 MB or smaller.')));
+          const SnackBar(content: Text('Files must be 200 MB or smaller.')),
+        );
         return;
       }
       setState(() {
         _progress = 0;
-        _busyLabel = 'Uploading document';
+        _busyLabel = audio ? 'Uploading voice note' : 'Uploading document';
       });
       final millis = DateTime.now().millisecondsSinceEpoch;
       final safe = f.name.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
-      final storagePath = 'users/$uid/vault/documents/${millis}_$safe';
+      final storagePath =
+          'users/$uid/vault/documents/${audio ? 'voice-' : ''}${millis}_$safe';
       final ref = FirebaseStorage.instance.ref(storagePath);
-      final task = (kIsWeb ? ref.putData(f.bytes!) : ref.putFile(File(path!)));
-      task.snapshotEvents.listen((s) {
-        if (s.totalBytes > 0 && mounted) {
-          setState(() => _progress = s.bytesTransferred / s.totalBytes);
-        }
-      });
-      await task;
-      final url = await ref.getDownloadURL();
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .collection('vaultPhotos')
-          .add(<String, dynamic>{
-        'type': 'document',
-        'storage_path': storagePath,
-        'url': url,
-        'size_bytes': f.size,
-        'name': f.name,
-        'created_at': FieldValue.serverTimestamp(),
-        'source': 'vault',
-      });
-    } catch (_) {
-      messenger.showSnackBar(const SnackBar(
-          content: Text('Could not save that file. Please try again.')));
+      await pdfamVaultStore(
+        path: storagePath,
+        bytes: f.size,
+        name: f.name,
+        source: 'vault',
+        put: () async {
+          final task =
+              (kIsWeb ? ref.putData(f.bytes!) : ref.putFile(File(path!)));
+          task.snapshotEvents.listen((s) {
+            if (s.totalBytes > 0 && mounted) {
+              setState(() => _progress = s.bytesTransferred / s.totalBytes);
+            }
+          });
+          await task;
+        },
+      );
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(pdfamVaultError(e))));
     }
     if (mounted) setState(() => _progress = null);
   }
@@ -153,27 +349,33 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
         content: const Text('It will be removed from your private vault.'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Delete',
-                  style: TextStyle(color: Colors.redAccent))),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text(
+              'Delete',
+              style: TextStyle(color: Colors.redAccent),
+            ),
+          ),
         ],
       ),
     );
     if (ok != true) return;
-    final path = (d.data()?['storage_path'] ?? '').toString();
     try {
-      if (path.isNotEmpty) await FirebaseStorage.instance.ref(path).delete();
-    } catch (_) {}
-    try {
-      await d.reference.delete();
+      await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('deleteVaultItem')
+          .call({'id': d.id});
     } catch (_) {}
   }
 
   Widget _addBtn(
-      FlutterFlowTheme theme, IconData icon, String label, VoidCallback onTap) {
+    FlutterFlowTheme theme,
+    IconData icon,
+    String label,
+    VoidCallback onTap,
+  ) {
     return Expanded(
       child: PdfamTapEffect(
         onTap: onTap,
@@ -193,11 +395,12 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
               Flexible(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(label,
-                      maxLines: 1,
-                      softWrap: false,
-                      style:
-                          _t(14, theme.primaryBackground, w: FontWeight.w700)),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: _t(14, theme.primaryBackground, w: FontWeight.w700),
+                  ),
                 ),
               ),
             ],
@@ -229,62 +432,110 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
             final db = tb is Timestamp ? tb.millisecondsSinceEpoch : 1 << 62;
             return db.compareTo(da);
           });
-          final photos = all.where((d) => d.data()['type'] == 'photo').toList();
-          final docs =
-              all.where((d) => d.data()['type'] == 'document').toList();
-          var used = 0;
-          for (final d in all) {
-            final s = d.data()['size_bytes'];
-            if (s is num) used += s.toInt();
-          }
-          final frac = (used / _limitBytes).clamp(0.0, 1.0);
-          final loaded = snap.connectionState != ConnectionState.waiting;
+
+          if (snap.hasError)
+            return Text(
+              'Unable to open your vault. Please try again.',
+              style: _t(14, theme.secondaryText),
+            );
+          if (!snap.hasData)
+            return LinearProgressIndicator(color: theme.primary);
+          final index = labels.indexOf(widget.collection ?? '');
+          final current = index < 0 ? 0 : index;
+          final normal = index < 0;
+          final groups = [
+            for (int i = 0; i < 4; i++)
+              all.where((d) => group(d.data()) == i).toList(),
+          ];
+          final photos =
+              current == 0 ? groups.first : groups.first.take(0).toList();
+          final docs = current != 0 ? groups[current] : groups[3];
+          final used = all.fold<int>(
+            0,
+            (n, d) => n + ((d.data()['size_bytes'] as num?)?.toInt() ?? 0),
+          );
+          final add = current == 0
+              ? _addPhoto
+              : current == 2
+                  ? _letter
+                  : _addDocument;
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: theme.secondaryBackground,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: theme.primary.withOpacity(0.35)),
+              if (normal) ...[
+                const SizedBox(height: 12),
+                _usageBar(theme, uid, used),
+                const SizedBox(height: 22),
+                Text(
+                  'Collections',
+                  style: _t(18, theme.primaryText, w: FontWeight.w600),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Storage',
-                        style: _t(14, theme.primaryText, w: FontWeight.w600)),
-                    const SizedBox(height: 8),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: frac,
-                        minHeight: 8,
-                        backgroundColor: theme.tertiary,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(theme.primary),
+                const SizedBox(height: 12),
+                for (final i in [0, 2])
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          tile(theme, i, groups[i].length),
+                          const SizedBox(width: 12),
+                          tile(theme, i + 1, groups[i + 1].length),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(_usedText(used), style: _t(12, theme.secondaryText)),
+                  ),
+              ],
+              if (groups[current].isEmpty)
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.symmetric(vertical: 12),
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: theme.secondaryBackground,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(icons[current], color: theme.primary, size: 32),
+                      const SizedBox(height: 14),
+                      Text(
+                        prompts[current],
+                        textAlign: TextAlign.center,
+                        style: _t(16, theme.primaryText),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(children: [_addBtn(theme, Icons.add, 'Add', add)]),
+                    ],
+                  ),
+                )
+              else
+                Row(
+                  children: [
+                    _addBtn(
+                      theme,
+                      Icons.add,
+                      normal ? 'Add photo' : 'Add',
+                      add,
+                    ),
+                    if (normal) ...[
+                      const SizedBox(width: 10),
+                      _addBtn(
+                        theme,
+                        Icons.upload_file,
+                        'Add doc',
+                        _addDocument,
+                      ),
+                    ],
                   ],
                 ),
-              ),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  _addBtn(theme, Icons.add_photo_alternate_outlined,
-                      'Add photo', _addPhoto),
-                  const SizedBox(width: 12),
-                  _addBtn(theme, Icons.upload_file, 'Add doc', _addDocument),
-                ],
-              ),
               if (_progress != null) ...[
                 const SizedBox(height: 10),
-                Text('$_busyLabel… ${((_progress ?? 0) * 100).round()}%',
-                    style: _t(12, theme.secondaryText)),
+                Text(
+                  '$_busyLabel… ${((_progress ?? 0) * 100).round()}%',
+                  style: _t(12, theme.secondaryText),
+                ),
                 const SizedBox(height: 4),
                 LinearProgressIndicator(
                   value: (_progress ?? 0) > 0 ? _progress : null,
@@ -293,22 +544,13 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                 ),
               ],
               const SizedBox(height: 16),
-              if (loaded && all.isEmpty)
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: theme.secondaryBackground,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white.withOpacity(0.06)),
-                  ),
-                  child: Text(
-                      'Your vault is empty. Tap + to add a photo or document — only you can see it.',
-                      style: _t(14, theme.secondaryText)),
-                ),
+              if (photos.isEmpty && current == 0)
+                PdfamSamples(uid: uid, section: 'photos', replace: _addPhoto),
               if (photos.isNotEmpty) ...[
-                Text('Photos',
-                    style: _t(16, theme.primaryText, w: FontWeight.w600)),
+                Text(
+                  'Photos',
+                  style: _t(16, theme.primaryText, w: FontWeight.w600),
+                ),
                 const SizedBox(height: 10),
                 GridView.builder(
                   shrinkWrap: true,
@@ -340,8 +582,10 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                               Container(color: theme.tertiary),
                           errorWidget: (_, __, ___) => Container(
                             color: theme.tertiary,
-                            child: Icon(Icons.broken_image_outlined,
-                                color: theme.secondaryText),
+                            child: Icon(
+                              Icons.broken_image_outlined,
+                              color: theme.secondaryText,
+                            ),
                           ),
                         ),
                       ),
@@ -351,14 +595,18 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                 const SizedBox(height: 16),
               ],
               if (docs.isNotEmpty) ...[
-                Text('Documents',
-                    style: _t(16, theme.primaryText, w: FontWeight.w600)),
+                Text(
+                  normal ? 'Documents' : labels[current],
+                  style: _t(16, theme.primaryText, w: FontWeight.w600),
+                ),
                 const SizedBox(height: 10),
                 for (final d in docs)
                   Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 10),
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: theme.secondaryBackground,
                       borderRadius: BorderRadius.circular(14),
@@ -371,31 +619,41 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                         Expanded(
                           child: PdfamTapEffect(
                             onTap: () => launchUrl(
-                                Uri.parse((d.data()['url'] ?? '').toString()),
-                                mode: LaunchMode.inAppBrowserView),
+                              Uri.parse((d.data()['url'] ?? '').toString()),
+                              mode: LaunchMode.inAppBrowserView,
+                            ),
                             borderRadius: 14.0,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                    (d.data()['name'] ?? 'Document').toString(),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: _t(14, theme.primaryText,
-                                        w: FontWeight.w600)),
+                                  (d.data()['name'] ?? 'Document').toString(),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: _t(
+                                    14,
+                                    theme.primaryText,
+                                    w: FontWeight.w600,
+                                  ),
+                                ),
                                 Text(
-                                    _sizeText(
-                                        ((d.data()['size_bytes'] ?? 0) as num)
-                                            .toInt()),
-                                    style: _t(12, theme.secondaryText)),
+                                  _sizeText(
+                                    ((d.data()['size_bytes'] ?? 0) as num)
+                                        .toInt(),
+                                  ),
+                                  style: _t(12, theme.secondaryText),
+                                ),
                               ],
                             ),
                           ),
                         ),
                         IconButton(
                           onPressed: () => _deleteDoc(d),
-                          icon: const Icon(Icons.delete_outline,
-                              color: Colors.redAccent, size: 22),
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            color: Colors.redAccent,
+                            size: 22,
+                          ),
                         ),
                       ],
                     ),

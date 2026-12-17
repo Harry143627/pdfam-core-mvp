@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:cloud_functions/cloud_functions.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'dart:async';
 import 'dart:typed_data';
@@ -19,7 +20,41 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
-const int kPdfamMaxUploadBytes = 15 * 1024 * 1024;
+const int kPdfamMaxUploadBytes = 200 * 1024 * 1024;
+
+String pdfamVaultError(Object e) =>
+    e is FirebaseFunctionsException && (e.message ?? '').isNotEmpty
+        ? e.message!
+        : 'Could not save that file. Please try again.';
+
+/// Reserves space (registerVaultUpload), runs [put], then finishes. Storage
+/// is checked server side: Free 1 GB, Legacy+ 25 GB, 200 MB per file.
+Future<void> pdfamVaultStore({
+  required String path,
+  required int bytes,
+  required String name,
+  required String source,
+  required Future<void> Function() put,
+}) async {
+  final fn = FirebaseFunctions.instanceFor(region: 'us-central1')
+      .httpsCallable('registerVaultUpload');
+  final args = <String, dynamic>{
+    'path': path,
+    'bytes': bytes,
+    'name': name,
+    'source': source
+  };
+  await fn.call({...args, 'op': 'reserve'});
+  try {
+    await put();
+    await fn.call({...args, 'op': 'finish'});
+  } catch (e) {
+    try {
+      await fn.call({...args, 'op': 'cancel'});
+    } catch (_) {}
+    rethrow;
+  }
+}
 
 /// Picks a photo from the gallery and saves it privately for the signed-in
 /// member: Storage users/{uid}/vault/photos/{millis}.jpg plus a
@@ -42,38 +77,31 @@ Future<bool> pdfamPickAndUploadPhoto(
     final Uint8List bytes = await picked.readAsBytes();
     if (bytes.length > kPdfamMaxUploadBytes) {
       messenger.showSnackBar(
-          const SnackBar(content: Text('Photos must be 15 MB or smaller.')));
+          const SnackBar(content: Text('Photos must be 200 MB or smaller.')));
       return false;
     }
     final millis = DateTime.now().millisecondsSinceEpoch;
     final path = 'users/$uid/vault/photos/$millis.jpg';
     final ref = FirebaseStorage.instance.ref(path);
-    final task =
-        ref.putData(bytes, SettableMetadata(contentType: 'image/jpeg'));
-    task.snapshotEvents.listen((s) {
-      if (s.totalBytes > 0) {
-        onProgress?.call(s.bytesTransferred / s.totalBytes);
-      }
-    });
-    await task;
-    final url = await ref.getDownloadURL();
-    await FirebaseFirestore.instance
-        .collection('users')
-        .doc(uid)
-        .collection('vaultPhotos')
-        .add(<String, dynamic>{
-      'type': 'photo',
-      'storage_path': path,
-      'url': url,
-      'size_bytes': bytes.length,
-      'name': picked.name,
-      'created_at': FieldValue.serverTimestamp(),
-      'source': source,
-    });
+    await pdfamVaultStore(
+      path: path,
+      bytes: bytes.length,
+      name: picked.name,
+      source: source,
+      put: () async {
+        final task =
+            ref.putData(bytes, SettableMetadata(contentType: 'image/jpeg'));
+        task.snapshotEvents.listen((s) {
+          if (s.totalBytes > 0) {
+            onProgress?.call(s.bytesTransferred / s.totalBytes);
+          }
+        });
+        await task;
+      },
+    );
     return true;
-  } catch (_) {
-    messenger.showSnackBar(const SnackBar(
-        content: Text('Could not save that photo. Please try again.')));
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(pdfamVaultError(e))));
     return false;
   }
 }
@@ -106,14 +134,10 @@ class PdfamVaultPhotoViewer extends StatelessWidget {
       ),
     );
     if (ok != true) return;
-    final path = (doc.data()?['storage_path'] ?? '').toString();
     try {
-      if (path.isNotEmpty) {
-        await FirebaseStorage.instance.ref(path).delete();
-      }
-    } catch (_) {}
-    try {
-      await doc.reference.delete();
+      await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('deleteVaultItem')
+          .call({'id': doc.id});
     } catch (_) {}
     if (context.mounted) Navigator.pop(context);
   }

@@ -10,6 +10,12 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'dart:async';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '/app_state.dart';
 import '/custom_code/widgets/pitch_demo_listener.dart';
 import '/custom_code/widgets/partner_offers_section.dart';
 import '/custom_code/actions/demo_guard.dart';
@@ -57,12 +63,27 @@ class _OnboardingGateState extends State<OnboardingGate> {
   Future<void> _check() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool(kPdfamOnboardingKey) == true) return;
       if (await pitchIsDemoAccount()) return;
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
-      await showPdfamWelcomeSlides(context);
-      await prefs.setBool(kPdfamOnboardingKey, true);
+      if (prefs.getBool(kPdfamOnboardingKey) != true) {
+        await showPdfamWelcomeSlides(context);
+        await prefs.setBool(kPdfamOnboardingKey, true);
+      }
+      final uid = FirebaseAuth.instance.currentUser?.uid;
+      if (uid == null || !mounted) return;
+      final db = FirebaseFirestore.instance;
+      final settings = await db.collection('profileSettings').doc(uid).get();
+      if (settings.data()?['onboardingDone'] != false) return;
+      final profile = await db.collection('users').doc(uid).get();
+      final h = (profile.data()?['user_handle'] ?? '')
+          .toString()
+          .replaceAll('@', '')
+          .trim();
+      if (mounted && FirebaseAuth.instance.currentUser?.uid == uid) {
+        await Navigator.of(context, rootNavigator: true).push(
+            MaterialPageRoute<void>(builder: (_) => _Setup(uid, h.isNotEmpty)));
+      }
     } catch (_) {}
   }
 
@@ -78,158 +99,455 @@ class _PdfamWelcomeSlides extends StatefulWidget {
 }
 
 class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
-  final PageController _pc = PageController();
-  int _page = 0;
-
-  static const List<List<String>> _slides = [
+  final pager = PageController();
+  int current = 0;
+  static const slides = [
     [
-      'Welcome to PDFAM',
-      'A private sanctuary for remembrance, healing and generational safety.',
+      'Preserving Memories Privately',
+      'A quiet, sacred space to keep your voice, photos, and family legacy safe forever.'
     ],
     [
-      'Support privately',
-      'Send Love Tokens to any member by @handle. Their contact and bank details are never shown.',
+      'Support Family Without Sharing Contact Info',
+      'Send private Love Tokens directly to loved ones using only their @handle.'
     ],
     [
-      'Protect your legacy',
-      'Save cherished moments and documents in your private Vault and keep your beneficiaries ready for when your family needs support.',
-    ],
+      'Love Tokens, Legacy Vault & Healing Sounds',
+      'Everything your family needs to stay connected, protected, and comforted.'
+    ]
   ];
-  static const List<IconData> _icons = [
-    Icons.spa,
-    Icons.favorite,
-    Icons.shield,
-  ];
-
   @override
   void dispose() {
-    _pc.dispose();
+    pager.dispose();
     super.dispose();
   }
 
-  Future<void> _finish() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(kPdfamOnboardingKey, true);
-    } catch (_) {}
-    if (mounted) Navigator.of(context).pop();
-  }
-
-  TextStyle _t(double size, Color color, {FontWeight w = FontWeight.w400}) =>
-      TextStyle(
-          fontFamily: 'Inter', fontSize: size, color: color, fontWeight: w);
-
+  void finish() => Navigator.of(context).pop();
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    final last = _page == _slides.length - 1;
     return Scaffold(
-      backgroundColor: theme.primaryBackground,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: _finish,
-                child: Text('Skip', style: _t(15, theme.secondaryText)),
-              ),
-            ),
+        backgroundColor: _navy,
+        body: Stack(children: [
+          Column(children: [
             Expanded(
-              child: PageView.builder(
-                controller: _pc,
-                itemCount: _slides.length,
-                onPageChanged: (i) => setState(() => _page = i),
-                itemBuilder: (context, i) {
-                  return LayoutBuilder(
-                    builder: (context, box) => SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
-                      child: ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: box.maxHeight - 24),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 112,
-                              height: 112,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: theme.primary.withOpacity(0.14),
-                                border: Border.all(
-                                    color: theme.primary.withOpacity(0.5)),
-                              ),
-                              child: Icon(_icons[i],
-                                  color: theme.primary, size: 52),
-                            ),
-                            const SizedBox(height: 32),
-                            Text(_slides[i][0],
+                child: PageView.builder(
+                    controller: pager,
+                    itemCount: 3,
+                    onPageChanged: (i) => setState(() => current = i),
+                    itemBuilder: (ctx, i) {
+                      final height = MediaQuery.sizeOf(ctx).height * .60;
+                      return SingleChildScrollView(
+                          child: Column(children: [
+                        SizedBox(
+                            height: height,
+                            width: double.infinity,
+                            child: Stack(fit: StackFit.expand, children: [
+                              const DecoratedBox(
+                                  decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [Color(0xff354366), _navy]))),
+                              Image.asset('assets/images/welcome_${i + 1}.jpg',
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => const Center(
+                                      child: Icon(Icons.auto_awesome_outlined,
+                                          size: 56, color: _gold))),
+                              const DecoratedBox(
+                                  decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                          begin: Alignment.topCenter,
+                                          end: Alignment.bottomCenter,
+                                          colors: [
+                                    Color(0x660B1030),
+                                    Colors.transparent,
+                                    Colors.transparent,
+                                    _navy
+                                  ],
+                                          stops: [
+                                    0,
+                                    .22,
+                                    .6,
+                                    1
+                                  ]))),
+                              Positioned(
+                                  bottom: 4,
+                                  left: 22,
+                                  right: 22,
+                                  child: Text(slides[i][0],
+                                      textAlign: TextAlign.center,
+                                      style: GoogleFonts.lora(
+                                          fontSize: 28,
+                                          fontWeight: FontWeight.w600,
+                                          height: 1.18,
+                                          color: const Color(0xffffefd3),
+                                          shadows: const [
+                                            Shadow(
+                                                color: Colors.black87,
+                                                blurRadius: 12)
+                                          ])))
+                            ])),
+                        Padding(
+                            padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+                            child: Text(slides[i][1],
                                 textAlign: TextAlign.center,
-                                style: _t(26, theme.primaryText,
-                                    w: FontWeight.w700)),
-                            const SizedBox(height: 14),
-                            Text(_slides[i][1],
-                                textAlign: TextAlign.center,
-                                style: _t(16, theme.secondaryText)
-                                    .copyWith(height: 1.5)),
-                            if (i == _slides.length - 1) ...[
-                              const SizedBox(height: 24),
-                              const AdsPrefSwitch(),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var i = 0; i < _slides.length; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: i == _page ? 22 : 8,
+                                style: const TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 16,
+                                    height: 1.45))),
+                        if (i == 2)
+                          const Padding(
+                              padding: EdgeInsets.fromLTRB(22, 10, 22, 0),
+                              child: AdsPrefSwitch(showNote: false))
+                      ]));
+                    })),
+            const SizedBox(height: 24),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              for (int i = 0; i < 3; i++)
+                AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    width: i == current ? 24 : 8,
                     height: 8,
+                    margin: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
-                      color: i == _page ? theme.primary : theme.tertiary,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
-              child: PdfamTapEffect(
-                onTap: () {
-                  if (last) {
-                    _finish();
-                  } else {
-                    _pc.nextPage(
-                        duration: const Duration(milliseconds: 280),
-                        curve: Curves.easeOut);
-                  }
-                },
-                borderRadius: 16.0,
-                child: Container(
-                  width: double.infinity,
-                  height: 54,
-                  decoration: BoxDecoration(
-                    color: theme.primary,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(last ? 'Get started' : 'Next',
-                      style:
-                          _t(16, theme.primaryBackground, w: FontWeight.w700)),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+                        color: i == current ? _gold : theme.tertiary,
+                        borderRadius: BorderRadius.circular(8)))
+            ]),
+            SafeArea(
+                top: false,
+                minimum: const EdgeInsets.fromLTRB(24, 22, 24, 22),
+                child: _goldButton(
+                    current == 2 ? 'Get Started' : 'Next',
+                    () => current == 2
+                        ? finish()
+                        : pager.nextPage(
+                            duration: const Duration(milliseconds: 290),
+                            curve: Curves.easeOut)))
+          ]),
+          SafeArea(
+              child: Align(
+                  alignment: Alignment.topRight,
+                  child: TextButton(
+                      onPressed: finish,
+                      child: const Text('Skip',
+                          style: TextStyle(color: Colors.white, shadows: [
+                            Shadow(color: Colors.black, blurRadius: 6)
+                          ])))))
+        ]));
   }
+}
+
+const _navy = Color(0xff0B1030), _gold = Color(0xffE5C185);
+Widget _goldButton(String label, VoidCallback? tap) => SizedBox(
+    width: double.infinity,
+    height: 54,
+    child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+            backgroundColor: _gold,
+            foregroundColor: _navy,
+            disabledBackgroundColor: _gold.withOpacity(.38),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16))),
+        onPressed: tap,
+        child: Text(label,
+            style:
+                const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))));
+
+class _Setup extends StatefulWidget {
+  const _Setup(this.uid, this.hasHandle);
+  final String uid;
+  final bool hasHandle;
+  @override
+  State<_Setup> createState() => _SetupState();
+}
+
+class _SetupState extends State<_Setup> {
+  final db = FirebaseFirestore.instance;
+  final fn = FirebaseFunctions.instanceFor(region: 'us-central1');
+  late final user = db.collection('users').doc(widget.uid);
+  late final followers = user
+      .collection('followers')
+      .where('status', isEqualTo: 'approved')
+      .snapshots();
+  late bool circle = widget.hasHandle;
+  final selected = <String>{};
+  final controller = TextEditingController();
+  String error = '', available = '';
+  bool busy = false;
+  Timer? debounce;
+  int generation = 0;
+  String get name =>
+      controller.text.trim().replaceFirst(RegExp(r'^@+'), '').toLowerCase();
+  @override
+  void dispose() {
+    debounce?.cancel();
+    controller.dispose();
+    super.dispose();
+  }
+
+  Future<bool> free(String h) async {
+    final existing = await db
+        .collection('usernames')
+        .where('handle', isEqualTo: h)
+        .limit(1)
+        .get(const GetOptions(source: Source.server));
+    if (existing.docs.isNotEmpty) return false;
+    final result = await fn.httpsCallable('lookupHandle').call({'handle': h});
+    return result.data['found'] == false && result.data['self'] != true;
+  }
+
+  void check(String _) {
+    final h = name, n = ++generation;
+    debounce?.cancel();
+    setState(() {
+      available = '';
+      error = '';
+    });
+    if (h.isEmpty) return;
+    if (!RegExp(r'^[a-z0-9_.]{3,30}$').hasMatch(h)) {
+      setState(() => error = 'Use 3–30 letters, numbers, dots or underscores.');
+      return;
+    }
+    debounce = Timer(const Duration(milliseconds: 320), () async {
+      try {
+        final ok = await free(h);
+        if (mounted && generation == n)
+          setState(() {
+            if (ok) {
+              available = h;
+            } else {
+              error = 'That handle is taken.';
+            }
+          });
+      } catch (_) {
+        if (mounted && generation == n)
+          setState(() => error = 'Could not check this handle. Try again.');
+      }
+    });
+  }
+
+  Future<void> submit({bool skip = false}) async {
+    if (busy || FirebaseAuth.instance.currentUser?.uid != widget.uid) return;
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      if (!circle) {
+        final h = name;
+        if (available != h || h.isEmpty || !await free(h))
+          throw StateError('taken');
+        final ref = db.collection('usernames').doc(h);
+        await db.runTransaction((tx) async {
+          if ((await tx.get(ref)).exists) throw StateError('taken');
+          tx.set(ref, {
+            'handle': h,
+            'uid': widget.uid,
+            'created_time': FieldValue.serverTimestamp()
+          });
+          tx.update(user, {'user_handle': '@$h'});
+          tx.set(db.collection('publicProfiles').doc(widget.uid),
+              {'uid': widget.uid, 'handle': '@$h'}, SetOptions(merge: true));
+        });
+        FFAppState().update(() => FFAppState().displayHandle = '@$h');
+        if (mounted) setState(() => circle = true);
+      } else {
+        if (!skip) {
+          for (final id in selected.toList()) {
+            await fn.httpsCallable('addToLegacyCircle').call({'memberUid': id});
+            selected.remove(id);
+          }
+        }
+        await db
+            .collection('profileSettings')
+            .doc(widget.uid)
+            .set({'onboardingDone': true}, SetOptions(merge: true));
+        if (mounted) Navigator.of(context).pop();
+      }
+    } catch (e) {
+      if (mounted)
+        setState(() => error = e is StateError
+            ? 'That handle is taken. Try another.'
+            : circle
+                ? 'Could not save. Only approved followers can join. Please retry.'
+                : 'Could not claim your handle. Please try again.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> find() async {
+    var text = '';
+    final h = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+                backgroundColor: _navy,
+                title: const Text('Find by @handle'),
+                content: TextField(
+                    autofocus: true,
+                    onChanged: (s) => text = s,
+                    decoration: const InputDecoration(hintText: '@handle')),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(ctx),
+                      child: const Text('Cancel')),
+                  TextButton(
+                      onPressed: () => Navigator.pop(ctx, text.trim()),
+                      child: const Text('Find Member'))
+                ]));
+    if (h == null || h.isEmpty || !mounted) return;
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      final res = await fn.httpsCallable('lookupHandle').call({'handle': h});
+      final id = res.data['uid'] as String?;
+      if (id == null) {
+        if (mounted)
+          setState(() => error = 'No other member found with that handle.');
+        return;
+      }
+      final doc = await user.collection('followers').doc(id).get();
+      if (mounted)
+        setState(() {
+          if (doc.data()?['status'] == 'approved') {
+            selected.add(id);
+          } else {
+            error = 'This member needs to be an approved follower first.';
+          }
+        });
+    } catch (_) {
+      if (mounted)
+        setState(() => error = 'Could not find this member. Try again.');
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Widget person(String uid, String handle) {
+    final picked = selected.contains(uid);
+    return InkWell(
+        onTap: busy
+            ? null
+            : () => setState(() {
+                  if (!selected.add(uid)) selected.remove(uid);
+                  error = '';
+                }),
+        child: SizedBox(
+            width: 88,
+            child: Column(children: [
+              Stack(children: [
+                StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+                    stream:
+                        db.collection('publicProfiles').doc(uid).snapshots(),
+                    builder: (ctx, s) {
+                      final url =
+                          (s.data?.data()?['photo_url'] ?? '').toString();
+                      return CircleAvatar(
+                          radius: 32,
+                          backgroundColor: const Color(0xff253062),
+                          foregroundImage:
+                              url.isEmpty ? null : NetworkImage(url),
+                          child: const Icon(Icons.person, color: _gold));
+                    }),
+                if (picked)
+                  const Positioned(
+                      right: 0,
+                      bottom: 0,
+                      child: CircleAvatar(
+                          radius: 12,
+                          backgroundColor: _gold,
+                          child: Icon(Icons.check, size: 18, color: _navy)))
+              ]),
+              Text('@${handle.replaceFirst('@', '')}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white))
+            ])));
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+      canPop: !busy,
+      child: Scaffold(
+          backgroundColor: _navy,
+          body: SafeArea(
+              child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 40, 24, 32),
+                  children: [
+                Align(
+                    alignment: Alignment.centerLeft,
+                    child: Chip(
+                        backgroundColor: const Color(0xff222d56),
+                        label: Text(circle ? 'Step 2 of 2' : 'Step 1 of 2',
+                            style: const TextStyle(color: _gold)))),
+                const SizedBox(height: 20),
+                Text(
+                    circle
+                        ? 'Hand-Pick Your Legacy Circle'
+                        : 'Claim Your Private @handle',
+                    style: GoogleFonts.lora(
+                        color: Colors.white,
+                        fontSize: 29,
+                        fontWeight: FontWeight.w600)),
+                const SizedBox(height: 24),
+                if (!circle) ...[
+                  TextField(
+                      controller: controller,
+                      enabled: !busy,
+                      onChanged: check,
+                      autocorrect: false,
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                          hintText: '@handle', border: OutlineInputBorder())),
+                  if (available.isNotEmpty)
+                    Text('✓ @$available is available',
+                        style: const TextStyle(color: _gold)),
+                  const Text('Can be changed anytime',
+                      style: TextStyle(color: Colors.white70)),
+                ] else ...[
+                  const Text(
+                      'Choose the approved followers you want to keep close.',
+                      style: TextStyle(color: Colors.white70)),
+                  const SizedBox(height: 24),
+                  StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                      stream: followers,
+                      builder: (ctx, s) {
+                        if (s.hasError)
+                          return const Text(
+                              'Unable to load followers right now.');
+                        if (!s.hasData)
+                          return const LinearProgressIndicator(color: _gold);
+                        return Wrap(spacing: 10, runSpacing: 16, children: [
+                          for (final d in s.data!.docs)
+                            person(
+                                d.id,
+                                (d.data()['follower_handle'] ?? 'member')
+                                    .toString())
+                        ]);
+                      }),
+                  OutlinedButton(
+                      onPressed: busy ? null : find,
+                      child: const Text('+ Add Member',
+                          style: TextStyle(color: _gold))),
+                ],
+                if (error.isNotEmpty)
+                  Text(error, style: const TextStyle(color: Colors.redAccent)),
+                const SizedBox(height: 32),
+                _goldButton(
+                    busy
+                        ? 'Please wait…'
+                        : circle
+                            ? 'Save Circle'
+                            : 'Continue',
+                    busy || (!circle && available.isEmpty)
+                        ? null
+                        : () => submit()),
+                if (circle)
+                  TextButton(
+                      onPressed: busy ? null : () => submit(skip: true),
+                      child: const Text('Skip for now',
+                          style: TextStyle(color: Colors.white70)))
+              ]))));
 }
