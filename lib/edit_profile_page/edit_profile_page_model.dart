@@ -55,6 +55,8 @@ class EditProfilePageModel extends FlutterFlowModel<EditProfilePageWidget> {
   FocusNode? emailFieldFocusNode;
   TextEditingController? emailFieldTextController;
   String? Function(BuildContext, String?)? emailFieldTextControllerValidator;
+  // Stores action output result for [Custom Action - validateHandleInput] action in Btn_saveprofile widget.
+  bool? handleOk;
   // Stores action output result for [Custom Action - demoGuard] action in Btn_saveprofile widget.
   bool? demoBlocked2;
   // Stores action output result for [Backend Call - Read Document] action in Btn_saveprofile widget.

@@ -184,6 +184,7 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
       decoration: BoxDecoration(
         color: theme.secondaryBackground,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: theme.primary.withOpacity(0.35)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,14 +207,16 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
                       width: 74,
                       child: Column(
                         children: [
-                          CircleAvatar(
-                            radius: 31,
-                            backgroundColor: theme.primary,
-                            child: Icon(
-                              Icons.add,
-                              size: 28,
+                          Container(
+                            width: 62,
+                            height: 62,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
                               color: theme.primaryBackground,
+                              border: Border.all(color: theme.primary),
                             ),
+                            child:
+                                Icon(Icons.add, size: 26, color: theme.primary),
                           ),
                           const SizedBox(height: 6),
                           Text('+ Add', style: _t(14, theme.primary)),
@@ -367,9 +370,20 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Add a beneficiary',
-              style: _t(20, theme.primaryText, w: FontWeight.w700),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Add a beneficiary',
+                    style: _t(20, theme.primaryText, w: FontWeight.w700),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Close',
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: Icon(Icons.close, color: theme.secondaryText),
+                ),
+              ],
             ),
             const SizedBox(height: 4),
             Text(

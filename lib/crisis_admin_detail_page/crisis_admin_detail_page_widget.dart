@@ -175,7 +175,8 @@ class _CrisisAdminDetailPageWidgetState
                         Expanded(
                           flex: 1,
                           child: Text(
-                            widget!.request!.ownerHandle,
+                            valueOrDefault<String>(
+                                widget!.request?.ownerHandle, ''),
                             style: FlutterFlowTheme.of(context)
                                 .titleSmall
                                 .override(
@@ -263,7 +264,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.requestType,
+                                  valueOrDefault<String>(
+                                      widget!.request?.requestType, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -325,7 +327,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.situationType,
+                                  valueOrDefault<String>(
+                                      widget!.request?.situationType, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -387,7 +390,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.description,
+                                  valueOrDefault<String>(
+                                      widget!.request?.description, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -449,7 +453,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.helpNeeded,
+                                  valueOrDefault<String>(
+                                      widget!.request?.helpNeeded, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -576,7 +581,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.urgency,
+                                  valueOrDefault<String>(
+                                      widget!.request?.urgency, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -638,7 +644,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.safeContactMethod,
+                                  valueOrDefault<String>(
+                                      widget!.request?.safeContactMethod, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -700,7 +707,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.safeContactValue,
+                                  valueOrDefault<String>(
+                                      widget!.request?.safeContactValue, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -762,7 +770,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.safeContactTime,
+                                  valueOrDefault<String>(
+                                      widget!.request?.safeContactTime, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -824,7 +833,8 @@ class _CrisisAdminDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.ageGroup,
+                                  valueOrDefault<String>(
+                                      widget!.request?.ageGroup, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -952,7 +962,8 @@ class _CrisisAdminDetailPageWidgetState
                                         ),
                                   ),
                                   Text(
-                                    widget!.request!.adminNote,
+                                    valueOrDefault<String>(
+                                        widget!.request?.adminNote, ''),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(

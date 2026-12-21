@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -74,15 +75,20 @@ class _OnboardingGateState extends State<OnboardingGate> {
       if (uid == null || !mounted) return;
       final db = FirebaseFirestore.instance;
       final settings = await db.collection('profileSettings').doc(uid).get();
-      if (settings.data()?['onboardingDone'] != false) return;
       final profile = await db.collection('users').doc(uid).get();
       final h = (profile.data()?['user_handle'] ?? '')
           .toString()
-          .replaceAll('@', '')
+          .replaceFirst('@', '')
           .trim();
+      // Older handles that contain a space must be replaced (data is kept).
+      final badHandle = RegExp(r'\s').hasMatch(h);
+      if (settings.data()?['onboardingDone'] != false && !badHandle) return;
       if (mounted && FirebaseAuth.instance.currentUser?.uid == uid) {
         await Navigator.of(context, rootNavigator: true).push(
-            MaterialPageRoute<void>(builder: (_) => _Setup(uid, h.isNotEmpty)));
+            MaterialPageRoute<void>(
+                builder: (_) => _Setup(uid, h.isNotEmpty && !badHandle,
+                    fixOnly: badHandle &&
+                        settings.data()?['onboardingDone'] != false)));
       }
     } catch (_) {}
   }
@@ -254,9 +260,9 @@ Widget _goldButton(String label, VoidCallback? tap) => SizedBox(
                 const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))));
 
 class _Setup extends StatefulWidget {
-  const _Setup(this.uid, this.hasHandle);
+  const _Setup(this.uid, this.hasHandle, {this.fixOnly = false});
   final String uid;
-  final bool hasHandle;
+  final bool hasHandle, fixOnly;
   @override
   State<_Setup> createState() => _SetupState();
 }
@@ -304,8 +310,9 @@ class _SetupState extends State<_Setup> {
       error = '';
     });
     if (h.isEmpty) return;
-    if (!RegExp(r'^[a-z0-9_.]{3,30}$').hasMatch(h)) {
-      setState(() => error = 'Use 3–30 letters, numbers, dots or underscores.');
+    if (!RegExp(r'^[a-z0-9_.]{3,20}$').hasMatch(h)) {
+      setState(() => error =
+          'Use 3–20 lowercase letters, numbers, dots or underscores. No spaces.');
       return;
     }
     debounce = Timer(const Duration(milliseconds: 320), () async {
@@ -350,6 +357,19 @@ class _SetupState extends State<_Setup> {
               {'uid': widget.uid, 'handle': '@$h'}, SetOptions(merge: true));
         });
         FFAppState().update(() => FFAppState().displayHandle = '@$h');
+        if (widget.fixOnly) {
+          try {
+            final old = await db
+                .collection('usernames')
+                .where('uid', isEqualTo: widget.uid)
+                .get();
+            for (final d in old.docs) {
+              if (d.id != h) await d.reference.delete();
+            }
+          } catch (_) {}
+          if (mounted) Navigator.of(context).pop();
+          return;
+        }
         if (mounted) setState(() => circle = true);
       } else {
         if (!skip) {
@@ -498,6 +518,11 @@ class _SetupState extends State<_Setup> {
                       enabled: !busy,
                       onChanged: check,
                       autocorrect: false,
+                      maxLength: 21,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'[A-Za-z0-9_.@]'))
+                      ],
                       style: const TextStyle(color: Colors.white),
                       decoration: const InputDecoration(
                           hintText: '@handle', border: OutlineInputBorder())),

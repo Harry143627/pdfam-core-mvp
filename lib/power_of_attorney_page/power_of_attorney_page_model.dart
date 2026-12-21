@@ -34,22 +34,26 @@ class PowerOfAttorneyPageModel
 
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for NameField widget.
-  FocusNode? nameFieldFocusNode;
-  TextEditingController? nameFieldTextController;
-  String? Function(BuildContext, String?)? nameFieldTextControllerValidator;
-  // State field(s) for RelationField widget.
-  FocusNode? relationFieldFocusNode;
-  TextEditingController? relationFieldTextController;
-  String? Function(BuildContext, String?)? relationFieldTextControllerValidator;
-  // State field(s) for PhoneField widget.
-  FocusNode? phoneFieldFocusNode;
-  TextEditingController? phoneFieldTextController;
-  String? Function(BuildContext, String?)? phoneFieldTextControllerValidator;
-  // State field(s) for EmailField widget.
-  FocusNode? emailFieldFocusNode;
-  TextEditingController? emailFieldTextController;
-  String? Function(BuildContext, String?)? emailFieldTextControllerValidator;
+  // State field(s) for NameFieldInput widget.
+  FocusNode? nameFieldInputFocusNode;
+  TextEditingController? nameFieldInputTextController;
+  String? Function(BuildContext, String?)?
+      nameFieldInputTextControllerValidator;
+  // State field(s) for RelationFieldInput widget.
+  FocusNode? relationFieldInputFocusNode;
+  TextEditingController? relationFieldInputTextController;
+  String? Function(BuildContext, String?)?
+      relationFieldInputTextControllerValidator;
+  // State field(s) for PhoneFieldInput widget.
+  FocusNode? phoneFieldInputFocusNode;
+  TextEditingController? phoneFieldInputTextController;
+  String? Function(BuildContext, String?)?
+      phoneFieldInputTextControllerValidator;
+  // State field(s) for EmailFieldInput widget.
+  FocusNode? emailFieldInputFocusNode;
+  TextEditingController? emailFieldInputTextController;
+  String? Function(BuildContext, String?)?
+      emailFieldInputTextControllerValidator;
   // State field(s) for AuthorityDropdown widget.
   String? authorityDropdownValue;
   FormFieldController<String>? authorityDropdownValueController;
@@ -63,16 +67,16 @@ class PowerOfAttorneyPageModel
 
   @override
   void dispose() {
-    nameFieldFocusNode?.dispose();
-    nameFieldTextController?.dispose();
+    nameFieldInputFocusNode?.dispose();
+    nameFieldInputTextController?.dispose();
 
-    relationFieldFocusNode?.dispose();
-    relationFieldTextController?.dispose();
+    relationFieldInputFocusNode?.dispose();
+    relationFieldInputTextController?.dispose();
 
-    phoneFieldFocusNode?.dispose();
-    phoneFieldTextController?.dispose();
+    phoneFieldInputFocusNode?.dispose();
+    phoneFieldInputTextController?.dispose();
 
-    emailFieldFocusNode?.dispose();
-    emailFieldTextController?.dispose();
+    emailFieldInputFocusNode?.dispose();
+    emailFieldInputTextController?.dispose();
   }
 }

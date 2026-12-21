@@ -236,7 +236,8 @@ class _LoveTokenReceiptPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.token!.senderHandle,
+                                  valueOrDefault<String>(
+                                      widget!.token?.senderHandle, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -299,7 +300,8 @@ class _LoveTokenReceiptPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.token!.recipientHandle,
+                                  valueOrDefault<String>(
+                                      widget!.token?.recipientHandle, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -763,7 +765,8 @@ class _LoveTokenReceiptPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.token!.note,
+                                  valueOrDefault<String>(
+                                      widget!.token?.note, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(

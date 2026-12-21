@@ -591,6 +591,15 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
                           FFButtonWidget(
                             onPressed: () async {
                               var _shouldSetState = false;
+                              _model.handleOk =
+                                  await actions.validateHandleInput(
+                                _model.usernameFieldTextController.text,
+                              );
+                              _shouldSetState = true;
+                              if (!_model.handleOk!) {
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
                               _model.demoBlocked2 = await actions.demoGuard();
                               _shouldSetState = true;
                               if (_model.demoBlocked2!) {

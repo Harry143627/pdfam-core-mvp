@@ -14,6 +14,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cloud_functions/cloud_functions.dart';
 
 /// "Live now" list for Live Sanctuary plus Go Live / Apply to Host entry point.
 class LiveNowSection extends StatefulWidget {
@@ -43,6 +44,10 @@ class _LiveNowSectionState extends State<LiveNowSection> {
   @override
   void initState() {
     super.initState();
+    FirebaseFunctions.instanceFor(region: 'us-central1')
+        .httpsCallable('closeStaleLiveSessions')
+        .call()
+        .then<void>((_) {}, onError: (_) {});
     _loadMe();
   }
 
@@ -78,8 +83,6 @@ class _LiveNowSectionState extends State<LiveNowSection> {
   Widget _card1(QueryDocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data();
     final video = (d['mode'] ?? 'video') == 'video';
-    final viewers =
-        (d['viewer_count'] is num) ? (d['viewer_count'] as num).toInt() : 0;
     final category = (d['category'] ?? '').toString();
     return PdfamTapEffect(
       onTap: () => _open(doc.id),
@@ -94,15 +97,36 @@ class _LiveNowSectionState extends State<LiveNowSection> {
         ),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: const Color(0xFF1B2350),
-                borderRadius: BorderRadius.circular(22),
-              ),
-              child: Icon(video ? Icons.videocam : Icons.mic,
-                  color: _gold, size: 22),
+            StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+              stream: (d['host_uid'] ?? '').toString().isEmpty
+                  ? null
+                  : FirebaseFirestore.instance
+                      .collection('publicProfiles')
+                      .doc(d['host_uid'].toString())
+                      .snapshots(),
+              builder: (ctx, ps) {
+                final photo = (ps.data?.data()?['photo_url'] ?? '').toString();
+                return Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: _gold, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                          color: _gold.withOpacity(0.4),
+                          blurRadius: 14,
+                          spreadRadius: 1),
+                    ],
+                  ),
+                  child: CircleAvatar(
+                    backgroundColor: const Color(0xFF1B2350),
+                    foregroundImage: photo.isEmpty ? null : NetworkImage(photo),
+                    child: Icon(video ? Icons.videocam : Icons.mic,
+                        color: _gold, size: 22),
+                  ),
+                );
+              },
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -111,7 +135,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                 children: [
                   Text(
                     (d['title'] ?? '').toString(),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         color: Colors.white,
@@ -149,16 +173,6 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                           color: Colors.white,
                           fontSize: 11,
                           fontWeight: FontWeight.w700)),
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.visibility, size: 14, color: _muted),
-                    const SizedBox(width: 4),
-                    Text(viewers.toString(),
-                        style: const TextStyle(color: _muted, fontSize: 12)),
-                  ],
                 ),
               ],
             ),
@@ -257,7 +271,54 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                     style: const TextStyle(color: _muted, fontSize: 14)),
               );
             }
-            return Column(children: [for (final d in docs) _card1(d)]);
+            final listening = docs.fold<int>(
+                0,
+                (n, d) =>
+                    n +
+                    ((d.data()['viewer_count'] is num)
+                        ? (d.data()['viewer_count'] as num).toInt()
+                        : 0));
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [
+                  Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                          color: _red, shape: BoxShape.circle)),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text('Live now \u00b7 $listening listening',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: _red,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600)),
+                  ),
+                ]),
+                if (listening > 0) ...[
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    for (int i = 0; i < listening.clamp(0, 5); i++)
+                      Container(
+                        width: 26,
+                        height: 26,
+                        margin: const EdgeInsets.only(right: 6),
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFF1B2350),
+                            border: Border.all(color: _gold.withOpacity(0.35))),
+                        child:
+                            const Icon(Icons.person, size: 15, color: _muted),
+                      ),
+                  ]),
+                ],
+                const SizedBox(height: 12),
+                for (final d in docs) _card1(d),
+              ],
+            );
           },
         ),
       ],
@@ -302,6 +363,12 @@ class _LiveGate {
     final cache = <String, bool>{};
     final out = <QueryDocumentSnapshot<Map<String, dynamic>>>[];
     for (final d in docs) {
+      final hb = d.data()['last_heartbeat'] ?? d.data()['started_at'];
+      final ms = (hb is Timestamp) ? hb.millisecondsSinceEpoch : 0;
+      if (ms != 0 &&
+          DateTime.now().millisecondsSinceEpoch - ms > 10 * 60 * 1000) {
+        continue;
+      }
       final host = (d.data()['host_uid'] ?? '').toString();
       cache[host] ??= await _can(host);
       if (cache[host] == true) out.add(d);

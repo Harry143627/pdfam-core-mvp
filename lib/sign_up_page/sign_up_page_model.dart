@@ -47,6 +47,8 @@ class SignUpPageModel extends FlutterFlowModel<SignUpPageWidget> {
       confirmPasswordFieldTextControllerValidator;
   // State field(s) for TermsCheck widget.
   bool? termsCheckValue;
+  // Stores action output result for [Custom Action - validateHandleInput] action in CreateAccountButton widget.
+  bool? handleOk;
   // Stores action output result for [Custom Action - demoGuard] action in CreateAccountButton widget.
   bool? demoBlocked;
   // Stores action output result for [Firestore Query - Query a collection] action in CreateAccountButton widget.

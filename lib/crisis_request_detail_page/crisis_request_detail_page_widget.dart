@@ -154,7 +154,8 @@ class _CrisisRequestDetailPageWidgetState
                         Expanded(
                           flex: 1,
                           child: Text(
-                            widget!.request!.requestType,
+                            valueOrDefault<String>(
+                                widget!.request?.requestType, ''),
                             style: FlutterFlowTheme.of(context)
                                 .titleSmall
                                 .override(
@@ -485,7 +486,8 @@ class _CrisisRequestDetailPageWidgetState
                                     ),
                               ),
                               Text(
-                                widget!.request!.voucherService,
+                                valueOrDefault<String>(
+                                    widget!.request?.voucherService, ''),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyLarge
                                     .override(
@@ -537,7 +539,8 @@ class _CrisisRequestDetailPageWidgetState
                                     ),
                               ),
                               Text(
-                                widget!.request!.voucherCode,
+                                valueOrDefault<String>(
+                                    widget!.request?.voucherCode, ''),
                                 style: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .override(
@@ -567,7 +570,8 @@ class _CrisisRequestDetailPageWidgetState
                                 onPressed: () async {
                                   HapticFeedback.lightImpact();
                                   await Clipboard.setData(ClipboardData(
-                                      text: widget!.request!.voucherCode));
+                                      text: valueOrDefault<String>(
+                                          widget!.request?.voucherCode, '')));
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
@@ -704,7 +708,8 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.situationType,
+                                  valueOrDefault<String>(
+                                      widget!.request?.situationType, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -766,7 +771,8 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.description,
+                                  valueOrDefault<String>(
+                                      widget!.request?.description, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -828,7 +834,8 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.helpNeeded,
+                                  valueOrDefault<String>(
+                                      widget!.request?.helpNeeded, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -955,7 +962,8 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.urgency,
+                                  valueOrDefault<String>(
+                                      widget!.request?.urgency, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -1017,7 +1025,8 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.safeContactMethod,
+                                  valueOrDefault<String>(
+                                      widget!.request?.safeContactMethod, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -1082,7 +1091,8 @@ class _CrisisRequestDetailPageWidgetState
                                         ),
                                   ),
                                   Text(
-                                    widget!.request!.safeContactValue,
+                                    valueOrDefault<String>(
+                                        widget!.request?.safeContactValue, ''),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -1149,7 +1159,8 @@ class _CrisisRequestDetailPageWidgetState
                                         ),
                                   ),
                                   Text(
-                                    widget!.request!.safeContactTime,
+                                    valueOrDefault<String>(
+                                        widget!.request?.safeContactTime, ''),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -1213,7 +1224,8 @@ class _CrisisRequestDetailPageWidgetState
                                       ),
                                 ),
                                 Text(
-                                  widget!.request!.ageGroup,
+                                  valueOrDefault<String>(
+                                      widget!.request?.ageGroup, ''),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -1366,7 +1378,8 @@ class _CrisisRequestDetailPageWidgetState
                                         ),
                                   ),
                                   Text(
-                                    widget!.request!.adminNote,
+                                    valueOrDefault<String>(
+                                        widget!.request?.adminNote, ''),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(

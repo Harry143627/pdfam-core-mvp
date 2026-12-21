@@ -64,7 +64,7 @@ class _CrisisSafetyBannerWidgetState extends State<CrisisSafetyBannerWidget> {
           textBaseline: TextBaseline.alphabetic,
           children: [
             Text(
-              'In immediate danger? Call 911. In emotional crisis? Call or text 988.',
+              'Emergency? Call 911. Emotional crisis? Call or text 988.',
               style: FlutterFlowTheme.of(context).titleSmall.override(
                     font: GoogleFonts.inter(
                       fontWeight:
@@ -138,22 +138,6 @@ class _CrisisSafetyBannerWidgetState extends State<CrisisSafetyBannerWidget> {
                   ),
                 ),
               ].divide(SizedBox(width: 10.0)),
-            ),
-            Text(
-              'This form is not monitored in real time.',
-              style: FlutterFlowTheme.of(context).bodySmall.override(
-                    font: GoogleFonts.inter(
-                      fontWeight:
-                          FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                    ),
-                    color: FlutterFlowTheme.of(context).secondaryText,
-                    letterSpacing: 0.0,
-                    fontWeight:
-                        FlutterFlowTheme.of(context).bodySmall.fontWeight,
-                    fontStyle: FlutterFlowTheme.of(context).bodySmall.fontStyle,
-                  ),
             ),
           ].divide(SizedBox(height: 10.0)),
         ),

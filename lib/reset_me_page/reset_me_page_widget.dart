@@ -181,6 +181,9 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                     Container(
                       height: 10.0,
                     ),
+                    Container(
+                      child: custom_widgets.MyOwnResetCard(),
+                    ),
                     FFButtonWidget(
                       onPressed: () async {
                         HapticFeedback.lightImpact();

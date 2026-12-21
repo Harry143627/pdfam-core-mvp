@@ -290,7 +290,8 @@ class _CherishedMomentsCarouselState extends State<CherishedMomentsCarousel> {
             .where('type', isEqualTo: 'photo')
             .snapshots(),
         builder: (context, snap) {
-          final docs = [...(snap.data?.docs ?? [])];
+          final docs = [...(snap.data?.docs ?? [])]
+            ..removeWhere((d) => d.data()['source'] == 'reset');
           docs.sort((a, b) {
             final ta = a.data()['created_at'];
             final tb = b.data()['created_at'];

@@ -229,12 +229,26 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                     size: 16.0,
                                   ),
                                 ),
-                                Text(
-                                  'Calming background sound for your faith',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodySmall
-                                      .override(
-                                        font: GoogleFonts.inter(
+                                Expanded(
+                                  flex: 1,
+                                  child: Text(
+                                    'Calming background sound for your faith',
+                                    maxLines: 2,
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodySmall
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodySmall
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodySmall
+                                                    .fontStyle,
+                                          ),
+                                          color: Color(0xFFA0A5C2),
+                                          letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .bodySmall
@@ -244,15 +258,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                                   .bodySmall
                                                   .fontStyle,
                                         ),
-                                        color: Color(0xFFA0A5C2),
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodySmall
-                                            .fontStyle,
-                                      ),
+                                  ),
                                 ),
                               ].divide(SizedBox(width: 8.0)),
                             ),
@@ -1034,7 +1040,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                 Expanded(
                                   flex: 1,
                                   child: Text(
-                                    'Leave anytime with Close Sanctuary',
+                                    'Step out quietly anytime',
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -1102,7 +1108,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                           context.pushNamed(DashboardPageWidget.routeName);
                         }
                       },
-                      text: 'Close Sanctuary',
+                      text: 'Step out quietly',
                       icon: Icon(
                         Icons.logout,
                         size: 20.0,

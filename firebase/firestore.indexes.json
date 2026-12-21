@@ -57,20 +57,6 @@
       ]
     },
     {
-      "collectionGroup": "partnerDirectory",
-      "queryScope": "COLLECTION",
-      "fields": [
-        {
-          "fieldPath": "is_active",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "sort_order",
-          "order": "ASCENDING"
-        }
-      ]
-    },
-    {
       "collectionGroup": "crisisRequests",
       "queryScope": "COLLECTION",
       "fields": [

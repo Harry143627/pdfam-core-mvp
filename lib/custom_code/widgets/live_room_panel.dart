@@ -15,6 +15,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import '/app_constants.dart' show FFAppConstants;
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -76,9 +78,21 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
   bool get _isLive => (_s['status'] ?? 'live') == 'live';
   bool get _hasRaised => _list('raised_hand_uids').contains(_me);
 
+  Timer? _hb;
+
+  void _beat() {
+    if (_sid.isEmpty || !_isHostUser || !_isLive) return;
+    FirebaseFunctions.instanceFor(region: 'us-central1')
+        .httpsCallable('liveHeartbeat')
+        .call(<String, dynamic>{'sessionId': _sid}).then<void>((_) {},
+            onError: (_) {});
+  }
+
   @override
   void initState() {
     super.initState();
+    _hb = Timer.periodic(const Duration(seconds: 60), (_) => _beat());
+    Timer(const Duration(seconds: 4), _beat);
     _loadMe();
     if (_sid.isNotEmpty) {
       _sessionSub = _db.collection('liveSessions').doc(_sid).snapshots().listen(
@@ -138,6 +152,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
 
   @override
   void dispose() {
+    _hb?.cancel();
     _sessionSub?.cancel();
     _chat.dispose();
     _scroll.dispose();
@@ -778,8 +793,6 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
     }
     final viewers =
         (_s['viewer_count'] is num) ? (_s['viewer_count'] as num).toInt() : 0;
-    final heartsN =
-        (_s['heart_count'] is num) ? (_s['heart_count'] as num).toInt() : 0;
     final hands = _list('raised_hand_uids').length;
     final speakers = _list('speaker_uids').length;
     final featured = (_s['featured_handle'] ?? '').toString().trim();
@@ -816,7 +829,6 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               runSpacing: 8,
               children: [
                 _chip(Icons.visibility, viewers.toString() + ' watching'),
-                _chip(Icons.favorite, heartsN.toString() + ' hearts'),
                 if (!live) _chip(Icons.stop_circle_outlined, 'Ended'),
               ],
             ),
@@ -909,22 +921,24 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                     ),
                     const SizedBox(height: 6),
                     const Text(
-                        'Long-press a chat message to delete it or mute/remove the sender.',
+                        'Use Speakers and Raised hands to manage who can speak.',
                         style: TextStyle(color: _muted, fontSize: 12)),
                   ],
                 ),
               ),
             ],
-            const SizedBox(height: 16),
-            const Text('Live chat',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600)),
-            const SizedBox(height: 8),
-            _chatBox(),
-            const SizedBox(height: 10),
-            _chatInput(),
+            if (FFAppConstants.kChatEnabled) ...[
+              const SizedBox(height: 16),
+              const Text('Live chat',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              _chatBox(),
+              const SizedBox(height: 10),
+              _chatInput(),
+            ],
           ],
         ),
         // floating hearts

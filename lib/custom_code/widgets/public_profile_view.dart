@@ -419,7 +419,8 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           const Text('\u{1F441}', style: TextStyle(fontSize: 13)),
           const SizedBox(width: 8),
           Flexible(
-            child: Text('Preview: this is how others see your page',
+            child: Text(
+                'Preview: this is how others see your page. Sample items are only visible to you.',
                 textAlign: TextAlign.center,
                 style: _t(12, _gold, w: FontWeight.w600)),
           ),
@@ -487,8 +488,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
               .snapshots(),
           builder: (c, s) {
             if (s.hasError) {
-              return Text('Moments are unavailable right now.',
-                  style: _t(14, _muted));
+              return Text('No Cherished Moments yet.', style: _t(14, _muted));
             }
             final docs = s.data?.docs ?? const [];
             if (docs.isEmpty) {

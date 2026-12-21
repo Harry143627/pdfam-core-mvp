@@ -10,7 +10,6 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'dashboard_page_model.dart';
@@ -165,116 +164,11 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                     Container(
                       height: 16.0,
                     ),
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        HapticFeedback.lightImpact();
-
-                        context.pushNamed(ResetMePageWidget.routeName);
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        height: 64.0,
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 16.0,
-                              color: Color(0x33E5C185),
-                              offset: Offset(
-                                0.0,
-                                6.0,
-                              ),
-                              spreadRadius: 0.0,
-                            )
-                          ],
-                          gradient: LinearGradient(
-                            colors: [Color(0xFFE5C185), Color(0xFFC9A462)],
-                            stops: [0.0, 1.0],
-                            begin: AlignmentDirectional(1.0, 0.0),
-                            end: AlignmentDirectional(-1.0, 0),
-                          ),
-                          borderRadius: BorderRadius.circular(18.0),
-                        ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment:
-                              (FFMainAxisAlignment.center).flutterValue,
-                          crossAxisAlignment:
-                              (FFCrossAxisAlignment.center).flutterValue,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Icon(
-                              Icons.self_improvement,
-                              color: Color(0xFF0A0E29),
-                              size: 26.0,
-                            ),
-                            Text(
-                              'Reset Me',
-                              style: FlutterFlowTheme.of(context)
-                                  .titleLarge
-                                  .override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleLarge
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleLarge
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFF0A0E29),
-                                    letterSpacing: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .letterSpacing,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .titleLarge
-                                        .fontStyle,
-                                  ),
-                            ),
-                          ].divide(SizedBox(width: 10.0)),
-                        ),
-                      ),
+                    Container(
+                      child: custom_widgets.ResetMeCard(),
                     ),
                     Container(
                       height: 8.0,
-                    ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment:
-                          (FFMainAxisAlignment.center).flutterValue,
-                      crossAxisAlignment:
-                          (FFCrossAxisAlignment.center).flutterValue,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          'Take a calming pause whenever you need it',
-                          style:
-                              FlutterFlowTheme.of(context).bodySmall.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodySmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFA0A5C2),
-                                    letterSpacing: 0.0,
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .fontStyle,
-                                  ),
-                        ),
-                      ],
                     ),
                     Container(
                       height: 24.0,
@@ -385,9 +279,6 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                     ),
                     Container(
                       child: custom_widgets.DashboardLiveNow(),
-                    ),
-                    Container(
-                      child: custom_widgets.PartnerOffersSection(),
                     ),
                   ],
                 ),

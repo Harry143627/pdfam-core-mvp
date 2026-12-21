@@ -78,6 +78,35 @@ class _ProfileStudioState extends State<ProfileStudio> {
   List<Map<String, dynamic>> _followers = [];
   bool _busy = false;
   bool _plus = false, _ready = false, _tierKnown = false, _opened = false;
+  // Free members who still hold more than the Free limit (after cancelling)
+  // keep everything. The newest item stays normal; older extras are view-only.
+  num _tsOf(Map<String, dynamic> m) {
+    final c = m['created_at'];
+    return c is Timestamp ? c.millisecondsSinceEpoch : 0;
+  }
+
+  bool _viewOnly(Map<String, dynamic> m) {
+    if (_plus || !_tierKnown) return false;
+    final t = m['type'];
+    if (m['_id'] == 'anthem' || t == 'anthem') return true;
+    if (t != 'card' && t != 'reel') return false;
+    final same = _items.where((x) => x['type'] == t).toList();
+    if (same.length <= 1) return false;
+    same.sort((a, b) => _tsOf(b).compareTo(_tsOf(a)));
+    return same.first['_id'] != m['_id'];
+  }
+
+  Widget _voPill() => Container(
+      margin: const EdgeInsets.only(right: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+          color: const Color(0x22e5c185),
+          border: Border.all(color: _sGold.withOpacity(.6)),
+          borderRadius: BorderRadius.circular(20)),
+      child: Text('View-only',
+          maxLines: 1,
+          softWrap: false,
+          style: _st(11, _sGold, w: FontWeight.w700)));
   bool _locked(String type) =>
       !_plus && (type == 'anthem' || _items.any((m) => m['type'] == type));
   Widget _upgrade(String label) => TextButton(
@@ -852,6 +881,62 @@ class _ProfileStudioState extends State<ProfileStudio> {
   List<Map<String, dynamic>> _ofType(String t) =>
       _items.where((m) => m['type'] == t).toList();
 
+  Widget _avatar(String uid, {bool gold = true}) => Padding(
+        padding: const EdgeInsets.only(right: 12),
+        child: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+          stream: uid.isEmpty
+              ? null
+              : FirebaseFirestore.instance
+                  .collection('publicProfiles')
+                  .doc(uid)
+                  .snapshots(),
+          builder: (ctx, s) {
+            final url = (s.data?.data()?['photo_url'] ?? '').toString();
+            final avatar = Container(
+              padding: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: gold ? _sGold : _sMuted.withOpacity(0.5),
+                      width: 1.5)),
+              child: CircleAvatar(
+                radius: 22,
+                backgroundColor: const Color(0xff253062),
+                foregroundImage: url.isEmpty ? null : NetworkImage(url),
+                child: Icon(Icons.person, color: gold ? _sGold : _sMuted),
+              ),
+            );
+            if (!gold) return avatar;
+            // Gold check marks a member who is in the Legacy Circle.
+            return Stack(clipBehavior: Clip.none, children: [
+              avatar,
+              Positioned(
+                right: -2,
+                bottom: -2,
+                child: Container(
+                  decoration: const BoxDecoration(
+                      color: _sNavy, shape: BoxShape.circle),
+                  child: const Icon(Icons.check_circle,
+                      size: 17,
+                      color: _sGold,
+                      semanticLabel: 'In Legacy Circle'),
+                ),
+              ),
+            ]);
+          },
+        ),
+      );
+
+  String _circleSub(Map<String, dynamic> m) {
+    final rel = (m['relationship'] ?? '').toString().trim();
+    final nm = (m['name'] ?? '').toString().trim();
+    return [
+      if (nm.isNotEmpty) '@${m['handle'] ?? ''}',
+      if (rel.isNotEmpty) rel,
+      'Full access'
+    ].join('\n');
+  }
+
   Widget _row(Widget lead, String title, String sub, List<Widget> actions,
           {VoidCallback? onTap}) =>
       GestureDetector(
@@ -871,7 +956,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
                         style: _st(14, Colors.white, w: FontWeight.w600)),
                     if (sub.isNotEmpty)
                       Text(sub,
-                          maxLines: 1,
+                          maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: _st(12, _sMuted)),
                   ]),
@@ -941,6 +1026,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
                   style: _st(12, _sMuted)),
             ]),
           ),
+          if (_viewOnly(m)) _voPill(),
           _lockIf(m),
           _iconBtn(Icons.delete_outline, () => _deleteItem(m, 'reel')),
         ]),
@@ -1073,8 +1159,13 @@ class _ProfileStudioState extends State<ProfileStudio> {
                     (anthem.first['title'] ?? '').toString(),
                     (anthem.first['artist'] ?? '').toString(),
                     [
+                      if (_viewOnly(anthem.first)) _voPill(),
                       _lockIf(anthem.first),
-                      _iconBtn(Icons.edit, () => _editAnthem(anthem.first),
+                      _iconBtn(
+                          Icons.edit,
+                          _viewOnly(anthem.first)
+                              ? null
+                              : () => _editAnthem(anthem.first),
                           tip: 'Change'),
                       _iconBtn(Icons.delete_outline,
                           () => _deleteItem(anthem.first, 'anthem'),
@@ -1092,13 +1183,14 @@ class _ProfileStudioState extends State<ProfileStudio> {
           for (final m in cards)
             _row(_thumbBox((m['image_url'] ?? '').toString(), Icons.style),
                 (m['title'] ?? '').toString(), (m['body'] ?? '').toString(), [
+              if (_viewOnly(m)) _voPill(),
               _lockIf(m),
               _iconBtn(
                   Icons.ios_share,
                   () => Share.share(
                       '${m['title'] ?? ''}\n${m['body'] ?? ''}\n${pdfamPageLink(_myHandle, _me)}'),
                   tip: 'Share'),
-              _iconBtn(Icons.edit, () => _editCard(m)),
+              _iconBtn(Icons.edit, _viewOnly(m) ? null : () => _editCard(m)),
               _iconBtn(Icons.delete_outline, () => _deleteItem(m, 'card')),
             ]),
           const SizedBox(height: 6),
@@ -1164,11 +1256,11 @@ class _ProfileStudioState extends State<ProfileStudio> {
                 style: _st(13, _sMuted)),
           for (final m in _circle)
             _row(
-                const Padding(
-                    padding: EdgeInsets.only(right: 10),
-                    child: Icon(Icons.favorite, color: _sGold, size: 20)),
-                '@${m['handle'] ?? ''}',
-                (m['name'] ?? '').toString(),
+                _avatar((m['_id'] ?? '').toString()),
+                (m['name'] ?? '').toString().trim().isNotEmpty
+                    ? (m['name']).toString()
+                    : '@${m['handle'] ?? ''}',
+                _circleSub(m),
                 [
                   _iconBtn(
                       Icons.person_remove,
@@ -1183,19 +1275,15 @@ class _ProfileStudioState extends State<ProfileStudio> {
             Text('No more approved followers to add.', style: _st(12, _sMuted)),
           for (final m in addable)
             _row(
-                const Padding(
-                    padding: EdgeInsets.only(right: 10),
-                    child:
-                        Icon(Icons.person_outline, color: _sMuted, size: 20)),
+                _avatar((m['_id'] ?? '').toString(), gold: false),
                 '@${m['follower_handle'] ?? ''}',
-                (m['follower_name'] ?? '').toString(),
-                [
-                  _iconBtn(
-                      Icons.person_add,
-                      () => _circleCall('addToLegacyCircle',
-                          m['_id'].toString(), 'Could not add.'),
-                      tip: 'Add'),
-                ]),
+                (m['follower_name'] ?? '').toString(), [
+              _iconBtn(
+                  Icons.person_add,
+                  () => _circleCall('addToLegacyCircle', m['_id'].toString(),
+                      'Could not add.'),
+                  tip: 'Add'),
+            ]),
         ]),
         const SizedBox(height: 40),
       ]),

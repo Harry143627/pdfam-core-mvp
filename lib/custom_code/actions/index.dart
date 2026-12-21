@@ -35,3 +35,5 @@ export '/custom_code/actions/sync_round_ups.dart' show syncRoundUps;
 export '/custom_code/actions/unlink_bank.dart' show unlinkBank;
 export '/custom_code/actions/send_password_reset.dart' show sendPasswordReset;
 export '/custom_code/actions/demo_guard.dart' show demoGuard;
+export '/custom_code/actions/validate_handle_input.dart'
+    show validateHandleInput;

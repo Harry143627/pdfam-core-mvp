@@ -133,7 +133,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                     size: 14.0,
                                   ),
                                   Text(
-                                    'End-to-end encrypted',
+                                    'Private and encrypted',
                                     style: FlutterFlowTheme.of(context)
                                         .bodySmall
                                         .override(

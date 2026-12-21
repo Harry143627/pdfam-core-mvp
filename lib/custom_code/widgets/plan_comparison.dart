@@ -32,30 +32,25 @@ class PlanComparison extends StatefulWidget {
 
 class _PlansState extends State<PlanComparison> {
   static const navy = Color(0xff0b1030), gold = Color(0xffe5c185);
-  bool busy = false;
+  bool busy = false, yearly = false;
   String error = '';
   static const free = [
-    'Bio and interests',
-    '1 Story Reel',
-    '1 Pass-It-On card',
-    'Daily Poll',
-    'Send and receive Love Tokens',
-    '1 GB Private Vault',
-    'Beneficiaries',
-    'Legacy Circle',
-    'Payouts',
-    'Crisis help'
+    '1 Pass-It-On card (1 photo keepsake card; to add a new one, you delete the old one)',
+    '1 Story Reel (1 short photo or video clip up to 30 seconds)',
+    '1 GB Private Vault (starter space for private photos, letters, and voice notes)',
+    '1 personal Reset item and 1 saved tribute song',
+    'Always included free: send and receive private Love Tokens, payouts, beneficiaries, Legacy Circle, Daily Poll and Crisis help',
   ];
   static const plus = [
-    'Everything in Free',
-    'Unlimited Story Reels',
-    'Unlimited Pass-It-On cards',
-    'Profile Anthem',
-    'Custom page layout',
-    'Custom section order',
-    '25 GB Legacy Vault',
-    'Legacy+ badge'
+    'Unlimited Pass-It-On cards and Story Reels',
+    'Profile Anthem pinned to the top of your Legacy Page',
+    'Custom page layout and section order',
+    '25 GB Legacy Vault for photos, letters, voice notes and documents',
+    'Unlimited personal Reset items and saved tribute songs',
+    'Gold Legacy+ badge on your Legacy Page',
+    'If you ever cancel, everything you saved stays view-only \u2014 never deleted.',
   ];
+
   Future<void> open(String tier) async {
     if (busy) return;
     setState(() {
@@ -79,11 +74,11 @@ class _PlansState extends State<PlanComparison> {
         return;
       }
       if (await demoGuard() || await pitchIsDemoAccount()) return;
-      final call =
-          pdfamHasPlus(tier) ? 'manageLegacyPlus' : 'createLegacyPlusCheckout';
+      final paid = pdfamHasPlus(tier);
+      final call = paid ? 'manageLegacyPlus' : 'createLegacyPlusCheckout';
       final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
           .httpsCallable(call)
-          .call();
+          .call(paid ? null : {'interval': yearly ? 'year' : 'month'});
       final u = Uri.tryParse((r.data['url'] ?? '').toString());
       if (u == null ||
           u.scheme != 'https' ||
@@ -100,9 +95,35 @@ class _PlansState extends State<PlanComparison> {
     }
   }
 
-  Widget option(bool premium, bool current) => Expanded(
-      child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 18),
+  Widget bullets(List<String> items) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (final item in items)
+          Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child:
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: Icon(Icons.check, size: 16, color: gold)),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Text(item,
+                        softWrap: true,
+                        style: const TextStyle(
+                            fontSize: 14, height: 1.4, color: Colors.white)))
+              ])),
+      ]);
+
+  Widget card(
+          {required IconData icon,
+          required String title,
+          required String price,
+          required bool premium,
+          required bool current,
+          required List<String> items}) =>
+      Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
               color:
                   premium ? const Color(0xff1b2350) : const Color(0xff141b3f),
@@ -115,48 +136,62 @@ class _PlansState extends State<PlanComparison> {
                   : null),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(
-                premium
-                    ? Icons.workspace_premium_outlined
-                    : Icons.person_outline,
-                color: premium ? gold : Colors.white,
-                size: 30),
-            const SizedBox(height: 8),
-            Text(premium ? 'Legacy+' : 'Free',
-                style: TextStyle(
-                    color: premium ? gold : Colors.white,
-                    fontSize: 21,
-                    fontWeight: FontWeight.bold)),
-            Text(premium ? r'$9.99/mo' : r'$0/mo',
-                style: const TextStyle(color: Colors.white, fontSize: 15)),
-            const SizedBox(height: 18),
-            for (final item in premium ? plus : free)
-              Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(Icons.check, size: 15, color: gold),
-                        const SizedBox(width: 4),
-                        Expanded(
-                            child: Text(item,
-                                style: const TextStyle(
-                                    fontSize: 13,
-                                    height: 1.3,
-                                    color: Colors.white)))
-                      ])),
-            const Spacer(),
-            if (current)
-              Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      color: const Color(0x22e5c185)),
-                  child: const Text('Your plan',
-                      style:
-                          TextStyle(color: gold, fontWeight: FontWeight.bold)))
-          ])));
+            Row(children: [
+              Icon(icon, color: premium ? gold : Colors.white, size: 28),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: Text(title,
+                      style: TextStyle(
+                          color: premium ? gold : Colors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold))),
+              if (current)
+                Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: const Color(0x22e5c185)),
+                    child: const Text('Your plan',
+                        style: TextStyle(
+                            color: gold,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold))),
+            ]),
+            const SizedBox(height: 4),
+            Text(price,
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
+            const SizedBox(height: 14),
+            bullets(items),
+          ]));
+
+  Widget link(String label, String path) => InkWell(
+      onTap: () => launchUrl(Uri.parse('https://pdfam-e9erit.web.app/$path'),
+          mode: LaunchMode.externalApplication),
+      child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+          child: Text(label,
+              style: const TextStyle(
+                  color: gold,
+                  fontSize: 12,
+                  decoration: TextDecoration.underline))));
+
+  Widget seg(String label, bool on, VoidCallback tap) => Expanded(
+      child: GestureDetector(
+          onTap: tap,
+          child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 11),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                  color: on ? gold : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12)),
+              child: Text(label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: on ? navy : Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold)))));
+
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser?.uid;
@@ -175,7 +210,7 @@ class _PlansState extends State<PlanComparison> {
           final tier = (s.data?.data()?['tier'] ?? 'free').toString();
           final paid = pdfamHasPlus(tier);
           return ListView(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
               children: [
                 Align(
                     alignment: Alignment.centerLeft,
@@ -195,16 +230,67 @@ class _PlansState extends State<PlanComparison> {
                 const Text('PDFAM Legacy Page',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: gold, fontSize: 16)),
-                const SizedBox(height: 24),
-                IntrinsicHeight(
-                    child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                const SizedBox(height: 20),
+                Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                        color: const Color(0xff141b3f),
+                        border: Border.all(color: Colors.white24),
+                        borderRadius: BorderRadius.circular(16)),
+                    child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                      option(false, !paid),
-                      const SizedBox(width: 12),
-                      option(true, paid)
-                    ])),
-                const SizedBox(height: 22),
+                          Text('What is a Pass-It-On card?',
+                              style: TextStyle(
+                                  color: gold,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold)),
+                          SizedBox(height: 8),
+                          Text(
+                              'A photo keepsake card (1 title, short message, and 1 optional photo) posted by the page owner \u2014 advice, a recipe, a prayer, or favorite memories that family can view (Public or Legacy Circle) and share. Strangers cannot post directly onto someone\'s page.',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  height: 1.45)),
+                        ])),
+                const SizedBox(height: 14),
+                card(
+                    icon: Icons.person_outline,
+                    title: 'Free \u2014 \$0/\u2060mo (Try\u00a0It\u00a0Out)',
+                    price: '',
+                    premium: false,
+                    current: !paid,
+                    items: free),
+                const SizedBox(height: 14),
+                card(
+                    icon: Icons.workspace_premium_outlined,
+                    title:
+                        'Legacy+ \u2014 \$9.99/\u2060mo\u00a0or\u00a0\$99/\u2060yr',
+                    price: '',
+                    premium: true,
+                    current: paid,
+                    items: plus),
+                const SizedBox(height: 20),
+                if (!paid) ...[
+                  Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                          color: const Color(0xff141b3f),
+                          border: Border.all(color: Colors.white24),
+                          borderRadius: BorderRadius.circular(16)),
+                      child: Row(children: [
+                        seg('Monthly', !yearly,
+                            () => setState(() => yearly = false)),
+                        seg('Yearly', yearly,
+                            () => setState(() => yearly = true)),
+                      ])),
+                  const SizedBox(height: 8),
+                  Text(yearly ? '\$99/yr \u00b7 save 17%' : '\$9.99/mo',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: gold, fontSize: 14)),
+                  const SizedBox(height: 12),
+                ],
                 ElevatedButton(
                     onPressed: busy ? null : () => open(tier),
                     style: ElevatedButton.styleFrom(
@@ -215,7 +301,7 @@ class _PlansState extends State<PlanComparison> {
                         padding: const EdgeInsets.symmetric(vertical: 17)),
                     child: Text(
                         busy
-                            ? 'Opening…'
+                            ? 'Opening\u2026'
                             : paid
                                 ? 'Manage plan'
                                 : 'Upgrade to Legacy+',
@@ -223,10 +309,19 @@ class _PlansState extends State<PlanComparison> {
                             fontSize: 16, fontWeight: FontWeight.bold))),
                 const SizedBox(height: 12),
                 const Text(
-                    'Love Tokens, payouts, beneficiaries and Crisis help are always free.',
+                    '\$9.99/month or \$99/year, billed securely by Stripe (not Apple In-App Purchase). Renews automatically until you cancel from Manage plan in your profile.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         color: Colors.white70, fontSize: 12, height: 1.45)),
+                Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      link('Terms of Use', 'terms.html'),
+                      const Text('\u00b7',
+                          style: TextStyle(color: Colors.white54)),
+                      link('Privacy Policy', 'privacy.html'),
+                    ]),
                 if (error.isNotEmpty)
                   Padding(
                       padding: const EdgeInsets.all(12),

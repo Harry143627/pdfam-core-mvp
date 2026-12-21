@@ -145,6 +145,9 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                           ),
                     ),
                     Container(
+                      child: custom_widgets.SoundWaveHero(),
+                    ),
+                    Container(
                       height: 18.0,
                     ),
                     Container(

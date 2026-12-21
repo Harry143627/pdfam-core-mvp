@@ -1412,11 +1412,12 @@ class PdfamSamples extends StatelessWidget {
   static const photos = [
     'sample_porch_family',
     'sample_kitchen_table',
+    'sample_grandma_closeup',
     'welcome_1',
     'welcome_2',
     'welcome_3'
   ];
-  static const reels = ['sample_porch_family', 'welcome_3', 'welcome_1'];
+  static const reels = ['sample_porch_family', 'welcome_2', 'welcome_3'];
   Future<void> hide(BuildContext context) async {
     if (uid != FirebaseAuth.instance.currentUser?.uid) return;
     try {
@@ -1436,6 +1437,7 @@ class PdfamSamples extends StatelessWidget {
   Widget tile(BuildContext context, String file) {
     final card = section == 'cards';
     final small = section == 'photos';
+    final iconOnly = small || section == 'reels';
     return Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
@@ -1503,27 +1505,65 @@ class PdfamSamples extends StatelessWidget {
                               style:
                                   TextStyle(color: Colors.white, height: 1.35))
                         ])),
-              Wrap(alignment: WrapAlignment.spaceEvenly, children: [
-                for (final label in ['Replace', 'Delete'])
-                  TextButton(
-                      style: TextButton.styleFrom(
-                          foregroundColor: gold,
-                          minimumSize: Size(small ? 58 : 66, 38),
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                      onPressed: () {
-                        if (uid != FirebaseAuth.instance.currentUser?.uid)
-                          return;
-                        if (label == 'Replace') {
-                          replace();
-                        } else {
-                          hide(context);
-                        }
-                      },
-                      child: Text(label,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.w600)))
-              ])
+              Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (final label in ['Replace', 'Delete'])
+                          Flexible(
+                              child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 2),
+                                  child: InkWell(
+                                      borderRadius: BorderRadius.circular(20),
+                                      onTap: () {
+                                        if (uid !=
+                                            FirebaseAuth.instance.currentUser
+                                                ?.uid) return;
+                                        if (label == 'Replace') {
+                                          replace();
+                                        } else {
+                                          hide(context);
+                                        }
+                                      },
+                                      child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: iconOnly ? 9 : 8,
+                                              vertical: 5),
+                                          decoration: BoxDecoration(
+                                              color: gold.withOpacity(.12),
+                                              border: Border.all(
+                                                  color: gold.withOpacity(.5)),
+                                              borderRadius:
+                                                  BorderRadius.circular(20)),
+                                          child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                    label == 'Replace'
+                                                        ? Icons.swap_horiz
+                                                        : Icons.delete_outline,
+                                                    size: 13,
+                                                    semanticLabel: label,
+                                                    color: gold),
+                                                if (!iconOnly)
+                                                  const SizedBox(width: 3),
+                                                if (!iconOnly)
+                                                  Flexible(
+                                                      child: Text(label,
+                                                          maxLines: 1,
+                                                          softWrap: false,
+                                                          overflow:
+                                                              TextOverflow.clip,
+                                                          style: TextStyle(
+                                                              color: gold,
+                                                              fontSize: 11,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600)))
+                                              ]))))),
+                      ])),
             ]));
   }
 

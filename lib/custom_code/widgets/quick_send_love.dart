@@ -440,12 +440,9 @@ class _QuickSendLoveState extends State<QuickSendLove> {
         width: double.infinity,
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [theme.primary, theme.secondary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(20),
+          color: theme.secondaryBackground,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: theme.primary.withOpacity(0.35)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -453,17 +450,17 @@ class _QuickSendLoveState extends State<QuickSendLove> {
           children: [
             Row(
               children: [
-                Icon(Icons.favorite, color: navy, size: 22),
+                const Icon(Icons.favorite, color: Color(0xFFE5675F), size: 22),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text('Send Love',
-                      style: _t(20, navy, w: FontWeight.w700)),
+                      style: _t(18, Colors.white, w: FontWeight.w700)),
                 ),
               ],
             ),
             const SizedBox(height: 4),
             Text('Only registered @handles can receive tokens privately',
-                style: _t(13, navy.withOpacity(0.85))),
+                style: _t(13, theme.secondaryText)),
             const SizedBox(height: 14),
             Row(
               children: [
@@ -473,6 +470,8 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     decoration: BoxDecoration(
                       color: navy,
                       borderRadius: BorderRadius.circular(12),
+                      border:
+                          Border.all(color: theme.primary.withOpacity(0.25)),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     alignment: Alignment.center,
@@ -514,6 +513,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     decoration: BoxDecoration(
                       color: navy,
                       borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: theme.primary.withOpacity(0.5)),
                     ),
                     alignment: Alignment.center,
                     child: _busy
@@ -530,7 +530,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
             ),
             if (_message.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(_message, style: _t(13, navy, w: FontWeight.w600)),
+              Text(_message, style: _t(13, Colors.white, w: FontWeight.w600)),
             ],
             if (_pitchLegacy != null) ...[
               const SizedBox(height: 12),

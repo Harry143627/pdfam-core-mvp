@@ -146,6 +146,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
     }
     setState(() {
       _category = cat;
+      SoundWaveHero.mood.value = cat;
       _switching = true;
     });
     await _ensureLoaded(cat);
@@ -230,40 +231,36 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 0, right: 48),
-            child: Row(
-              children: _categories.map((c) {
-                final selected = c == _category;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: PdfamTapEffect(
-                    onTap: () => _switchCategory(c),
-                    borderRadius: 12.0,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 9),
-                      decoration: BoxDecoration(
-                        color: selected ? theme.primary : theme.tertiary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(c,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: _t(
-                              12,
-                              selected
-                                  ? theme.primaryBackground
-                                  : theme.secondaryText,
-                              w: FontWeight.w500)),
-                    ),
+        Wrap(
+          spacing: 6,
+          runSpacing: 8,
+          children: _categories.map((c) {
+            final selected = c == _category;
+            return Padding(
+              padding: EdgeInsets.zero,
+              child: PdfamTapEffect(
+                onTap: () => _switchCategory(c),
+                borderRadius: 12.0,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: selected ? theme.primary : theme.tertiary,
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                );
-              }).toList(),
-            ),
-          ),
+                  child: Text(c,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: _t(
+                          12,
+                          selected
+                              ? theme.primaryBackground
+                              : theme.secondaryText,
+                          w: FontWeight.w500)),
+                ),
+              ),
+            );
+          }).toList(),
         ),
         const SizedBox(height: 14),
         ValueListenableBuilder<bool>(
@@ -352,6 +349,8 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
                             children: [
                               Text((l['title'] ?? 'Sound layer').toString(),
                                   softWrap: true,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: _t(15, theme.primaryText,
                                       w: FontWeight.w600)),
                               Text(

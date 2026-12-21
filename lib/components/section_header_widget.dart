@@ -57,7 +57,7 @@ class _SectionHeaderWidgetState extends State<SectionHeaderWidget> {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          widget!.title!,
+          valueOrDefault<String>(widget!.title, ''),
           style: FlutterFlowTheme.of(context).titleMedium.override(
                 font: GoogleFonts.inter(
                   fontWeight:

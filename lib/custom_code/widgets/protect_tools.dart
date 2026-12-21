@@ -31,17 +31,33 @@ class ProtectTools extends StatelessWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
               onTap: () => context.pushNamed(tools[i].$3),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+              child: Container(
+                height: 118,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: theme.primary.withOpacity(0.35)),
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(tools[i].$2, color: theme.primary, size: 26),
-                    const SizedBox(height: 14),
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: theme.primary.withOpacity(0.16),
+                          border: Border.all(
+                              color: theme.primary.withOpacity(0.6))),
+                      child: Icon(tools[i].$2, color: theme.primary, size: 22),
+                    ),
+                    const SizedBox(height: 10),
                     Text(
                       tools[i].$1,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 14,
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
                       ),
@@ -60,11 +76,8 @@ class ProtectTools extends StatelessWidget {
         for (final i in [0, 2])
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [tile(i), const SizedBox(width: 12), tile(i + 1)],
-              ),
+            child: Row(
+              children: [tile(i), const SizedBox(width: 12), tile(i + 1)],
             ),
           ),
         for (final item in const [

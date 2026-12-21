@@ -1657,7 +1657,8 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                     ),
                     Container(
                       child: custom_widgets.EmptyStateNote(
-                        message: 'No entries yet. Tap Add entry to record one.',
+                        message:
+                            'No support yet. Tap Send Love on Home or Protection to send your first Love Token.',
                         collection: 'mutualAidTransactions',
                         field: 'owner_uid',
                         arrayContains: false,
@@ -1681,7 +1682,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                             context
                                 .pushNamed(SendLoveTokenPageWidget.routeName);
                           },
-                          text: 'Send a love token',
+                          text: 'Send a Love Token',
                           options: FFButtonOptions(
                             width: double.infinity,
                             height: 52.0,
@@ -2226,36 +2227,6 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                           ),
                         ),
                       ].divide(SizedBox(height: 12.0)),
-                    ),
-                    Container(
-                      height: 22.0,
-                    ),
-                    FFButtonWidget(
-                      onPressed: () async {
-                        HapticFeedback.mediumImpact();
-
-                        context.pushNamed(SendLoveTokenPageWidget.routeName);
-                      },
-                      text: 'Give Support',
-                      icon: Icon(
-                        Icons.favorite,
-                        size: 20.0,
-                      ),
-                      options: FFButtonOptions(
-                        width: double.infinity,
-                        height: 54.0,
-                        padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                        iconPadding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                        iconColor:
-                            FlutterFlowTheme.of(context).primaryBackground,
-                        color: FlutterFlowTheme.of(context).primary,
-                        textStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).primaryBackground,
-                        ),
-                        borderRadius: BorderRadius.circular(16.0),
-                      ),
                     ),
                     Container(
                       height: 14.0,

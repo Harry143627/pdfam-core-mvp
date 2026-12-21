@@ -38,17 +38,17 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
     super.initState();
     _model = createModel(context, () => PowerOfAttorneyPageModel());
 
-    _model.nameFieldTextController ??= TextEditingController();
-    _model.nameFieldFocusNode ??= FocusNode();
+    _model.nameFieldInputTextController ??= TextEditingController();
+    _model.nameFieldInputFocusNode ??= FocusNode();
 
-    _model.relationFieldTextController ??= TextEditingController();
-    _model.relationFieldFocusNode ??= FocusNode();
+    _model.relationFieldInputTextController ??= TextEditingController();
+    _model.relationFieldInputFocusNode ??= FocusNode();
 
-    _model.phoneFieldTextController ??= TextEditingController();
-    _model.phoneFieldFocusNode ??= FocusNode();
+    _model.phoneFieldInputTextController ??= TextEditingController();
+    _model.phoneFieldInputFocusNode ??= FocusNode();
 
-    _model.emailFieldTextController ??= TextEditingController();
-    _model.emailFieldFocusNode ??= FocusNode();
+    _model.emailFieldInputTextController ??= TextEditingController();
+    _model.emailFieldInputFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -182,6 +182,27 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     ),
                     Container(
                       height: 20.0,
+                    ),
+                    Text(
+                      'Saving a trusted person here stores their contact details privately. It does not replace a signed, notarized Power of Attorney document.',
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: Color(0xFFE5C185),
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontStyle,
+                          ),
                     ),
                     Container(
                       width: double.infinity,
@@ -333,326 +354,445 @@ class _PowerOfAttorneyPageWidgetState extends State<PowerOfAttorneyPageWidget> {
                     Container(
                       height: 14.0,
                     ),
-                    TextFormField(
-                      controller: _model.nameFieldTextController,
-                      focusNode: _model.nameFieldFocusNode,
-                      onChanged: (_) => EasyDebounce.debounce(
-                        '_model.nameFieldTextController',
-                        Duration(milliseconds: 2000),
-                        () async {
-                          _model.tName = _model.nameFieldTextController.text;
-                          safeSetState(() {});
-                        },
+                    Container(
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).tertiary,
+                        borderRadius: BorderRadius.circular(12.0),
                       ),
-                      obscureText: false,
-                      decoration: InputDecoration(
-                        labelText: 'Full name',
-                        labelStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 13.0,
-                        ),
-                        hintStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 15.0,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        filled: true,
-                        fillColor: FlutterFlowTheme.of(context).tertiary,
-                        contentPadding: EdgeInsets.all(18.0),
-                        prefixIcon: Icon(
-                          Icons.person_outline,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            14.0, 0.0, 14.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.start).flutterValue,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.center).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Icon(
+                              Icons.person_outline,
+                              color: Color(0xFFE5C185),
+                              size: 20.0,
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: TextFormField(
+                                controller: _model.nameFieldInputTextController,
+                                focusNode: _model.nameFieldInputFocusNode,
+                                onChanged: (_) => EasyDebounce.debounce(
+                                  '_model.nameFieldInputTextController',
+                                  Duration(milliseconds: 2000),
+                                  () async {
+                                    _model.tName = _model
+                                        .nameFieldInputTextController.text;
+                                    safeSetState(() {});
+                                  },
+                                ),
+                                obscureText: false,
+                                decoration: InputDecoration(
+                                  labelText: 'Full name',
+                                  labelStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 13.0,
+                                  ),
+                                  hintStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 15.0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  contentPadding: EdgeInsets.all(18.0),
+                                ),
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                  fontSize: 15.0,
+                                ),
+                                maxLines: null,
+                                cursorColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                validator: _model
+                                    .nameFieldInputTextControllerValidator
+                                    .asValidator(context),
+                              ),
+                            ),
+                          ].divide(SizedBox(width: 10.0)),
                         ),
                       ),
-                      style: TextStyle(
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontSize: 15.0,
-                      ),
-                      maxLines: null,
-                      cursorColor: FlutterFlowTheme.of(context).primary,
-                      validator: _model.nameFieldTextControllerValidator
-                          .asValidator(context),
                     ),
                     Container(
                       height: 14.0,
                     ),
-                    TextFormField(
-                      controller: _model.relationFieldTextController,
-                      focusNode: _model.relationFieldFocusNode,
-                      onChanged: (_) => EasyDebounce.debounce(
-                        '_model.relationFieldTextController',
-                        Duration(milliseconds: 2000),
-                        () async {
-                          _model.tRel = _model.relationFieldTextController.text;
-                          safeSetState(() {});
-                        },
+                    Container(
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).tertiary,
+                        borderRadius: BorderRadius.circular(12.0),
                       ),
-                      obscureText: false,
-                      decoration: InputDecoration(
-                        labelText: 'Relationship',
-                        labelStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 13.0,
-                        ),
-                        hintStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 15.0,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        filled: true,
-                        fillColor: FlutterFlowTheme.of(context).tertiary,
-                        contentPadding: EdgeInsets.all(18.0),
-                        prefixIcon: Icon(
-                          Icons.people_outline,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            14.0, 0.0, 14.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.start).flutterValue,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.center).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Icon(
+                              Icons.people_outline,
+                              color: Color(0xFFE5C185),
+                              size: 20.0,
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: TextFormField(
+                                controller:
+                                    _model.relationFieldInputTextController,
+                                focusNode: _model.relationFieldInputFocusNode,
+                                onChanged: (_) => EasyDebounce.debounce(
+                                  '_model.relationFieldInputTextController',
+                                  Duration(milliseconds: 2000),
+                                  () async {
+                                    _model.tRel = _model
+                                        .relationFieldInputTextController.text;
+                                    safeSetState(() {});
+                                  },
+                                ),
+                                obscureText: false,
+                                decoration: InputDecoration(
+                                  labelText: 'Relationship',
+                                  labelStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 13.0,
+                                  ),
+                                  hintStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 15.0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  contentPadding: EdgeInsets.all(18.0),
+                                ),
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                  fontSize: 15.0,
+                                ),
+                                maxLines: null,
+                                cursorColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                validator: _model
+                                    .relationFieldInputTextControllerValidator
+                                    .asValidator(context),
+                              ),
+                            ),
+                          ].divide(SizedBox(width: 10.0)),
                         ),
                       ),
-                      style: TextStyle(
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontSize: 15.0,
-                      ),
-                      maxLines: null,
-                      cursorColor: FlutterFlowTheme.of(context).primary,
-                      validator: _model.relationFieldTextControllerValidator
-                          .asValidator(context),
                     ),
                     Container(
                       height: 14.0,
                     ),
-                    TextFormField(
-                      controller: _model.phoneFieldTextController,
-                      focusNode: _model.phoneFieldFocusNode,
-                      onChanged: (_) => EasyDebounce.debounce(
-                        '_model.phoneFieldTextController',
-                        Duration(milliseconds: 2000),
-                        () async {
-                          _model.tPhone = _model.phoneFieldTextController.text;
-                          safeSetState(() {});
-                        },
+                    Container(
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).tertiary,
+                        borderRadius: BorderRadius.circular(12.0),
                       ),
-                      obscureText: false,
-                      decoration: InputDecoration(
-                        labelText: 'Phone number',
-                        labelStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 13.0,
-                        ),
-                        hintStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 15.0,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        filled: true,
-                        fillColor: FlutterFlowTheme.of(context).tertiary,
-                        contentPadding: EdgeInsets.all(18.0),
-                        prefixIcon: Icon(
-                          Icons.phone_outlined,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            14.0, 0.0, 14.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.start).flutterValue,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.center).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Icon(
+                              Icons.phone_outlined,
+                              color: Color(0xFFE5C185),
+                              size: 20.0,
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: TextFormField(
+                                controller:
+                                    _model.phoneFieldInputTextController,
+                                focusNode: _model.phoneFieldInputFocusNode,
+                                onChanged: (_) => EasyDebounce.debounce(
+                                  '_model.phoneFieldInputTextController',
+                                  Duration(milliseconds: 2000),
+                                  () async {
+                                    _model.tPhone = _model
+                                        .phoneFieldInputTextController.text;
+                                    safeSetState(() {});
+                                  },
+                                ),
+                                obscureText: false,
+                                decoration: InputDecoration(
+                                  labelText: 'Phone number',
+                                  labelStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 13.0,
+                                  ),
+                                  hintStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 15.0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  contentPadding: EdgeInsets.all(18.0),
+                                ),
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                  fontSize: 15.0,
+                                ),
+                                maxLines: null,
+                                cursorColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                validator: _model
+                                    .phoneFieldInputTextControllerValidator
+                                    .asValidator(context),
+                              ),
+                            ),
+                          ].divide(SizedBox(width: 10.0)),
                         ),
                       ),
-                      style: TextStyle(
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontSize: 15.0,
-                      ),
-                      maxLines: null,
-                      cursorColor: FlutterFlowTheme.of(context).primary,
-                      validator: _model.phoneFieldTextControllerValidator
-                          .asValidator(context),
                     ),
                     Container(
                       height: 14.0,
                     ),
-                    TextFormField(
-                      controller: _model.emailFieldTextController,
-                      focusNode: _model.emailFieldFocusNode,
-                      onChanged: (_) => EasyDebounce.debounce(
-                        '_model.emailFieldTextController',
-                        Duration(milliseconds: 2000),
-                        () async {
-                          _model.tEmail = _model.emailFieldTextController.text;
-                          safeSetState(() {});
-                        },
+                    Container(
+                      decoration: BoxDecoration(
+                        color: FlutterFlowTheme.of(context).tertiary,
+                        borderRadius: BorderRadius.circular(12.0),
                       ),
-                      obscureText: false,
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        labelStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 13.0,
-                        ),
-                        hintStyle: TextStyle(
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          fontSize: 15.0,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: BorderSide(
-                            color: Color(0x00000000),
-                            width: 1.0,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(4.0),
-                            topRight: Radius.circular(4.0),
-                          ),
-                        ),
-                        filled: true,
-                        fillColor: FlutterFlowTheme.of(context).tertiary,
-                        contentPadding: EdgeInsets.all(18.0),
-                        prefixIcon: Icon(
-                          Icons.mail_outline,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            14.0, 0.0, 14.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.start).flutterValue,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.center).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Icon(
+                              Icons.mail_outline,
+                              color: Color(0xFFE5C185),
+                              size: 20.0,
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: TextFormField(
+                                controller:
+                                    _model.emailFieldInputTextController,
+                                focusNode: _model.emailFieldInputFocusNode,
+                                onChanged: (_) => EasyDebounce.debounce(
+                                  '_model.emailFieldInputTextController',
+                                  Duration(milliseconds: 2000),
+                                  () async {
+                                    _model.tEmail = _model
+                                        .emailFieldInputTextController.text;
+                                    safeSetState(() {});
+                                  },
+                                ),
+                                obscureText: false,
+                                decoration: InputDecoration(
+                                  labelText: 'Email',
+                                  labelStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 13.0,
+                                  ),
+                                  hintStyle: TextStyle(
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    fontSize: 15.0,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 1.0,
+                                    ),
+                                    borderRadius: const BorderRadius.only(
+                                      topLeft: Radius.circular(4.0),
+                                      topRight: Radius.circular(4.0),
+                                    ),
+                                  ),
+                                  contentPadding: EdgeInsets.all(18.0),
+                                ),
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                  fontSize: 15.0,
+                                ),
+                                maxLines: null,
+                                cursorColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                validator: _model
+                                    .emailFieldInputTextControllerValidator
+                                    .asValidator(context),
+                              ),
+                            ),
+                          ].divide(SizedBox(width: 10.0)),
                         ),
                       ),
-                      style: TextStyle(
-                        color: FlutterFlowTheme.of(context).primaryText,
-                        fontSize: 15.0,
-                      ),
-                      maxLines: null,
-                      cursorColor: FlutterFlowTheme.of(context).primary,
-                      validator: _model.emailFieldTextControllerValidator
-                          .asValidator(context),
                     ),
                     Container(
                       height: 24.0,

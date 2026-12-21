@@ -69,32 +69,44 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
   }
 
   Widget tile(FlutterFlowTheme theme, int i, int count) => Expanded(
-        child: Material(
-          color: theme.secondaryBackground,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
+        child: AspectRatio(
+          aspectRatio: 1,
+          child: Material(
+            color: theme.secondaryBackground,
             borderRadius: BorderRadius.circular(16),
-            onTap: () => context.pushNamed(
-              'VaultCollectionPage',
-              queryParameters: {'collectionName': labels[i]},
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(icons[i], size: 25, color: theme.primary),
-                  const SizedBox(height: 12),
-                  Text(
-                    labels[i],
-                    style: _t(16, theme.primaryText, w: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '$count ${count == 1 ? 'item' : 'items'}',
-                    style: _t(13, theme.secondaryText),
-                  ),
-                ],
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () => context.pushNamed(
+                'VaultCollectionPage',
+                queryParameters: {'collectionName': labels[i]},
+              ),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _gold.withOpacity(0.35)),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icons[i], size: 24, color: theme.primary),
+                    const SizedBox(height: 8),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        labels[i],
+                        maxLines: 1,
+                        softWrap: false,
+                        style: _t(12, theme.primaryText, w: FontWeight.w600),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '$count',
+                      style: _t(12, theme.secondaryText),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -238,7 +250,10 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
               const SizedBox(height: 6),
               Row(children: [
                 Expanded(
-                    child: Text(_usedText(used, limit),
+                    child: Text(
+                        !plus && used > limit
+                            ? '${_usedText(used, limit)} \u00b7 uploads paused'
+                            : _usedText(used, limit),
                         style: _t(12, theme.secondaryText))),
                 if (!plus)
                   GestureDetector(
@@ -281,7 +296,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     if (mounted) setState(() => _progress = null);
   }
 
-  Future<void> _addDocument() async {
+  Future<void> _addDocument({bool? voice}) async {
     if (kDemoMode) {
       pdfamDemoSnack();
       return;
@@ -290,7 +305,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     if (uid == null || _progress != null) return;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final audio = widget.collection == 'Voice Notes';
+      final audio = voice ?? widget.collection == 'Voice Notes';
       final res = await FilePicker.platform.pickFiles(
         type: audio ? FileType.audio : FileType.any,
         withData: kIsWeb,
@@ -381,16 +396,17 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
         onTap: onTap,
         borderRadius: 14.0,
         child: Container(
-          height: 50,
+          height: 48,
           decoration: BoxDecoration(
-            color: theme.primary,
+            color: _gold.withOpacity(0.08),
             borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: _gold.withOpacity(0.7)),
           ),
           alignment: Alignment.center,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: theme.primaryBackground, size: 20),
+              Icon(icon, color: _gold, size: 20),
               const SizedBox(width: 6),
               Flexible(
                 child: FittedBox(
@@ -399,7 +415,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                     label,
                     maxLines: 1,
                     softWrap: false,
-                    style: _t(14, theme.primaryBackground, w: FontWeight.w700),
+                    style: _t(14, _gold, w: FontWeight.w700),
                   ),
                 ),
               ),
@@ -424,7 +440,11 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
             .collection('vaultPhotos')
             .snapshots(),
         builder: (context, snap) {
-          final all = [...(snap.data?.docs ?? [])];
+          final everything = [...(snap.data?.docs ?? [])];
+          // Reset Me files live in the member's vault folder and count toward
+          // the quota, but they are not vault items.
+          final all =
+              everything.where((d) => d.data()['source'] != 'reset').toList();
           all.sort((a, b) {
             final ta = a.data()['created_at'];
             final tb = b.data()['created_at'];
@@ -450,7 +470,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
           final photos =
               current == 0 ? groups.first : groups.first.take(0).toList();
           final docs = current != 0 ? groups[current] : groups[3];
-          final used = all.fold<int>(
+          final used = everything.fold<int>(
             0,
             (n, d) => n + ((d.data()['size_bytes'] as num?)?.toInt() ?? 0),
           );
@@ -472,20 +492,14 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                   style: _t(18, theme.primaryText, w: FontWeight.w600),
                 ),
                 const SizedBox(height: 12),
-                for (final i in [0, 2])
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          tile(theme, i, groups[i].length),
-                          const SizedBox(width: 12),
-                          tile(theme, i + 1, groups[i + 1].length),
-                        ],
-                      ),
-                    ),
-                  ),
+                Row(
+                  children: [
+                    for (int i = 0; i < 4; i++) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      tile(theme, i, groups[i].length),
+                    ],
+                  ],
+                ),
               ],
               if (groups[current].isEmpty)
                 Container(
@@ -510,24 +524,10 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                     ],
                   ),
                 )
-              else
+              else if (!normal)
                 Row(
                   children: [
-                    _addBtn(
-                      theme,
-                      Icons.add,
-                      normal ? 'Add photo' : 'Add',
-                      add,
-                    ),
-                    if (normal) ...[
-                      const SizedBox(width: 10),
-                      _addBtn(
-                        theme,
-                        Icons.upload_file,
-                        'Add doc',
-                        _addDocument,
-                      ),
-                    ],
+                    _addBtn(theme, Icons.add, 'Add', add),
                   ],
                 ),
               if (_progress != null) ...[
@@ -659,6 +659,18 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                     ),
                   ),
               ],
+              if (normal) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    _addBtn(theme, Icons.add, 'Add photo', _addPhoto),
+                    const SizedBox(width: 10),
+                    _addBtn(theme, Icons.add, 'Add voice note',
+                        () => _addDocument(voice: true)),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 120),
             ],
           );
         },

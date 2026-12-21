@@ -51,7 +51,7 @@ class _GoldButtonWidgetState extends State<GoldButtonWidget> {
       onPressed: () async {
         HapticFeedback.lightImpact();
       },
-      text: widget!.label!,
+      text: valueOrDefault<String>(widget!.label, ''),
       options: FFButtonOptions(
         width: double.infinity,
         height: 54.0,

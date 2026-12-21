@@ -181,22 +181,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       textBaseline: TextBaseline.alphabetic,
                       children: [
                         Container(
-                          width: 104.0,
-                          height: 104.0,
-                          decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context).tertiary,
-                            borderRadius: BorderRadius.circular(52.0),
-                            border: Border.all(
-                              color: FlutterFlowTheme.of(context).primary,
-                              width: 2.0,
-                            ),
-                          ),
-                          alignment: AlignmentDirectional(0.0, 0.0),
-                          child: Icon(
-                            Icons.person,
-                            color: FlutterFlowTheme.of(context).primary,
-                            size: 52.0,
-                          ),
+                          child: custom_widgets.ProfileAvatarPicker(),
                         ),
                       ],
                     ),
