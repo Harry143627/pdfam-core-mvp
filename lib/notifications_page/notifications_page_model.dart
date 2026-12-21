@@ -21,17 +21,6 @@ class NotificationsPageModel extends FlutterFlowModel<NotificationsPageWidget> {
 
   bool? communityActivity = true;
 
-  ///  State fields for stateful widgets in this page.
-
-  // State field(s) for liveRemindersSwitch widget.
-  bool? liveRemindersSwitchValue;
-  // State field(s) for dailyReflectionSwitch widget.
-  bool? dailyReflectionSwitchValue;
-  // State field(s) for savingsUpdatesSwitch widget.
-  bool? savingsUpdatesSwitchValue;
-  // State field(s) for communityActivitySwitch widget.
-  bool? communityActivitySwitchValue;
-
   @override
   void initState(BuildContext context) {}
 

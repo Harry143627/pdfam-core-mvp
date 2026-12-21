@@ -46,15 +46,13 @@ class NotificationBell extends StatelessWidget {
               right: -6,
               top: -6,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                width: 10,
+                height: 10,
                 decoration: BoxDecoration(
-                    color: Colors.redAccent,
-                    borderRadius: BorderRadius.circular(10)),
-                child: Text(n > 9 ? '9+' : '$n',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700)),
+                    color: const Color(0xFFE5C185),
+                    shape: BoxShape.circle,
+                    border:
+                        Border.all(color: const Color(0xFF0B0F2B), width: 1.5)),
               ),
             ),
         ]);

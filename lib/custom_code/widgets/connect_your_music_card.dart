@@ -391,36 +391,22 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
       width: widget.width ?? double.infinity,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(18),
+        margin: const EdgeInsets.only(top: 20),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: theme.secondaryBackground,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.primary.withOpacity(0.35)),
+          border:
+              Border.all(color: theme.primary.withOpacity(0.75), width: 1.3),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Connect Your Music / Tribute Songs',
+            Text('My Tribute Songs & Playlists',
                 maxLines: 2,
                 style: _t(17, theme.primaryText, w: FontWeight.w600)),
-            const SizedBox(height: 4),
-            Text(
-                'Play full gospel and tribute songs from your own subscription.',
-                style: _t(13, theme.secondaryText)),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                _btn(context, theme, Icons.library_music, 'Apple Music',
-                    'https://music.apple.com/us/search?term=gospel'),
-                const SizedBox(width: 10),
-                _btn(context, theme, Icons.queue_music, 'Spotify',
-                    'https://open.spotify.com/search/gospel'),
-                const SizedBox(width: 10),
-                _btn(context, theme, Icons.play_circle_outline, 'YouTube',
-                    'https://www.youtube.com/results?search_query=gospel+tribute+songs'),
-              ],
-            ),
+            const SizedBox(height: 12),
             if (_uid != null) ...[
               const SizedBox(height: 14),
               for (final d in _songs) _songRow(theme, d),
@@ -429,7 +415,7 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: _busy ? null : _addSong,
-                  child: Text('+ Save a song or playlist',
+                  child: Text('+ Save a Song or Playlist',
                       style: _t(14, theme.primary, w: FontWeight.w600)),
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 12),

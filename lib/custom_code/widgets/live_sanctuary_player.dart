@@ -317,14 +317,14 @@ class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: Color(0xFFE5484D),
+                          color: Color(0xFFE5C185),
                           shape: BoxShape.circle,
                         ),
                       ),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
-                          'LIVE · ' + _faith,
+                          'Ambient · ' + _faith,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

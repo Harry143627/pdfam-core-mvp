@@ -544,6 +544,43 @@ class _SetupState extends State<_Setup> {
                               'Unable to load followers right now.');
                         if (!s.hasData)
                           return const LinearProgressIndicator(color: _gold);
+                        if (s.data!.docs.isEmpty) {
+                          return Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                                color: const Color(0xFF161D45),
+                                borderRadius: BorderRadius.circular(16),
+                                border:
+                                    Border.all(color: _gold.withOpacity(0.35))),
+                            child: Column(children: [
+                              Container(
+                                width: 56,
+                                height: 56,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: _gold.withOpacity(0.14),
+                                    border: Border.all(
+                                        color: _gold.withOpacity(0.6))),
+                                child: const Icon(Icons.groups_2_outlined,
+                                    color: _gold, size: 28),
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                  'Your approved followers will appear here.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600)),
+                              const SizedBox(height: 4),
+                              const Text(
+                                  'You can add family and friends any time from Edit Profile.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: Colors.white70, fontSize: 13)),
+                            ]),
+                          );
+                        }
                         return Wrap(spacing: 10, runSpacing: 16, children: [
                           for (final d in s.data!.docs)
                             person(
@@ -552,14 +589,23 @@ class _SetupState extends State<_Setup> {
                                     .toString())
                         ]);
                       }),
-                  OutlinedButton(
-                      onPressed: busy ? null : find,
-                      child: const Text('+ Add Member',
-                          style: TextStyle(color: _gold))),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: _gold.withOpacity(0.7)),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16))),
+                        onPressed: busy ? null : find,
+                        child: const Text('+ Add Member',
+                            style: TextStyle(color: _gold))),
+                  ),
                 ],
                 if (error.isNotEmpty)
                   Text(error, style: const TextStyle(color: Colors.redAccent)),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
                 _goldButton(
                     busy
                         ? 'Please wait…'
@@ -569,6 +615,7 @@ class _SetupState extends State<_Setup> {
                     busy || (!circle && available.isEmpty)
                         ? null
                         : () => submit()),
+                if (circle) const SizedBox(height: 8),
                 if (circle)
                   TextButton(
                       onPressed: busy ? null : () => submit(skip: true),

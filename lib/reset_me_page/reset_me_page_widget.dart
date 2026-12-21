@@ -105,6 +105,65 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                         ),
                       ],
                     ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.center).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          'Reset Me',
+                          style: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .override(
+                                font: GoogleFonts.inter(
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .headlineMedium
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .headlineMedium
+                                      .fontStyle,
+                                ),
+                                color: FlutterFlowTheme.of(context).primaryText,
+                                letterSpacing: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .letterSpacing,
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .fontStyle,
+                              ),
+                        ),
+                        Text(
+                          'A calming pause whenever you need it',
+                          style: FlutterFlowTheme.of(context)
+                              .bodySmall
+                              .override(
+                                font: GoogleFonts.inter(
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .fontStyle,
+                                ),
+                                color:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                                letterSpacing: 0.0,
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .bodySmall
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodySmall
+                                    .fontStyle,
+                              ),
+                        ),
+                      ].divide(SizedBox(height: 4.0)),
+                    ),
                     Container(
                       height: 24.0,
                     ),

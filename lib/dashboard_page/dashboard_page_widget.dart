@@ -138,147 +138,21 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                       ],
                     ),
                     Container(
-                      child: custom_widgets.HomeIntro(),
-                    ),
-                    Container(
-                      child: custom_widgets.QuickSendLove(),
-                    ),
-                    Container(
-                      height: 16.0,
-                    ),
-                    Container(
                       child: custom_widgets.PitchBalanceCard(),
+                    ),
+                    Container(
+                      child: custom_widgets.HomeTopSection(),
                     ),
                     Container(
                       child: custom_widgets.PitchDemoListener(),
                     ),
                     Container(
-                      child: custom_widgets.LoveTokenBalanceCard(),
-                    ),
-                    Container(
-                      height: 16.0,
-                    ),
-                    Container(
                       child: custom_widgets.OnboardingGate(),
                     ),
                     Container(
-                      height: 16.0,
-                    ),
-                    Container(
-                      child: custom_widgets.ResetMeCard(),
-                    ),
-                    Container(
-                      height: 8.0,
-                    ),
-                    Container(
-                      height: 24.0,
-                    ),
-                    Container(
-                      height: 28.0,
-                    ),
-                    Text(
-                      'Cherished Moments',
-                      style: FlutterFlowTheme.of(context).titleMedium.override(
-                            font: GoogleFonts.inter(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontStyle,
-                            ),
-                            color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .letterSpacing,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .fontStyle,
-                          ),
-                    ),
-                    Container(
-                      height: 14.0,
-                    ),
-                    Container(
-                      child: custom_widgets.CherishedMomentsCarousel(),
-                    ),
-                    Container(
-                      height: 28.0,
-                    ),
-                    Text(
-                      'Healing Sounds',
-                      style: FlutterFlowTheme.of(context).titleMedium.override(
-                            font: GoogleFonts.inter(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontStyle,
-                            ),
-                            color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .letterSpacing,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .fontStyle,
-                          ),
-                    ),
-                    Container(
-                      height: 14.0,
-                    ),
-                    Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
-                      child: custom_widgets.SoundscapePlayerCard(),
-                    ),
-                    Container(
-                      height: 14.0,
-                    ),
-                    Container(
-                      child: custom_widgets.ConnectYourMusicCard(),
-                    ),
-                    Container(
-                      height: 14.0,
-                    ),
-                    Container(
-                      height: 28.0,
-                    ),
-                    Text(
-                      'Live Sanctuary',
-                      style: FlutterFlowTheme.of(context).titleMedium.override(
-                            font: GoogleFonts.inter(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .titleMedium
-                                  .fontStyle,
-                            ),
-                            color: FlutterFlowTheme.of(context).primaryText,
-                            letterSpacing: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .letterSpacing,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .titleMedium
-                                .fontStyle,
-                          ),
-                    ),
-                    Container(
-                      height: 14.0,
-                    ),
-                    Container(
-                      child: custom_widgets.DashboardLiveNow(),
+                      child: custom_widgets.TopicFeedView(
+                        topic: 'all',
+                      ),
                     ),
                   ],
                 ),

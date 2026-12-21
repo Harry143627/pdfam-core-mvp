@@ -52,6 +52,13 @@ const _sLabels = {
   'reels': 'Story Reels',
 };
 
+const Map<String, String> _kStudioSubs = {
+  'Pass-It-On cards':
+      'Photo keepsake notes and advice your loved ones can keep and share',
+  'Story Reels': 'Short photo or video moments up to 30 seconds',
+  'Legacy Circle': 'The people you hand-pick to see your private memories',
+};
+
 TextStyle _st(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
 
@@ -158,8 +165,23 @@ class _ProfileStudioState extends State<ProfileStudio> {
   CollectionReference<Map<String, dynamic>> get _itemsRef =>
       _db.collection('profileItems').doc(_me).collection('items');
 
+  String _defaultVis = 'public';
+  Future<void> _loadDefaultVis() async {
+    try {
+      final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
+      if (uid.isEmpty) return;
+      final d = await FirebaseFirestore.instance
+          .collection('profileSettings')
+          .doc(uid)
+          .get();
+      if (d.data()?['legacy_circle_only'] == true && mounted)
+        setState(() => _defaultVis = 'circle');
+    } catch (_) {}
+  }
+
   @override
   void initState() {
+    _loadDefaultVis();
     super.initState();
     if (_me.isEmpty) return;
     _subs.add(_db.collection('accountTiers').doc(_me).snapshots().listen((s) {
@@ -312,6 +334,10 @@ class _ProfileStudioState extends State<ProfileStudio> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: _st(16, Colors.white, w: FontWeight.w700)),
+          if (_kStudioSubs[title] != null) ...[
+            const SizedBox(height: 2),
+            Text(_kStudioSubs[title]!, style: _st(12, _sMuted)),
+          ],
           if (hint != null) ...[
             const SizedBox(height: 4),
             Text(hint, style: _st(12, _sMuted)),
@@ -395,19 +421,19 @@ class _ProfileStudioState extends State<ProfileStudio> {
   Future<String?> _form(
     String title,
     List<_F> fields, {
-    String vis = 'public',
+    String vis = '',
     Widget Function(StateSetter set, VoidCallback edited)? extra,
     String? Function()? validate,
     String okLabel = 'Save',
     required void Function(String vis) onSave,
   }) async {
-    String v = vis;
+    String v = vis.isEmpty ? _defaultVis : vis;
     String err = '';
     final errorKey = GlobalKey();
     return showDialog<String>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, set) => AlertDialog(
+        builder: (ctx, set) => _PdfamAlert(
           backgroundColor: _sCard,
           title: Text(title, style: _st(18, Colors.white, w: FontWeight.w700)),
           content: SizedBox(
@@ -485,7 +511,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
   Future<void> _deleteItem(Map<String, dynamic> m, String what) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => _PdfamAlert(
         title: Text('Delete this $what?'),
         actions: [
           TextButton(
@@ -624,7 +650,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
     await _form(
       cur == null ? 'Add Profile Anthem' : 'Change Profile Anthem',
       [title, artist, url],
-      vis: (cur?['visibility'] ?? 'public').toString(),
+      vis: (cur?['visibility'] ?? _defaultVis).toString(),
       validate: () {
         if (title.c.text.trim().isEmpty || artist.c.text.trim().isEmpty) {
           return 'Add a title and an artist.';
@@ -674,7 +700,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
     await _form(
       cur == null ? 'New Pass-It-On card' : 'Edit card',
       [title, body],
-      vis: (cur?['visibility'] ?? 'public').toString(),
+      vis: (cur?['visibility'] ?? _defaultVis).toString(),
       extra: (set, edited) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Row(children: [
@@ -1059,6 +1085,15 @@ class _ProfileStudioState extends State<ProfileStudio> {
     return SingleChildScrollView(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (_busy) const LinearProgressIndicator(color: _sGold),
+        const Center(child: PdfamMyAvatar(width: 76, height: 76)),
+        const SizedBox(height: 10),
+        Center(
+          child: Text(
+              'Your private family tribute page \u2014 share memories, voice notes and favorite songs',
+              textAlign: TextAlign.center,
+              style: _st(12, _sMuted)),
+        ),
+        const SizedBox(height: 14),
         GestureDetector(
           onTap: () => context
               .pushNamed('PublicProfilePage', queryParameters: <String, String>{
@@ -1287,6 +1322,46 @@ class _ProfileStudioState extends State<ProfileStudio> {
         ]),
         const SizedBox(height: 40),
       ]),
+    );
+  }
+}
+
+/// Navy dialog with a thin gold border, matching the rest of the app.
+class _PdfamAlert extends StatelessWidget {
+  const _PdfamAlert(
+      {this.title,
+      this.content,
+      this.actions,
+      this.backgroundColor,
+      this.shape});
+  final Widget? title;
+  final Widget? content;
+  final List<Widget>? actions;
+  final Color? backgroundColor;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE5C185);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: gold)),
+      ),
+      child: AlertDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+        surfaceTintColor: Colors.transparent,
+        shape: shape ??
+            RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: gold.withOpacity(0.5))),
+        titleTextStyle: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+        title: title,
+        content: content,
+        actions: actions,
+      ),
     );
   }
 }

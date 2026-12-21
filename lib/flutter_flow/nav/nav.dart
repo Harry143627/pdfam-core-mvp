@@ -449,6 +449,41 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ChooseYourPlanPageWidget.routeName,
           path: ChooseYourPlanPageWidget.routePath,
           builder: (context, params) => ChooseYourPlanPageWidget(),
+        ),
+        FFRoute(
+          name: CheckInPageWidget.routeName,
+          path: CheckInPageWidget.routePath,
+          builder: (context, params) => CheckInPageWidget(),
+        ),
+        FFRoute(
+          name: PeaceStreakPageWidget.routeName,
+          path: PeaceStreakPageWidget.routePath,
+          builder: (context, params) => PeaceStreakPageWidget(),
+        ),
+        FFRoute(
+          name: CommunityTopicsPageWidget.routeName,
+          path: CommunityTopicsPageWidget.routePath,
+          builder: (context, params) => CommunityTopicsPageWidget(
+            topic: params.getParam(
+              'topic',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: HowItWorksPageWidget.routeName,
+          path: HowItWorksPageWidget.routePath,
+          builder: (context, params) => HowItWorksPageWidget(),
+        ),
+        FFRoute(
+          name: LoveWalletPageWidget.routeName,
+          path: LoveWalletPageWidget.routePath,
+          builder: (context, params) => LoveWalletPageWidget(),
+        ),
+        FFRoute(
+          name: AccountPrivacyPageWidget.routeName,
+          path: AccountPrivacyPageWidget.routePath,
+          builder: (context, params) => AccountPrivacyPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

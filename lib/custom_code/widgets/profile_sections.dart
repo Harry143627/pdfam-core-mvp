@@ -58,6 +58,12 @@ String pdfamPageLink(String handle, [String uid = '']) {
       .toString();
 }
 
+const Map<String, String> _kSectionSubs = {
+  'Pass-It-On':
+      'Photo keepsake notes and advice your loved ones can keep and share',
+  'Story Reels': 'Short photo or video moments up to 30 seconds',
+};
+
 TextStyle _ts(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
 
@@ -85,7 +91,7 @@ Future<void> pdfamReportItem(
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => AlertDialog(
+      builder: (ctx, set) => _PdfamAlert(
         title: const Text('Report this content'),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           for (final r in const [
@@ -144,7 +150,7 @@ Future<bool> pdfamBlockMember(BuildContext context, String ownerUid) async {
   final me = FirebaseAuth.instance.currentUser?.uid ?? '';
   final ok = await showDialog<bool>(
     context: context,
-    builder: (ctx) => AlertDialog(
+    builder: (ctx) => _PdfamAlert(
       title: const Text('Block this member?'),
       content: const Text(
           'They will be removed from your followers and cannot follow you.'),
@@ -312,8 +318,13 @@ class _ProfileSectionsState extends State<ProfileSections> {
         padding: const EdgeInsets.only(bottom: 12),
         child: Row(children: [
           Expanded(
-              child: Text(title,
-                  style: _ts(17, Colors.white, w: FontWeight.w700))),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                Text(title, style: _ts(17, Colors.white, w: FontWeight.w700)),
+                if (_kSectionSubs[title] != null)
+                  Text(_kSectionSubs[title]!, style: _ts(12, _kMuted)),
+              ])),
           if (trailing != null) trailing,
         ]),
       );
@@ -474,16 +485,20 @@ class _ProfileSectionsState extends State<ProfileSections> {
                               .copyWith(height: 1.4)),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton.icon(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
                           onPressed: () => pdfamShareText(context,
                               '$title\n$body\n${pdfamPageLink(_handle, _uid)}'),
-                          icon: const Icon(Icons.ios_share,
-                              color: _kGold, size: 16),
-                          label: Text('Share',
-                              style: _ts(13, _kGold, w: FontWeight.w700)),
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: _kGold.withOpacity(0.7)),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12)),
+                          ),
+                          child: Text('Share',
+                              style: _ts(14, _kGold, w: FontWeight.w700)),
                         ),
                       ),
                     ),
@@ -896,10 +911,10 @@ class _PollTileState extends State<_PollTile> {
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: Stack(children: [
-            Container(height: 4, color: Colors.white.withOpacity(0.10)),
+            Container(height: 7, color: Colors.white.withOpacity(0.10)),
             FractionallySizedBox(
               widthFactor: pct.clamp(0.0, 1.0),
-              child: Container(height: 4, color: _kGold),
+              child: Container(height: 7, color: _kGold),
             ),
           ]),
         ),
@@ -1088,7 +1103,7 @@ class _PdfamReelViewerState extends State<PdfamReelViewer>
     _hold();
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => _PdfamAlert(
         title: const Text('Delete this reel?'),
         actions: [
           TextButton(
@@ -1621,5 +1636,45 @@ class PdfamSamples extends StatelessWidget {
                               ]))
                   ]));
         });
+  }
+}
+
+/// Navy dialog with a thin gold border, matching the rest of the app.
+class _PdfamAlert extends StatelessWidget {
+  const _PdfamAlert(
+      {this.title,
+      this.content,
+      this.actions,
+      this.backgroundColor,
+      this.shape});
+  final Widget? title;
+  final Widget? content;
+  final List<Widget>? actions;
+  final Color? backgroundColor;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE5C185);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: gold)),
+      ),
+      child: AlertDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+        surfaceTintColor: Colors.transparent,
+        shape: shape ??
+            RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: gold.withOpacity(0.5))),
+        titleTextStyle: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+        title: title,
+        content: content,
+        actions: actions,
+      ),
+    );
   }
 }

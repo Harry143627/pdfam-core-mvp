@@ -84,3 +84,14 @@ export '/profile_studio_page/profile_studio_page_widget.dart'
     show ProfileStudioPageWidget;
 export '/choose_your_plan_page/choose_your_plan_page_widget.dart'
     show ChooseYourPlanPageWidget;
+export '/check_in_page/check_in_page_widget.dart' show CheckInPageWidget;
+export '/peace_streak_page/peace_streak_page_widget.dart'
+    show PeaceStreakPageWidget;
+export '/community_topics_page/community_topics_page_widget.dart'
+    show CommunityTopicsPageWidget;
+export '/how_it_works_page/how_it_works_page_widget.dart'
+    show HowItWorksPageWidget;
+export '/love_wallet_page/love_wallet_page_widget.dart'
+    show LoveWalletPageWidget;
+export '/account_privacy_page/account_privacy_page_widget.dart'
+    show AccountPrivacyPageWidget;

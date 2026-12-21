@@ -84,6 +84,9 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
     }
   }
 
+  bool isPost(Map<String, dynamic> r) =>
+      r['item_path'].toString().startsWith('topicPosts/');
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -140,10 +143,15 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
                 if (r['exists'] == true)
                   TextButton(
                     onPressed: () => _act(
-                        'adminDeleteItem',
-                        <String, dynamic>{'path': r['item_path']},
-                        'Content deleted'),
-                    child: Text('Delete content',
+                        isPost(r) ? 'deleteTopicPost' : 'adminDeleteItem',
+                        isPost(r)
+                            ? <String, dynamic>{
+                                'postId':
+                                    r['item_path'].toString().split('/').last
+                              }
+                            : <String, dynamic>{'path': r['item_path']},
+                        isPost(r) ? 'Post removed' : 'Content deleted'),
+                    child: Text(isPost(r) ? 'Remove' : 'Delete content',
                         style: _t(13, Colors.redAccent, w: FontWeight.w700)),
                   ),
                 TextButton(
@@ -151,8 +159,8 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
                       'adminDismissReport',
                       <String, dynamic>{'reportId': r['id']},
                       'Report dismissed'),
-                  child:
-                      Text('Dismiss', style: _t(13, _gold, w: FontWeight.w700)),
+                  child: Text(isPost(r) ? 'Keep' : 'Dismiss',
+                      style: _t(13, _gold, w: FontWeight.w700)),
                 ),
               ]),
             ]),

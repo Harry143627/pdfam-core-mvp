@@ -153,41 +153,6 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Account & Privacy',
-          style: _t(16, Colors.white, w: FontWeight.w700)),
-      const SizedBox(height: 10),
-      // Private profile
-      _box(StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-        stream: _db.collection('profileSettings').doc(_me).snapshots(),
-        builder: (c, s) {
-          final priv = !s.hasError && s.data?.data()?['is_private'] == true;
-          return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [
-                  Expanded(
-                      child: Text('Private profile',
-                          style: _t(15, Colors.white, w: FontWeight.w600))),
-                  Switch(
-                    value: priv,
-                    activeColor: _gold,
-                    onChanged: (v) async {
-                      try {
-                        await _db.collection('profileSettings').doc(_me).set(
-                            <String, dynamic>{'is_private': v},
-                            SetOptions(merge: true));
-                      } catch (_) {
-                        _snack('Could not update your privacy setting.');
-                      }
-                    },
-                  ),
-                ]),
-                Text(
-                    'When private, only approved followers see your bio, Cherished Moments and live rooms. Anyone can still find you by @handle and Send Love.',
-                    style: _t(12.5, _muted)),
-              ]);
-        },
-      )),
       // Bio
       _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Bio', style: _t(15, Colors.white, w: FontWeight.w600)),
@@ -215,38 +180,6 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
           _link(Icons.admin_panel_settings_outlined,
               'Admin: tiers, codes & memorial mode', 'AdminTierPage'),
       ])),
-      // Legacy+
-      _box(StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-        stream: _db.collection('accountTiers').doc(_me).snapshots(),
-        builder: (c, s) {
-          final tier = s.hasError
-              ? 'free'
-              : (s.data?.data()?['tier'] ?? 'free').toString();
-          return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-                  Text('Your plan',
-                      style: _t(15, Colors.white, w: FontWeight.w600)),
-                  const SizedBox(width: 10),
-                  TierBadge(uid: _me),
-                ]),
-                const SizedBox(height: 12),
-                SizedBox(
-                    width: double.infinity,
-                    child: _goldBtn(
-                        pdfamHasPlus(tier)
-                            ? 'Manage plan'
-                            : 'Upgrade to Legacy+',
-                        () => pdfamPlans(context),
-                        wide: true)),
-                TextButton(
-                    onPressed: () => pdfamPlans(context),
-                    child: const Text('Choose Your Plan',
-                        style: TextStyle(color: _gold))),
-              ]);
-        },
-      )),
       // Employer code
       _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Enter employer code',

@@ -27,7 +27,7 @@ class PdfamLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sw = MediaQuery.of(context).size.width;
-    final w = math.min(sw * 0.6, 220.0);
+    final w = math.min(sw * 0.42, 150.0);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Image.asset(

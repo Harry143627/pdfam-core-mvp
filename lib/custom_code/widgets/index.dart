@@ -80,3 +80,19 @@ export '/custom_code/widgets/profile_avatar_picker.dart'
 export '/custom_code/widgets/partner_directory_body.dart'
     show PartnerDirectoryBody;
 export '/custom_code/widgets/my_own_reset_card.dart' show MyOwnResetCard;
+export '/custom_code/widgets/daily_check_in_view.dart' show DailyCheckInView;
+export '/custom_code/widgets/peace_streak_view.dart' show PeaceStreakView;
+export '/custom_code/widgets/topic_feed_view.dart' show TopicFeedView;
+export '/custom_code/widgets/home_community_cards.dart' show HomeCommunityCards;
+export '/custom_code/widgets/pdfam_my_avatar.dart' show PdfamMyAvatar;
+export '/custom_code/widgets/home_top_section.dart' show HomeTopSection;
+export '/custom_code/widgets/how_it_works_tour_view.dart'
+    show HowItWorksTourView;
+export '/custom_code/widgets/auth_footer.dart' show AuthFooter;
+export '/custom_code/widgets/love_wallet_view.dart' show LoveWalletView;
+export '/custom_code/widgets/account_privacy_view.dart' show AccountPrivacyView;
+export '/custom_code/widgets/vault_gate.dart' show VaultGate;
+export '/custom_code/widgets/vault_ribbon.dart' show VaultRibbon;
+export '/custom_code/widgets/profile_hero.dart' show ProfileHero;
+export '/custom_code/widgets/healing_sounds_view.dart' show HealingSoundsView;
+export '/custom_code/widgets/profile_more_list.dart' show ProfileMoreList;

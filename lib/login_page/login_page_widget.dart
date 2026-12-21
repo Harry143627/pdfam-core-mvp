@@ -268,6 +268,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                         contentPadding: EdgeInsets.all(18.0),
                         prefixIcon: Icon(
                           Icons.mail_outline,
+                          color: FlutterFlowTheme.of(context).primary,
                         ),
                       ),
                       style: TextStyle(
@@ -341,6 +342,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                         contentPadding: EdgeInsets.all(18.0),
                         prefixIcon: Icon(
                           Icons.lock_outline,
+                          color: FlutterFlowTheme.of(context).primary,
                         ),
                         suffixIcon: InkWell(
                           onTap: () async {
@@ -690,6 +692,9 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                   ),
                         ),
                       ].divide(SizedBox(width: 6.0)),
+                    ),
+                    Container(
+                      child: custom_widgets.AuthFooter(),
                     ),
                   ],
                 ),

@@ -1,0 +1,372 @@
+// Automatic FlutterFlow imports
+import '/backend/backend.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/widgets/index.dart'; // Imports other custom widgets
+import '/custom_code/actions/index.dart'; // Imports custom actions
+import '/flutter_flow/custom_functions.dart'; // Imports custom functions
+import 'package:flutter/material.dart' hide RepeatMode;
+// Begin custom widget code
+// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '/custom_code/actions/demo_guard.dart';
+
+const Color _gold = Color(0xFFE5C185);
+const Color _navy = Color(0xFF0B1030);
+const Color _card = Color(0xFF161D45);
+const Color _muted = Color(0xFFA0A5C2);
+
+TextStyle _t(double s, Color c, {FontWeight w = FontWeight.w400}) =>
+    TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
+
+/// Love Tokens wallet: private balance, quick send to Legacy Circle members and
+/// the user's own recent activity. No goals, no public totals.
+class LoveWalletView extends StatefulWidget {
+  const LoveWalletView({super.key, this.width, this.height});
+  final double? width, height;
+  @override
+  State<LoveWalletView> createState() => _LoveWalletViewState();
+}
+
+class _LoveWalletViewState extends State<LoveWalletView> {
+  final _db = FirebaseFirestore.instance;
+  final String _uid = FirebaseAuth.instance.currentUser?.uid ?? '';
+  int _available = -1;
+  bool _payoutsReady = false;
+  String? _msg;
+  List<Map<String, dynamic>> _circle = [];
+  List<Map<String, dynamic>> _activity = [];
+
+  @override
+  void initState() {
+    super.initState();
+    if (_uid.isEmpty) return;
+    _loadBalance();
+    _loadCircle();
+    _loadActivity();
+  }
+
+  Future<void> _loadBalance() async {
+    try {
+      final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('getMyLoveTokenBalance')
+          .call();
+      final d = r.data is Map
+          ? Map<String, dynamic>.from(r.data as Map)
+          : <String, dynamic>{};
+      if (!mounted) return;
+      setState(() {
+        _available = (d['availableCents'] as num?)?.toInt() ?? 0;
+        _payoutsReady = d['payoutsEnabled'] == true;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _available = -2);
+    }
+  }
+
+  Future<void> _loadCircle() async {
+    try {
+      final s = await _db
+          .collection('users')
+          .doc(_uid)
+          .collection('legacyCircle')
+          .limit(12)
+          .get();
+      final out = <Map<String, dynamic>>[];
+      for (final d in s.docs) {
+        String handle = (d.data()['handle'] ?? '').toString();
+        String photo = (d.data()['photo_url'] ?? '').toString();
+        if (handle.isEmpty || photo.isEmpty) {
+          try {
+            final p = await _db.collection('publicProfiles').doc(d.id).get();
+            handle = handle.isEmpty
+                ? (p.data()?['handle'] ?? '').toString()
+                : handle;
+            photo = photo.isEmpty
+                ? (p.data()?['photo_url'] ?? '').toString()
+                : photo;
+          } catch (_) {}
+        }
+        out.add({
+          'uid': d.id,
+          'handle': handle.replaceFirst(RegExp(r'^@+'), ''),
+          'photo': photo
+        });
+      }
+      if (mounted) setState(() => _circle = out);
+    } catch (_) {}
+  }
+
+  Future<void> _loadActivity() async {
+    try {
+      final s = await _db
+          .collection('loveTokens')
+          .where('participants', arrayContains: _uid)
+          .get();
+      final rows = s.docs
+          .map((d) => d.data())
+          .where((d) => d['status'] == 'completed')
+          .toList();
+      int ms(dynamic t) => t is Timestamp ? t.millisecondsSinceEpoch : 0;
+      rows.sort((a, b) => ms(b['completed_at'] ?? b['created_at'])
+          .compareTo(ms(a['completed_at'] ?? a['created_at'])));
+      if (mounted) setState(() => _activity = rows.take(15).toList());
+    } catch (_) {}
+  }
+
+  Future<void> _payout() async {
+    if (kDemoMode) {
+      pdfamDemoSnack();
+      return;
+    }
+    setState(() => _msg = null);
+    try {
+      final res = await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('startPayoutSetup')
+          .call();
+      final url = (res.data is Map ? (res.data['url'] ?? '') : '').toString();
+      if (url.isEmpty) throw 'No link was returned.';
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } on FirebaseFunctionsException catch (e) {
+      if (mounted) setState(() => _msg = e.message ?? 'Something went wrong.');
+    } catch (e) {
+      if (mounted) setState(() => _msg = 'Payouts are unavailable right now.');
+    }
+  }
+
+  void _sendTo(Map<String, dynamic> m) {
+    final q = <String, String>{};
+    if (m.isNotEmpty) {
+      q['preselected'] = 'true';
+      q['preUid'] = (m['uid'] ?? '').toString();
+      q['preHandle'] = (m['handle'] ?? '').toString();
+      q['preAvatar'] = (m['photo'] ?? '').toString();
+    }
+    context.pushNamed('SendLoveTokenPage', queryParameters: q);
+  }
+
+  String _money(int c) => '\$${(c / 100).toStringAsFixed(2)}';
+
+  Widget _avatar(String handle, String photo, double size) {
+    final init = handle.isEmpty ? '?' : handle[0].toUpperCase();
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: _card,
+        border: Border.all(color: _gold, width: 1.5),
+        image: photo.isNotEmpty
+            ? DecorationImage(image: NetworkImage(photo), fit: BoxFit.cover)
+            : null,
+      ),
+      alignment: Alignment.center,
+      child: photo.isEmpty
+          ? Text(init, style: _t(size * 0.4, _gold, w: FontWeight.w700))
+          : null,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bal = _available == -1
+        ? '...'
+        : (_available < 0 ? '\$--' : _money(_available));
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 120),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(
+              child: Text('Love Tokens',
+                  style: _t(24, _gold, w: FontWeight.w700))),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+                color: _card,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: _gold.withOpacity(0.4))),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.shield_outlined, color: _gold, size: 14),
+              const SizedBox(width: 5),
+              Text('Private & Encrypted',
+                  style: _t(11, _muted, w: FontWeight.w600)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 4),
+        Text('Your private wallet for love, support and remembrance.',
+            style: _t(13, _muted)),
+        const SizedBox(height: 20),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: _card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold, width: 1.2)),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Available Balance', style: _t(13, _muted)),
+            const SizedBox(height: 6),
+            Text(bal, style: _t(40, Colors.white, w: FontWeight.w800)),
+            const SizedBox(height: 14),
+            Row(children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: () => _sendTo(const {}),
+                  child: Container(
+                    height: 46,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        color: _gold, borderRadius: BorderRadius.circular(14)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.favorite, color: _navy, size: 16),
+                      const SizedBox(width: 6),
+                      Text('Send Love Token',
+                          style: _t(14, _navy, w: FontWeight.w800)),
+                    ]),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: GestureDetector(
+                  onTap: _payout,
+                  child: Container(
+                    height: 46,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: _gold, width: 1.3)),
+                    child: Text('Payout',
+                        style: _t(14, _gold, w: FontWeight.w700)),
+                  ),
+                ),
+              ),
+            ]),
+            if (_msg != null) ...[
+              const SizedBox(height: 8),
+              Text(_msg!, style: _t(12, const Color(0xFFFF6B6B))),
+            ],
+          ]),
+        ),
+        const SizedBox(height: 24),
+        Text('Send to Family & Friends',
+            style: _t(17, Colors.white, w: FontWeight.w600)),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 92,
+          child: ListView(scrollDirection: Axis.horizontal, children: [
+            for (final m in _circle)
+              GestureDetector(
+                onTap: () => _sendTo(m),
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 14),
+                  child: Column(children: [
+                    _avatar((m['handle'] ?? '').toString(),
+                        (m['photo'] ?? '').toString(), 58),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      width: 66,
+                      child: Text('@${m['handle']}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: _t(11, _muted)),
+                    ),
+                  ]),
+                ),
+              ),
+            GestureDetector(
+              onTap: () => _sendTo(const {}),
+              child: Column(children: [
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _card,
+                      border: Border.all(color: _gold.withOpacity(0.5))),
+                  child: const Icon(Icons.add, color: _gold, size: 26),
+                ),
+                const SizedBox(height: 6),
+                Text('Find @handle', style: _t(11, _muted)),
+              ]),
+            ),
+          ]),
+        ),
+        const SizedBox(height: 20),
+        Text('Recent Private Activity',
+            style: _t(17, Colors.white, w: FontWeight.w600)),
+        const SizedBox(height: 12),
+        if (_activity.isEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+                color: _card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _gold.withOpacity(0.25))),
+            child: Text(
+                'No Love Tokens yet. When you send or receive one, it appears here, privately.',
+                style: _t(13, _muted)),
+          ),
+        for (final a in _activity)
+          Builder(builder: (_) {
+            final sent = a['sender_uid'] == _uid;
+            final who =
+                ((sent ? a['recipient_handle'] : a['sender_handle']) ?? '')
+                    .toString()
+                    .replaceFirst(RegExp(r'^@+'), '');
+            final cents = ((sent
+                        ? a['amount_cents']
+                        : (a['net_cents'] ?? a['amount_cents'])) as num?)
+                    ?.toInt() ??
+                0;
+            final note = (a['note'] ?? '').toString();
+            return Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                  color: _card,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _gold.withOpacity(0.25))),
+              child: Row(children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                      color: _gold.withOpacity(0.16), shape: BoxShape.circle),
+                  child: const Icon(Icons.favorite, color: _gold, size: 17),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                            '${sent ? 'To' : 'From'} @$who  ·  ${sent ? '-' : '+'}${_money(cents)}',
+                            style: _t(14, Colors.white, w: FontWeight.w700)),
+                        if (note.isNotEmpty) ...[
+                          const SizedBox(height: 3),
+                          Text('"$note"',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: _t(12.5, _muted)),
+                        ],
+                      ]),
+                ),
+              ]),
+            );
+          }),
+      ]),
+    );
+  }
+}

@@ -429,6 +429,7 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         contentPadding: EdgeInsets.all(18.0),
                         prefixIcon: Icon(
                           Icons.mail_outline,
+                          color: FlutterFlowTheme.of(context).primary,
                         ),
                       ),
                       style: TextStyle(
@@ -502,6 +503,7 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         contentPadding: EdgeInsets.all(18.0),
                         prefixIcon: Icon(
                           Icons.lock_outline,
+                          color: FlutterFlowTheme.of(context).primary,
                         ),
                         suffixIcon: InkWell(
                           onTap: () async {
@@ -594,6 +596,7 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                         contentPadding: EdgeInsets.all(18.0),
                         prefixIcon: Icon(
                           Icons.lock_outline,
+                          color: FlutterFlowTheme.of(context).primary,
                         ),
                         suffixIcon: InkWell(
                           onTap: () async {
@@ -699,6 +702,9 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                     ),
                     Container(
                       child: custom_widgets.EmployerCodeField(),
+                    ),
+                    Container(
+                      height: 16.0,
                     ),
                     FFButtonWidget(
                       onPressed: () async {
@@ -988,6 +994,9 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                           ),
                         ],
                       ),
+                    ),
+                    Container(
+                      child: custom_widgets.AuthFooter(),
                     ),
                   ],
                 ),

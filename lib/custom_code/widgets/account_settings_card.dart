@@ -93,29 +93,39 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
       pdfamDemoSnack();
       return;
     }
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Delete account?'),
-        content: const Text(
-            "This permanently deletes your account, photos, vault files and bank links. Love Token records are kept for legal reasons. This can't be undone."),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Delete',
-                  style: TextStyle(color: Colors.redAccent))),
-        ],
-      ),
-    );
+    Future<bool> step(String title, String msg, String yes) async =>
+        (await showDialog<bool>(
+          context: context,
+          builder: (ctx) => _PdfamAlert(
+            title: Text(title),
+            content: Text(msg),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('Cancel')),
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: Text(yes,
+                      style: const TextStyle(color: Colors.redAccent))),
+            ],
+          ),
+        )) ==
+        true;
+    final ok = await step(
+        'Delete my account?',
+        'This permanently deletes your profile, Legacy Page, Vault files and posts. Love Token transaction records are kept as required by law.',
+        'Continue');
     if (ok != true || !mounted) return;
+    final sure = await step(
+        'Are you absolutely sure?',
+        "Your account and everything in it will be deleted now. This can't be undone.",
+        'Delete forever');
+    if (sure != true || !mounted) return;
     setState(() => _deleting = true);
     try {
       await FirebaseFunctions.instanceFor(region: 'us-central1')
           .httpsCallable('deleteMyAccount')
-          .call();
+          .call(<String, dynamic>{'confirm': 'DELETE'});
       try {
         await FirebaseAuth.instance.signOut();
       } catch (_) {}
@@ -215,7 +225,6 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
               height: 50,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.redAccent, width: 1.5),
               ),
               alignment: Alignment.center,
               child: _deleting
@@ -230,7 +239,7 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
                         const Icon(Icons.delete_forever,
                             color: Colors.redAccent, size: 20),
                         const SizedBox(width: 8),
-                        Text('Delete Account',
+                        Text('Delete my account',
                             style:
                                 _t(15, Colors.redAccent, w: FontWeight.w700)),
                       ],
@@ -238,6 +247,46 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Navy dialog with a thin gold border, matching the rest of the app.
+class _PdfamAlert extends StatelessWidget {
+  const _PdfamAlert(
+      {this.title,
+      this.content,
+      this.actions,
+      this.backgroundColor,
+      this.shape});
+  final Widget? title;
+  final Widget? content;
+  final List<Widget>? actions;
+  final Color? backgroundColor;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE5C185);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: gold)),
+      ),
+      child: AlertDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+        surfaceTintColor: Colors.transparent,
+        shape: shape ??
+            RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: gold.withOpacity(0.5))),
+        titleTextStyle: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+        title: title,
+        content: content,
+        actions: actions,
       ),
     );
   }

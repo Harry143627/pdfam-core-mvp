@@ -207,8 +207,15 @@ class _LoveTokenBalanceCardState extends State<LoveTokenBalanceCard>
           Row(
             children: [
               Expanded(
-                child: Text('Love Tokens',
-                    style: _t(16, theme.primaryText, w: FontWeight.w700)),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Love Tokens',
+                          style: _t(16, theme.primaryText, w: FontWeight.w700)),
+                      Text(
+                          'Send private financial support using only an @handle \u2014 no bank info shared',
+                          style: _t(12, theme.secondaryText)),
+                    ]),
               ),
               InkWell(
                 onTap: _loading ? null : _load,

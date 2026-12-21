@@ -80,105 +80,121 @@ class _LiveNowSectionState extends State<LiveNowSection> {
     );
   }
 
+  Widget _ring(double size, double op) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: _gold.withOpacity(op), width: 1.4),
+        ),
+      );
+
   Widget _card1(QueryDocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data();
-    final video = (d['mode'] ?? 'video') == 'video';
     final category = (d['category'] ?? '').toString();
-    return PdfamTapEffect(
-      onTap: () => _open(doc.id),
-      borderRadius: 16.0,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0x0FFFFFFF)),
-        ),
-        child: Row(
-          children: [
-            StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-              stream: (d['host_uid'] ?? '').toString().isEmpty
-                  ? null
-                  : FirebaseFirestore.instance
-                      .collection('publicProfiles')
-                      .doc(d['host_uid'].toString())
-                      .snapshots(),
-              builder: (ctx, ps) {
-                final photo = (ps.data?.data()?['photo_url'] ?? '').toString();
-                return Container(
-                  width: 56,
-                  height: 56,
+    final n =
+        (d['viewer_count'] is num) ? (d['viewer_count'] as num).toInt() : 0;
+    final handle = (d['host_handle'] ?? '').toString();
+    final line =
+        [if (category.isNotEmpty) category, '$n listening'].join(' \u00b7 ');
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: _card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _gold, width: 1.3),
+        boxShadow: [BoxShadow(color: _gold.withOpacity(0.18), blurRadius: 22)],
+      ),
+      child: Column(children: [
+        Row(children: [
+          Container(
+              width: 8,
+              height: 8,
+              decoration:
+                  const BoxDecoration(color: _gold, shape: BoxShape.circle)),
+          const SizedBox(width: 6),
+          const Text('Live Now',
+              style: TextStyle(
+                  color: _gold, fontSize: 13, fontWeight: FontWeight.w700)),
+        ]),
+        const SizedBox(height: 10),
+        StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+          stream: (d['host_uid'] ?? '').toString().isEmpty
+              ? null
+              : FirebaseFirestore.instance
+                  .collection('publicProfiles')
+                  .doc(d['host_uid'].toString())
+                  .snapshots(),
+          builder: (ctx, ps) {
+            final photo = (ps.data?.data()?['photo_url'] ?? '').toString();
+            return SizedBox(
+              width: 190,
+              height: 150,
+              child: Stack(alignment: Alignment.center, children: [
+                _ring(150, 0.18),
+                _ring(124, 0.34),
+                _ring(100, 0.55),
+                Container(
+                  width: 82,
+                  height: 82,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(color: _gold, width: 2),
                     boxShadow: [
                       BoxShadow(
-                          color: _gold.withOpacity(0.4),
-                          blurRadius: 14,
-                          spreadRadius: 1),
+                          color: _gold.withOpacity(0.45),
+                          blurRadius: 18,
+                          spreadRadius: 1)
                     ],
+                    color: const Color(0xFF1B2350),
+                    image: photo.isEmpty
+                        ? null
+                        : DecorationImage(
+                            image: NetworkImage(photo), fit: BoxFit.cover),
                   ),
-                  child: CircleAvatar(
-                    backgroundColor: const Color(0xFF1B2350),
-                    foregroundImage: photo.isEmpty ? null : NetworkImage(photo),
-                    child: Icon(video ? Icons.videocam : Icons.mic,
-                        color: _gold, size: 22),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    (d['title'] ?? '').toString(),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    (d['host_handle'] ?? '').toString(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: _muted, fontSize: 12),
-                  ),
-                  if (category.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(category,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: _gold, fontSize: 12)),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                      color: _red, borderRadius: BorderRadius.circular(8)),
-                  child: const Text('LIVE',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700)),
+                  child: photo.isEmpty
+                      ? const Icon(Icons.mic, color: _gold, size: 30)
+                      : null,
                 ),
-              ],
-            ),
-          ],
+              ]),
+            );
+          },
         ),
-      ),
+        if (handle.isNotEmpty)
+          Text(handle, style: const TextStyle(color: _muted, fontSize: 12)),
+        const SizedBox(height: 4),
+        Text((d['title'] ?? '').toString(),
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4),
+        Text(line, style: const TextStyle(color: _muted, fontSize: 13)),
+        const SizedBox(height: 14),
+        PdfamTapEffect(
+          onTap: () => _open(doc.id),
+          borderRadius: 14.0,
+          child: Container(
+            width: double.infinity,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: _gold, borderRadius: BorderRadius.circular(14)),
+            child: const Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.graphic_eq, color: _navy, size: 18),
+              SizedBox(width: 8),
+              Text('Join Room Quietly',
+                  style: TextStyle(
+                      color: _navy, fontSize: 15, fontWeight: FontWeight.w800)),
+            ]),
+          ),
+        ),
+      ]),
     );
   }
 
@@ -196,13 +212,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
       children: [
         Row(
           children: [
-            const Expanded(
-              child: Text('Live now',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700)),
-            ),
+            const Expanded(child: SizedBox.shrink()),
             if (_loadedMe)
               PdfamTapEffect(
                 onTap: () => context
@@ -219,11 +229,12 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(_isHost ? Icons.videocam : Icons.person_add_alt_1,
-                          size: 16, color: _isHost ? _navy : _gold),
-                      const SizedBox(width: 6),
+                      if (!_isHost) ...[
+                        Icon(Icons.person_add_alt_1, size: 16, color: _gold),
+                        const SizedBox(width: 6),
+                      ],
                       Text(
-                        _isHost ? 'Go Live' : 'Apply to Host',
+                        _isHost ? '+ Go Live' : 'Apply to Host',
                         style: TextStyle(
                           color: _isHost ? _navy : _gold,
                           fontSize: 13,
@@ -263,59 +274,15 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0x0FFFFFFF)),
                 ),
-                child: Text(
-                    _isHost
-                        ? 'No one is live right now. Tap Go Live to start a sanctuary room.'
-                        : 'No one is live right now. Tap Apply to Host to start your own sanctuary room.',
+                child: const Text(
+                    'No rooms are live right now. Check back soon.',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: _muted, fontSize: 14)),
+                    style: TextStyle(color: _muted, fontSize: 14)),
               );
             }
-            final listening = docs.fold<int>(
-                0,
-                (n, d) =>
-                    n +
-                    ((d.data()['viewer_count'] is num)
-                        ? (d.data()['viewer_count'] as num).toInt()
-                        : 0));
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [
-                  Container(
-                      width: 8,
-                      height: 8,
-                      decoration: const BoxDecoration(
-                          color: _red, shape: BoxShape.circle)),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text('Live now \u00b7 $listening listening',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: _red,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600)),
-                  ),
-                ]),
-                if (listening > 0) ...[
-                  const SizedBox(height: 8),
-                  Row(children: [
-                    for (int i = 0; i < listening.clamp(0, 5); i++)
-                      Container(
-                        width: 26,
-                        height: 26,
-                        margin: const EdgeInsets.only(right: 6),
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: const Color(0xFF1B2350),
-                            border: Border.all(color: _gold.withOpacity(0.35))),
-                        child:
-                            const Icon(Icons.person, size: 15, color: _muted),
-                      ),
-                  ]),
-                ],
-                const SizedBox(height: 12),
                 for (final d in docs) _card1(d),
               ],
             );

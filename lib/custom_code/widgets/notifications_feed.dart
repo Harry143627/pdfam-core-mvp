@@ -11,13 +11,12 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'dart:async';
-import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 
-/// Newest-first notifications with unread dots. Tap marks read and opens the
-/// linked member's profile.
+/// Notification inbox: navy rows with a round gold icon, message, time ago.
+/// Tap marks the row read and opens the related screen.
 class NotificationsFeed extends StatefulWidget {
   const NotificationsFeed({super.key, this.width, this.height});
 
@@ -30,7 +29,7 @@ class NotificationsFeed extends StatefulWidget {
 
 class _NotificationsFeedState extends State<NotificationsFeed> {
   static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF1B2350);
+  static const _card = Color(0xFF161D45);
   static const _muted = Color(0xFFA0A5C2);
   Set<String> _blocked = {};
   StreamSubscription? _sub;
@@ -55,6 +54,47 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
   void dispose() {
     _sub?.cancel();
     super.dispose();
+  }
+
+  IconData _icon(String type, String title) {
+    final t = '$type $title'.toLowerCase();
+    if (t.contains('love') || t.contains('token')) return Icons.favorite;
+    if (t.contains('follow') || t.contains('circle') || t.contains('legacy'))
+      return Icons.group_outlined;
+    if (t.contains('peace') || t.contains('check'))
+      return Icons.local_fire_department_outlined;
+    if (t.contains('live') || t.contains('room')) return Icons.graphic_eq;
+    if (t.contains('comment') || t.contains('message'))
+      return Icons.chat_bubble_outline;
+    return Icons.notifications_none;
+  }
+
+  String _ago(dynamic ts) {
+    if (ts is! Timestamp) return '';
+    final d = DateTime.now().difference(ts.toDate());
+    if (d.inMinutes < 1) return 'Just now';
+    if (d.inMinutes < 60)
+      return '${d.inMinutes} minute${d.inMinutes == 1 ? '' : 's'} ago';
+    if (d.inHours < 24)
+      return '${d.inHours} hour${d.inHours == 1 ? '' : 's'} ago';
+    if (d.inDays < 7) return '${d.inDays} day${d.inDays == 1 ? '' : 's'} ago';
+    return '${(d.inDays / 7).floor()} week${d.inDays < 14 ? '' : 's'} ago';
+  }
+
+  void _open(Map<String, dynamic> data) {
+    final type = (data['type'] ?? '').toString();
+    final link = (data['link_uid'] ?? '').toString();
+    final text = '$type ${data['title'] ?? ''}'.toLowerCase();
+    if (type == 'follow_request') {
+      context.pushNamed('FollowsPage');
+    } else if (text.contains('love') || text.contains('token')) {
+      context.pushNamed('LoveWalletPage');
+    } else if (text.contains('peace') || text.contains('check')) {
+      context.pushNamed('CheckInPage');
+    } else if (link.isNotEmpty) {
+      context.pushNamed('PublicProfilePage',
+          queryParameters: <String, String>{'targetUid': link});
+    }
   }
 
   @override
@@ -82,10 +122,18 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
                 !_blocked.contains((d.data()['from_uid'] ?? '').toString()))
             .toList();
         if (docs.isEmpty) {
-          return const Text(
-              'No notifications yet. Follow requests and updates will appear here.',
-              style:
-                  TextStyle(color: _muted, fontFamily: 'Inter', fontSize: 14));
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+                color: _card,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _gold.withOpacity(0.25))),
+            child: const Text(
+                'You are all caught up. New notifications will appear here.',
+                style: TextStyle(
+                    color: _muted, fontFamily: 'Inter', fontSize: 14)),
+          );
         }
         return Column(children: [
           for (final d in docs)
@@ -96,55 +144,65 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
                   if (data['read'] != true)
                     await d.reference.update({'read': true});
                 } catch (_) {}
-                final link = (data['link_uid'] ?? '').toString();
-                if (link.isNotEmpty && context.mounted) {
-                  context.pushNamed('PublicProfilePage',
-                      queryParameters: <String, String>{'targetUid': link});
-                }
+                if (context.mounted) _open(data);
               },
               child: Container(
                 width: double.infinity,
-                margin: const EdgeInsets.only(bottom: 10),
+                margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: _card,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: Colors.white.withOpacity(0.06)),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                      color: d.data()['read'] == true
+                          ? _gold.withOpacity(0.18)
+                          : _gold.withOpacity(0.6)),
                 ),
                 child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 5, right: 10),
-                        child: Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: d.data()['read'] == true
-                                ? Colors.transparent
-                                : _gold,
-                          ),
-                        ),
+                      Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                            color: _gold.withOpacity(0.18),
+                            shape: BoxShape.circle),
+                        child: Icon(
+                            _icon((d.data()['type'] ?? '').toString(),
+                                (d.data()['title'] ?? '').toString()),
+                            color: _gold,
+                            size: 19),
                       ),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text((d.data()['title'] ?? '').toString(),
+                              Text(
+                                  (d.data()['body'] ?? '').toString().isEmpty
+                                      ? (d.data()['title'] ?? '').toString()
+                                      : (d.data()['body']).toString(),
                                   style: const TextStyle(
                                       fontFamily: 'Inter',
                                       color: Colors.white,
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w700)),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600)),
                               const SizedBox(height: 4),
-                              Text((d.data()['body'] ?? '').toString(),
+                              Text(_ago(d.data()['created_at']),
                                   style: const TextStyle(
                                       fontFamily: 'Inter',
                                       color: _muted,
-                                      fontSize: 13)),
+                                      fontSize: 12)),
                             ]),
                       ),
+                      if (d.data()['read'] != true)
+                        Container(
+                          margin: const EdgeInsets.only(top: 4, left: 6),
+                          width: 9,
+                          height: 9,
+                          decoration: const BoxDecoration(
+                              shape: BoxShape.circle, color: _gold),
+                        ),
                     ]),
               ),
             ),

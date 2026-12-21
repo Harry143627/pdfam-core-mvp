@@ -119,6 +119,30 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                           .fontStyle,
                                     ),
                               ),
+                              Text(
+                                'Only you can see what you keep here',
+                                style: FlutterFlowTheme.of(context)
+                                    .bodySmall
+                                    .override(
+                                      font: GoogleFonts.inter(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .fontStyle,
+                                      ),
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      letterSpacing: 0.0,
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodySmall
+                                          .fontStyle,
+                                    ),
+                              ),
                               Row(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
@@ -171,12 +195,12 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                           width: 8.0,
                         ),
                         Container(
-                          child: custom_widgets.TierBadge(),
+                          child: custom_widgets.VaultRibbon(),
                         ),
                       ],
                     ),
                     Container(
-                      child: custom_widgets.VaultPhotosGrid(),
+                      child: custom_widgets.VaultGate(),
                     ),
                     Container(
                       height: 160.0,

@@ -313,7 +313,7 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
     }
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => _PdfamAlert(
         title: const Text('Remove this item?'),
         content: const Text('It will be removed from My own reset.'),
         actions: [
@@ -634,6 +634,46 @@ class _ResetPlayerState extends State<_ResetPlayer> {
             ),
           ),
         ]),
+      ),
+    );
+  }
+}
+
+/// Navy dialog with a thin gold border, matching the rest of the app.
+class _PdfamAlert extends StatelessWidget {
+  const _PdfamAlert(
+      {this.title,
+      this.content,
+      this.actions,
+      this.backgroundColor,
+      this.shape});
+  final Widget? title;
+  final Widget? content;
+  final List<Widget>? actions;
+  final Color? backgroundColor;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE5C185);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: gold)),
+      ),
+      child: AlertDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+        surfaceTintColor: Colors.transparent,
+        shape: shape ??
+            RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: gold.withOpacity(0.5))),
+        titleTextStyle: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+        title: title,
+        content: content,
+        actions: actions,
       ),
     );
   }

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:go_router/go_router.dart';
+
 /// Small "?" button for the top-right of DashboardPage. Opens HowItWorksSheet.
 class HowItWorksButton extends StatelessWidget {
   const HowItWorksButton({
@@ -25,19 +27,10 @@ class HowItWorksButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.only(left: 6),
       child: PdfamTapEffect(
         onTap: () {
-          showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            backgroundColor: theme.primaryBackground,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            ),
-            builder: (_) => const HowItWorksSheet(),
-          );
+          GoRouter.of(context).pushNamed('HowItWorksPage');
         },
         borderRadius: 999.0,
         child: Container(

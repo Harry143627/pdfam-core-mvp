@@ -231,6 +231,90 @@ class _PlansState extends State<PlanComparison> {
                     textAlign: TextAlign.center,
                     style: TextStyle(color: gold, fontSize: 16)),
                 const SizedBox(height: 20),
+                if (!paid) ...[
+                  Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                          color: const Color(0xff141b3f),
+                          border: Border.all(color: gold.withOpacity(0.4)),
+                          borderRadius: BorderRadius.circular(16)),
+                      child: Row(children: [
+                        seg('Monthly (\$9.99/mo)', !yearly,
+                            () => setState(() => yearly = false)),
+                        seg('Annual (\$99/yr \u00b7 Save \$20)', yearly,
+                            () => setState(() => yearly = true)),
+                      ])),
+                  const SizedBox(height: 16),
+                ],
+                LayoutBuilder(builder: (context, c) {
+                  final freeCard = card(
+                      icon: Icons.person_outline,
+                      title: 'Free \u00b7 \$0/mo',
+                      price: '',
+                      premium: false,
+                      current: !paid,
+                      items: free);
+                  final plusCard = card(
+                      icon: Icons.workspace_premium_outlined,
+                      title: yearly
+                          ? 'Legacy+ \u00b7 \$99/yr'
+                          : 'Legacy+ \u00b7 \$9.99/mo',
+                      price: '',
+                      premium: true,
+                      current: paid,
+                      items: plus);
+                  if (c.maxWidth >= 560) {
+                    return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: freeCard),
+                          const SizedBox(width: 14),
+                          Expanded(child: plusCard),
+                        ]);
+                  }
+                  return Column(children: [
+                    freeCard,
+                    const SizedBox(height: 14),
+                    plusCard
+                  ]);
+                }),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                    onPressed: busy ? null : () => open(tier),
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: gold,
+                        foregroundColor: navy,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
+                        padding: const EdgeInsets.symmetric(vertical: 17)),
+                    child: Text(
+                        busy
+                            ? 'Opening\u2026'
+                            : paid
+                                ? 'Manage plan'
+                                : 'Upgrade to Legacy+',
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.bold))),
+                const SizedBox(height: 12),
+                const Text(
+                    '\$9.99/month or \$99/year, billed securely by Stripe. Renews automatically until you cancel from Manage plan in your profile.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: Colors.white70, fontSize: 12, height: 1.45)),
+                Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      link('Terms', 'terms.html'),
+                      const Text('\u00b7',
+                          style: TextStyle(color: Colors.white54)),
+                      link('Privacy', 'privacy.html'),
+                    ]),
+                if (error.isNotEmpty)
+                  Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(error, style: const TextStyle(color: gold))),
+                const SizedBox(height: 18),
                 Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(18),
@@ -254,78 +338,6 @@ class _PlansState extends State<PlanComparison> {
                                   fontSize: 14,
                                   height: 1.45)),
                         ])),
-                const SizedBox(height: 14),
-                card(
-                    icon: Icons.person_outline,
-                    title: 'Free \u2014 \$0/\u2060mo (Try\u00a0It\u00a0Out)',
-                    price: '',
-                    premium: false,
-                    current: !paid,
-                    items: free),
-                const SizedBox(height: 14),
-                card(
-                    icon: Icons.workspace_premium_outlined,
-                    title:
-                        'Legacy+ \u2014 \$9.99/\u2060mo\u00a0or\u00a0\$99/\u2060yr',
-                    price: '',
-                    premium: true,
-                    current: paid,
-                    items: plus),
-                const SizedBox(height: 20),
-                if (!paid) ...[
-                  Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                          color: const Color(0xff141b3f),
-                          border: Border.all(color: Colors.white24),
-                          borderRadius: BorderRadius.circular(16)),
-                      child: Row(children: [
-                        seg('Monthly', !yearly,
-                            () => setState(() => yearly = false)),
-                        seg('Yearly', yearly,
-                            () => setState(() => yearly = true)),
-                      ])),
-                  const SizedBox(height: 8),
-                  Text(yearly ? '\$99/yr \u00b7 save 17%' : '\$9.99/mo',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: gold, fontSize: 14)),
-                  const SizedBox(height: 12),
-                ],
-                ElevatedButton(
-                    onPressed: busy ? null : () => open(tier),
-                    style: ElevatedButton.styleFrom(
-                        backgroundColor: gold,
-                        foregroundColor: navy,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16)),
-                        padding: const EdgeInsets.symmetric(vertical: 17)),
-                    child: Text(
-                        busy
-                            ? 'Opening\u2026'
-                            : paid
-                                ? 'Manage plan'
-                                : 'Upgrade to Legacy+',
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold))),
-                const SizedBox(height: 12),
-                const Text(
-                    '\$9.99/month or \$99/year, billed securely by Stripe (not Apple In-App Purchase). Renews automatically until you cancel from Manage plan in your profile.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.45)),
-                Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      link('Terms of Use', 'terms.html'),
-                      const Text('\u00b7',
-                          style: TextStyle(color: Colors.white54)),
-                      link('Privacy Policy', 'privacy.html'),
-                    ]),
-                if (error.isNotEmpty)
-                  Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text(error, style: const TextStyle(color: gold)))
               ]);
         });
   }

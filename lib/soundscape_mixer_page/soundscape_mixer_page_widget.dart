@@ -87,7 +87,7 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                         Expanded(
                           flex: 1,
                           child: Text(
-                            'Soundscape Mixer',
+                            'Healing Sounds',
                             maxLines: 2,
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
@@ -114,6 +114,11 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                                 ),
                             overflow: TextOverflow.ellipsis,
                           ),
+                        ),
+                        Icon(
+                          Icons.graphic_eq,
+                          color: FlutterFlowTheme.of(context).primary,
+                          size: 26.0,
                         ),
                         Container(
                           child: custom_widgets.HelpHeadsetButton(),
@@ -145,13 +150,10 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                           ),
                     ),
                     Container(
-                      child: custom_widgets.SoundWaveHero(),
+                      child: custom_widgets.HealingSoundsView(),
                     ),
                     Container(
                       height: 18.0,
-                    ),
-                    Container(
-                      child: custom_widgets.OfficialYouTubeCard(),
                     ),
                     custom_widgets.SoundscapeMixerPanel(),
                     Container(

@@ -626,8 +626,8 @@ class PdfamMemberCard extends StatelessWidget {
                             fontSize: 17)),
                     Text(
                         since is Timestamp
-                            ? 'Legacy Member since ${since.toDate().year}'
-                            : 'Legacy Member',
+                            ? 'Member since ${since.toDate().year}'
+                            : 'PDFAM member',
                         style: const TextStyle(
                             color: Colors.white70, fontSize: 12))
                   ]))

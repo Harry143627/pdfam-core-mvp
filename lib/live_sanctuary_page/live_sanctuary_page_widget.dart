@@ -128,6 +128,27 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                         ),
                       ].divide(SizedBox(width: 8.0)),
                     ),
+                    Text(
+                      'Join calm live audio rooms quietly',
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .fontStyle,
+                            ),
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .fontStyle,
+                          ),
+                    ),
                     Container(
                       height: 18.0,
                     ),

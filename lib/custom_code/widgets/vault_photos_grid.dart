@@ -46,6 +46,13 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
   String _busyLabel = '';
 
   static const labels = ['Photos', 'Voice Notes', 'Letters', 'Documents'];
+  static const _titles = [
+    'Family Photos',
+    'Voice Notes',
+    'Keepsake Letters',
+    'Documents'
+  ];
+  static const _units = ['memories', 'recordings', 'letters', 'files'];
   static const prompts = [
     'Add your first family photo. Only you can see it.',
     'Record a short message for someone you love.',
@@ -70,7 +77,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
 
   Widget tile(FlutterFlowTheme theme, int i, int count) => Expanded(
         child: AspectRatio(
-          aspectRatio: 1,
+          aspectRatio: 1.08,
           child: Material(
             color: theme.secondaryBackground,
             borderRadius: BorderRadius.circular(16),
@@ -89,12 +96,27 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(icons[i], size: 24, color: theme.primary),
-                    const SizedBox(height: 8),
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              _gold.withOpacity(0.30),
+                              _gold.withOpacity(0.08)
+                            ]),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: _gold.withOpacity(0.45)),
+                      ),
+                      child: Icon(icons[i], size: 28, color: _gold),
+                    ),
+                    const SizedBox(height: 10),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        labels[i],
+                        _titles[i],
                         maxLines: 1,
                         softWrap: false,
                         style: _t(12, theme.primaryText, w: FontWeight.w600),
@@ -102,7 +124,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '$count',
+                      '$count ${_units[i]}',
                       style: _t(12, theme.secondaryText),
                     ),
                   ],
@@ -122,7 +144,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     String title = '', body = '';
     final done = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => _PdfamAlert(
         title: const Text('Write a letter'),
         content: SingleChildScrollView(
           child: Column(
@@ -359,7 +381,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     }
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => _PdfamAlert(
         title: const Text('Delete this file?'),
         content: const Text('It will be removed from your private vault.'),
         actions: [
@@ -492,14 +514,17 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                   style: _t(18, theme.primaryText, w: FontWeight.w600),
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  children: [
-                    for (int i = 0; i < 4; i++) ...[
-                      if (i > 0) const SizedBox(width: 8),
-                      tile(theme, i, groups[i].length),
-                    ],
-                  ],
-                ),
+                Row(children: [
+                  tile(theme, 0, groups[0].length),
+                  const SizedBox(width: 12),
+                  tile(theme, 1, groups[1].length),
+                ]),
+                const SizedBox(height: 12),
+                Row(children: [
+                  tile(theme, 2, groups[2].length),
+                  const SizedBox(width: 12),
+                  tile(theme, 3, groups[3].length),
+                ]),
               ],
               if (groups[current].isEmpty)
                 Container(
@@ -670,10 +695,109 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                   ],
                 ),
               ],
+              if (normal) ...[
+                const SizedBox(height: 22),
+                Text('Personal Reset Corner',
+                    style: _t(18, theme.primaryText, w: FontWeight.w600)),
+                const SizedBox(height: 12),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: theme.secondaryBackground,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: _gold.withOpacity(0.35)),
+                  ),
+                  child: Row(children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.network(
+                        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=70',
+                        width: 78,
+                        height: 78,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Container(
+                            width: 78,
+                            height: 78,
+                            color: theme.tertiary,
+                            child: Icon(Icons.spa_outlined, color: _gold)),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('My Own Reset',
+                              style: _t(16, theme.primaryText,
+                                  w: FontWeight.w700)),
+                          const SizedBox(height: 2),
+                          Text('Your own videos, voice notes and playlist',
+                              style: _t(12, theme.secondaryText)),
+                          const SizedBox(height: 10),
+                          GestureDetector(
+                            onTap: () => context.pushNamed('ResetMePage'),
+                            child: Container(
+                              height: 40,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                  color: _gold,
+                                  borderRadius: BorderRadius.circular(12)),
+                              child: Text('Open Calm Corner',
+                                  style: _t(14, const Color(0xFF0B1030),
+                                      w: FontWeight.w800)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]),
+                ),
+              ],
               const SizedBox(height: 120),
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Navy dialog with a thin gold border, matching the rest of the app.
+class _PdfamAlert extends StatelessWidget {
+  const _PdfamAlert(
+      {this.title,
+      this.content,
+      this.actions,
+      this.backgroundColor,
+      this.shape});
+  final Widget? title;
+  final Widget? content;
+  final List<Widget>? actions;
+  final Color? backgroundColor;
+  final ShapeBorder? shape;
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE5C185);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: gold)),
+      ),
+      child: AlertDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+        surfaceTintColor: Colors.transparent,
+        shape: shape ??
+            RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: gold.withOpacity(0.5))),
+        titleTextStyle: const TextStyle(
+            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
+        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+        title: title,
+        content: content,
+        actions: actions,
       ),
     );
   }
