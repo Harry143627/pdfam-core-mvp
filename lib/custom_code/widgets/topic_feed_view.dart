@@ -443,32 +443,107 @@ class _TopicFeedViewState extends State<TopicFeedView> {
     }
   }
 
-  Widget _menu(Map<String, dynamic> p, {VoidCallback? after}) =>
-      PopupMenuButton<String>(
+  void _safetySheet(Map<String, dynamic> p, {VoidCallback? after}) {
+    final mine = p['mine'] == true;
+    final handle = (p['handle'] ?? '').toString();
+    Widget opt(IconData icon, String title, String sub, VoidCallback onTap) =>
+        GestureDetector(
+          onTap: onTap,
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: _card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withOpacity(0.35), width: 0.8),
+            ),
+            child: Row(children: [
+              Icon(icon, color: _gold, size: 22),
+              const SizedBox(width: 14),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text(title,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 2),
+                    Text(sub,
+                        style: const TextStyle(color: _muted, fontSize: 12.5)),
+                  ])),
+            ]),
+          ),
+        );
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) => Container(
+        decoration: BoxDecoration(
+          color: _navy,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+          border: Border.all(color: _gold.withOpacity(0.6), width: 0.8),
+        ),
+        padding: const EdgeInsets.all(16),
+        child: SafeArea(
+          top: false,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('Safety Options',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 16),
+            if (mine)
+              opt(Icons.delete_outline, 'Delete post',
+                  'Remove this post from the community', () {
+                Navigator.pop(ctx);
+                after?.call();
+                _delete(p);
+              })
+            else ...[
+              opt(Icons.flag_outlined, 'Report post',
+                  'Flag inappropriate behavior to the PDFAM team', () {
+                Navigator.pop(ctx);
+                after?.call();
+                _report(p);
+              }),
+              opt(
+                  Icons.block_outlined,
+                  handle.isEmpty ? 'Block member' : 'Block @$handle',
+                  "They won't be able to see your posts or message you", () {
+                Navigator.pop(ctx);
+                after?.call();
+                _block(p);
+              }),
+            ],
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(color: _gold.withOpacity(0.5)),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16))),
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _menu(Map<String, dynamic> p, {VoidCallback? after}) => IconButton(
         tooltip: 'More',
-        color: _card,
         icon: const Icon(Icons.more_horiz, color: _muted, size: 20),
         padding: EdgeInsets.zero,
-        onSelected: (v) {
-          after?.call();
-          if (v == 'report') _report(p);
-          if (v == 'block') _block(p);
-          if (v == 'delete') _delete(p);
-        },
-        itemBuilder: (_) => [
-          if (p['mine'] == true)
-            const PopupMenuItem(
-                value: 'delete',
-                child: Text('Delete', style: TextStyle(color: Colors.white)))
-          else ...const [
-            PopupMenuItem(
-                value: 'report',
-                child: Text('Report', style: TextStyle(color: Colors.white))),
-            PopupMenuItem(
-                value: 'block',
-                child: Text('Block', style: TextStyle(color: Colors.white))),
-          ],
-        ],
+        constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+        onPressed: () => _safetySheet(p, after: after),
       );
 
   Widget _avatar(String handle, [String photo = '', double size = 36]) =>

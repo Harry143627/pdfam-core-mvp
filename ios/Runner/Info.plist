@@ -101,5 +101,7 @@
     </array>
     <key>UIViewControllerBasedStatusBarAppearance</key>
     <false/>
-  </dict>
+  	<key>NSFaceIDUsageDescription</key>
+	<string>PDFAM uses Face ID to unlock your Private Vault.</string>
+</dict>
 </plist>

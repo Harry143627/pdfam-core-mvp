@@ -62,8 +62,6 @@ class ProfileMoreList extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _head('Account'),
       _row(context, Icons.person_outline, 'Account details', 'EditProfilePage'),
-      _row(context, Icons.lock_outline, 'Privacy & Security',
-          'PrivacySecurityPage'),
       _row(context, Icons.notifications_none, 'Notifications',
           'NotificationsPage'),
       const SizedBox(height: 8),

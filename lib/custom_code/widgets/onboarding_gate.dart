@@ -500,7 +500,7 @@ class _SetupState extends State<_Setup> {
                     alignment: Alignment.centerLeft,
                     child: Chip(
                         backgroundColor: const Color(0xff222d56),
-                        label: Text(circle ? 'Step 2 of 2' : 'Step 1 of 2',
+                        label: Text(circle ? 'Last step' : 'Step 1 of 2',
                             style: const TextStyle(color: _gold)))),
                 const SizedBox(height: 20),
                 Text(
