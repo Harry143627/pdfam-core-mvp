@@ -277,7 +277,7 @@ class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
                   children: [
                     Text(
                       title.isEmpty ? 'Live Sanctuary' : title,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           color: Colors.white,

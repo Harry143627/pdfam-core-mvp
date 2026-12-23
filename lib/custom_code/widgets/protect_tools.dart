@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/memorial_center.dart';
 import 'package:go_router/go_router.dart';
 
 class ProtectTools extends StatelessWidget {
@@ -90,6 +91,7 @@ class ProtectTools extends StatelessWidget {
             onTap: () => context.pushNamed(item.$2),
           ),
         const SizedBox(height: 12),
+        const MemorialCenter(),
       ],
     );
   }

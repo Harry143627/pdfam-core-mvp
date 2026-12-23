@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/chat_center.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -39,7 +40,7 @@ class NotificationBell extends StatelessWidget {
           .snapshots(),
       builder: (context, snap) {
         final n = snap.hasError ? 0 : (snap.data?.docs.length ?? 0);
-        return Stack(clipBehavior: Clip.none, children: [
+        final bell = Stack(clipBehavior: Clip.none, children: [
           icon,
           if (n > 0)
             Positioned(
@@ -55,6 +56,11 @@ class NotificationBell extends StatelessWidget {
                         Border.all(color: const Color(0xFF0B0F2B), width: 1.5)),
               ),
             ),
+        ]);
+        return Row(mainAxisSize: MainAxisSize.min, children: [
+          const ChatCenter(),
+          const SizedBox(width: 18),
+          bell,
         ]);
       },
     );

@@ -525,7 +525,9 @@ class _SetupState extends State<_Setup> {
                       ],
                       style: const TextStyle(color: Colors.white),
                       decoration: const InputDecoration(
-                          hintText: '@handle', border: OutlineInputBorder())),
+                          hintText: '@handle',
+                          hintStyle: TextStyle(color: Color(0xFFC9CDE6)),
+                          border: OutlineInputBorder())),
                   if (available.isNotEmpty)
                     Text('✓ @$available is available',
                         style: const TextStyle(color: _gold)),

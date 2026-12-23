@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/chat_center.dart';
+import '/custom_code/widgets/memorial_center.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -47,6 +49,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
 
   final _db = FirebaseFirestore.instance;
   String _uid = '';
+  String _memorialId = '';
   String _handle = '';
   String _photo = '';
   String _name = '';
@@ -103,6 +106,11 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           uid = _me;
         } else if (uid.isEmpty) {
           _error = 'No member found with that handle.';
+          final m = await FirebaseFunctions.instanceFor(region: 'us-central1')
+              .httpsCallable('getMemorialPage')
+              .call(<String, dynamic>{'handle': handle});
+          final md = Map<String, dynamic>.from(m.data as Map);
+          if (md['found'] == true) _memorialId = md['memorialId'].toString();
         }
       }
       if (uid.isNotEmpty && _photo.isEmpty) {
@@ -226,6 +234,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
       if (_iBlocked) {
         await _blockDoc.delete();
         _snack('Unblocked');
+        pdfamSyncBlock(_uid, false);
       } else {
         final ok = await showDialog<bool>(
           context: context,
@@ -254,6 +263,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
               .call(<String, dynamic>{'memberUid': _uid});
         } catch (_) {}
         _snack('Blocked');
+        pdfamSyncBlock(_uid, true);
       }
     } catch (_) {
       _snack('Could not update. Please try again.');
@@ -268,10 +278,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
   }
 
   void _sendLove() {
-    if (_uid == _me) {
-      _snack('This is a preview of your page.');
-      return;
-    }
+    if (_uid == _me) return;
     context.pushNamed('SendLoveTokenPage', queryParameters: <String, String>{
       'preselected': 'true',
       'preUid': _uid,
@@ -633,6 +640,11 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           padding: EdgeInsets.all(32),
           child: Center(child: CircularProgressIndicator(color: _gold)));
     }
+    if (_memorialId.isNotEmpty) {
+      return SizedBox(
+          height: MediaQuery.of(context).size.height,
+          child: PdfamMemorialScreen(memorialId: _memorialId));
+    }
     if (_uid.isEmpty) {
       return Column(children: [
         SizedBox(
@@ -682,7 +694,9 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                             filled: false, icon: Icons.favorite_border),
                         if (FFAppConstants.kChatEnabled && !isOwner) ...[
                           const SizedBox(width: 12),
-                          _button('Message', () {}, filled: false),
+                          _button(
+                              'Message', () => pdfamOpenDm(context, _handle),
+                              filled: false),
                         ],
                       ]),
                     ],

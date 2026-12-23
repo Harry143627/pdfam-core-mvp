@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/memorial_center.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:async';
 import 'package:flutter/services.dart';
@@ -119,6 +120,9 @@ class _QuickSendLoveState extends State<QuickSendLove> {
         if (_clean == h) setState(() => _match = data);
       } else {
         setState(() => _message = 'No member with that @handle');
+        pdfamOpenMemorialByHandle(context, h).then((found) {
+          if (found && mounted) setState(() => _message = '');
+        });
       }
     } catch (_) {
       if (mounted) {

@@ -84,6 +84,8 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
     }
   }
 
+  int _tab = 0;
+
   bool isPost(Map<String, dynamic> r) =>
       r['item_path'].toString().startsWith('topicPosts/');
 
@@ -99,14 +101,28 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Expanded(
-              child: Text('Reports',
-                  style: _t(18, Colors.white, w: FontWeight.w700))),
-          IconButton(
-              onPressed: _load,
-              icon: const Icon(Icons.refresh, color: _gold, size: 20)),
+          for (final (i, label) in const [
+            (0, 'Reports'),
+            (1, 'Verification Queue')
+          ])
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: GestureDetector(
+                onTap: () => setState(() => _tab = i),
+                child: Text(label,
+                    style:
+                        _t(16, _tab == i ? _gold : _muted, w: FontWeight.w700)),
+              ),
+            ),
+          const Spacer(),
+          if (_tab == 0)
+            IconButton(
+                onPressed: _load,
+                icon: const Icon(Icons.refresh, color: _gold, size: 20)),
         ]),
-        if (_loading)
+        if (_tab == 1)
+          const _VerificationQueue()
+        else if (_loading)
           const Padding(
               padding: EdgeInsets.all(12),
               child: Center(child: CircularProgressIndicator(color: _gold)))
@@ -114,7 +130,7 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
           Text(_error, style: _t(13, Colors.redAccent))
         else if (_reports.isEmpty)
           Text('No reports. All clear.', style: _t(13, _muted)),
-        for (final r in _reports)
+        for (final r in _tab == 0 ? _reports : const <Map<String, dynamic>>[])
           Container(
             margin: const EdgeInsets.only(top: 10),
             padding: const EdgeInsets.all(12),
@@ -167,5 +183,151 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
           ),
       ]),
     );
+  }
+}
+
+class _VerificationQueue extends StatefulWidget {
+  const _VerificationQueue();
+
+  @override
+  State<_VerificationQueue> createState() => _VerificationQueueState();
+}
+
+class _VerificationQueueState extends State<_VerificationQueue> {
+  static const _gold = Color(0xFFE5C185);
+  static const _muted = Color(0xFFA0A5C2);
+  List<Map<String, dynamic>>? _items;
+  String _error = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<dynamic> _fn(String name, [Map<String, dynamic>? data]) async =>
+      (await FirebaseFunctions.instanceFor(region: 'us-central1')
+              .httpsCallable(name)
+              .call(data ?? <String, dynamic>{}))
+          .data;
+
+  Future<void> _load() async {
+    try {
+      final d =
+          Map<String, dynamic>.from(await _fn('adminListVerifications') as Map);
+      if (mounted) {
+        setState(() => _items = [
+              for (final e in d['requests'] as List)
+                Map<String, dynamic>.from(e as Map)
+            ]);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Could not load the queue.');
+    }
+  }
+
+  Future<void> _review(String id, bool approve) async {
+    var note = '';
+    if (!approve) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: const Color(0xFF161D45),
+          title: const Text('Why is it rejected?',
+              style: TextStyle(color: Colors.white, fontSize: 17)),
+          content: TextField(
+              maxLength: 300,
+              maxLines: 3,
+              style: const TextStyle(color: Colors.white),
+              onChanged: (v) => note = v),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel')),
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Reject', style: TextStyle(color: _gold))),
+          ],
+        ),
+      );
+      if (ok != true || note.trim().isEmpty) return;
+    }
+    try {
+      await _fn('adminReviewVerification',
+          {'requestId': id, 'approve': approve, 'note': note.trim()});
+      await _load();
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Action failed. Please refresh.');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_error.isNotEmpty) {
+      return Text(_error, style: const TextStyle(color: Colors.redAccent));
+    }
+    final items = _items;
+    if (items == null) {
+      return const Center(child: CircularProgressIndicator(color: _gold));
+    }
+    if (items.isEmpty) {
+      return const Text('No documents are waiting for review.',
+          style: TextStyle(color: _muted, fontSize: 13));
+    }
+    return Column(children: [
+      for (final r in items)
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(top: 12),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: const Color(0xFF0B1030),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withOpacity(0.35))),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${r['memorialName']} · @${r['memorialHandle']}',
+                style: const TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Text(
+                '${r['birthDate']} to ${r['passDate']}\nSteward ${r['stewardHandle']} · ${r['relationship']}',
+                style: const TextStyle(color: _muted, fontSize: 12.5)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, children: [
+              for (final (label, key) in const [
+                ('Death certificate', 'certificateUrl'),
+                ('Photo ID', 'idUrl')
+              ])
+                TextButton.icon(
+                  onPressed: () => launchURL(r[key].toString()),
+                  icon: const Icon(Icons.open_in_new, color: _gold, size: 16),
+                  label: Text(label, style: const TextStyle(color: _gold)),
+                ),
+            ]),
+            Row(children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () => _review(r['id'].toString(), true),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: _gold,
+                      foregroundColor: const Color(0xFF0B1030)),
+                  child: const Text('Approve'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => _review(r['id'].toString(), false),
+                  style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: BorderSide(color: _gold.withOpacity(0.5))),
+                  child: const Text('Reject'),
+                ),
+              ),
+            ]),
+          ]),
+        ),
+    ]);
   }
 }

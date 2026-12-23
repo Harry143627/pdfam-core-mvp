@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/memorial_center.dart';
 import '/custom_code/widgets/plan_comparison.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -1084,6 +1085,11 @@ class _ProfileStudioState extends State<ProfileStudio> {
 
     return SingleChildScrollView(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('My page · or choose a memorial page you look after',
+            style: TextStyle(color: Color(0xFFA0A5C2), fontSize: 12.5)),
+        const SizedBox(height: 8),
+        const MemorialCenter(),
+        const SizedBox(height: 8),
         if (_busy) const LinearProgressIndicator(color: _sGold),
         const Center(child: PdfamMyAvatar(width: 76, height: 76)),
         const SizedBox(height: 10),

@@ -1,0 +1,1271 @@
+// Automatic FlutterFlow imports
+import '/backend/backend.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/widgets/index.dart'; // Imports other custom widgets
+import '/custom_code/actions/index.dart'; // Imports custom actions
+import '/flutter_flow/custom_functions.dart'; // Imports custom functions
+import 'package:flutter/material.dart' hide RepeatMode;
+// Begin custom widget code
+// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
+import '/custom_code/widgets/private_love_flow.dart';
+
+const Color _gold = Color(0xFFE5C185);
+const Color _navy = Color(0xFF0B1030);
+const Color _card = Color(0xFF161D45);
+const Color _muted = Color(0xFFA0A5C2);
+
+Future<Map<String, dynamic>> _fn(String name,
+    [Map<String, dynamic> data = const {}]) async {
+  final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
+      .httpsCallable(name)
+      .call(data);
+  return Map<String, dynamic>.from(r.data as Map);
+}
+
+const String _host = 'chat.stream-io-api.com';
+
+List<Map<String, dynamic>> _list(dynamic v) => [
+      for (final e in (v as List? ?? const []))
+        Map<String, dynamic>.from(e as Map)
+    ];
+
+Map<String, dynamic> _map(dynamic v) =>
+    v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
+
+/// A conversation as returned by Stream.
+class PdfamChannel {
+  PdfamChannel(Map<String, dynamic> j, this.me) {
+    final c = _map(j['channel']);
+    id = (c['id'] ?? '').toString();
+    name = (c['name'] ?? '').toString();
+    lastMessageAt = DateTime.tryParse((c['last_message_at'] ?? '').toString());
+    members = _list(j['members']);
+    messages = _list(j['messages']);
+    unread = 0;
+    for (final r in _list(j['read'])) {
+      if (_map(r['user'])['id'] == me) {
+        unread = (r['unread_messages'] as num? ?? 0).toInt();
+      }
+    }
+  }
+  final String me;
+  late final String id, name;
+  late final DateTime? lastMessageAt;
+  late final List<Map<String, dynamic>> members, messages;
+  late int unread;
+}
+
+/// One Stream connection per signed-in member.
+class PdfamChat {
+  PdfamChat._(this.uid, this.apiKey, this._token);
+  final String uid, apiKey;
+  String _token;
+  DateTime _issued = DateTime.now();
+  String _connection = '';
+  WebSocketChannel? _socket;
+  Timer? _health;
+  bool _closed = false;
+  final _events = StreamController<String>.broadcast();
+  final unread = ValueNotifier<bool>(false);
+
+  /// Emits the type of every live event.
+  Stream<String> get events => _events.stream;
+
+  Future<void> _refreshToken() async {
+    if (DateTime.now().difference(_issued).inHours < 20) return;
+    _token = (await _fn('getStreamToken'))['token'].toString();
+    _issued = DateTime.now();
+  }
+
+  Uri _uri(String path) => Uri.https(_host, path, {
+        'api_key': apiKey,
+        if (_connection.isNotEmpty) 'connection_id': _connection,
+      });
+
+  Map<String, String> get _headers =>
+      {'authorization': _token, 'stream-auth-type': 'jwt'};
+
+  Future<Map<String, dynamic>> _req(String path,
+      [Map<String, dynamic>? body]) async {
+    await _refreshToken();
+    final r = body == null
+        ? await http.get(_uri(path), headers: _headers)
+        : await http.post(_uri(path),
+            headers: {..._headers, 'content-type': 'application/json'},
+            body: jsonEncode(body));
+    if (r.statusCode >= 300) throw Exception('chat ${r.statusCode}');
+    return _map(jsonDecode(utf8.decode(r.bodyBytes)));
+  }
+
+  void _connect() {
+    if (_closed) return;
+    final url =
+        Uri(scheme: 'wss', host: _host, path: '/connect', queryParameters: {
+      'json': jsonEncode({
+        'user_id': uid,
+        'user_details': {'id': uid},
+        'server_determines_connection_id': true,
+      }),
+      'api_key': apiKey,
+      'authorization': _token,
+      'stream-auth-type': 'jwt',
+    });
+    void retry() {
+      _health?.cancel();
+      _connection = '';
+      if (!_closed) Timer(const Duration(seconds: 10), _connect);
+    }
+
+    try {
+      _socket = WebSocketChannel.connect(url);
+      _socket!.ready.catchError((_) {});
+      _socket!.stream.listen((raw) {
+        final e = _map(jsonDecode(raw.toString()));
+        final id = (e['connection_id'] ?? '').toString();
+        if (id.isNotEmpty && _connection.isEmpty) {
+          _connection = id;
+          _health = Timer.periodic(
+              const Duration(seconds: 25),
+              (_) => _socket?.sink.add(jsonEncode([
+                    {'type': 'health.check', 'client_id': _connection}
+                  ])));
+          _events.add('connected');
+        }
+        final type = (e['type'] ?? '').toString();
+        if (type.startsWith('message.') ||
+            type.startsWith('notification.') ||
+            type.startsWith('channel.')) {
+          if (type == 'message.new' || type == 'notification.message_new') {
+            checkUnread();
+          }
+          _events.add(type);
+        }
+      }, onDone: retry, onError: (_) => retry(), cancelOnError: true);
+    } catch (_) {
+      retry();
+    }
+  }
+
+  void close() {
+    _closed = true;
+    _health?.cancel();
+    _socket?.sink.close();
+  }
+
+  Future<void> checkUnread() async {
+    try {
+      final r = await _req('/unread');
+      unread.value = ((r['total_unread_count'] as num?) ?? 0) > 0;
+    } catch (_) {}
+  }
+
+  Future<List<PdfamChannel>> channels() async {
+    final r = await _req('/channels', {
+      'filter_conditions': {
+        'type': 'messaging',
+        'members': {
+          r'$in': [uid]
+        },
+      },
+      'sort': [
+        {'field': 'last_message_at', 'direction': -1}
+      ],
+      'state': true,
+      'watch': _connection.isNotEmpty,
+      'limit': 30,
+      'message_limit': 1,
+    });
+    return [for (final c in _list(r['channels'])) PdfamChannel(c, uid)];
+  }
+
+  Future<PdfamChannel> channel(String id) async => PdfamChannel(
+      await _req('/channels/messaging/$id/query', {
+        'state': true,
+        'watch': _connection.isNotEmpty,
+        'messages': {'limit': 80},
+      }),
+      uid);
+
+  Future<void> send(String id, {String text = '', String imageUrl = ''}) async {
+    await _req('/channels/messaging/$id/message', {
+      'message': {
+        if (text.isNotEmpty) 'text': text,
+        if (imageUrl.isNotEmpty)
+          'attachments': [
+            {'type': 'image', 'image_url': imageUrl}
+          ],
+      }
+    });
+  }
+
+  Future<String> uploadImage(String id, Uint8List bytes) async {
+    await _refreshToken();
+    final req = http.MultipartRequest(
+        'POST', _uri('/channels/messaging/$id/image'))
+      ..headers.addAll(_headers)
+      ..files.add(
+          http.MultipartFile.fromBytes('file', bytes, filename: 'photo.jpg'));
+    final r = await http.Response.fromStream(await req.send());
+    if (r.statusCode >= 300) throw Exception('upload ${r.statusCode}');
+    return _map(jsonDecode(r.body))['file'].toString();
+  }
+
+  Future<void> markRead(String id) async {
+    try {
+      await _req('/channels/messaging/$id/read', <String, dynamic>{});
+      await checkUnread();
+    } catch (_) {}
+  }
+}
+
+PdfamChat? _chat;
+Future<PdfamChat>? _connecting;
+String _chatUid = '';
+
+Future<PdfamChat> pdfamChatClient() {
+  final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
+  if (uid.isEmpty) return Future.error('signed out');
+  if (_chatUid == uid && _connecting != null) return _connecting!;
+  _chat?.close();
+  _chat = null;
+  _chatUid = uid;
+  return _connecting = () async {
+    try {
+      final t = await _fn('getStreamToken');
+      final client =
+          PdfamChat._(uid, t['apiKey'].toString(), t['token'].toString());
+      client._connect();
+      client.checkUnread();
+      return _chat = client;
+    } catch (e) {
+      _connecting = null;
+      _chatUid = '';
+      rethrow;
+    }
+  }();
+}
+
+String _err(Object e) => e is FirebaseFunctionsException
+    ? (e.message ?? 'Please try again.')
+    : 'Please try again.';
+
+void _say(BuildContext context, String m) {
+  if (!context.mounted) return;
+  ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(m)));
+}
+
+Future<void> _push(BuildContext context, Widget w) =>
+    Navigator.of(context, rootNavigator: true)
+        .push<void>(MaterialPageRoute<void>(builder: (_) => w));
+
+/// Keep Stream in step with the profile Block / Unblock buttons.
+void pdfamSyncBlock(String otherUid, bool blocked) {
+  _fn(blocked ? 'blockUserChat' : 'unblockUserChat', {'otherUid': otherUid})
+      .then((_) {}, onError: (_) {});
+}
+
+Future<void> pdfamOpenMessages(BuildContext context) =>
+    _push(context, const PdfamMessagesScreen());
+
+/// Open (or create) the direct message with a member.
+Future<void> pdfamOpenDm(BuildContext context, String handle) async {
+  try {
+    final r = await _fn('createDmChannel', {'otherHandle': handle});
+    if (context.mounted) {
+      await _push(context, PdfamThreadScreen(r['channelId'].toString()));
+    }
+  } catch (e) {
+    _say(context, _err(e));
+  }
+}
+
+InputDecoration _field(String hint) => InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: Colors.white60),
+      filled: true,
+      fillColor: _card,
+      enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: _gold.withOpacity(0.35))),
+      focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: _gold)),
+    );
+
+BoxDecoration _box([double a = 0.35]) => BoxDecoration(
+      color: _card,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: _gold.withOpacity(a)),
+    );
+
+Widget _goldButton(String label, VoidCallback? onTap) => SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+            backgroundColor: _gold,
+            foregroundColor: _navy,
+            disabledBackgroundColor: _gold.withOpacity(0.35),
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16))),
+        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
+    );
+
+PreferredSizeWidget _bar(String title, [List<Widget>? actions]) => AppBar(
+      backgroundColor: _navy,
+      surfaceTintColor: _navy,
+      iconTheme: const IconThemeData(color: _gold),
+      elevation: 0,
+      title: Text(title,
+          style: const TextStyle(
+              color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
+      actions: actions,
+    );
+
+Future<void> _sheet(BuildContext context, Widget child) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+        child: Container(
+          constraints:
+              BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: _navy,
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(16)),
+              border: Border.all(color: _gold.withOpacity(0.6))),
+          child:
+              SafeArea(top: false, child: SingleChildScrollView(child: child)),
+        ),
+      ),
+    );
+
+Widget _avatar(String name, String image, [double size = 44]) => Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: _card,
+        border: Border.all(color: _gold.withOpacity(0.7)),
+        image: image.isEmpty
+            ? null
+            : DecorationImage(image: NetworkImage(image), fit: BoxFit.cover),
+      ),
+      child: image.isNotEmpty
+          ? null
+          : Text(
+              name.replaceFirst('@', '').isEmpty
+                  ? '?'
+                  : name.replaceFirst('@', '')[0].toUpperCase(),
+              style:
+                  const TextStyle(color: _gold, fontWeight: FontWeight.w700)),
+    );
+
+/// The other person (DM) or the group name.
+(String, String, bool) _title(PdfamChannel ch) {
+  if (ch.name.isNotEmpty) return (ch.name, '', true);
+  for (final m in ch.members) {
+    if (m['user_id'] != ch.me) {
+      final u = _map(m['user']);
+      return (
+        (u['name'] ?? 'Member').toString(),
+        (u['image'] ?? '').toString(),
+        false
+      );
+    }
+  }
+  return ('Conversation', '', false);
+}
+
+/// Messages icon for the Home top bar, with a plain gold unread dot.
+class ChatCenter extends StatefulWidget {
+  const ChatCenter({super.key, this.width, this.height});
+
+  final double? width;
+  final double? height;
+
+  @override
+  State<ChatCenter> createState() => _ChatCenterState();
+}
+
+class _ChatCenterState extends State<ChatCenter> {
+  PdfamChat? client;
+
+  @override
+  void initState() {
+    super.initState();
+    pdfamChatClient().then((c) {
+      if (mounted) setState(() => client = c);
+    }).catchError((_) {});
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => pdfamOpenMessages(context),
+        child: Stack(clipBehavior: Clip.none, children: [
+          const Icon(Icons.chat_bubble_outline, size: 21, color: _gold),
+          if (client != null)
+            Positioned(
+              right: -4,
+              top: -4,
+              child: ValueListenableBuilder<bool>(
+                valueListenable: client!.unread,
+                builder: (_, on, __) => on
+                    ? Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                            color: _gold,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: _navy, width: 1.5)))
+                    : const SizedBox.shrink(),
+              ),
+            ),
+        ]),
+      );
+}
+
+class PdfamMessagesScreen extends StatefulWidget {
+  const PdfamMessagesScreen({super.key});
+
+  @override
+  State<PdfamMessagesScreen> createState() => _MessagesState();
+}
+
+class _MessagesState extends State<PdfamMessagesScreen> {
+  List<PdfamChannel>? channels;
+  String error = '';
+  StreamSubscription? _events;
+  Timer? _poll;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+    _poll = Timer.periodic(const Duration(seconds: 20), (_) => _load());
+  }
+
+  Future<void> _load() async {
+    try {
+      final c = await pdfamChatClient();
+      _events ??= c.events.listen((_) => _load());
+      final list = await c.channels();
+      if (mounted) {
+        setState(() {
+          channels = list;
+          error = '';
+        });
+      }
+    } catch (_) {
+      if (mounted && channels == null) {
+        setState(() => error = 'Messages are not available right now.');
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _events?.cancel();
+    _poll?.cancel();
+    super.dispose();
+  }
+
+  String _when(DateTime? d) {
+    if (d == null) return '';
+    final t = d.toLocal(), n = DateTime.now();
+    if (t.year == n.year && t.month == n.month && t.day == n.day) {
+      final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
+      return '$h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? 'AM' : 'PM'}';
+    }
+    return '${t.month}/${t.day}';
+  }
+
+  Widget _row(PdfamChannel ch) {
+    final (name, image, group) = _title(ch);
+    final last = ch.messages.isEmpty ? null : ch.messages.last;
+    final preview = last == null
+        ? 'Say hello'
+        : last['deleted_at'] != null
+            ? 'Message removed'
+            : (last['text'] ?? '').toString().isNotEmpty
+                ? last['text'].toString()
+                : 'Photo';
+    final unread = ch.unread > 0;
+    return GestureDetector(
+      onTap: () async {
+        await _push(context, PdfamThreadScreen(ch.id));
+        _load();
+      },
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: _box(),
+        child: Row(children: [
+          group
+              ? Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _navy,
+                      border: Border.all(color: _gold.withOpacity(0.7))),
+                  child:
+                      const Icon(Icons.group_outlined, color: _gold, size: 22))
+              : _avatar(name, image),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                Text(name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                Text(preview,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        color: unread ? Colors.white : _muted, fontSize: 13)),
+              ])),
+          const SizedBox(width: 8),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Text(_when(ch.lastMessageAt),
+                style: const TextStyle(color: _muted, fontSize: 11)),
+            const SizedBox(height: 6),
+            Container(
+                width: 9,
+                height: 9,
+                decoration: BoxDecoration(
+                    color: unread ? _gold : Colors.transparent,
+                    shape: BoxShape.circle)),
+          ]),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _newMessage() async {
+    String? channelId;
+    await _sheet(context, _NewMessage((id) => channelId = id));
+    if (channelId != null && mounted) {
+      await _push(context, PdfamThreadScreen(channelId!));
+      _load();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: _navy,
+        appBar: _bar('Messages'),
+        body: SafeArea(
+          child: Column(children: [
+            Expanded(
+                child: error.isNotEmpty
+                    ? Center(
+                        child:
+                            Text(error, style: const TextStyle(color: _muted)))
+                    : channels == null
+                        ? const Center(
+                            child: CircularProgressIndicator(color: _gold))
+                        : channels!.isEmpty
+                            ? const Center(
+                                child: Padding(
+                                    padding: EdgeInsets.all(24),
+                                    child: Text(
+                                        'Your conversations with family and friends appear here.',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(color: _muted))))
+                            : ListView(
+                                padding: const EdgeInsets.all(16),
+                                children: [
+                                    for (final c in channels!) _row(c)
+                                  ])),
+            Padding(
+                padding: const EdgeInsets.all(16),
+                child: _goldButton('New Message', _newMessage)),
+          ]),
+        ),
+      );
+}
+
+class _NewMessage extends StatefulWidget {
+  const _NewMessage(this.onChannel);
+  final void Function(String) onChannel;
+
+  @override
+  State<_NewMessage> createState() => _NewMessageState();
+}
+
+class _NewMessageState extends State<_NewMessage> {
+  final handle = TextEditingController(), name = TextEditingController();
+  List<String> circle = [];
+  final picked = <String>{};
+  bool group = false, busy = false;
+  String error = '';
+
+  @override
+  void initState() {
+    super.initState();
+    FirebaseFirestore.instance
+        .collection('users')
+        .doc(FirebaseAuth.instance.currentUser?.uid)
+        .collection('legacyCircle')
+        .get()
+        .then((q) {
+      if (mounted) {
+        setState(() => circle = q.docs
+            .map((d) => (d.data()['handle'] ?? '').toString())
+            .where((h) => h.isNotEmpty)
+            .toList());
+      }
+    }).catchError((_) {});
+  }
+
+  @override
+  void dispose() {
+    handle.dispose();
+    name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _start() async {
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      final r = group
+          ? await _fn('createGroupChannel',
+              {'name': name.text.trim(), 'handles': picked.toList()})
+          : await _fn('createDmChannel', {'otherHandle': handle.text.trim()});
+      widget.onChannel(r['channelId'].toString());
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = _err(e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(group ? 'New group' : 'New message',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700)),
+          const SizedBox(height: 16),
+          if (!group)
+            TextField(
+                controller: handle,
+                autocorrect: false,
+                style: const TextStyle(color: Colors.white),
+                decoration: _field('@handle'))
+          else ...[
+            TextField(
+                controller: name,
+                maxLength: 60,
+                style: const TextStyle(color: Colors.white),
+                decoration: _field('Group name')),
+            if (circle.isEmpty)
+              const Padding(
+                  padding: EdgeInsets.only(bottom: 12),
+                  child: Text('Add people to your Legacy Circle first.',
+                      style: TextStyle(color: _muted))),
+            for (final h in circle)
+              CheckboxListTile(
+                value: picked.contains(h),
+                activeColor: _gold,
+                checkColor: _navy,
+                contentPadding: EdgeInsets.zero,
+                title: Text('@$h', style: const TextStyle(color: Colors.white)),
+                onChanged: (v) => setState(
+                    () => v == true ? picked.add(h) : picked.remove(h)),
+              ),
+          ],
+          if (error.isNotEmpty)
+            Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(error,
+                    style: const TextStyle(color: Colors.redAccent))),
+          const SizedBox(height: 16),
+          _goldButton(
+              busy ? 'Please wait...' : (group ? 'Create group' : 'Start chat'),
+              busy ? null : _start),
+          Center(
+              child: TextButton(
+                  onPressed: () => setState(() => group = !group),
+                  child: Text(
+                      group
+                          ? 'Message one person instead'
+                          : 'Create a group from your Legacy Circle',
+                      style: const TextStyle(color: _gold)))),
+        ],
+      );
+}
+
+class PdfamThreadScreen extends StatefulWidget {
+  const PdfamThreadScreen(this.channelId, {super.key});
+  final String channelId;
+
+  @override
+  State<PdfamThreadScreen> createState() => _ThreadState();
+}
+
+class _ThreadState extends State<PdfamThreadScreen> {
+  PdfamChat? chat;
+  PdfamChannel? channel;
+  StreamSubscription? _events;
+  Timer? _poll;
+  final input = TextEditingController();
+  Set<String> blocked = {};
+  bool sending = false;
+  String error = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _open();
+  }
+
+  Future<void> _open() async {
+    try {
+      final c = await pdfamChatClient();
+      final b = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(c.uid)
+          .collection('blocked')
+          .get();
+      blocked = b.docs.map((d) => d.id).toSet();
+      chat = c;
+      await _load();
+      _events = c.events.listen((t) {
+        if (t != 'message.read' && t != 'notification.mark_read') _load();
+      });
+      _poll = Timer.periodic(const Duration(seconds: 12), (_) => _load());
+    } catch (_) {
+      if (mounted) setState(() => error = 'Could not open this conversation.');
+    }
+  }
+
+  Future<void> _load() async {
+    try {
+      final ch = await chat!.channel(widget.channelId);
+      if (!mounted) return;
+      setState(() => channel = ch);
+      if (ch.unread > 0) chat!.markRead(ch.id);
+    } catch (_) {
+      if (mounted && channel == null) {
+        setState(() => error = 'Could not open this conversation.');
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _events?.cancel();
+    _poll?.cancel();
+    input.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send([Uint8List? photo]) async {
+    final text = input.text.trim();
+    if (channel == null || sending || (photo == null && text.isEmpty)) return;
+    setState(() => sending = true);
+    try {
+      if (photo != null) {
+        final url = await chat!.uploadImage(widget.channelId, photo);
+        await chat!.send(widget.channelId, imageUrl: url);
+      } else {
+        await chat!.send(widget.channelId, text: text);
+        input.clear();
+      }
+      await _load();
+    } catch (_) {
+      _say(context, 'Message not sent. Please try again.');
+    } finally {
+      if (mounted) setState(() => sending = false);
+    }
+  }
+
+  Future<void> _photo() async {
+    final x = await ImagePicker().pickImage(
+        source: ImageSource.gallery, maxWidth: 1600, imageQuality: 80);
+    if (x == null) return;
+    await _send(await x.readAsBytes());
+  }
+
+  void _options(Map<String, dynamic> m) {
+    final sender = _map(m['user']);
+    final senderId = (sender['id'] ?? '').toString();
+    final handle =
+        (sender['name'] ?? 'member').toString().replaceFirst('@', '');
+    Widget row(IconData icon, String label, Future<void> Function() run) =>
+        Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: _box(),
+          child: ListTile(
+            leading: Icon(icon, color: _gold),
+            title: Text(label, style: const TextStyle(color: Colors.white)),
+            onTap: () async {
+              Navigator.pop(context);
+              await run();
+            },
+          ),
+        );
+    _sheet(
+        context,
+        Column(mainAxisSize: MainAxisSize.min, children: [
+          const Text('Safety Options',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 16),
+          row(Icons.flag_outlined, 'Report message', () async {
+            try {
+              await _fn('reportContent', {'kind': 'chat', 'id': m['id']});
+              _say(context, "Thanks, we'll review this.");
+            } catch (e) {
+              _say(context, _err(e));
+            }
+          }),
+          row(Icons.block_outlined, 'Block @$handle', () async {
+            try {
+              await _fn('blockUserChat', {'otherUid': senderId});
+              _say(context, 'Blocked');
+              if (!mounted) return;
+              if ((channel?.name ?? '').isEmpty) {
+                Navigator.pop(context);
+              } else {
+                setState(() => blocked.add(senderId));
+              }
+            } catch (e) {
+              _say(context, _err(e));
+            }
+          }),
+          OutlinedButton(
+              onPressed: () => Navigator.pop(context),
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
+                  side: BorderSide(color: _gold.withOpacity(0.5))),
+              child: const Text('Cancel')),
+        ]));
+  }
+
+  Widget _bubble(Map<String, dynamic> m) {
+    final sender = _map(m['user']);
+    final mine = sender['id'] == chat!.uid;
+    final removed = m['deleted_at'] != null || m['type'] == 'deleted';
+    final poolId = (m['care_pool_id'] ?? '').toString();
+    if (poolId.isNotEmpty && m['id'] == 'pool_$poolId') {
+      return _PoolCard(poolId, widget.channelId,
+          key: ValueKey('$poolId${m['care_pool_closed']}'));
+    }
+    final images = [
+      for (final a in _list(m['attachments']))
+        if (a['type'] == 'image') (a['image_url'] ?? '').toString()
+    ];
+    final group = channel!.name.isNotEmpty;
+    final text = (m['text'] ?? '').toString();
+    return Align(
+      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: GestureDetector(
+        onLongPress: mine || removed ? null : () => _options(m),
+        child: Container(
+          constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width * 0.75),
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: mine ? _gold : _card,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _gold.withOpacity(mine ? 1 : 0.35)),
+          ),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (group && !mine)
+              Text((sender['name'] ?? '').toString(),
+                  style: const TextStyle(
+                      color: _gold,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700)),
+            if (removed)
+              Text('Message removed',
+                  style: TextStyle(color: mine ? _navy : _muted))
+            else ...[
+              for (final url in images)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(url,
+                        width: 220,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                            Icons.broken_image_outlined,
+                            color: _muted)),
+                  ),
+                ),
+              if (text.isNotEmpty)
+                Text(text,
+                    style: TextStyle(
+                        color: mine ? _navy : Colors.white, fontSize: 14.5)),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ch = channel;
+    final visible = (ch?.messages ?? const <Map<String, dynamic>>[])
+        .where((m) => !blocked.contains(_map(m['user'])['id']))
+        .toList()
+        .reversed
+        .toList();
+    final group = (ch?.name ?? '').isNotEmpty;
+    return Scaffold(
+      backgroundColor: _navy,
+      appBar: _bar(ch == null ? '' : _title(ch).$1),
+      body: SafeArea(
+        child: ch == null
+            ? Center(
+                child: error.isEmpty
+                    ? const CircularProgressIndicator(color: _gold)
+                    : Text(error, style: const TextStyle(color: _muted)))
+            : Column(children: [
+                if (group)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        await _sheet(context, _PoolForm(widget.channelId));
+                        _load();
+                      },
+                      style: OutlinedButton.styleFrom(
+                          foregroundColor: _gold,
+                          minimumSize: const Size.fromHeight(44),
+                          side: BorderSide(color: _gold.withOpacity(0.5)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16))),
+                      icon: const Icon(Icons.volunteer_activism_outlined,
+                          size: 18),
+                      label: const Text('Start a Care Pool'),
+                    ),
+                  ),
+                Expanded(
+                    child: ListView.builder(
+                        reverse: true,
+                        padding: const EdgeInsets.all(16),
+                        itemCount: visible.length,
+                        itemBuilder: (_, i) => _bubble(visible[i]))),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+                  child: Row(children: [
+                    IconButton(
+                        onPressed: sending ? null : _photo,
+                        icon: const Icon(Icons.photo_outlined, color: _gold)),
+                    Expanded(
+                        child: TextField(
+                            controller: input,
+                            minLines: 1,
+                            maxLines: 4,
+                            style: const TextStyle(color: Colors.white),
+                            decoration: _field('Message'))),
+                    IconButton(
+                        onPressed: sending ? null : () => _send(),
+                        icon: const Icon(Icons.send_rounded, color: _gold)),
+                  ]),
+                ),
+              ]),
+      ),
+    );
+  }
+}
+
+class _PoolForm extends StatefulWidget {
+  const _PoolForm(this.channelId);
+  final String channelId;
+
+  @override
+  State<_PoolForm> createState() => _PoolFormState();
+}
+
+class _PoolFormState extends State<_PoolForm> {
+  final purpose = TextEditingController();
+  List<Map<String, dynamic>>? members;
+  String recipient = '', error = '';
+  DateTime? end;
+  bool busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _fn('getThreadMembers', {'channelId': widget.channelId}).then((r) {
+      if (mounted) {
+        setState(() => members = [
+              for (final m in r['members'] as List)
+                Map<String, dynamic>.from(m as Map)
+            ]);
+      }
+    }).catchError((e) {
+      if (mounted) {
+        setState(() {
+          members = [];
+          error = _err(e as Object);
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    purpose.dispose();
+    super.dispose();
+  }
+
+  Future<void> _create() async {
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      await _fn('createCarePool', {
+        'channelId': widget.channelId,
+        'recipientUid': recipient,
+        'purpose': purpose.text.trim(),
+        'endDate': end == null ? '' : end!.toIso8601String().substring(0, 10),
+      });
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = _err(e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ready =
+        (members ?? []).where((m) => m['payoutsReady'] == true).toList();
+    return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Start a Care Pool',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700)),
+          const SizedBox(height: 16),
+          if (members == null)
+            const Center(child: CircularProgressIndicator(color: _gold))
+          else if (ready.isEmpty)
+            const Text(
+                'No one in this chat has finished setting up payouts yet.',
+                style: TextStyle(color: _muted))
+          else ...[
+            const Text('Who is it for?', style: TextStyle(color: _muted)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final m in ready)
+                ChoiceChip(
+                  label: Text(m['handle'].toString()),
+                  selected: recipient == m['uid'],
+                  showCheckmark: false,
+                  selectedColor: _gold,
+                  backgroundColor: _card,
+                  labelStyle: TextStyle(
+                      color: recipient == m['uid'] ? _navy : Colors.white),
+                  onSelected: (_) =>
+                      setState(() => recipient = m['uid'].toString()),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            TextField(
+                controller: purpose,
+                maxLength: 140,
+                style: const TextStyle(color: Colors.white),
+                decoration: _field('Purpose, e.g. meals this week')),
+            TextButton.icon(
+              onPressed: () async {
+                final now = DateTime.now();
+                final d = await showDatePicker(
+                    context: context,
+                    initialDate: now.add(const Duration(days: 14)),
+                    firstDate: now,
+                    lastDate: now.add(const Duration(days: 365)));
+                if (d != null && mounted) setState(() => end = d);
+              },
+              icon: const Icon(Icons.event_outlined, color: _gold, size: 18),
+              label: Text(
+                  end == null
+                      ? 'Add an end date (optional)'
+                      : 'Ends ${end!.month}/${end!.day}/${end!.year}',
+                  style: const TextStyle(color: _gold)),
+            ),
+          ],
+          if (error.isNotEmpty)
+            Text(error, style: const TextStyle(color: Colors.redAccent)),
+          const SizedBox(height: 16),
+          if (ready.isNotEmpty)
+            _goldButton(busy ? 'Please wait...' : 'Start Care Pool',
+                busy || recipient.isEmpty ? null : _create),
+        ]);
+  }
+}
+
+class _PoolCard extends StatefulWidget {
+  const _PoolCard(this.poolId, this.channelId, {super.key});
+  final String poolId, channelId;
+
+  @override
+  State<_PoolCard> createState() => _PoolCardState();
+}
+
+class _PoolCardState extends State<_PoolCard> {
+  Map<String, dynamic>? pool;
+  bool failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final r = await _fn('getCarePoolSummary', {'poolId': widget.poolId});
+      if (mounted) {
+        setState(() {
+          pool = r;
+          failed = r['channelId'] != widget.channelId;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => failed = true);
+    }
+  }
+
+  Future<void> _contribute() async {
+    pdfamPoolId = widget.poolId;
+    await _push(
+        context,
+        Scaffold(
+          backgroundColor: _navy,
+          appBar: _bar('Contribute'),
+          body: SafeArea(
+              child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: PrivateLoveFlow(
+                    preselected: true,
+                    preUid: pool!['recipientUid'].toString(),
+                    preHandle: pool!['recipientHandle'].toString(),
+                    preAvatar: '',
+                    preVerified: true,
+                  ))),
+        ));
+    pdfamPoolId = '';
+    _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (failed) return const SizedBox.shrink();
+    final p = pool;
+    if (p == null) {
+      return const Padding(
+          padding: EdgeInsets.all(16),
+          child: Center(child: CircularProgressIndicator(color: _gold)));
+    }
+    final open = p['open'] == true;
+    final total = p['totalCents'];
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(16),
+      decoration: _box(0.7),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.volunteer_activism_outlined, color: _gold, size: 20),
+          const SizedBox(width: 8),
+          Expanded(
+              child: Text('Care Pool for ${p['recipientHandle']}',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700))),
+        ]),
+        const SizedBox(height: 8),
+        Text(p['purpose'].toString(),
+            style: const TextStyle(color: Colors.white, fontSize: 14)),
+        if ((p['endDate'] ?? '').toString().isNotEmpty)
+          Text('Ends ${p['endDate']}',
+              style: const TextStyle(color: _muted, fontSize: 12)),
+        if (total != null) ...[
+          const SizedBox(height: 8),
+          Text(
+              'Received so far: \$${((total as num) / 100).toStringAsFixed(2)} (only you and ${p['isRecipient'] == true ? 'the organizer' : 'the recipient'} see this)',
+              style: const TextStyle(color: _gold, fontSize: 12.5)),
+        ],
+        const SizedBox(height: 12),
+        if (!open)
+          const Text('This Care Pool is closed.',
+              style: TextStyle(color: _muted))
+        else if (p['isRecipient'] != true)
+          _goldButton('Contribute', _contribute),
+        if (open && p['isOrganizer'] == true)
+          Center(
+              child: TextButton(
+                  onPressed: () async {
+                    try {
+                      await _fn('closeCarePool', {'poolId': widget.poolId});
+                      _load();
+                    } catch (e) {
+                      _say(context, _err(e));
+                    }
+                  },
+                  child: const Text('Close pool',
+                      style: TextStyle(color: _muted)))),
+      ]),
+    );
+  }
+}

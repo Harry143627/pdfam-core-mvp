@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/chat_center.dart';
+import '/custom_code/widgets/memorial_center.dart';
 import 'package:go_router/go_router.dart';
 
 /// Profile shortcuts: Account, My Plans and Help rows.
@@ -57,19 +59,45 @@ class ProfileMoreList extends StatelessWidget {
         ),
       );
 
+  Widget _tapRow(IconData icon, String label, VoidCallback onTap) =>
+      GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+              color: _card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withOpacity(0.25))),
+          child: Row(children: [
+            Icon(icon, color: _gold, size: 22),
+            const SizedBox(width: 14),
+            Expanded(
+                child: Text(label,
+                    style: const TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white))),
+            const Icon(Icons.chevron_right, color: _muted, size: 20),
+          ]),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _head('Account'),
       _row(context, Icons.person_outline, 'Account details', 'EditProfilePage'),
+      _tapRow(Icons.chat_bubble_outline, 'Direct Messages',
+          () => pdfamOpenMessages(context)),
       _row(context, Icons.notifications_none, 'Notifications',
           'NotificationsPage'),
       const SizedBox(height: 8),
       _head('My Plans'),
       _row(
           context, Icons.event_note_outlined, 'Plan Ahead', 'PreNeedSetupPage'),
-      _row(context, Icons.verified_user_outlined, 'Verified Support',
-          'PostNeedOnboardingPage'),
+      const MemorialCenter(),
       const SizedBox(height: 8),
       _head('Help'),
       _row(context, Icons.help_outline, 'Help Center', 'HelpCenterPage'),

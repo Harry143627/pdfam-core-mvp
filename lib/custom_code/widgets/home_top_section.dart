@@ -350,7 +350,7 @@ class _HomeTopSectionState extends State<HomeTopSection> {
               ),
             ]),
           ),
-          'Your Story',
+          'My Story',
           _addStory,
         ),
         for (final s in _stories)
@@ -590,18 +590,22 @@ class _HomeTopSectionState extends State<HomeTopSection> {
         : '\$${(_balanceCents / 100).toStringAsFixed(2)}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: Row(children: [
-        _tile(Icons.favorite_border, 'Send Love', '',
-            () => context.pushNamed('SendLoveTokenPage')),
-        const SizedBox(width: 8),
-        _tile(Icons.account_balance_wallet_outlined, 'Love Tokens', bal,
-            () => context.pushNamed('LoveWalletPage')),
-        const SizedBox(width: 8),
-        _tile(Icons.spa_outlined, 'Reset Me', '',
-            () => context.pushNamed('ResetMePage')),
-        const SizedBox(width: 8),
-        _tile(Icons.wb_twilight, 'Check-In', 'Daily Peace',
-            () => context.pushNamed('CheckInPage')),
+      child: Column(children: [
+        Row(children: [
+          _tile(Icons.favorite_border, 'Send Love', '',
+              () => context.pushNamed('SendLoveTokenPage')),
+          const SizedBox(width: 12),
+          _tile(Icons.account_balance_wallet_outlined, 'Wallet', bal,
+              () => context.pushNamed('LoveWalletPage')),
+        ]),
+        const SizedBox(height: 12),
+        Row(children: [
+          _tile(Icons.spa_outlined, 'Reset Me', '',
+              () => context.pushNamed('ResetMePage')),
+          const SizedBox(width: 12),
+          _tile(Icons.wb_twilight, 'Check-In', 'Daily Peace',
+              () => context.pushNamed('CheckInPage')),
+        ]),
       ]),
     );
   }

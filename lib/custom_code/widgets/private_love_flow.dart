@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:cloud_functions/cloud_functions.dart';
 import 'dart:convert';
 import '/custom_code/widgets/pitch_demo_listener.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -19,6 +20,9 @@ import '/custom_code/widgets/quick_send_love.dart';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as calc;
 import '/flutter_flow/flutter_flow_util.dart';
+
+/// Set while contributing to a Care Pool from a chat thread.
+String pdfamPoolId = '';
 
 class PrivateLoveFlow extends StatefulWidget {
   const PrivateLoveFlow({
@@ -87,14 +91,31 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
     });
     try {
       if (await actions.demoGuard() || await pitchIsDemoAccount()) return;
-      final reply = jsonDecode(
-        await actions.createLoveTokenCheckout(
-          widget.preHandle,
-          amount,
-          note.text,
-          false,
-        ),
-      );
+      Map<String, dynamic> reply;
+      if (pdfamPoolId.isEmpty) {
+        reply = Map<String, dynamic>.from(jsonDecode(
+          await actions.createLoveTokenCheckout(
+            widget.preHandle,
+            amount,
+            note.text,
+            false,
+          ),
+        ) as Map);
+      } else {
+        try {
+          final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
+              .httpsCallable('createLoveTokenCheckout')
+              .call(<String, dynamic>{
+            'recipientHandle': widget.preHandle,
+            'amountCents': amount,
+            'note': note.text,
+            'poolId': pdfamPoolId,
+          });
+          reply = Map<String, dynamic>.from(r.data as Map);
+        } on FirebaseFunctionsException catch (e) {
+          reply = {'error': e.message};
+        }
+      }
       final url = reply['url']?.toString() ?? '';
       if (!mounted) return;
       if (url.isEmpty) {
@@ -266,8 +287,10 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
                 handle: handle,
                 photo: widget.preAvatar ?? '',
               ),
-              const SizedBox(height: 12),
-              ProfileLinkButton(uid: widget.preUid, handle: handle),
+              if (!widget.preUid!.startsWith('memorial_')) ...[
+                const SizedBox(height: 12),
+                ProfileLinkButton(uid: widget.preUid, handle: handle),
+              ],
             ],
           ),
         ),

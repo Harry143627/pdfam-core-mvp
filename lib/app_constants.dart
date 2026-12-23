@@ -5,5 +5,5 @@ abstract class FFAppConstants {
   /// Module 4 turns chat on.
   ///
   /// While false the Message button on the Legacy Page stays hidden.
-  static const bool kChatEnabled = false;
+  static const bool kChatEnabled = true;
 }

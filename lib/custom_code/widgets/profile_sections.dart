@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/chat_center.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -181,6 +182,7 @@ Future<bool> pdfamBlockMember(BuildContext context, String ownerUid) async {
           .httpsCallable('removeFromLegacyCircle')
           .call(<String, dynamic>{'memberUid': ownerUid});
     } catch (_) {}
+    pdfamSyncBlock(ownerUid, true);
     if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Blocked')));
