@@ -100,28 +100,29 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
         border: Border.all(color: Colors.white.withOpacity(0.06)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
+        Wrap(spacing: 16, runSpacing: 8, children: [
           for (final (i, label) in const [
             (0, 'Reports'),
-            (1, 'Verification Queue')
+            (1, 'Verification Queue'),
+            (2, 'Funeral Home Partners')
           ])
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: GestureDetector(
-                onTap: () => setState(() => _tab = i),
-                child: Text(label,
-                    style:
-                        _t(16, _tab == i ? _gold : _muted, w: FontWeight.w700)),
-              ),
+            GestureDetector(
+              onTap: () => setState(() => _tab = i),
+              child: Text(label,
+                  style:
+                      _t(15, _tab == i ? _gold : _muted, w: FontWeight.w700)),
             ),
-          const Spacer(),
-          if (_tab == 0)
-            IconButton(
-                onPressed: _load,
-                icon: const Icon(Icons.refresh, color: _gold, size: 20)),
         ]),
+        if (_tab == 0)
+          Align(
+              alignment: Alignment.centerRight,
+              child: IconButton(
+                  onPressed: _load,
+                  icon: const Icon(Icons.refresh, color: _gold, size: 20))),
         if (_tab == 1)
           const _VerificationQueue()
+        else if (_tab == 2)
+          const _PartnersTab()
         else if (_loading)
           const Padding(
               padding: EdgeInsets.all(12),
@@ -186,6 +187,43 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
   }
 }
 
+const _vGold = Color(0xFFE5C185);
+const _vMuted = Color(0xFFA0A5C2);
+const _vNavy = Color(0xFF0B1030);
+
+Future<Map<String, dynamic>> _adminCall(String name,
+        [Map<String, dynamic>? data]) async =>
+    Map<String, dynamic>.from(
+        (await FirebaseFunctions.instanceFor(region: 'us-central1')
+                .httpsCallable(name)
+                .call(data ?? <String, dynamic>{}))
+            .data as Map);
+
+BoxDecoration _vBox() => BoxDecoration(
+    color: _vNavy,
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: _vGold.withOpacity(0.35)));
+
+ButtonStyle _vOutline() => OutlinedButton.styleFrom(
+    foregroundColor: Colors.white,
+    side: BorderSide(color: _vGold.withOpacity(0.5)));
+
+Widget _vButton(String label, VoidCallback onTap, {bool gold = false}) =>
+    Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: SizedBox(
+        width: double.infinity,
+        child: gold
+            ? ElevatedButton(
+                onPressed: onTap,
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: _vGold, foregroundColor: _vNavy),
+                child: Text(label))
+            : OutlinedButton(
+                onPressed: onTap, style: _vOutline(), child: Text(label)),
+      ),
+    );
+
 class _VerificationQueue extends StatefulWidget {
   const _VerificationQueue();
 
@@ -194,10 +232,18 @@ class _VerificationQueue extends StatefulWidget {
 }
 
 class _VerificationQueueState extends State<_VerificationQueue> {
-  static const _gold = Color(0xFFE5C185);
-  static const _muted = Color(0xFFA0A5C2);
   List<Map<String, dynamic>>? _items;
   String _error = '';
+
+  static const _status = {
+    'pending': 'Waiting for review',
+    'waiting': 'Waiting for funeral home',
+    'confirmed': 'Confirmed by funeral home',
+    'flagged': 'Funeral home said: not correct',
+    'more_info': 'More info requested',
+    'approved': 'Approved',
+    'declined': 'Declined and frozen',
+  };
 
   @override
   void initState() {
@@ -205,36 +251,46 @@ class _VerificationQueueState extends State<_VerificationQueue> {
     _load();
   }
 
-  Future<dynamic> _fn(String name, [Map<String, dynamic>? data]) async =>
-      (await FirebaseFunctions.instanceFor(region: 'us-central1')
-              .httpsCallable(name)
-              .call(data ?? <String, dynamic>{}))
-          .data;
-
   Future<void> _load() async {
     try {
-      final d =
-          Map<String, dynamic>.from(await _fn('adminListVerifications') as Map);
+      final d = await _adminCall('adminListVerifications');
       if (mounted) {
-        setState(() => _items = [
-              for (final e in d['requests'] as List)
-                Map<String, dynamic>.from(e as Map)
-            ]);
+        setState(() {
+          _error = '';
+          _items = [
+            for (final e in d['requests'] as List)
+              Map<String, dynamic>.from(e as Map)
+          ];
+        });
       }
     } catch (_) {
       if (mounted) setState(() => _error = 'Could not load the queue.');
     }
   }
 
-  Future<void> _review(String id, bool approve) async {
+  Future<void> _act(String fn, Map<String, dynamic> data) async {
+    try {
+      await _adminCall(fn, data);
+      await _load();
+    } on FirebaseFunctionsException catch (e) {
+      if (mounted) setState(() => _error = e.message ?? 'Action failed.');
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Action failed. Please refresh.');
+    }
+  }
+
+  Future<void> _review(String id, String decision) async {
     var note = '';
-    if (!approve) {
+    if (decision != 'approve') {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: const Color(0xFF161D45),
-          title: const Text('Why is it rejected?',
-              style: TextStyle(color: Colors.white, fontSize: 17)),
+          title: Text(
+              decision == 'decline'
+                  ? 'Why is it declined?'
+                  : 'What is still needed?',
+              style: const TextStyle(color: Colors.white, fontSize: 17)),
           content: TextField(
               maxLength: 300,
               maxLines: 3,
@@ -246,86 +302,244 @@ class _VerificationQueueState extends State<_VerificationQueue> {
                 child: const Text('Cancel')),
             TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Reject', style: TextStyle(color: _gold))),
+                child: const Text('Send', style: TextStyle(color: _vGold))),
           ],
         ),
       );
       if (ok != true || note.trim().isEmpty) return;
     }
-    try {
-      await _fn('adminReviewVerification',
-          {'requestId': id, 'approve': approve, 'note': note.trim()});
-      await _load();
-    } catch (_) {
-      if (mounted) setState(() => _error = 'Action failed. Please refresh.');
-    }
+    await _act('adminReviewVerification',
+        {'requestId': id, 'decision': decision, 'note': note.trim()});
+  }
+
+  String _when(dynamic ms) {
+    final d = DateTime.fromMillisecondsSinceEpoch((ms as num? ?? 0).toInt());
+    return '${d.month}/${d.day}/${d.year}';
+  }
+
+  Widget _card(Map<String, dynamic> r) {
+    final id = r['id'].toString();
+    final funeral = r['path'] == 'funeral_home';
+    final status = r['status'].toString();
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: _vBox(),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: _vGold)),
+          child: Text(
+              funeral
+                  ? 'Funeral Home Partner Code'
+                  : 'Death Certificate + ID Upload',
+              style: const TextStyle(
+                  color: _vGold, fontSize: 12, fontWeight: FontWeight.w700)),
+        ),
+        const SizedBox(height: 8),
+        Text('${r['memorialName']} · @${r['memorialHandle']}',
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4),
+        Text(
+            '${r['birthDate']} to ${r['passDate']}\n'
+            'Steward ${r['stewardHandle']} · ${r['relationship']}\n'
+            'Submitted ${_when(r['submittedAt'])}'
+            '${funeral ? '\n${r['partnerName']}${(r['directorName'] ?? '') == '' ? '' : ' · ${r['directorName']}, ${_when(r['respondedAt'])}'}' : ''}',
+            style: const TextStyle(color: _vMuted, fontSize: 12.5)),
+        const SizedBox(height: 4),
+        Text(_status[status] ?? status,
+            style: const TextStyle(color: Colors.white, fontSize: 13)),
+        if ((r['note'] ?? '') != '')
+          Text('Note: ${r['note']}',
+              style: const TextStyle(color: _vMuted, fontSize: 12.5)),
+        if (r['hasDocs'] == true)
+          Wrap(spacing: 8, children: [
+            for (final (label, key) in const [
+              ('Death certificate', 'certificateUrl'),
+              ('Photo ID', 'idUrl')
+            ])
+              TextButton.icon(
+                onPressed: () => launchURL(r[key].toString()),
+                icon: const Icon(Icons.open_in_new, color: _vGold, size: 16),
+                label: Text(label, style: const TextStyle(color: _vGold)),
+              ),
+          ]),
+        _vButton('Approve & Unlock Payouts', () => _review(id, 'approve'),
+            gold: true),
+        _vButton('Request More Info', () => _review(id, 'more_info')),
+        _vButton('Decline & Freeze', () => _review(id, 'decline')),
+        if (r['hasDocs'] == true &&
+            const ['approved', 'declined', 'more_info'].contains(status))
+          _vButton('Delete documents',
+              () => _act('adminDeleteVerificationDocs', {'requestId': id})),
+      ]),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_error.isNotEmpty) {
-      return Text(_error, style: const TextStyle(color: Colors.redAccent));
-    }
     final items = _items;
-    if (items == null) {
-      return const Center(child: CircularProgressIndicator(color: _gold));
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (_error.isNotEmpty)
+        Text(_error, style: const TextStyle(color: Colors.redAccent)),
+      if (items == null && _error.isEmpty)
+        const Center(child: CircularProgressIndicator(color: _vGold))
+      else if (items != null && items.isEmpty)
+        const Padding(
+            padding: EdgeInsets.only(top: 8),
+            child: Text('No requests are waiting.',
+                style: TextStyle(color: _vMuted, fontSize: 13)))
+      else
+        for (final r in items ?? const <Map<String, dynamic>>[]) _card(r),
+    ]);
+  }
+}
+
+class _PartnersTab extends StatefulWidget {
+  const _PartnersTab();
+
+  @override
+  State<_PartnersTab> createState() => _PartnersTabState();
+}
+
+class _PartnersTabState extends State<_PartnersTab> {
+  List<Map<String, dynamic>>? _items;
+  String _error = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final d = await _adminCall('adminListPartners');
+      if (mounted) {
+        setState(() => _items = [
+              for (final e in d['partners'] as List)
+                Map<String, dynamic>.from(e as Map)
+            ]);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Could not load partners.');
     }
-    if (items.isEmpty) {
-      return const Text('No documents are waiting for review.',
-          style: TextStyle(color: _muted, fontSize: 13));
+  }
+
+  Future<void> _save(Map<String, dynamic> data) async {
+    try {
+      final r = await _adminCall('adminSavePartner', data);
+      if (mounted) setState(() => _error = '');
+      await _load();
+      if (r['pin'] != null && mounted) {
+        await showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (ctx) => AlertDialog(
+            backgroundColor: const Color(0xFF161D45),
+            title: const Text('Partner added',
+                style: TextStyle(color: Colors.white, fontSize: 17)),
+            content: SelectableText(
+                'Partner code: ${r['code']}\nDirector PIN: ${r['pin']}\n\nThe PIN is shown only once. Give it to the director privately.',
+                style: const TextStyle(color: Colors.white)),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  child: const Text('I saved it',
+                      style: TextStyle(color: _vGold))),
+            ],
+          ),
+        );
+      }
+    } on FirebaseFunctionsException catch (e) {
+      if (mounted) setState(() => _error = e.message ?? 'Could not save.');
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Could not save.');
     }
-    return Column(children: [
-      for (final r in items)
+  }
+
+  Future<void> _edit([Map<String, dynamic>? p]) async {
+    final values = <String, String>{
+      for (final k in const ['name', 'code', 'directorName', 'directorEmail'])
+        k: (p?[k] ?? '').toString()
+    };
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: const Color(0xFF161D45),
+        title: Text(p == null ? 'Add partner' : 'Edit partner',
+            style: const TextStyle(color: Colors.white, fontSize: 17)),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            for (final (k, label) in const [
+              ('name', 'Funeral home name'),
+              ('code', 'Partner code (blank creates one)'),
+              ('directorName', 'Director name'),
+              ('directorEmail', 'Director email'),
+            ])
+              TextFormField(
+                  initialValue: values[k],
+                  onChanged: (v) => values[k] = v,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                      labelText: label,
+                      labelStyle: const TextStyle(color: _vMuted))),
+          ]),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save', style: TextStyle(color: _vGold))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await _save({
+      ...values,
+      if (p != null) 'partnerId': p['id'],
+      'active': p == null ? true : p['active'],
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = _items;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (_error.isNotEmpty)
+        Text(_error, style: const TextStyle(color: Colors.redAccent)),
+      _vButton('Add partner', _edit, gold: true),
+      if (items == null && _error.isEmpty)
+        const Center(child: CircularProgressIndicator(color: _vGold)),
+      for (final p in items ?? const <Map<String, dynamic>>[])
         Container(
           width: double.infinity,
           margin: const EdgeInsets.only(top: 12),
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-              color: const Color(0xFF0B1030),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.35))),
+          decoration: _vBox(),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${r['memorialName']} · @${r['memorialHandle']}',
+            Text('${p['name']}${p['active'] == true ? '' : ' (inactive)'}',
                 style: const TextStyle(
                     color: Colors.white, fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text(
-                '${r['birthDate']} to ${r['passDate']}\nSteward ${r['stewardHandle']} · ${r['relationship']}',
-                style: const TextStyle(color: _muted, fontSize: 12.5)),
-            const SizedBox(height: 8),
-            Wrap(spacing: 8, children: [
-              for (final (label, key) in const [
-                ('Death certificate', 'certificateUrl'),
-                ('Photo ID', 'idUrl')
-              ])
-                TextButton.icon(
-                  onPressed: () => launchURL(r[key].toString()),
-                  icon: const Icon(Icons.open_in_new, color: _gold, size: 16),
-                  label: Text(label, style: const TextStyle(color: _gold)),
-                ),
-            ]),
-            Row(children: [
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () => _review(r['id'].toString(), true),
-                  style: ElevatedButton.styleFrom(
-                      backgroundColor: _gold,
-                      foregroundColor: const Color(0xFF0B1030)),
-                  child: const Text('Approve'),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => _review(r['id'].toString(), false),
-                  style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: BorderSide(color: _gold.withOpacity(0.5))),
-                  child: const Text('Reject'),
-                ),
-              ),
-            ]),
+                'Code ${p['code']}\n${p['directorName']} · ${p['directorEmail']}',
+                style: const TextStyle(color: _vMuted, fontSize: 12.5)),
+            _vButton('Edit', () => _edit(p)),
+            _vButton(
+                p['active'] == true ? 'Deactivate' : 'Activate',
+                () => _save({
+                      ...p,
+                      'partnerId': p['id'],
+                      'active': p['active'] != true
+                    })),
           ]),
         ),
     ]);

@@ -473,7 +473,7 @@ class _FormState2 extends State<PdfamMemorialFormScreen> {
       ]);
 }
 
-/// Death certificate + the steward's government photo ID.
+/// Two ways to confirm: the funeral home fast-track, or uploading documents.
 class PdfamVerificationScreen extends StatefulWidget {
   const PdfamVerificationScreen(
       {super.key, required this.memorialId, this.openPageAfter = false});
@@ -485,8 +485,16 @@ class PdfamVerificationScreen extends StatefulWidget {
 }
 
 class _VerifyState extends State<PdfamVerificationScreen> {
-  String certificate = '', photoId = '', error = '';
+  String mode = '', certificate = '', photoId = '', error = '';
+  String link = '', partner = '';
+  final code = TextEditingController();
   bool busy = false;
+
+  @override
+  void dispose() {
+    code.dispose();
+    super.dispose();
+  }
 
   Future<void> _pick(void Function(String) set) async {
     final r = await FilePicker.platform.pickFiles(
@@ -523,27 +531,79 @@ class _VerifyState extends State<PdfamVerificationScreen> {
     }
   }
 
-  Future<void> _submit() async {
+  Future<void> _run(Future<void> Function() job) async {
     setState(() {
       busy = true;
       error = '';
     });
     try {
-      await _fn('submitMemorialVerification', {
-        'memorialId': widget.memorialId,
-        'certificatePath': certificate,
-        'idPath': photoId,
-      });
-      if (mounted) _done();
+      await job();
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          busy = false;
-          error = _err(e);
-        });
-      }
+      error = _err(e);
     }
+    if (mounted) setState(() => busy = false);
   }
+
+  Future<void> _submit() => _run(() async {
+        await _fn('submitMemorialVerification', {
+          'memorialId': widget.memorialId,
+          'certificatePath': certificate,
+          'idPath': photoId,
+        });
+        if (mounted) _done();
+      });
+
+  Future<void> _start() => _run(() async {
+        final r = await _fn('startFuneralHomeVerification',
+            {'memorialId': widget.memorialId, 'code': code.text.trim()});
+        if (r['status'] == 'approved') {
+          if (mounted) _done();
+          return;
+        }
+        link = r['link'].toString();
+        partner = r['partnerName'].toString();
+      });
+
+  Future<void> _send() async {
+    final box = context.findRenderObject() as RenderBox?;
+    await Share.share(
+        'Hello, our family is setting up a memorial page on PDFAM. Could you please confirm the passing and that I am the family steward? '
+        'Open this secure link and enter your funeral home PIN: $link (valid for 14 days).',
+        subject: 'Please confirm our memorial page',
+        sharePositionOrigin:
+            box == null ? null : box.localToGlobal(Offset.zero) & box.size);
+  }
+
+  Widget _way(IconData icon, String title, String text, VoidCallback onTap,
+          {bool recommended = false}) =>
+      GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 20),
+          padding: const EdgeInsets.all(16),
+          decoration: _box(recommended ? 0.9 : 0.35),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(icon, color: _gold, size: 28),
+              const Spacer(),
+              if (recommended)
+                const Text('Recommended',
+                    style: TextStyle(
+                        color: _gold,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700)),
+            ]),
+            const SizedBox(height: 12),
+            Text(title, style: _serif(18)),
+            const SizedBox(height: 6),
+            Text(text,
+                style: const TextStyle(
+                    color: _muted, fontSize: 13.5, height: 1.4)),
+          ]),
+        ),
+      );
 
   Widget _doc(String label, bool done, VoidCallback onTap) => Padding(
         padding: const EdgeInsets.only(bottom: 20),
@@ -567,26 +627,70 @@ class _VerifyState extends State<PdfamVerificationScreen> {
   @override
   Widget build(BuildContext context) => _screen('Verification', [
         Text('Confirm the family connection', style: _serif(22)),
-        const SizedBox(height: 8),
-        const Text(
-            'Only the PDFAM review team can see these. Photos or PDF files.',
-            style: TextStyle(color: _muted)),
         const SizedBox(height: 20),
-        _doc('Certified death certificate', certificate.isNotEmpty,
-            () => _pick((p) => certificate = p)),
-        _doc('Your government photo ID', photoId.isNotEmpty,
-            () => _pick((p) => photoId = p)),
+        if (mode.isEmpty) ...[
+          _way(Icons.bolt_outlined, 'Funeral Home Fast-Track',
+              'Usually confirmed within hours', () {
+            setState(() => mode = 'funeral');
+          }, recommended: true),
+          _way(
+              Icons.upload_file_outlined,
+              'Upload Death Certificate + ID',
+              "If your funeral home isn't a PDFAM partner",
+              () => setState(() => mode = 'documents')),
+        ] else if (mode == 'funeral') ...[
+          if (link.isEmpty) ...[
+            const Text('Enter the partner code from your funeral home.',
+                style: TextStyle(color: _muted)),
+            const SizedBox(height: 12),
+            TextField(
+                controller: code,
+                autocorrect: false,
+                textCapitalization: TextCapitalization.characters,
+                style: const TextStyle(color: Colors.white),
+                decoration: _field('Funeral Home Partner Code')),
+            const SizedBox(height: 20),
+            _goldButton(
+                busy ? 'Please wait...' : 'Continue', busy ? null : _start),
+          ] else ...[
+            Text(
+                'Send this request to the director at $partner. We will tell you as soon as they answer.',
+                style: const TextStyle(color: _muted, height: 1.4)),
+            const SizedBox(height: 20),
+            _goldButton('Send confirmation request', _send),
+          ],
+        ] else ...[
+          const Text(
+              'Only the PDFAM review team can see these. Photos or PDF files.',
+              style: TextStyle(color: _muted)),
+          const SizedBox(height: 20),
+          _doc('Certified death certificate', certificate.isNotEmpty,
+              () => _pick((p) => certificate = p)),
+          _doc('Your government photo ID', photoId.isNotEmpty,
+              () => _pick((p) => photoId = p)),
+          _goldButton(busy ? 'Please wait...' : 'Submit for review',
+              busy || certificate.isEmpty || photoId.isEmpty ? null : _submit),
+        ],
         if (error.isNotEmpty)
           Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.only(top: 12),
               child:
                   Text(error, style: const TextStyle(color: Colors.redAccent))),
-        _goldButton(busy ? 'Please wait...' : 'Submit for review',
-            busy || certificate.isEmpty || photoId.isEmpty ? null : _submit),
+        const SizedBox(height: 8),
+        if (mode.isNotEmpty && link.isEmpty)
+          TextButton(
+              onPressed: busy
+                  ? null
+                  : () => setState(() {
+                        mode = '';
+                        error = '';
+                      }),
+              child: const Text('Choose another way',
+                  style: TextStyle(color: _gold))),
         TextButton(
             onPressed: busy ? null : _done,
-            child:
-                const Text('Do this later', style: TextStyle(color: _muted))),
+            child: Text(link.isEmpty ? 'Do this later' : 'Done',
+                style: const TextStyle(color: _muted))),
       ]);
 }
 
@@ -779,20 +883,33 @@ class _MemorialState extends State<PdfamMemorialScreen> {
   Widget _status(Map<String, dynamic> p) {
     final s = p['verificationStatus'].toString();
     final verified = p['verified'] == true;
-    final title = verified
-        ? 'Verified'
-        : s == 'pending'
-            ? 'Documents under review'
-            : s == 'rejected'
-                ? 'Please re-upload'
-                : 'Verification needed';
-    final text = verified
-        ? 'This memorial page is confirmed.'
-        : s == 'pending'
-            ? 'We will let you know as soon as the team has looked.'
-            : s == 'rejected'
-                ? (p['reviewNote'] ?? '').toString()
-                : 'Add the death certificate and your photo ID.';
+    final note = (p['reviewNote'] ?? '').toString();
+    final (title, text, button) = verified
+        ? ('Verified', 'This memorial page is confirmed.', '')
+        : switch (s) {
+            'waiting_funeral' => (
+                'Waiting for funeral home',
+                'We will tell you as soon as the director answers.',
+                'Send the request again'
+              ),
+            'pending' => (
+                'Documents under review',
+                'We will let you know as soon as the team has looked.',
+                ''
+              ),
+            'flagged' => (
+                'Documents under review',
+                'The PDFAM team is looking at this request.',
+                ''
+              ),
+            'more_info' => ('More info needed', note, 'Verify now'),
+            'declined' => ('Declined', note, ''),
+            _ => (
+                'Verification needed',
+                'Confirm the family connection to unlock payouts.',
+                'Verify now'
+              ),
+          };
     return _section(title, [
       Text(text, style: const TextStyle(color: _muted)),
       if (!verified) ...[
@@ -801,9 +918,9 @@ class _MemorialState extends State<PdfamMemorialScreen> {
             'Until verified, bank payouts from your account stay on hold.',
             style: TextStyle(color: _muted, fontSize: 12)),
       ],
-      if (!verified && s != 'pending') ...[
+      if (button.isNotEmpty) ...[
         const SizedBox(height: 12),
-        _goldButton('Upload documents',
+        _goldButton(button,
             () => _go(PdfamVerificationScreen(memorialId: widget.memorialId))),
       ],
     ]);
@@ -947,7 +1064,11 @@ class _MemorialState extends State<PdfamMemorialScreen> {
           ]),
         ),
       const SizedBox(height: 20),
-      if (p['payoutsReady'] == true)
+      if (p['frozen'] == true)
+        const Text('Love Tokens are paused on this page for now.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: _muted, fontSize: 13))
+      else if (p['payoutsReady'] == true)
         _goldButton('Send Love', () => _sendLove(p))
       else
         const Text('Love Tokens open once the family finishes payout setup.',

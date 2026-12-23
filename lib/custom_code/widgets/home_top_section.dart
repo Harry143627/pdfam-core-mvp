@@ -528,7 +528,20 @@ class _HomeTopSectionState extends State<HomeTopSection> {
                     ]),
               ),
             ),
-            const SizedBox(width: 8),
+            IconButton(
+              tooltip: 'Share a photo',
+              icon: const Icon(Icons.photo_camera_outlined,
+                  color: _gold, size: 22),
+              onPressed: () async {
+                final photo = await ImagePicker().pickImage(
+                    source: ImageSource.gallery,
+                    maxWidth: 1600,
+                    imageQuality: 82);
+                if (photo != null && mounted) {
+                  await pdfamOpenShareThought(context, photo: photo);
+                }
+              },
+            ),
             Material(
               color: _gold,
               borderRadius: BorderRadius.circular(20),

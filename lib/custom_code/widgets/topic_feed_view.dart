@@ -25,6 +25,11 @@ const Color _card = Color(0xFF161D45);
 const Color _muted = Color(0xFFA0A5C2);
 
 const List<(String, String)> _topics = [
+  ('everyday_life', 'Everyday Life'),
+  ('good_vibes', 'Good Vibes & Wins'),
+  ('food', 'Food'),
+  ('music_fun', 'Music & Fun'),
+  ('community_local', 'Community & Local'),
   ('family_stories', 'Family Stories'),
   ('grief_healing', 'Grief & Healing'),
   ('legacy_planning', 'Legacy Planning'),
@@ -32,6 +37,11 @@ const List<(String, String)> _topics = [
 ];
 
 const Map<String, String> _topicLabels = {
+  'everyday_life': 'Everyday Life',
+  'good_vibes': 'Good Vibes & Wins',
+  'food': 'Food',
+  'music_fun': 'Music & Fun',
+  'community_local': 'Community & Local',
   'family_stories': 'Family Stories',
   'grief_healing': 'Grief & Healing',
   'legacy_planning': 'Legacy Planning',
@@ -43,7 +53,7 @@ final ValueNotifier<int> pdfamFeedRefresh = ValueNotifier<int>(0);
 
 /// Opens the Share a Thought sheet. Returns the topic posted to, or null.
 Future<String?> pdfamOpenShareThought(BuildContext context,
-    {String topic = 'family_stories'}) async {
+    {String topic = 'everyday_life', XFile? photo}) async {
   final posted = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
@@ -52,8 +62,9 @@ Future<String?> pdfamOpenShareThought(BuildContext context,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
     builder: (_) => PdfamShareThoughtSheet(
+        initialPhoto: photo,
         initialTopic:
-            _topicLabels.containsKey(topic) ? topic : 'family_stories'),
+            _topicLabels.containsKey(topic) ? topic : 'everyday_life'),
   );
   if (posted != null) pdfamFeedRefresh.value++;
   return posted;
@@ -83,7 +94,7 @@ class TopicFeedView extends StatefulWidget {
 }
 
 class _TopicFeedViewState extends State<TopicFeedView> {
-  String _topic = 'family_stories';
+  String _topic = 'everyday_life';
   List<Map<String, dynamic>> _posts = [];
   bool _loading = true;
   String _error = '';
@@ -745,7 +756,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => PdfamShareThoughtSheet(
           initialTopic:
-              _topicLabels.containsKey(_topic) ? _topic : 'family_stories'),
+              _topicLabels.containsKey(_topic) ? _topic : 'everyday_life'),
     );
     if (posted != null && mounted) {
       setState(() => _topic = posted);
@@ -864,8 +875,10 @@ class _TopicFeedViewState extends State<TopicFeedView> {
 }
 
 class PdfamShareThoughtSheet extends StatefulWidget {
-  const PdfamShareThoughtSheet({super.key, required this.initialTopic});
+  const PdfamShareThoughtSheet(
+      {super.key, required this.initialTopic, this.initialPhoto});
   final String initialTopic;
+  final XFile? initialPhoto;
   @override
   State<PdfamShareThoughtSheet> createState() => _ShareSheetState();
 }
@@ -874,7 +887,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
   final _text = TextEditingController();
   late String _topic = widget.initialTopic;
   String _audience = 'community';
-  XFile? _photo;
+  late XFile? _photo = widget.initialPhoto;
   bool _busy = false;
   String _error = '';
 
@@ -904,8 +917,8 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
 
   Future<void> _post() async {
     final text = _text.text.trim();
-    if (text.isEmpty) {
-      setState(() => _error = 'Write something first.');
+    if (text.isEmpty && _photo == null) {
+      setState(() => _error = 'Add a photo or write something first.');
       return;
     }
     setState(() {
@@ -982,7 +995,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close, color: _gold)),
           ]),
-          _label('Topic'),
+          _label('Topic (optional)'),
           DropdownButtonFormField<String>(
             value: _topic,
             dropdownColor: _card,
@@ -995,7 +1008,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
             ],
             onChanged: (v) => setState(() => _topic = v ?? _topic),
           ),
-          _label('Description'),
+          _label('Caption (optional)'),
           TextField(
             controller: _text,
             maxLines: 5,
@@ -1005,6 +1018,22 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
                 _dec('Write something encouraging for the community...'),
           ),
           const SizedBox(height: 10),
+          if (_photo != null)
+            FutureBuilder(
+              future: _photo!.readAsBytes(),
+              builder: (_, snap) => snap.hasData
+                  ? Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.memory(snap.data!,
+                            height: 150,
+                            width: double.infinity,
+                            fit: BoxFit.cover),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
           Row(children: [
             OutlinedButton.icon(
               onPressed: _busy
