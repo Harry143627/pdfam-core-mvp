@@ -1,0 +1,2 @@
+# Keep the rules byte-for-byte as downloaded from the console.
+*.rules -text

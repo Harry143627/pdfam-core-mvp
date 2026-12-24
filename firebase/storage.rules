@@ -1,12 +1,23 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    function pdfam3VaultSizeOK() {
+      return request.resource == null
+        || !request.resource.name.matches('^users/[^/]+/vault/.*$')
+        || request.resource.size <= 200 * 1024 * 1024;
+    }
     match /{allPaths=**} {
-      allow read, write: if false;
+      allow read: if false;
+      allow write: if (false) && pdfam3VaultSizeOK();
     }
     match /users/{userId}/{allPaths=**} {
-      allow read: if true;
-      allow write: if request.auth.uid == userId;
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if (request.auth.uid == userId) && pdfam3VaultSizeOK();
     }
-  }
+      match /users/{uid}/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if (request.auth != null && request.auth.uid == uid
+        && (request.resource == null || request.resource.size < 15 * 1024 * 1024)) && pdfam3VaultSizeOK();
+    }
+}
 }

@@ -23,9 +23,12 @@ from a fresh clone would remove those downloads from the site, so copy them in f
 
 ## Security rules
 
-Rules are published in the Firebase console and mirrored here. Do not deploy them
-from this folder.
+`firestore.rules` and `storage.rules` are synced copies of the **live** published rules.
 
-**Check before relying on `firestore.rules` and `storage.rules`:** the copies here came
-from the FlutterFlow export and do not match the live Storage behaviour. Paste the
-published rules from the console over them; do not publish these files.
+- Rules are published only from the Firebase console.
+- Never use FlutterFlow's "Deploy rules" button: it would replace the live rules with
+  FlutterFlow's generated ones.
+- Do not deploy rules from this folder. After changing rules in the console, copy them here.
+
+The export script restores these two files after every FlutterFlow export, so an export
+never overwrites them.

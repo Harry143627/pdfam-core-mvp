@@ -1,123 +1,348 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{document} {
-      allow create: if request.auth != null;
+    function signedIn() { return request.auth != null; }
+    function ownsExisting() { return signedIn() && resource.data.owner_uid == request.auth.uid; }
+    function ownsNew() { return signedIn() && request.resource.data.owner_uid == request.auth.uid; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('is_admin', false) == true;
+    }
+    function session(id) {
+      return get(/databases/$(database)/documents/liveSessions/$(id)).data;
+    }
+    function pdfam3Owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function pdfam3PollCreate(uid, itemId) {
+      return pdfam3Owner(uid)
+        && request.resource.data.type == 'poll'
+        && itemId.matches('^poll_[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+    function pdfam3SameItemType(uid) {
+      return pdfam3Owner(uid)
+        && resource.data.type in ['reel', 'card', 'anthem', 'poll']
+        && request.resource.data.type == resource.data.type;
+    }
+    function pdfam3SettingsFields(data) {
+      let hidden = data.get('hideSamples', {});
+      return data.get('onboardingDone', false) is bool
+        && hidden is map
+        && hidden.keys().hasOnly(['cards', 'reels', 'photos'])
+        && hidden.get('cards', false) is bool
+        && hidden.get('reels', false) is bool
+        && hidden.get('photos', false) is bool;
+    }
+    function pdfam3Paid(uid) {
+      return pdfam3Owner(uid)
+        && exists(/databases/$(database)/documents/accountTiers/$(uid))
+        && get(/databases/$(database)/documents/accountTiers/$(uid)).data.tier
+             in ['legacy_plus', 'employer_sponsored', 'employer'];
+    }
+    function pdfam3LayoutCreate(uid) {
+      return !('order' in request.resource.data) || pdfam3Paid(uid);
+    }
+    function pdfam3LayoutUpdate(uid) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['order'])
+        || pdfam3Paid(uid);
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && request.auth.uid == uid
+        && !('verified_beneficiary' in request.resource.data)
+        && !('is_admin' in request.resource.data)
+        && !('is_host' in request.resource.data)
+        && !('roundup_total_cents' in request.resource.data)
+        && !('roundup_week_cents' in request.resource.data);
+      allow update: if signedIn() && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['verified_beneficiary', 'is_admin', 'is_host', 'roundup_total_cents', 'roundup_week_cents', 'roundup_last_sync']);
+      allow delete: if false;
+    }
+    match /usernames/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+    match /beneficiaries/{id} {
+      allow read, write: if false;
+    }
+    match /stripePrivate/{uid} {
+      allow read, write: if false;
+    }
+    match /plaidPrivate/{uid} {
+      allow read, write: if false;
+    }
+    match /linkedAccounts/{id} {
+      allow read: if signedIn() && resource.data.owner_uid == request.auth.uid;
+      allow write: if false;
+    }
+    match /roundUps/{id} {
+      allow read: if signedIn() && resource.data.owner_uid == request.auth.uid;
+      allow write: if false;
+    }
+    match /loveTokens/{id} {
+      allow read: if signedIn() && (
+        request.auth.uid in resource.data.participants ||
+        resource.data.sender_uid == request.auth.uid ||
+        resource.data.recipient_uid == request.auth.uid
+      );
+      allow write: if false;
+    }
+    match /crisisRequests/{id} {
+      allow read: if signedIn() && (resource.data.owner_uid == request.auth.uid || isAdmin());
+      allow create: if ownsNew()
+        && request.resource.data.status == 'Submitted'
+        && request.resource.data.consent == true
+        && !('voucher_code' in request.resource.data)
+        && !('admin_note' in request.resource.data);
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+    match /partnerDirectory/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /liveSessions/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /liveMessages/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.sender_uid == request.auth.uid
+        && request.resource.data.type in ['chat', 'heart']
+        && request.resource.data.deleted == false
+        && request.resource.data.text.size() <= 300
+        && session(request.resource.data.session_id).status == 'live'
+        && !(request.auth.uid in session(request.resource.data.session_id).muted_uids)
+        && !(request.auth.uid in session(request.resource.data.session_id).removed_uids);
+      allow update, delete: if false;
+    }
+    match /hostApplications/{id} {
+      allow read: if signedIn() && (resource.data.applicant_uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.applicant_uid == request.auth.uid
+        && request.resource.data.status == 'Pending'
+        && !('admin_note' in request.resource.data);
+      allow update, delete: if false;
+    }
+    match /liveReports/{id} {
+      allow read: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.reporter_uid == request.auth.uid
+        && request.resource.data.status == 'Open';
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+    match /trustedPersons/{id} {
+      allow read, update, delete: if ownsExisting();
+      allow create: if ownsNew();
+    }
+    match /savingsDeposits/{id} {
+      allow read, update, delete: if ownsExisting();
+      allow create: if ownsNew();
+    }
+    match /mutualAidTransactions/{id} {
+      allow read, update, delete: if ownsExisting();
+      allow create: if ownsNew();
+    }
+    match /vaultItems/{id} {
+      allow read, update, delete: if ownsExisting();
+      allow create: if ownsNew();
+    }
+    match /soundscapeTracks/{id} {
+      allow read: if signedIn();
+    }
+    match /resetClips/{id} {
+      allow read: if signedIn();
+    }
+      match /users/{uid}/vaultPhotos/{photoId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid}/beneficiaries/{bId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /supportMessages/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+    }
+    match /pitchDemo/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /pitchDemoEvents/{id} {
+      allow read: if request.auth != null && resource.data.to_uid == request.auth.uid;
+      allow write: if false;
+    }
+    match /partnerOffers/{id} {
       allow read: if request.auth != null;
-      allow write: if request.auth.uid == document;
-      allow delete: if request.auth.uid == document;
+      allow write: if false;
     }
-
-    match /usernames/{document} {
-      allow create: if request.auth != null;
+    function v11IsPrivate(uid) {
+      return exists(/databases/$(database)/documents/profileSettings/$(uid))
+        && get(/databases/$(database)/documents/profileSettings/$(uid)).data.is_private == true;
+    }
+    function v11IsApprovedFollower(uid) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(uid)/followers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(uid)/followers/$(request.auth.uid)).data.status == 'approved';
+    }
+    function v11CanSeePrivate(uid) {
+      return request.auth != null && (request.auth.uid == uid || !v11IsPrivate(uid) || v11IsApprovedFollower(uid));
+    }
+    match /profileSettings/{uid} {
+      allow read: if request.auth != null;
+      allow create: if (request.auth != null && request.auth.uid == uid)
+        && pdfam3SettingsFields(request.resource.data);
+      allow update: if (request.auth != null && request.auth.uid == uid)
+        && pdfam3SettingsFields(request.resource.data);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /profileDetails/{uid} {
+      allow read: if v11CanSeePrivate(uid);
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /accountTiers/{uid} {
       allow read: if request.auth != null;
       allow write: if false;
+    }
+    match /employerCodes/{code} {
+      allow read, write: if false;
+    }
+    match /users/{uid}/followers/{followerId} {
+      allow read: if request.auth != null && (request.auth.uid == uid || request.auth.uid == followerId);
+      allow create: if request.auth != null && request.auth.uid == followerId && request.auth.uid != uid
+        && request.resource.data.status == 'pending';
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.status == 'approved';
+      allow delete: if request.auth != null && (request.auth.uid == uid || request.auth.uid == followerId);
+    }
+    match /users/{uid}/following/{targetId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /users/{uid}/notifications/{nid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid;
+      allow create, delete: if false;
+    }
+    match /users/{uid}/blocked/{otherId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    function v12InCircle(uid) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(uid)/legacyCircle/$(request.auth.uid));
+    }
+    function v12CanSeeItem(uid, vis) {
+      return request.auth != null && (
+        request.auth.uid == uid
+        || (vis == 'public' && v11CanSeePrivate(uid))
+        || (vis == 'circle' && v12InCircle(uid))
+      );
+    }
+    match /profileLayout/{uid} {
+      allow read: if request.auth != null;
+      allow create: if (request.auth != null && request.auth.uid == uid)
+        && pdfam3LayoutCreate(uid);
+      allow update: if (request.auth != null && request.auth.uid == uid)
+        && pdfam3LayoutUpdate(uid);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid}/legacyCircle/{memberId} {
+      allow read: if request.auth != null && (request.auth.uid == uid || request.auth.uid == memberId);
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /profileItems/{uid}/items/{itemId} {
+      allow read: if v12CanSeeItem(uid, resource.data.visibility);
+      allow create: if (request.auth != null && request.auth.uid == uid
+        && request.resource.data.visibility in ['public', 'circle'])
+        && pdfam3PollCreate(uid, itemId);
+      allow update: if (request.auth != null && request.auth.uid == uid
+        && request.resource.data.visibility in ['public', 'circle'])
+        && pdfam3SameItemType(uid);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /profileItems/{uid}/items/{itemId}/votes/{voterId} {
+      allow read: if request.auth != null && (request.auth.uid == uid || request.auth.uid == voterId);
+      allow write: if false;
+    }
+    match /contentReports/{reportId} {
+      allow create: if request.auth != null && request.resource.data.reporter_uid == request.auth.uid;
+      allow read, update, delete: if false;
+    }
+    match /profileItems/{uid}/items/{itemId} {
+      allow create: if false;
+    }
+
+    match /users/{uid}/meta/vaultUsage {
+      allow get: if pdfam3Owner(uid);
+      allow list, create, update, delete: if false;
+    }
+    match /users/{uid}/meta/profileWrites {
+      allow read, write: if false;
+    }
+    match /users/{uid}/vaultReservations/{reservationId} {
+      allow read, write: if false;
+    }
+
+    match /profileSettings/{uid} {
+      allow create: if pdfam3Owner(uid)
+        && request.resource.data.keys().hasOnly(['onboardingDone', 'hideSamples'])
+        && pdfam3SettingsFields(request.resource.data);
+      allow update: if pdfam3Owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['onboardingDone', 'hideSamples'])
+        && pdfam3SettingsFields(request.resource.data);
+    }
+
+    match /users/{uid}/resetItems/{id} {
+      allow get, list: if request.auth != null && request.auth.uid == uid;
+      allow create, update, delete: if false;
+    }
+
+    match /users/{uid}/savedSongs/{id} {
+      allow get, list: if request.auth != null && request.auth.uid == uid;
+      allow create, update, delete: if false;
+    }
+
+    match /users/{uid}/checkIns/{day} {
+      allow get, list: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['mood', 'note', 'created_at', 'updated_at'])
+        && request.resource.data.keys().hasAll(['mood', 'created_at', 'updated_at'])
+        && request.resource.data.mood in ['peaceful', 'grateful', 'reflective', 'heavy']
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 1000))
+        && request.resource.data.created_at is timestamp
+        && request.resource.data.updated_at is timestamp;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['mood', 'note', 'created_at', 'updated_at'])
+        && request.resource.data.keys().hasAll(['mood', 'created_at', 'updated_at'])
+        && request.resource.data.mood in ['peaceful', 'grateful', 'reflective', 'heavy']
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 1000))
+        && request.resource.data.created_at == resource.data.created_at
+        && request.resource.data.updated_at is timestamp;
       allow delete: if false;
     }
 
-    match /publicProfiles/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
+    match /topicPosts/{postId} {
+      allow get, list: if request.auth != null
+        && resource.data.hidden != true
+        && (
+          (resource.data.audience == 'community' && v11CanSeePrivate(resource.data.author_uid))
+          || (resource.data.audience == 'circle'
+              && (request.auth.uid == resource.data.author_uid || v12InCircle(resource.data.author_uid)))
+        );
+      allow create, update, delete: if false;
     }
 
-    match /beneficiaries/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
+    match /config/{doc} {
+      allow get, list: if request.auth != null;
+      allow create, update, delete: if false;
     }
-
-    match /soundscapeTracks/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /trustedPersons/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /savingsDeposits/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /mutualAidTransactions/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /loveTokens/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /crisisRequests/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /partnerDirectory/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /liveSessions/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /liveMessages/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /hostApplications/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /liveReports/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /linkedAccounts/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /roundUps/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-  }
+}
 }
