@@ -11,6 +11,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import '/custom_code/widgets/sample_kit.dart';
+import '/custom_code/widgets/soundscape_mixer_panel.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -118,6 +119,8 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const SizedBox(height: 10),
       Row(children: [
+        pdfamTitle('Sounds', 26),
+        const SizedBox(width: 10),
         Expanded(
           child: SizedBox(
             height: 42,
@@ -127,7 +130,7 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
                 onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
                 style: _t(14, Colors.white),
                 decoration: InputDecoration(
-                  hintText: 'Search sounds',
+                  hintText: 'Search',
                   hintStyle: _t(13, _muted),
                   prefixIcon: const Icon(Icons.search, color: _gold, size: 18),
                   filled: true,
@@ -147,12 +150,14 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
         const SizedBox(width: 8),
         Semantics(
           button: true,
-          label: 'Settings',
+          label: 'Ambient mixer',
           child: GestureDetector(
-            onTap: () => context.pushNamed('AccountPrivacyPage'),
+            onTap: () => pdfamOpenMixer(context),
             child: const Icon(Icons.settings_outlined, color: _gold, size: 24),
           ),
         ),
+        const SizedBox(width: 6),
+        const HelpHeadsetButton(),
       ]),
       const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, children: [
@@ -161,16 +166,22 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
           if (_match(label)) _pill(id, label),
       ]),
       if (_match('$title $artist')) ...[
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           decoration: pdfamSampleBox(),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Featured Tribute Track',
-                style: _t(12.5, _gold, w: FontWeight.w700)),
-            const SizedBox(height: 10),
+          child: Column(children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              decoration: const BoxDecoration(
+                  color: _gold,
+                  borderRadius:
+                      BorderRadius.vertical(bottom: Radius.circular(8))),
+              child: Text('Featured Tribute Track',
+                  style: _t(11.5, _navy, w: FontWeight.w800)),
+            ),
+            const SizedBox(height: 14),
             SizedBox(
               height: 40,
               child: Row(
@@ -184,30 +195,22 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
                   ]),
             ),
             const SizedBox(height: 12),
-            Row(children: [
-              Expanded(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title,
-                          style: _t(15, Colors.white, w: FontWeight.w700)),
-                      Text(artist, style: _t(12.5, _muted)),
-                    ]),
-              ),
-              GestureDetector(
-                onTap: () => _open(
-                    (f['url'] ?? 'https://www.youtube.com/watch?v=XTK36WhFftM')
-                        .toString()),
-                child: const CircleAvatar(
-                    radius: 22,
-                    backgroundColor: _gold,
-                    child: Icon(Icons.play_arrow, color: _navy, size: 26)),
-              ),
-            ]),
-            const SizedBox(height: 4),
-            Align(
-                alignment: Alignment.centerRight,
-                child: Text('3:59', style: _t(11, _muted))),
+            Text(title,
+                textAlign: TextAlign.center,
+                style: _t(16, Colors.white, w: FontWeight.w700)),
+            Text(artist, style: _t(12.5, _muted)),
+            const SizedBox(height: 10),
+            GestureDetector(
+              onTap: () => _open(
+                  (f['url'] ?? 'https://www.youtube.com/watch?v=XTK36WhFftM')
+                      .toString()),
+              child: const CircleAvatar(
+                  radius: 22,
+                  backgroundColor: _gold,
+                  child: Icon(Icons.play_arrow, color: _navy, size: 26)),
+            ),
+            const SizedBox(height: 6),
+            Text('03:59', style: _t(11, _muted)),
           ]),
         ),
       ],

@@ -293,7 +293,7 @@ Future<void> pdfamSampleViewer(BuildContext context, String file,
 
 /// Gold serif screen title, as on the client's sheets.
 Widget pdfamTitle(String text, [double size = 24]) => Text(text,
-    style: GoogleFonts.lora(
+    style: GoogleFonts.playfairDisplay(
         fontSize: size, color: _gold, fontWeight: FontWeight.w600));
 
 Widget pdfamSampleHeading(String text) => Padding(

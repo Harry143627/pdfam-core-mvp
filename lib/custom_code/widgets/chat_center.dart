@@ -755,7 +755,33 @@ class _MessagesState extends State<PdfamMessagesScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: _navy,
-        appBar: _bar('Messages'),
+        appBar: AppBar(
+          backgroundColor: _navy,
+          surfaceTintColor: _navy,
+          iconTheme: const IconThemeData(color: _gold),
+          elevation: 0,
+          titleSpacing: 0,
+          title: pdfamTitle('Messages'),
+          actions: [
+            Center(
+              child: GestureDetector(
+                onTap: _newMessage,
+                child: Container(
+                  margin: const EdgeInsets.only(right: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                  decoration: BoxDecoration(
+                      color: _gold, borderRadius: BorderRadius.circular(10)),
+                  child: const Text('New Message  \u2295',
+                      style: TextStyle(
+                          color: _navy,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ),
+          ],
+        ),
         body: SafeArea(
           child: PdfamSamplesOn(builder: (context, show) {
             if (error.isEmpty && channels == null) {
@@ -768,22 +794,6 @@ class _MessagesState extends State<PdfamMessagesScreen> {
             ];
             final samples = channels == null ? <Widget>[] : _samples(show);
             return ListView(padding: const EdgeInsets.all(16), children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: GestureDetector(
-                  onTap: _newMessage,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
-                    decoration: BoxDecoration(
-                        color: _gold, borderRadius: BorderRadius.circular(20)),
-                    child: const Text('New Message  \u2295',
-                        style: TextStyle(
-                            color: _navy, fontWeight: FontWeight.w800)),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(children: [

@@ -76,49 +76,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     Container(
                       child: custom_widgets.PitchDemoListener(),
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment:
-                          (FFMainAxisAlignment.start).flutterValue,
-                      crossAxisAlignment:
-                          (FFCrossAxisAlignment.center).flutterValue,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Expanded(
-                          flex: 1,
-                          child: Text(
-                            'Sounds',
-                            maxLines: 2,
-                            style: FlutterFlowTheme.of(context)
-                                .headlineMedium
-                                .override(
-                                  font: GoogleFonts.inter(
-                                    fontWeight: FlutterFlowTheme.of(context)
-                                        .headlineMedium
-                                        .fontWeight,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .headlineMedium
-                                        .fontStyle,
-                                  ),
-                                  color: Color(0xFFE5C185),
-                                  letterSpacing: FlutterFlowTheme.of(context)
-                                      .headlineMedium
-                                      .letterSpacing,
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .headlineMedium
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .headlineMedium
-                                      .fontStyle,
-                                ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        Container(
-                          child: custom_widgets.HelpHeadsetButton(),
-                        ),
-                      ].divide(SizedBox(width: 8.0)),
-                    ),
                     Container(
                       height: 4.0,
                     ),
@@ -128,7 +85,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     Container(
                       height: 18.0,
                     ),
-                    custom_widgets.SoundscapeMixerPanel(),
                     Container(
                       height: 12.0,
                     ),

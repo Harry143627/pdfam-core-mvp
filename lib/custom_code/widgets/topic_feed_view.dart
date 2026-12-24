@@ -305,7 +305,12 @@ class _TopicFeedViewState extends State<TopicFeedView> {
       items.add(_homeCard(_posts[i]));
       if (_ads && (i + 1) % 8 == 0) items.add(_adSlot());
     }
-    final pills = [('all', 'All'), ..._topics];
+    final pills = [
+      ('all', 'All'),
+      _topics.first,
+      _topics.firstWhere((t) => t.$1 == 'family_stories'),
+      ..._topics.skip(1).where((t) => t.$1 != 'family_stories'),
+    ];
     return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

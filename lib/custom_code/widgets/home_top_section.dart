@@ -335,24 +335,36 @@ class _HomeTopSectionState extends State<HomeTopSection> {
             width: 62,
             height: 62,
             child: Stack(clipBehavior: Clip.none, children: [
-              _circleAvatar(_photo, _handle, 62,
-                  border: _gold.withOpacity(0.5)),
-              Positioned(
-                right: -2,
-                bottom: -2,
-                child: Container(
-                  width: 22,
-                  height: 22,
+              if (_photo.isEmpty)
+                Container(
+                  width: 62,
+                  height: 62,
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: _gold,
-                      border: Border.all(color: _navy, width: 2)),
-                  child: const Icon(Icons.add, size: 15, color: _navy),
+                      color: _card,
+                      border: Border.all(color: _gold.withOpacity(0.6))),
+                  child: const Icon(Icons.add, color: _gold, size: 28),
+                )
+              else
+                _circleAvatar(_photo, _handle, 62,
+                    border: _gold.withOpacity(0.5)),
+              if (_photo.isNotEmpty)
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _gold,
+                        border: Border.all(color: _navy, width: 2)),
+                    child: const Icon(Icons.add, size: 15, color: _navy),
+                  ),
                 ),
-              ),
             ]),
           ),
-          'My Story',
+          'My Story (+)',
           _addStory,
         ),
         PdfamSamplesOn(builder: (context, show) {
@@ -474,31 +486,53 @@ class _HomeTopSectionState extends State<HomeTopSection> {
     }
   }
 
+  bool _open = false;
+
+  /// The checklist is only for accounts created in the last week.
+  bool get _isNew {
+    final t = FirebaseAuth.instance.currentUser?.metadata.creationTime;
+    return t != null && DateTime.now().difference(t).inDays < 7;
+  }
+
   Widget _finishCard() {
-    final all = _hasPhoto && _previewed && _hasCircle;
-    if (!_prefsReady || _dismissed || _uid.isEmpty)
+    final done = [_hasPhoto, _previewed, _hasCircle].where((v) => v).length;
+    if (!_prefsReady || _dismissed || _uid.isEmpty || !_isNew) {
       return const SizedBox.shrink();
-    if (all) {
+    }
+    if (done == 3) {
       _setPref(_kDone, true);
       return const SizedBox.shrink();
     }
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.only(bottom: 14),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
           color: _card,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: _gold.withOpacity(0.35)),
         ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: Column(children: [
           Row(children: [
-            const Expanded(
-              child: Text('Finish Your Sanctuary',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700)),
+            Expanded(
+              child: InkWell(
+                onTap: () => setState(() => _open = !_open),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(children: [
+                    Flexible(
+                      child: Text('Finish Your Sanctuary \u00b7 $done/3',
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                    Icon(_open ? Icons.expand_less : Icons.expand_more,
+                        color: _gold, size: 20),
+                  ]),
+                ),
+              ),
             ),
             InkWell(
               onTap: () {
@@ -507,166 +541,120 @@ class _HomeTopSectionState extends State<HomeTopSection> {
               },
               child: const Padding(
                 padding: EdgeInsets.all(4),
-                child: Icon(Icons.close, color: _muted, size: 20),
+                child: Icon(Icons.close, color: _muted, size: 18),
               ),
             ),
           ]),
-          const SizedBox(height: 6),
-          _step(1, 'Add your profile photo', _hasPhoto, _pickPhotoStep),
-          _step(2, 'Preview your Legacy Page', _previewed, _openLegacyPage),
-          _step(3, 'Add 1 person you trust to your Legacy Circle', _hasCircle,
-              () => context.pushNamed('ProfileStudioPage')),
+          if (_open) ...[
+            _step(1, 'Add your profile photo', _hasPhoto, _pickPhotoStep),
+            _step(2, 'Preview your Legacy Page', _previewed, _openLegacyPage),
+            _step(3, 'Add 1 person you trust to your Legacy Circle', _hasCircle,
+                () => context.pushNamed('ProfileStudioPage')),
+          ],
         ]),
       ),
     );
   }
 
-  // ---------- Preview bar, quick post, tiles ----------
-  Widget _previewBar() => Padding(
-        padding: const EdgeInsets.only(bottom: 20),
-        child: Material(
-          color: _gold,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: _openLegacyPage,
-            child: const SizedBox(
-              height: 44,
-              child: Center(
-                child: Text('Preview My Legacy Page',
+  // ---------- Quick post and shortcuts ----------
+  Future<void> _photoPost() async {
+    final photo = await ImagePicker().pickImage(
+        source: ImageSource.gallery, maxWidth: 1600, imageQuality: 82);
+    if (photo != null && mounted) {
+      await pdfamOpenShareThought(context, photo: photo);
+    }
+  }
+
+  Widget _quickPost() => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Row(children: [
+          Expanded(
+            child: Container(
+              height: 46,
+              padding: const EdgeInsets.only(left: 14),
+              decoration: BoxDecoration(
+                color: _card,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: _gold.withOpacity(0.35)),
+              ),
+              child: Row(children: [
+                Expanded(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => pdfamOpenShareThought(context),
+                    child: const Text(
+                        "What's on your mind? Share a photo\u2026",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: _muted, fontSize: 13)),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Share a photo',
+                  icon: const Icon(Icons.photo_camera_outlined,
+                      color: _gold, size: 20),
+                  onPressed: _photoPost,
+                ),
+              ]),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Material(
+            color: _gold,
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => pdfamOpenShareThought(context),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                child: Text('Post',
                     style: TextStyle(
                         color: _navy,
-                        fontSize: 15,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ),
             ),
           ),
-        ),
+        ]),
       );
 
-  Widget _quickPost() => Padding(
-        padding: const EdgeInsets.only(bottom: 20),
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: _card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _gold.withOpacity(0.35)),
-          ),
-          child: Row(children: [
-            const PdfamMyAvatar(width: 44, height: 44),
-            const SizedBox(width: 12),
-            Expanded(
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => pdfamOpenShareThought(context),
-                child: const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text("What's on your mind?",
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600)),
-                      Text('Share a photo or reel...',
-                          style: TextStyle(color: _muted, fontSize: 12)),
-                    ]),
-              ),
+  Widget _shortcut(IconData icon, String label, VoidCallback onTap) => Expanded(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Column(children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: _card,
+                  border: Border.all(color: _gold.withOpacity(0.45))),
+              child: Icon(icon, color: _gold, size: 19),
             ),
-            IconButton(
-              tooltip: 'Share a photo',
-              icon: const Icon(Icons.photo_camera_outlined,
-                  color: _gold, size: 22),
-              onPressed: () async {
-                final photo = await ImagePicker().pickImage(
-                    source: ImageSource.gallery,
-                    maxWidth: 1600,
-                    imageQuality: 82);
-                if (photo != null && mounted) {
-                  await pdfamOpenShareThought(context, photo: photo);
-                }
-              },
-            ),
-            Material(
-              color: _gold,
-              borderRadius: BorderRadius.circular(20),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(20),
-                onTap: () => pdfamOpenShareThought(context),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 18, vertical: 9),
-                  child: Text('Post',
-                      style: TextStyle(
-                          color: _navy,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700)),
-                ),
-              ),
-            ),
+            const SizedBox(height: 4),
+            Text(label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Colors.white, fontSize: 10.5)),
           ]),
         ),
       );
 
-  Widget _tile(IconData icon, String label, String sub, VoidCallback onTap) =>
-      Expanded(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Container(
-            height: 84,
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-            decoration: BoxDecoration(
-              color: _card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.35)),
-            ),
-            child:
-                Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(icon, color: _gold, size: 24),
-              const SizedBox(height: 6),
-              Text(label,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600)),
-              if (sub.isNotEmpty)
-                Text(sub,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: _muted, fontSize: 10.5)),
-            ]),
-          ),
-        ),
-      );
-
-  Widget _tiles() {
-    final bal = _balanceCents < 0
-        ? ''
-        : '\$${(_balanceCents / 100).toStringAsFixed(2)}';
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(children: [
-        Row(children: [
-          _tile(Icons.favorite_border, 'Send Love', '',
+  Widget _tiles() => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Row(children: [
+          _shortcut(Icons.favorite_border, 'Send Love',
               () => context.pushNamed('SendLoveTokenPage')),
-          const SizedBox(width: 12),
-          _tile(Icons.account_balance_wallet_outlined, 'Wallet', bal,
+          _shortcut(Icons.account_balance_wallet_outlined, 'Wallet',
               () => context.pushNamed('LoveWalletPage')),
-        ]),
-        const SizedBox(height: 12),
-        Row(children: [
-          _tile(Icons.spa_outlined, 'Reset Me', '',
+          _shortcut(Icons.spa_outlined, 'Reset Me',
               () => context.pushNamed('ResetMePage')),
-          const SizedBox(width: 12),
-          _tile(Icons.wb_twilight, 'Check-In', 'Daily Peace',
+          _shortcut(Icons.wb_twilight, 'Check-In',
               () => context.pushNamed('CheckInPage')),
+          _shortcut(Icons.account_circle_outlined, 'My Page', _openLegacyPage),
         ]),
-      ]),
-    );
-  }
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -676,9 +664,8 @@ class _HomeTopSectionState extends State<HomeTopSection> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-              padding: const EdgeInsets.only(bottom: 20), child: _storiesRow()),
+              padding: const EdgeInsets.only(bottom: 14), child: _storiesRow()),
           _finishCard(),
-          _previewBar(),
           _quickPost(),
           _tiles(),
         ]);

@@ -13,6 +13,21 @@ import 'package:flutter/material.dart' hide RepeatMode;
 import '/custom_code/actions/soundscape_stop_all.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+/// Opens the ambient mixer as a bottom sheet.
+void pdfamOpenMixer(BuildContext context) => showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+      builder: (ctx) => SizedBox(
+        height: MediaQuery.of(ctx).size.height * 0.85,
+        child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+            children: const [_MixerBody()]),
+      ),
+    );
+
 /// Soundscape mixer with category tabs.
 ///
 /// Layers come from Firestore "soundscapeTracks" where kind == "layer". Each
@@ -36,19 +51,7 @@ class SoundscapeMixerPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
         child: TextButton.icon(
-          onPressed: () => showModalBottomSheet<void>(
-            context: context,
-            useRootNavigator: true,
-            useSafeArea: true,
-            isScrollControlled: true,
-            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-            builder: (ctx) => SizedBox(
-              height: MediaQuery.of(ctx).size.height * 0.85,
-              child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                  children: const [_MixerBody()]),
-            ),
-          ),
+          onPressed: () => pdfamOpenMixer(context),
           icon: const Icon(Icons.tune, color: Color(0xFFE5C185), size: 18),
           label: const Text('Ambient mixer',
               style: TextStyle(color: Color(0xFFE5C185), fontSize: 13.5)),

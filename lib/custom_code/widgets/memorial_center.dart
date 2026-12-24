@@ -994,27 +994,6 @@ class _MemorialState extends State<PdfamMemorialScreen> {
           Text(p['story'].toString(),
               style: const TextStyle(color: Colors.white, height: 1.5))
         ]),
-      if (anthem.isNotEmpty || steward)
-        _section('Anthem', [
-          if (anthem.isNotEmpty)
-            GestureDetector(
-              onTap: () => launchURL(anthem.first['url'].toString()),
-              child: Row(children: [
-                const Icon(Icons.music_note, color: _gold),
-                const SizedBox(width: 12),
-                Expanded(
-                    child: Text(
-                        '${anthem.first['title']} · ${anthem.first['artist']}',
-                        style: const TextStyle(color: Colors.white))),
-                const Icon(Icons.open_in_new, color: _muted, size: 18),
-              ]),
-            ),
-          if (steward) ...[
-            const SizedBox(height: 12),
-            _outline(anthem.isEmpty ? 'Add their song' : 'Change song',
-                () => _addItem('anthem'), Icons.music_note),
-          ],
-        ]),
       if (reels.isNotEmpty || steward)
         _section('Story Reels', [
           if (steward && reels.isEmpty)
@@ -1058,6 +1037,27 @@ class _MemorialState extends State<PdfamMemorialScreen> {
           ],
           if (steward)
             _outline('Add a Pass-It-On card', () => _addItem('card')),
+        ]),
+      if (anthem.isNotEmpty || steward)
+        _section('Anthem', [
+          if (anthem.isNotEmpty)
+            GestureDetector(
+              onTap: () => launchURL(anthem.first['url'].toString()),
+              child: Row(children: [
+                const Icon(Icons.music_note, color: _gold),
+                const SizedBox(width: 12),
+                Expanded(
+                    child: Text(
+                        '${anthem.first['title']} · ${anthem.first['artist']}',
+                        style: const TextStyle(color: Colors.white))),
+                const Icon(Icons.open_in_new, color: _muted, size: 18),
+              ]),
+            ),
+          if (steward) ...[
+            const SizedBox(height: 12),
+            _outline(anthem.isEmpty ? 'Add their song' : 'Change song',
+                () => _addItem('anthem'), Icons.music_note),
+          ],
         ]),
       if (steward && tributes.isEmpty && _maps(p['pendingTributes']).isEmpty)
         PdfamSampleSet(
@@ -1165,32 +1165,9 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                 style: TextStyle(color: _gold, fontSize: 12.5)),
           ]),
         ),
-      const SizedBox(height: 20),
-      if (p['frozen'] == true)
-        const Text('Love Tokens are paused on this page for now.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: _muted, fontSize: 13))
-      else if (p['payoutsReady'] == true)
-        _goldButton('Send Love', () => _sendLove(p))
-      else
-        const Text('Love Tokens open once the family finishes payout setup.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: _muted, fontSize: 13)),
-      const SizedBox(height: 12),
-      _outline(
-          'Share this page',
-          () => Share.share(
-              'In loving memory of ${p['name']}: find @${p['handle']} on PDFAM.'),
-          Icons.ios_share),
-      const SizedBox(height: 20),
+      if (!steward) ..._loveActions(p),
+      if (steward) const SizedBox(height: 16),
       if (steward) ...[
-        _status(p),
-        if (p['payoutsReady'] != true)
-          const Padding(
-              padding: EdgeInsets.only(bottom: 20), child: GetPaidCard()),
-        _outline('Edit details', () => _go(PdfamMemorialFormScreen(page: p)),
-            Icons.edit_outlined),
-        const SizedBox(height: 12),
         Row(children: [
           for (final (i, label) in const [(0, 'Page'), (1, 'Pending Tributes')])
             Expanded(
@@ -1218,8 +1195,40 @@ class _MemorialState extends State<PdfamMemorialScreen> {
         for (final t in _maps(p['pendingTributes'])) _tribute(t, pending: true),
       ] else
         ..._content(p),
+      if (steward) ...[
+        const SizedBox(height: 8),
+        _status(p),
+        if (p['payoutsReady'] != true)
+          const Padding(
+              padding: EdgeInsets.only(bottom: 20), child: GetPaidCard()),
+        _outline('Edit details', () => _go(PdfamMemorialFormScreen(page: p)),
+            Icons.edit_outlined),
+        const SizedBox(height: 12),
+        ..._loveActions(p),
+      ],
     ]);
   }
+
+  List<Widget> _loveActions(Map<String, dynamic> p) => [
+        const SizedBox(height: 20),
+        if (p['frozen'] == true)
+          const Text('Love Tokens are paused on this page for now.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: _muted, fontSize: 13))
+        else if (p['payoutsReady'] == true)
+          _goldButton('Send Love', () => _sendLove(p))
+        else
+          const Text('Love Tokens open once the family finishes payout setup.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: _muted, fontSize: 13)),
+        const SizedBox(height: 12),
+        _outline(
+            'Share this page',
+            () => Share.share(
+                'In loving memory of ${p['name']}: find @${p['handle']} on PDFAM.'),
+            Icons.ios_share),
+        const SizedBox(height: 20),
+      ];
 }
 
 class _ItemForm extends StatefulWidget {

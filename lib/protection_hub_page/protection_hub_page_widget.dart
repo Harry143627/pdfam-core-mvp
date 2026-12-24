@@ -116,7 +116,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
-                                  font: GoogleFonts.inter(
+                                  font: GoogleFonts.playfairDisplay(
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .headlineMedium
                                         .fontWeight,
@@ -145,27 +145,6 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                     ),
                     Container(
                       height: 4.0,
-                    ),
-                    Text(
-                      'Your financial tools, kept private',
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            font: GoogleFonts.inter(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontStyle,
-                            ),
-                            color: Color(0xFFA0A5C2),
-                            letterSpacing: 0.0,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontStyle,
-                          ),
                     ),
                     Container(
                       height: 20.0,

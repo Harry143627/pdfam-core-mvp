@@ -389,21 +389,26 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
   }
 
   Widget _sample(String key, String title) => Container(
-        margin: const EdgeInsets.only(top: 10),
-        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
         decoration: pdfamSampleBox(),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          pdfamSampleBar(key, replace: _addSong),
-          const SizedBox(height: 8),
-          GestureDetector(
-            onTap: () => pdfamSampleInfo(context, 'Sample link',
-                'Save your own Apple Music, Spotify or YouTube link and it opens here in your own app.'),
-            child: Row(children: [
-              const Icon(Icons.music_note, color: Color(0xFFE5C185), size: 20),
-              const SizedBox(width: 8),
-              Expanded(child: Text(title, style: _t(13.5, Colors.white))),
-            ]),
+        child: Row(children: [
+          pdfamSamplePill('Sample'),
+          const SizedBox(width: 10),
+          Expanded(
+            child: GestureDetector(
+              onTap: () => pdfamSampleInfo(
+                  context,
+                  'Sample link \u00b7 Only visible to you',
+                  'Save your own Apple Music, Spotify or YouTube link and it opens here in your own app.'),
+              child: Text(title, maxLines: 2, style: _t(12.5, Colors.white)),
+            ),
           ),
+          pdfamSampleAction(Icons.swap_horiz, 'Replace', _addSong,
+              iconOnly: true),
+          pdfamSampleAction(Icons.delete_outline, 'Delete',
+              () => PdfamSampleStore.dismiss(key),
+              iconOnly: true),
         ]),
       );
 
@@ -426,52 +431,48 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
     final theme = FlutterFlowTheme.of(context);
     return SizedBox(
       width: widget.width ?? double.infinity,
-      child: Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(top: 20),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: theme.secondaryBackground,
-          borderRadius: BorderRadius.circular(16),
-          border:
-              Border.all(color: theme.primary.withOpacity(0.75), width: 1.3),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Bring Your Own Music (Apple Music, Spotify & YouTube)',
-                maxLines: 3,
-                style: _t(17, theme.primaryText, w: FontWeight.w600)),
-            const SizedBox(height: 12),
-            if (_uid != null) ...[
-              const SizedBox(height: 14),
-              for (final d in _songs)
-                if (_match((d.data()['title'] ?? '').toString()))
-                  _songRow(theme, d),
-              const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: _busy ? null : _addSong,
-                  child: Text('+ Save a Song or Playlist',
-                      style: _t(14, theme.primary, w: FontWeight.w600)),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    side: BorderSide(color: theme.primary.withOpacity(0.5)),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14)),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(top: 14),
+          padding: const EdgeInsets.all(14),
+          decoration: pdfamSampleBox(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Bring Your Own Music',
+                  style: _t(15, theme.primaryText, w: FontWeight.w700)),
+              Text('(Apple Music, Spotify & YouTube)',
+                  style: _t(12.5, theme.secondaryText)),
+              if (_uid != null) ...[
+                for (final d in _songs)
+                  if (_match((d.data()['title'] ?? '').toString()))
+                    _songRow(theme, d),
+                const SizedBox(height: 10),
+                GestureDetector(
+                  onTap: _busy ? null : _addSong,
+                  child: Container(
+                    height: 42,
+                    width: double.infinity,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                        color: const Color(0xFFE5C185),
+                        borderRadius: BorderRadius.circular(10)),
+                    child: Text('+  Save a Song or Playlist',
+                        style: _t(13.5, const Color(0xFF0B1030),
+                            w: FontWeight.w800)),
                   ),
                 ),
-              ),
+              ],
+              const SizedBox(height: 6),
+              Text("Opens your own app. PDFAM doesn't host these songs.",
+                  style: _t(11, theme.secondaryText)),
             ],
-            _samples(),
-            const SizedBox(height: 12),
-            Text("Opens your own app. PDFAM doesn't host these songs.",
-                style: _t(12, theme.secondaryText)),
-          ],
+          ),
         ),
-      ),
+        _samples(),
+      ]),
     );
   }
 }

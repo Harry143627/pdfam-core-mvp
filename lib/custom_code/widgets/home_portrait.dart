@@ -10,22 +10,18 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 /// Home top bar: PDFAM wordmark in gold on the left.
 class HomePortrait extends StatelessWidget {
   const HomePortrait({super.key, this.width, this.height});
   final double? width, height;
 
   @override
-  Widget build(BuildContext context) => const Align(
+  Widget build(BuildContext context) => Align(
       alignment: Alignment.centerLeft,
       child: Padding(
-        padding: EdgeInsets.only(left: 4),
-        child: Text('PDFAM',
-            style: TextStyle(
-                fontFamily: 'Inter',
-                color: Color(0xffE5C185),
-                fontSize: 24,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w700)),
+        padding: const EdgeInsets.only(left: 4),
+        child: pdfamTitle('PDFAM', 26),
       ));
 }

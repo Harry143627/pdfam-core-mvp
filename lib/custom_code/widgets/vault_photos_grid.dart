@@ -71,40 +71,41 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
           String key, String label, String? file, VoidCallback replace) =>
       Expanded(
         child: Container(
-          height: 132,
           margin: const EdgeInsets.only(right: 8),
           clipBehavior: Clip.antiAlias,
           decoration: pdfamSampleBox(),
-          child: Stack(fit: StackFit.expand, children: [
-            if (file != null)
-              Image.network(pdfamSampleUrl(file), fit: BoxFit.cover)
-            else
-              const Icon(Icons.graphic_eq, color: Color(0xFFE5C185), size: 44),
-            Positioned(left: 6, top: 6, child: pdfamSamplePill('Sample')),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: Container(
-                color: const Color(0xCC0B1030),
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(label,
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 11.5)),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    pdfamSampleAction(Icons.swap_horiz, 'Replace', replace,
-                        iconOnly: true),
-                    pdfamSampleAction(Icons.delete_outline, 'Delete',
-                        () => PdfamSampleStore.dismiss(key),
-                        iconOnly: true),
-                  ]),
-                ]),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            SizedBox(
+              height: 92,
+              child: Stack(fit: StackFit.expand, children: [
+                if (file != null)
+                  Image.network(pdfamSampleUrl(file), fit: BoxFit.cover)
+                else
+                  const Icon(Icons.graphic_eq,
+                      color: Color(0xFFE5C185), size: 48),
+                Positioned(left: 6, top: 6, child: pdfamSamplePill('Sample')),
+              ]),
+            ),
+            SizedBox(
+              height: 38,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 6, 4, 0),
+                child: Text(label,
+                    maxLines: 2,
+                    style:
+                        const TextStyle(color: Colors.white, fontSize: 11.5)),
               ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(4),
+              child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                pdfamSampleAction(Icons.swap_horiz, 'Replace', replace,
+                    iconOnly: true),
+                pdfamSampleAction(Icons.delete_outline, 'Delete',
+                    () => PdfamSampleStore.dismiss(key),
+                    iconOnly: true),
+              ]),
             ),
           ]),
         ),
@@ -577,261 +578,282 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
               : current == 2
                   ? _letter
                   : _addDocument;
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (normal) ...[
-                _sampleVault(groups),
-                const SizedBox(height: 12),
-                _usageBar(theme, uid, used),
-                const SizedBox(height: 22),
-                Text(
-                  'Collections',
-                  style: _t(18, theme.primaryText, w: FontWeight.w600),
-                ),
-                const SizedBox(height: 12),
-                Row(children: [
-                  tile(theme, 0, groups[0].length),
-                  const SizedBox(width: 12),
-                  tile(theme, 1, groups[1].length),
-                ]),
-                const SizedBox(height: 12),
-                Row(children: [
-                  tile(theme, 2, groups[2].length),
-                  const SizedBox(width: 12),
-                  tile(theme, 3, groups[3].length),
-                ]),
-              ],
-              if (groups[current].isEmpty)
-                Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.symmetric(vertical: 12),
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: theme.secondaryBackground,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    children: [
-                      Icon(icons[current], color: theme.primary, size: 32),
-                      const SizedBox(height: 14),
-                      Text(
-                        prompts[current],
-                        textAlign: TextAlign.center,
-                        style: _t(16, theme.primaryText),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(children: [_addBtn(theme, Icons.add, 'Add', add)]),
-                    ],
-                  ),
-                )
-              else if (!normal)
-                Row(
-                  children: [
-                    _addBtn(theme, Icons.add, 'Add', add),
-                  ],
-                ),
-              if (_progress != null) ...[
-                const SizedBox(height: 10),
-                Text(
-                  '$_busyLabel… ${((_progress ?? 0) * 100).round()}%',
-                  style: _t(12, theme.secondaryText),
-                ),
-                const SizedBox(height: 4),
-                LinearProgressIndicator(
-                  value: (_progress ?? 0) > 0 ? _progress : null,
-                  color: theme.primary,
-                  backgroundColor: theme.tertiary,
-                ),
-              ],
-              const SizedBox(height: 16),
-              if (photos.isNotEmpty) ...[
-                Text(
-                  'Photos',
-                  style: _t(16, theme.primaryText, w: FontWeight.w600),
-                ),
-                const SizedBox(height: 10),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.zero,
-                  itemCount: photos.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
-                  ),
-                  itemBuilder: (context, i) {
-                    final d = photos[i];
-                    return PdfamTapEffect(
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          fullscreenDialog: true,
-                          builder: (_) => PdfamVaultPhotoViewer(doc: d),
-                        ),
-                      ),
-                      borderRadius: 12.0,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: CachedNetworkImage(
-                          imageUrl: (d.data()['url'] ?? '').toString(),
-                          fit: BoxFit.cover,
-                          memCacheWidth: 400,
-                          placeholder: (_, __) =>
-                              Container(color: theme.tertiary),
-                          errorWidget: (_, __, ___) => Container(
-                            color: theme.tertiary,
-                            child: Icon(
-                              Icons.broken_image_outlined,
-                              color: theme.secondaryText,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 16),
-              ],
-              if (docs.isNotEmpty) ...[
-                Text(
-                  normal ? 'Documents' : labels[current],
-                  style: _t(16, theme.primaryText, w: FontWeight.w600),
-                ),
-                const SizedBox(height: 10),
-                for (final d in docs)
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
+          return PdfamSamplesOn(builder: (context, show) {
+            final samples = normal &&
+                all.isEmpty &&
+                const ['photos', 'vault_voice', 'vault_letters'].any(show);
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (samples) ...[
+                  _sampleVault(groups),
+                  const SizedBox(height: 16),
+                  _usageBar(theme, uid, used),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => context.pushNamed('VaultCollectionPage',
+                          queryParameters: {'collectionName': labels[3]}),
+                      child: Text('Add a document',
+                          style: _t(12.5, theme.primary)),
                     ),
+                  ),
+                ],
+                if (normal && !samples) ...[
+                  const SizedBox(height: 12),
+                  _usageBar(theme, uid, used),
+                  const SizedBox(height: 22),
+                  Text(
+                    'Collections',
+                    style: _t(18, theme.primaryText, w: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(children: [
+                    tile(theme, 0, groups[0].length),
+                    const SizedBox(width: 12),
+                    tile(theme, 1, groups[1].length),
+                  ]),
+                  const SizedBox(height: 12),
+                  Row(children: [
+                    tile(theme, 2, groups[2].length),
+                    const SizedBox(width: 12),
+                    tile(theme, 3, groups[3].length),
+                  ]),
+                ],
+                if (!samples && groups[current].isEmpty)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       color: theme.secondaryBackground,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: Colors.white.withOpacity(0.06)),
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Row(
+                    child: Column(
                       children: [
-                        Icon(Icons.description_outlined, color: theme.primary),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: PdfamTapEffect(
-                            onTap: () => launchUrl(
-                              Uri.parse((d.data()['url'] ?? '').toString()),
-                              mode: LaunchMode.inAppBrowserView,
-                            ),
-                            borderRadius: 14.0,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  (d.data()['name'] ?? 'Document').toString(),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: _t(
-                                    14,
-                                    theme.primaryText,
-                                    w: FontWeight.w600,
-                                  ),
-                                ),
-                                Text(
-                                  _sizeText(
-                                    ((d.data()['size_bytes'] ?? 0) as num)
-                                        .toInt(),
-                                  ),
-                                  style: _t(12, theme.secondaryText),
-                                ),
-                              ],
-                            ),
-                          ),
+                        Icon(icons[current], color: theme.primary, size: 32),
+                        const SizedBox(height: 14),
+                        Text(
+                          prompts[current],
+                          textAlign: TextAlign.center,
+                          style: _t(16, theme.primaryText),
                         ),
-                        IconButton(
-                          onPressed: () => _deleteDoc(d),
-                          icon: const Icon(
-                            Icons.delete_outline,
-                            color: Colors.redAccent,
-                            size: 22,
-                          ),
-                        ),
+                        const SizedBox(height: 16),
+                        Row(children: [_addBtn(theme, Icons.add, 'Add', add)]),
                       ],
                     ),
+                  )
+                else if (!normal)
+                  Row(
+                    children: [
+                      _addBtn(theme, Icons.add, 'Add', add),
+                    ],
                   ),
-              ],
-              if (normal) ...[
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    _addBtn(theme, Icons.add, 'Add photo', _addPhoto),
-                    const SizedBox(width: 10),
-                    _addBtn(theme, Icons.add, 'Add voice note',
-                        () => _addDocument(voice: true)),
-                  ],
-                ),
-              ],
-              if (normal) ...[
-                const SizedBox(height: 22),
-                Text('Personal Reset Corner',
-                    style: _t(18, theme.primaryText, w: FontWeight.w600)),
-                const SizedBox(height: 12),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: theme.secondaryBackground,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: _gold.withOpacity(0.35)),
+                if (_progress != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    '$_busyLabel… ${((_progress ?? 0) * 100).round()}%',
+                    style: _t(12, theme.secondaryText),
                   ),
-                  child: Row(children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=70',
-                        width: 78,
-                        height: 78,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                            width: 78,
-                            height: 78,
-                            color: theme.tertiary,
-                            child: Icon(Icons.spa_outlined, color: _gold)),
-                      ),
+                  const SizedBox(height: 4),
+                  LinearProgressIndicator(
+                    value: (_progress ?? 0) > 0 ? _progress : null,
+                    color: theme.primary,
+                    backgroundColor: theme.tertiary,
+                  ),
+                ],
+                const SizedBox(height: 16),
+                if (photos.isNotEmpty) ...[
+                  Text(
+                    'Photos',
+                    style: _t(16, theme.primaryText, w: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 10),
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.zero,
+                    itemCount: photos.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 8,
+                      mainAxisSpacing: 8,
                     ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    itemBuilder: (context, i) {
+                      final d = photos[i];
+                      return PdfamTapEffect(
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            fullscreenDialog: true,
+                            builder: (_) => PdfamVaultPhotoViewer(doc: d),
+                          ),
+                        ),
+                        borderRadius: 12.0,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: CachedNetworkImage(
+                            imageUrl: (d.data()['url'] ?? '').toString(),
+                            fit: BoxFit.cover,
+                            memCacheWidth: 400,
+                            placeholder: (_, __) =>
+                                Container(color: theme.tertiary),
+                            errorWidget: (_, __, ___) => Container(
+                              color: theme.tertiary,
+                              child: Icon(
+                                Icons.broken_image_outlined,
+                                color: theme.secondaryText,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                if (docs.isNotEmpty) ...[
+                  Text(
+                    normal ? 'Documents' : labels[current],
+                    style: _t(16, theme.primaryText, w: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 10),
+                  for (final d in docs)
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: theme.secondaryBackground,
+                        borderRadius: BorderRadius.circular(14),
+                        border:
+                            Border.all(color: Colors.white.withOpacity(0.06)),
+                      ),
+                      child: Row(
                         children: [
-                          Text('My Own Reset',
-                              style: _t(16, theme.primaryText,
-                                  w: FontWeight.w700)),
-                          const SizedBox(height: 2),
-                          Text('Your own videos, voice notes and playlist',
-                              style: _t(12, theme.secondaryText)),
-                          const SizedBox(height: 10),
-                          GestureDetector(
-                            onTap: () => context.pushNamed('ResetMePage'),
-                            child: Container(
-                              height: 40,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                  color: _gold,
-                                  borderRadius: BorderRadius.circular(12)),
-                              child: Text('Open Calm Corner',
-                                  style: _t(14, const Color(0xFF0B1030),
-                                      w: FontWeight.w800)),
+                          Icon(Icons.description_outlined,
+                              color: theme.primary),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: PdfamTapEffect(
+                              onTap: () => launchUrl(
+                                Uri.parse((d.data()['url'] ?? '').toString()),
+                                mode: LaunchMode.inAppBrowserView,
+                              ),
+                              borderRadius: 14.0,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    (d.data()['name'] ?? 'Document').toString(),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: _t(
+                                      14,
+                                      theme.primaryText,
+                                      w: FontWeight.w600,
+                                    ),
+                                  ),
+                                  Text(
+                                    _sizeText(
+                                      ((d.data()['size_bytes'] ?? 0) as num)
+                                          .toInt(),
+                                    ),
+                                    style: _t(12, theme.secondaryText),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () => _deleteDoc(d),
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: Colors.redAccent,
+                              size: 22,
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ]),
-                ),
+                ],
+                if (normal) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      _addBtn(theme, Icons.add, 'Add photo', _addPhoto),
+                      const SizedBox(width: 10),
+                      _addBtn(theme, Icons.add, 'Add voice note',
+                          () => _addDocument(voice: true)),
+                    ],
+                  ),
+                ],
+                if (normal) ...[
+                  const SizedBox(height: 22),
+                  Text('Personal Reset Corner',
+                      style: _t(18, theme.primaryText, w: FontWeight.w600)),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: theme.secondaryBackground,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: _gold.withOpacity(0.35)),
+                    ),
+                    child: Row(children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.network(
+                          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=70',
+                          width: 78,
+                          height: 78,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Container(
+                              width: 78,
+                              height: 78,
+                              color: theme.tertiary,
+                              child: Icon(Icons.spa_outlined, color: _gold)),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('My Own Reset',
+                                style: _t(16, theme.primaryText,
+                                    w: FontWeight.w700)),
+                            const SizedBox(height: 2),
+                            Text('Your own videos, voice notes and playlist',
+                                style: _t(12, theme.secondaryText)),
+                            const SizedBox(height: 10),
+                            GestureDetector(
+                              onTap: () => context.pushNamed('ResetMePage'),
+                              child: Container(
+                                height: 40,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    color: _gold,
+                                    borderRadius: BorderRadius.circular(12)),
+                                child: Text('Open Calm Corner',
+                                    style: _t(14, const Color(0xFF0B1030),
+                                        w: FontWeight.w800)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ]),
+                  ),
+                ],
+                const SizedBox(height: 120),
               ],
-              const SizedBox(height: 120),
-            ],
-          );
+            );
+          });
         },
       ),
     );

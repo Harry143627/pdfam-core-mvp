@@ -304,7 +304,16 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
     if (_col == null) return const SizedBox.shrink();
     return Column(children: [
       _sampleBeneficiary(),
-      _mine(context),
+      PdfamSamplesOn(
+        builder: (context, show) =>
+            StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          stream: _col!.snapshots(),
+          builder: (context, s) =>
+              !s.hasData || (s.data!.docs.isEmpty && show('beneficiary'))
+                  ? const SizedBox.shrink()
+                  : _mine(context),
+        ),
+      ),
       _sampleShops(),
     ]);
   }

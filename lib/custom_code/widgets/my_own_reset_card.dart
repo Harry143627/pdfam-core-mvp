@@ -559,6 +559,11 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
                   'Free includes 1 item. Upgrade to Legacy+ for unlimited.',
                   style: _t(12, theme.primary, w: FontWeight.w600)),
             ),
+          const SizedBox(height: 18),
+          const Divider(height: 1, color: Colors.white12),
+          const SizedBox(height: 16),
+          Text('Guided resets',
+              style: _t(15, theme.primaryText, w: FontWeight.w700)),
         ],
       ),
     );

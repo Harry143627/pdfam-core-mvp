@@ -125,17 +125,31 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                           NetworkImage(pdfamSampleUrl('sample_live_host.jpg'))),
                 ]),
               ),
-              const Text(
-                  'Sample: Sunday Evening Peace & Reflection \u00b7 25 min',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700)),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(
+                          text: 'Sample: Sunday Evening Peace & Reflection  '),
+                      TextSpan(
+                          text: ' 25 min ',
+                          style: TextStyle(
+                              color: _muted,
+                              fontSize: 11.5,
+                              backgroundColor: _navy)),
+                    ]),
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700)),
+              ),
               const SizedBox(height: 4),
-              const Text('Hosted by Community Guide \u00b7 Audio & Video Room',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: _muted, fontSize: 12.5)),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                    'Hosted by Community Guide \u00b7 Audio & Video Room',
+                    style: TextStyle(color: _muted, fontSize: 12.5)),
+              ),
               const SizedBox(height: 12),
               Row(children: [
                 Expanded(child: _button('Join Room Quietly', _sampleRoom)),
@@ -146,8 +160,34 @@ class _LiveNowSectionState extends State<LiveNowSection> {
               const SizedBox(height: 10),
               const Divider(height: 1, color: Colors.white12),
               const SizedBox(height: 8),
-              const Text('+14 listening',
-                  style: TextStyle(color: _muted, fontSize: 12)),
+              Row(children: [
+                SizedBox(
+                  width: 108,
+                  height: 26,
+                  child: Stack(children: [
+                    for (final (i, initial)
+                        in const ['A', 'M', 'J', 'R', 'S'].indexed)
+                      Positioned(
+                        left: i * 20.0,
+                        child: CircleAvatar(
+                          radius: 13,
+                          backgroundColor: _gold,
+                          child: CircleAvatar(
+                              radius: 12,
+                              backgroundColor: const Color(0xFF253062),
+                              child: Text(initial,
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700))),
+                        ),
+                      ),
+                  ]),
+                ),
+                const SizedBox(width: 10),
+                const Text('+14 listening',
+                    style: TextStyle(color: _muted, fontSize: 12)),
+              ]),
             ]),
           ),
         if (show('live_upcoming') &&
@@ -183,6 +223,84 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                 style: TextStyle(color: _muted, fontSize: 12)),
           ),
       ]);
+
+  void _sounds() {
+    var faith = 'Universal Mindfulness';
+    var muted = false;
+    var soundOn = true;
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF0B1030),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(18),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(children: [
+                Expanded(child: pdfamTitle('Sanctuary sounds', 19)),
+                IconButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    icon: const Icon(Icons.close, color: _gold)),
+              ]),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final f in const [
+                  'Christian',
+                  'Islamic',
+                  'Universal Mindfulness'
+                ])
+                  ChoiceChip(
+                    label: Text(f),
+                    selected: faith == f,
+                    showCheckmark: false,
+                    selectedColor: _gold,
+                    backgroundColor: const Color(0xFF1B2350),
+                    labelStyle: TextStyle(
+                        color: faith == f ? _navy : Colors.white,
+                        fontSize: 12.5),
+                    onSelected: (_) => set(() => faith = f),
+                  ),
+              ]),
+              const SizedBox(height: 14),
+              LiveSanctuaryPlayer(
+                  faith: faith, isMuted: muted, isSoundOn: soundOn),
+              const SizedBox(height: 14),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                for (final (icon, label, tap) in [
+                  (
+                    muted ? Icons.mic_off : Icons.mic,
+                    muted ? 'Unmute' : 'Mute',
+                    () => set(() => muted = !muted)
+                  ),
+                  (
+                    soundOn ? Icons.volume_up : Icons.volume_off,
+                    soundOn ? 'Sound' : 'Muted',
+                    () => set(() => soundOn = !soundOn)
+                  ),
+                  (
+                    Icons.favorite_border,
+                    'Send love',
+                    () {
+                      Navigator.pop(ctx);
+                      context.pushNamed('SendLoveTokenPage');
+                    }
+                  ),
+                ])
+                  Column(children: [
+                    IconButton(onPressed: tap, icon: Icon(icon, color: _gold)),
+                    Text(label,
+                        style: const TextStyle(color: _muted, fontSize: 12)),
+                  ]),
+              ]),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
 
   void _open(String id) {
     context.pushNamed(
@@ -322,12 +440,16 @@ class _LiveNowSectionState extends State<LiveNowSection> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: _loadedMe
-              ? IntrinsicWidth(child: _button('Start Room  +', _startRoom))
-              : const SizedBox(height: 42),
-        ),
+        Row(children: [
+          Expanded(
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: pdfamTitle('Live Sanctuary', 24))),
+          const HelpHeadsetButton(),
+          const SizedBox(width: 6),
+          if (_loadedMe) _button('Start Room  +', _startRoom),
+        ]),
         const SizedBox(height: 12),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -421,6 +543,14 @@ class _LiveNowSectionState extends State<LiveNowSection> {
               ],
             );
           },
+        ),
+        Center(
+          child: TextButton.icon(
+            onPressed: _sounds,
+            icon: const Icon(Icons.music_note, color: _gold, size: 16),
+            label: const Text('Sanctuary sounds',
+                style: TextStyle(color: _gold, fontSize: 13)),
+          ),
         ),
       ],
     );
