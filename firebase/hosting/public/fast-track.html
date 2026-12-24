@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PDFAM Funeral Home Confirmation</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#0A0E29;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:440px;margin:0 auto;padding:28px 20px}
+  .brand{color:#E5C185;font-weight:800;letter-spacing:1px}
+  h1{font-size:1.5rem;margin:14px 0 6px;font-family:Georgia,serif}
+  p{line-height:1.5;margin:6px 0}
+  .muted{color:#A0A5C2;font-size:.95rem}
+  .card{background:#161D45;border:1px solid rgba(229,193,133,.45);border-radius:16px;padding:16px;margin:20px 0}
+  .name{font-size:1.35rem;font-family:Georgia,serif}
+  .dates{color:#D9C39A}
+  input{width:100%;padding:16px;border-radius:16px;border:1px solid rgba(229,193,133,.45);background:#161D45;color:#fff;font-size:1.2rem;letter-spacing:6px;text-align:center}
+  button{width:100%;padding:16px;border-radius:16px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:20px;border:1px solid #E5C185}
+  #yes{background:#E5C185;color:#0A0E29}
+  #no{background:transparent;color:#fff;border-color:rgba(229,193,133,.45);margin-top:12px}
+  button:disabled{opacity:.5}
+  #error{color:#ff9a9a;min-height:1.4em;margin-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">PDFAM</div>
+  <p id="loading" class="muted">Loading the request...</p>
+  <section id="form" hidden>
+    <h1>Please confirm a passing</h1>
+    <p class="muted" id="intro"></p>
+    <div class="card">
+      <p class="name" id="name"></p>
+      <p class="dates" id="dates"></p>
+      <p class="muted">Family steward</p>
+      <p id="steward"></p>
+    </div>
+    <p class="muted">Your funeral home director PIN</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Director PIN">
+    <button id="yes">Confirm passing and family steward</button>
+    <button id="no">This is not correct</button>
+    <p id="error" role="alert"></p>
+  </section>
+  <section id="done" hidden>
+    <h1 id="doneTitle"></h1>
+    <p class="muted" id="doneText"></p>
+  </section>
+</main>
+<script>
+(function () {
+  var API = 'https://us-central1-pdfam-e9erit.cloudfunctions.net/confirmFuneralHome';
+  var token = new URLSearchParams(location.search).get('t') || '';
+  var $ = function (id) { return document.getElementById(id); };
+  function call(action, pin) {
+    return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token, action: action, pin: pin }) })
+      .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); });
+  }
+  function finish(title, text) {
+    $('loading').hidden = true; $('form').hidden = true; $('done').hidden = false;
+    $('doneTitle').textContent = title; $('doneText').textContent = text;
+  }
+  function day(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    return isNaN(d) ? iso : d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+  call('view').then(function (j) {
+    if (!j.ok) return finish('This link is not available', j.message);
+    $('loading').hidden = true; $('form').hidden = false;
+    $('intro').textContent = 'A family asked ' + j.funeralHome + ' to confirm this memorial page on PDFAM.';
+    $('name').textContent = j.name;
+    $('dates').textContent = day(j.birthDate) + ' to ' + day(j.passDate);
+    $('steward').textContent = j.steward + ' (' + j.relationship + ')';
+  }).catch(function () { finish('Something went wrong', 'Please check your connection and open the link again.'); });
+  function answer(action) {
+    var pin = $('pin').value.trim();
+    if (!/^\d{6}$/.test(pin)) { $('error').textContent = 'Please enter the 6-digit PIN.'; return; }
+    $('error').textContent = ''; $('yes').disabled = $('no').disabled = true;
+    call(action, pin).then(function (j) {
+      if (j.ok) {
+        return finish('Thank you', j.confirmed ? 'The memorial page is now confirmed. You can close this page.' : 'PDFAM will review this request. Nothing has been unlocked. You can close this page.');
+      }
+      if (j.status === 410 || j.status === 429) return finish('This link is not available', j.message);
+      $('error').textContent = j.message; $('yes').disabled = $('no').disabled = false;
+    }).catch(function () {
+      $('error').textContent = 'Please check your connection and try again.'; $('yes').disabled = $('no').disabled = false;
+    });
+  }
+  $('yes').onclick = function () { answer('confirm'); };
+  $('no').onclick = function () { answer('not_correct'); };
+})();
+</script>
+</body>
+</html>
