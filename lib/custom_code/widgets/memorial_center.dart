@@ -20,6 +20,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:video_player/video_player.dart';
 import '/custom_code/widgets/private_love_flow.dart';
 import '/custom_code/widgets/get_paid_card.dart';
 
@@ -65,7 +67,11 @@ Future<(String, String)> _upload(
   final ref = FirebaseStorage.instance.ref(path);
   final type = ext == 'pdf'
       ? 'application/pdf'
-      : (ext == 'png' ? 'image/png' : 'image/jpeg');
+      : ext == 'mp4'
+          ? 'video/mp4'
+          : ext == 'mov'
+              ? 'video/quicktime'
+              : (ext == 'png' ? 'image/png' : 'image/jpeg');
   await ref.putData(bytes, SettableMetadata(contentType: type));
   return (path, await ref.getDownloadURL());
 }
@@ -488,7 +494,7 @@ class _VerifyState extends State<PdfamVerificationScreen> {
   String mode = '', certificate = '', photoId = '', error = '';
   String link = '', partner = '';
   final code = TextEditingController();
-  bool busy = false;
+  bool busy = false, sent = false;
 
   @override
   void dispose() {
@@ -550,7 +556,7 @@ class _VerifyState extends State<PdfamVerificationScreen> {
           'certificatePath': certificate,
           'idPath': photoId,
         });
-        if (mounted) _done();
+        sent = true;
       });
 
   Future<void> _start() => _run(() async {
@@ -626,9 +632,16 @@ class _VerifyState extends State<PdfamVerificationScreen> {
 
   @override
   Widget build(BuildContext context) => _screen('Verification', [
-        Text('Confirm the family connection', style: _serif(22)),
+        Text(sent ? 'Documents received' : 'Confirm the family connection',
+            style: _serif(22)),
         const SizedBox(height: 20),
-        if (mode.isEmpty) ...[
+        if (sent) ...[
+          const Text(
+              'The PDFAM team will review them. We will tell you as soon as they have looked.',
+              style: TextStyle(color: _muted, height: 1.4)),
+          const SizedBox(height: 20),
+          _goldButton('Done', _done),
+        ] else if (mode.isEmpty) ...[
           _way(Icons.bolt_outlined, 'Funeral Home Fast-Track',
               'Usually confirmed within hours', () {
             setState(() => mode = 'funeral');
@@ -677,7 +690,7 @@ class _VerifyState extends State<PdfamVerificationScreen> {
               child:
                   Text(error, style: const TextStyle(color: Colors.redAccent))),
         const SizedBox(height: 8),
-        if (mode.isNotEmpty && link.isEmpty)
+        if (!sent && mode.isNotEmpty && link.isEmpty)
           TextButton(
               onPressed: busy
                   ? null
@@ -687,10 +700,11 @@ class _VerifyState extends State<PdfamVerificationScreen> {
                       }),
               child: const Text('Choose another way',
                   style: TextStyle(color: _gold))),
-        TextButton(
-            onPressed: busy ? null : _done,
-            child: Text(link.isEmpty ? 'Do this later' : 'Done',
-                style: const TextStyle(color: _muted))),
+        if (!sent)
+          TextButton(
+              onPressed: busy ? null : _done,
+              child: Text(link.isEmpty ? 'Do this later' : 'Done',
+                  style: const TextStyle(color: _muted))),
       ]);
 }
 
@@ -926,6 +940,29 @@ class _MemorialState extends State<PdfamMemorialScreen> {
     ]);
   }
 
+  Future<void> _changePhoto(Map<String, dynamic> p) async {
+    try {
+      final bytes = await _pickPhoto();
+      if (bytes == null) return;
+      final (_, url) = await _upload('memorial', bytes, 'jpg');
+      await _call(
+          'updateMemorialPage',
+          {
+            'memorialId': widget.memorialId,
+            'name': p['name'],
+            'photoUrl': url,
+            'birthDate': p['birthDate'],
+            'passDate': p['passDate'],
+            'story': p['story'] ?? '',
+            'relationship': p['relationship'] ?? '',
+          },
+          'Photo updated');
+      _load();
+    } catch (_) {
+      _say(context, 'Could not upload the photo.');
+    }
+  }
+
   Future<void> _addItem(String type) async {
     await _sheet(context, _ItemForm(widget.memorialId, type));
     _load();
@@ -973,13 +1010,19 @@ class _MemorialState extends State<PdfamMemorialScreen> {
       if (reels.isNotEmpty || steward)
         _section('Story Reels', [
           for (final r in reels) ...[
-            if (r['mediaType'] == 'photo') _image(r['mediaUrl'].toString()),
+            if (r['mediaType'] == 'photo')
+              _image(r['mediaUrl'].toString())
+            else
+              _outline(
+                  'Play video',
+                  () => launchUrl(Uri.parse(r['mediaUrl'].toString())),
+                  Icons.play_circle_outline),
             if (r['caption'] != '')
               Text(r['caption'].toString(),
                   style: const TextStyle(color: Colors.white)),
             if (steward) _removeItem(r) else const SizedBox(height: 12),
           ],
-          if (steward) _outline('Add a photo reel', () => _addItem('reel')),
+          if (steward) _outline('Add a story reel', () => _addItem('reel')),
         ]),
       if (cards.isNotEmpty || steward)
         _section('Pass-It-On', [
@@ -1027,18 +1070,31 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                   .copyWith(fontStyle: FontStyle.italic, letterSpacing: 1))),
       const SizedBox(height: 14),
       Center(
-        child: Container(
-          padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(
-              shape: BoxShape.circle, border: Border.all(color: _gold)),
-          child: CircleAvatar(
-              radius: 52,
-              backgroundColor: _card,
-              backgroundImage: photo.isEmpty ? null : NetworkImage(photo),
-              child: photo.isEmpty
-                  ? const Icon(Icons.local_florist_outlined,
-                      color: _gold, size: 36)
-                  : null),
+        child: GestureDetector(
+          onTap: steward ? () => _changePhoto(p) : null,
+          child: Stack(children: [
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle, border: Border.all(color: _gold)),
+              child: CircleAvatar(
+                  radius: 52,
+                  backgroundColor: _card,
+                  backgroundImage: photo.isEmpty ? null : NetworkImage(photo),
+                  child: photo.isEmpty
+                      ? const Icon(Icons.local_florist_outlined,
+                          color: _gold, size: 36)
+                      : null),
+            ),
+            if (steward)
+              const Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: CircleAvatar(
+                      radius: 17,
+                      backgroundColor: _gold,
+                      child: Icon(Icons.photo_camera, size: 18, color: _navy))),
+          ]),
         ),
       ),
       const SizedBox(height: 14),
@@ -1134,6 +1190,7 @@ class _ItemFormState extends State<_ItemForm> {
       c = TextEditingController();
   String media = '', error = '';
   bool busy = false;
+  int seconds = 0; // above zero when the reel is a video
 
   @override
   void dispose() {
@@ -1151,8 +1208,42 @@ class _ItemFormState extends State<_ItemForm> {
       final (_, url) = await _upload(
           widget.type == 'reel' ? 'reels' : 'cards', bytes, 'jpg');
       media = url;
+      seconds = 0;
     } catch (_) {
       error = 'Could not upload the photo.';
+    }
+    if (mounted) setState(() => busy = false);
+  }
+
+  Future<void> _video() async {
+    final f = await ImagePicker().pickVideo(
+        source: ImageSource.gallery, maxDuration: const Duration(seconds: 30));
+    if (f == null) return;
+    setState(() {
+      busy = true;
+      error = '';
+    });
+    try {
+      final player = VideoPlayerController.networkUrl(Uri.parse(f.path));
+      var length = 1;
+      try {
+        await player.initialize();
+        length = player.value.duration.inMilliseconds;
+      } finally {
+        await player.dispose();
+      }
+      if (length > 30500) {
+        error = 'Videos can be up to 30 seconds.';
+      } else if (await f.length() > 25 * 1024 * 1024) {
+        error = 'That file is over 25 MB.';
+      } else {
+        final ext = f.name.toLowerCase().endsWith('.mov') ? 'mov' : 'mp4';
+        final (_, url) = await _upload('reels', await f.readAsBytes(), ext);
+        media = url;
+        seconds = (length / 1000).round().clamp(1, 30);
+      }
+    } catch (_) {
+      error = 'Could not upload the video.';
     }
     if (mounted) setState(() => busy = false);
   }
@@ -1170,7 +1261,8 @@ class _ItemFormState extends State<_ItemForm> {
         'payload': {
           'visibility': 'public',
           if (t == 'reel') ...{
-            'media_type': 'photo',
+            'media_type': seconds > 0 ? 'video' : 'photo',
+            if (seconds > 0) 'duration_sec': seconds,
             'media_url': media,
             'caption': a.text.trim()
           },
@@ -1218,16 +1310,25 @@ class _ItemFormState extends State<_ItemForm> {
         children: [
           Text(
               t == 'reel'
-                  ? 'Add a photo reel'
+                  ? 'Add a story reel'
                   : t == 'card'
                       ? 'Add a Pass-It-On card'
                       : 'Their song',
               style: _serif(18)),
           const SizedBox(height: 16),
           if (t != 'anthem') ...[
-            _outline(media.isEmpty ? 'Choose a photo' : 'Photo added', _photo,
+            _outline(
+                media.isNotEmpty && seconds == 0
+                    ? 'Photo added'
+                    : 'Choose a photo',
+                busy ? null : _photo,
                 Icons.photo_outlined),
             const SizedBox(height: 12),
+            if (t == 'reel') ...[
+              _outline(seconds > 0 ? 'Video added' : 'Choose a video',
+                  busy ? null : _video, Icons.videocam_outlined),
+              const SizedBox(height: 12),
+            ],
           ],
           if (t == 'reel') _text(a, 'Caption', 150),
           if (t == 'card') ...[

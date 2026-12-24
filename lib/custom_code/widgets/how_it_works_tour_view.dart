@@ -48,7 +48,57 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
       'Protection',
       'Beneficiaries, trusted people and help when you need it'
     ),
+    (
+      Icons.people_outline,
+      'Personal & Memorial Pages',
+      "Your Own Page: open anytime from Home → Preview My Legacy Page (or tap your profile photo). A Loved One's Memorial Page: create via Protect → Create a Memorial Page (or right at signup), verify with a Funeral Home Partner PIN or Death Certificate + ID, and find it anytime in Protect (Memorial: [Name]) or by searching its @handle."
+    ),
   ];
+
+  static const List<(String, List<String>)> _guide = [
+    (
+      'Setting Up Your Own Page (Living Member)',
+      [
+        'Sign up with your name, email, and claim your personal @handle.',
+        'Tap Preview My Legacy Page on Home (or tap your profile photo) to upload your photo, bio, Story Reels, and Pass-It-On cards.',
+      ]
+    ),
+    (
+      'Setting Up a Page for Someone Who Already Passed (Memorial Page)',
+      [
+        "Sign up as yourself first using your own real name, email, and password (never create a fake login in the deceased person's name).",
+        'Go to Protect → Create a Memorial Page (or tap Honor a Loved One Who Passed right after signup).',
+        "Choose their Memorial @handle & upload their photo: Enter your loved one's name and memorial @handle (for example, @lolajames), then tap the camera icon on their profile circle to upload their photo—plus add Story Reels and Pass-It-On memories the exact same way as a regular page.",
+        'Complete verification to unlock payouts: Verify via your Funeral Home Partner PIN or upload the Certified Death Certificate + your Photo ID. Friends can send Love Tokens to the memorial @handle right away, and bank payouts unlock as soon as verification is approved.',
+        "Where to find it anytime: Open Protect → Memorial: [Loved One's Name] anytime to edit their photo, approve visitor tributes in Pending Tributes, or share their @handle.",
+      ]
+    ),
+  ];
+
+  Widget _guidePage() => Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: _card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _gold.withOpacity(0.35)),
+        ),
+        child: ListView(padding: const EdgeInsets.all(20), children: [
+          for (final (heading, steps) in _guide) ...[
+            Text(heading,
+                style: const TextStyle(
+                    color: _gold, fontSize: 17, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 10),
+            for (var n = 0; n < steps.length; n++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text('${n + 1}. ${steps[n]}',
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 14, height: 1.45)),
+              ),
+            const SizedBox(height: 10),
+          ],
+        ]),
+      );
 
   @override
   void dispose() {
@@ -64,14 +114,15 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
 
   @override
   Widget build(BuildContext context) {
-    final last = _i == _cards.length - 1;
+    final last = _i == _cards.length; // the step-by-step guide
     return Column(children: [
       Expanded(
         child: PageView.builder(
           controller: _pc,
-          itemCount: _cards.length,
+          itemCount: _cards.length + 1,
           onPageChanged: (v) => setState(() => _i = v),
           itemBuilder: (_, i) {
+            if (i == _cards.length) return _guidePage();
             final c = _cards[i];
             return Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
@@ -115,7 +166,7 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
       ),
       const SizedBox(height: 14),
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-        for (var k = 0; k < _cards.length; k++)
+        for (var k = 0; k <= _cards.length; k++)
           Container(
             width: k == _i ? 22 : 8,
             height: 8,

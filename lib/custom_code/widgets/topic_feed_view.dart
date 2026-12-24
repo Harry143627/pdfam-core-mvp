@@ -58,6 +58,7 @@ Future<String?> pdfamOpenShareThought(BuildContext context,
     context: context,
     isScrollControlled: true,
     useRootNavigator: true,
+    useSafeArea: true,
     backgroundColor: _navy,
     shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20))),

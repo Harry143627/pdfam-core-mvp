@@ -23,7 +23,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// previous category's layers, awaits the new layers' load, enables one and,
 /// if the mix is playing, starts it. A layer that fails to load shows an
 /// inline message instead of failing silently.
-class SoundscapeMixerPanel extends StatefulWidget {
+class SoundscapeMixerPanel extends StatelessWidget {
   const SoundscapeMixerPanel({
     super.key,
     this.width,
@@ -34,10 +34,36 @@ class SoundscapeMixerPanel extends StatefulWidget {
   final double? height;
 
   @override
-  State<SoundscapeMixerPanel> createState() => _SoundscapeMixerPanelState();
+  Widget build(BuildContext context) => Center(
+        child: TextButton.icon(
+          onPressed: () => showModalBottomSheet<void>(
+            context: context,
+            useRootNavigator: true,
+            useSafeArea: true,
+            isScrollControlled: true,
+            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+            builder: (ctx) => SizedBox(
+              height: MediaQuery.of(ctx).size.height * 0.85,
+              child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                  children: const [_MixerBody()]),
+            ),
+          ),
+          icon: const Icon(Icons.tune, color: Color(0xFFE5C185), size: 18),
+          label: const Text('Ambient mixer',
+              style: TextStyle(color: Color(0xFFE5C185), fontSize: 13.5)),
+        ),
+      );
 }
 
-class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
+class _MixerBody extends StatefulWidget {
+  const _MixerBody();
+
+  @override
+  State<_MixerBody> createState() => _SoundscapeMixerPanelState();
+}
+
+class _SoundscapeMixerPanelState extends State<_MixerBody> {
   final SoundscapeEngine engine = SoundscapeEngine.instance;
 
   static const List<String> _categories = [
@@ -163,7 +189,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
     }
     final layers = _byCategory[_category]!;
     if (layers.isEmpty) {
-      _snack('Sound layers for $_category are coming soon');
+      _snack("This sound couldn't load");
       return;
     }
     await _ensureLoaded(_category);
@@ -263,38 +289,6 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
           }).toList(),
         ),
         const SizedBox(height: 14),
-        ValueListenableBuilder<bool>(
-          valueListenable: engine.mixPlaying,
-          builder: (context, playing, _) {
-            return PdfamTapEffect(
-              onTap: () => _togglePlayMix(playing),
-              borderRadius: 22.0,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-                decoration: BoxDecoration(
-                  color: theme.primary,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(playing ? Icons.pause : Icons.play_arrow,
-                        color: theme.primaryBackground, size: 22),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(playing ? 'Pause' : 'Play ' + _category,
-                          softWrap: true,
-                          style: _t(14, theme.primaryBackground,
-                              w: FontWeight.w600)),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 14),
         if (_loading || _switching)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 30),
@@ -309,7 +303,7 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
               color: theme.secondaryBackground,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Text('Sound layers for $_category are coming soon.',
+            child: Text('No sound layers here. Try another tab.',
                 style: _t(14, theme.secondaryText)),
           )
         else
@@ -517,12 +511,6 @@ class _SoundscapeMixerPanelState extends State<SoundscapeMixerPanel> {
         ),
       ],
     );
-    return SizedBox(
-      width: widget.width ?? double.infinity,
-      height: widget.height,
-      child: widget.height == null
-          ? content
-          : SingleChildScrollView(child: content),
-    );
+    return content;
   }
 }

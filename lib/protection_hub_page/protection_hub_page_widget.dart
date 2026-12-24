@@ -221,7 +221,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                       ].divide(SizedBox(width: 6.0)),
                     ),
                     Container(
-                      height: 160.0,
+                      height: 220.0,
                     ),
                   ],
                 ),

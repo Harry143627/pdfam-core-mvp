@@ -10,10 +10,13 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'dart:math' as math;
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '/custom_code/actions/soundscape_stop_all.dart';
+import '/custom_code/widgets/connect_your_music_card.dart';
+import '/custom_code/widgets/plan_comparison.dart';
 
 const Color _gold = Color(0xFFE5C185);
 const Color _navy = Color(0xFF0B1030);
@@ -23,7 +26,33 @@ const Color _muted = Color(0xFFA0A5C2);
 TextStyle _t(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
 
-/// Healing Sounds: category pills, glowing circular player, Featured Tribute Track.
+const List<(String, String)> _genres = [
+  ('hiphop', 'Hip-Hop'),
+  ('rnb_soul', 'R&B / Soul'),
+  ('jazz', 'Jazz'),
+  ('gospel', 'Gospel / Christian'),
+  ('islamic', 'Islamic'),
+  ('classical', 'Classical & Instrumental'),
+  ('calm', 'Universal Calm'),
+];
+
+/// Kept for the session so reopening a genre is instant.
+Map<String, dynamic>? _catalog;
+
+Future<Map<String, dynamic>> _loadCatalog() async {
+  final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
+      .httpsCallable('listSounds')
+      .call();
+  return _catalog = Map<String, dynamic>.from(r.data as Map);
+}
+
+Future<void> _open(String url) async {
+  try {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  } catch (_) {}
+}
+
+/// Sounds: genre pills and the featured track.
 class HealingSoundsView extends StatefulWidget {
   const HealingSoundsView({super.key, this.width, this.height});
   final double? width, height;
@@ -31,24 +60,118 @@ class HealingSoundsView extends StatefulWidget {
   State<HealingSoundsView> createState() => _HealingSoundsViewState();
 }
 
-class _HealingSoundsViewState extends State<HealingSoundsView>
-    with SingleTickerProviderStateMixin {
-  final SoundscapeEngine engine = SoundscapeEngine.instance;
-  late final AnimationController _anim =
-      AnimationController(vsync: this, duration: const Duration(seconds: 3))
-        ..repeat();
-  // label -> genre stored on the track
-  static const List<List<String>> _cats = [
-    ['All', ''],
-    ['Christian', 'Gospel'],
-    ['Islamic', 'Islamic'],
-    ['Universal Mindfulness', 'Universal Mindfulness'],
-  ];
-  List<Map<String, dynamic>> _all = [];
-  List<Map<String, dynamic>> _list = [];
+class _HealingSoundsViewState extends State<HealingSoundsView> {
   Map<String, dynamic>? _featured;
-  String _cat = 'All';
-  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCatalog().then((c) {
+      final f = c['featured'];
+      if (mounted && f is Map) {
+        setState(() => _featured = Map<String, dynamic>.from(f));
+      }
+    }).catchError((_) {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final f = _featured ?? const <String, dynamic>{};
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 12),
+      SizedBox(
+        height: 40,
+        child: ListView(scrollDirection: Axis.horizontal, children: [
+          for (final (id, label) in _genres)
+            GestureDetector(
+              onTap: () => showModalBottomSheet<void>(
+                context: context,
+                useRootNavigator: true,
+                useSafeArea: true,
+                isScrollControlled: true,
+                backgroundColor: _navy,
+                shape: const RoundedRectangleBorder(
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(20))),
+                builder: (_) => _GenreSheet(id, label),
+              ),
+              child: Container(
+                margin: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: _card,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: _gold.withOpacity(0.3)),
+                ),
+                child: Text(label, style: _t(13, Colors.white)),
+              ),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 20),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+            color: _card,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _gold.withOpacity(0.3))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Featured Tribute Track',
+              style: _t(14, _muted, w: FontWeight.w600)),
+          const SizedBox(height: 12),
+          Row(children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                  color: _gold.withOpacity(0.16),
+                  borderRadius: BorderRadius.circular(12)),
+              child: const Icon(Icons.favorite, color: _gold, size: 24),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text((f['title'] ?? 'Tell Me, How Is Heaven').toString(),
+                        style: _t(15, Colors.white, w: FontWeight.w700)),
+                    Text((f['subtitle'] ?? 'May the Lord Studio').toString(),
+                        style: _t(12.5, _muted)),
+                  ]),
+            ),
+            GestureDetector(
+              onTap: () => _open(
+                  (f['url'] ?? 'https://www.youtube.com/watch?v=XTK36WhFftM')
+                      .toString()),
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration:
+                    const BoxDecoration(color: _gold, shape: BoxShape.circle),
+                child: const Icon(Icons.play_arrow, color: _navy, size: 24),
+              ),
+            ),
+          ]),
+        ]),
+      ),
+      const SizedBox(height: 8),
+    ]);
+  }
+}
+
+class _GenreSheet extends StatefulWidget {
+  const _GenreSheet(this.id, this.label);
+  final String id, label;
+  @override
+  State<_GenreSheet> createState() => _GenreSheetState();
+}
+
+class _GenreSheetState extends State<_GenreSheet> {
+  final SoundscapeEngine engine = SoundscapeEngine.instance;
+  Map<String, dynamic>? _genre;
+  String _error = '';
 
   @override
   void initState() {
@@ -56,291 +179,182 @@ class _HealingSoundsViewState extends State<HealingSoundsView>
     _load();
   }
 
-  @override
-  void dispose() {
-    _anim.dispose();
-    super.dispose();
-  }
-
   Future<void> _load() async {
+    setState(() => _error = '');
     try {
-      final snap = await FirebaseFirestore.instance
-          .collection('soundscapeTracks')
-          .where('is_active', isEqualTo: true)
-          .get();
-      final items = snap.docs.map((d) => {...d.data(), 'id': d.id}).toList();
-      num so(Map<String, dynamic> m) => (m['sort_order'] ?? 0) as num;
-      items.sort((a, b) => so(a).compareTo(so(b)));
-      _all = items
-          .where((m) =>
-              (m['kind'] ?? 'track') == 'track' &&
-              (m['audio_url'] ?? '').toString().trim().isNotEmpty)
-          .toList();
-      final yt = items
-          .where((m) =>
-              m['kind'] == 'youtube' &&
-              (m['audio_url'] ?? '').toString().isNotEmpty)
-          .toList();
-      if (yt.isNotEmpty) {
-        final i = yt.indexWhere((m) =>
-            (m['title'] ?? '').toString().toLowerCase().contains('heaven'));
-        _featured = yt[i >= 0 ? i : 0];
+      final c = _catalog ?? await _loadCatalog();
+      final g = (c['genres'] as Map)[widget.id];
+      if (g == null) {
+        _catalog = null;
+        throw StateError('missing');
       }
-      await _apply('All', first: true);
-    } catch (_) {}
-    if (mounted) setState(() => _loading = false);
-  }
-
-  Future<void> _apply(String label, {bool first = false}) async {
-    final genre = _cats.firstWhere((c) => c[0] == label)[1];
-    final list = genre.isEmpty
-        ? _all
-        : _all
-            .where((m) => (m['genre'] ?? '').toString().trim() == genre)
-            .toList();
-    if (!first && list.isEmpty) {
+      if (mounted) setState(() => _genre = Map<String, dynamic>.from(g as Map));
+    } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('No tracks in this category yet')));
+        setState(() => _error = 'Could not load these sounds. Tap to retry.');
       }
-      return;
     }
-    final urls = list.map((m) => m['audio_url'].toString()).toList();
-    final was = engine.isPlaying.value;
-    if (mounted)
-      setState(() {
-        _cat = label;
-        _list = list;
-      });
+  }
+
+  /// Hosted audio plays here; tapping the playing item pauses it.
+  Future<void> _play(List<String> urls, int i) async {
     if (urls.join('|') != engine.urls.join('|')) {
-      await engine.loadPlaylist(urls, 0);
-      if (!first && was && urls.isNotEmpty) await engine.playPause();
+      await engine.loadPlaylist(urls, i);
+      await engine.playPause();
+    } else if (engine.currentIndex.value == i) {
+      await engine.playPause();
+    } else {
+      await engine.playIndex(i);
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _save() async {
+    final picked = await pdfamPickMusicLink(context);
+    if (picked == null || !mounted) return;
+    try {
+      await FirebaseFunctions.instanceFor(region: 'us-central1')
+          .httpsCallable('addSavedSong')
+          .call({
+        'title': picked['title'],
+        'url': picked['url'],
+        'genre': widget.id
+      });
+    } on FirebaseFunctionsException catch (e) {
+      if (!mounted) return;
+      if (e.code == 'resource-exhausted') {
+        pdfamPlans(context);
+      } else {
+        setState(() => _error = e.message ?? 'Could not save that link.');
+      }
     }
   }
 
-  String _fmt(Duration d) => '${d.inMinutes} mins';
-
-  Future<void> _openFeatured() async {
-    final url = (_featured?['audio_url'] ?? '').toString();
-    final u = url.isEmpty
-        ? 'https://www.youtube.com/results?search_query=Tell+Me+How+Is+Heaven+May+the+Lord+Studio'
-        : url;
-    try {
-      await launchUrl(Uri.parse(u), mode: LaunchMode.externalApplication);
-    } catch (_) {}
-  }
-
-  Widget _pill(String label) {
-    final sel = _cat == label;
-    return GestureDetector(
-      onTap: () => _apply(label),
-      child: Container(
-        margin: const EdgeInsets.only(right: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: sel ? _gold : _card,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: sel ? _gold : _gold.withOpacity(0.3)),
-        ),
-        child: Text(label,
-            style: _t(13, sel ? _navy : Colors.white,
-                w: sel ? FontWeight.w800 : FontWeight.w500)),
-      ),
-    );
-  }
-
-  Widget _ctl(IconData i, VoidCallback onTap,
-          {double size = 30, bool big = false}) =>
+  Widget _row(IconData icon, String title, String subtitle, IconData trail,
+          VoidCallback onTap) =>
       GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          width: big ? 58 : 44,
-          height: big ? 58 : 44,
-          decoration: big
-              ? const BoxDecoration(color: _gold, shape: BoxShape.circle)
-              : null,
-          child: Icon(i, color: big ? _navy : _gold, size: size),
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: _card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withOpacity(0.3))),
+          child: Row(children: [
+            Icon(icon, color: _gold, size: 24),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        style: _t(14.5, Colors.white, w: FontWeight.w600)),
+                    if (subtitle.isNotEmpty)
+                      Text(subtitle, style: _t(12, _muted)),
+                  ]),
+            ),
+            Icon(trail, color: _gold, size: 20),
+          ]),
         ),
       );
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const SizedBox(height: 12),
-      SizedBox(
-        height: 40,
-        child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [for (final c in _cats) _pill(c[0])]),
-      ),
-      const SizedBox(height: 20),
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.5)),
-        ),
-        child: ValueListenableBuilder<int>(
-          valueListenable: engine.currentIndex,
-          builder: (context, index, _) {
-            final has = _list.isNotEmpty && index < _list.length;
-            final track = has ? _list[index] : null;
-            final title = track != null
-                ? (track['title'] ?? '').toString()
-                : (_loading ? 'Loading sounds...' : 'Choose a sound');
-            return Column(children: [
-              ValueListenableBuilder<bool>(
-                valueListenable: engine.isPlaying,
-                builder: (context, playing, _) => AnimatedBuilder(
-                  animation: _anim,
-                  builder: (context, __) => SizedBox(
-                    width: 170,
-                    height: 170,
-                    child: CustomPaint(
-                        painter: _WavePainter(_anim.value, playing)),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(title,
-                  textAlign: TextAlign.center,
-                  style: _t(18, Colors.white, w: FontWeight.w700)),
-              const SizedBox(height: 4),
-              ValueListenableBuilder<Duration>(
-                valueListenable: engine.duration,
-                builder: (context, dur, _) {
-                  final cat =
-                      track == null ? '' : (track['genre'] ?? '').toString();
-                  final len = dur.inSeconds > 0 ? _fmt(dur) : '';
-                  return Text(
-                      [if (cat.isNotEmpty) cat, if (len.isNotEmpty) len]
-                          .join(' \u00b7 '),
-                      textAlign: TextAlign.center,
-                      style: _t(13, _muted));
-                },
-              ),
-              const SizedBox(height: 12),
-              ValueListenableBuilder<bool>(
-                valueListenable: engine.isPlaying,
-                builder: (context, playing, _) =>
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  _ctl(Icons.skip_previous, () {
-                    if (_list.isNotEmpty)
-                      engine.playIndex(engine.currentIndex.value - 1);
-                  }),
-                  const SizedBox(width: 18),
-                  _ctl(playing ? Icons.pause : Icons.play_arrow,
-                      () => engine.playPause(),
-                      size: 32, big: true),
-                  const SizedBox(width: 18),
-                  _ctl(Icons.skip_next, () {
-                    if (_list.isNotEmpty)
-                      engine.playIndex(engine.currentIndex.value + 1);
-                  }),
-                ]),
-              ),
-            ]);
-          },
-        ),
-      ),
-      if (_featured != null) ...[
-        const SizedBox(height: 20),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-              color: _card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.3))),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Featured Tribute Track',
-                style: _t(14, _muted, w: FontWeight.w600)),
-            const SizedBox(height: 10),
-            Row(children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                    color: _gold.withOpacity(0.16),
-                    borderRadius: BorderRadius.circular(12)),
-                child: const Icon(Icons.favorite, color: _gold, size: 24),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                          (_featured!['title'] ?? 'Tell Me, How Is Heaven')
-                              .toString(),
-                          style: _t(15, Colors.white, w: FontWeight.w700)),
-                      Text(
-                          (_featured!['artist_label'] ?? 'May the Lord Studio')
-                              .toString(),
-                          style: _t(12.5, _muted)),
-                    ]),
-              ),
-              GestureDetector(
-                onTap: _openFeatured,
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration:
-                      const BoxDecoration(color: _gold, shape: BoxShape.circle),
-                  child: const Icon(Icons.play_arrow, color: _navy, size: 24),
-                ),
-              ),
-            ]),
+    final items = [
+      for (final e in (_genre?['items'] as List? ?? const []))
+        Map<String, dynamic>.from(e as Map)
+    ];
+    final audio = [
+      for (final m in items)
+        if (m['kind'] == 'audio') m['url'].toString()
+    ];
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    return ConstrainedBox(
+      constraints:
+          BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.85),
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+        children: [
+          Row(children: [
+            Expanded(
+                child: Text(widget.label,
+                    style: _t(20, Colors.white, w: FontWeight.w700))),
+            IconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(Icons.close, color: _gold)),
           ]),
-        ),
-      ],
-      const SizedBox(height: 20),
-    ]);
+          if (_genre != null) ...[
+            const SizedBox(height: 4),
+            Text((_genre!['reflection'] ?? '').toString(),
+                style: _t(14, const Color(0xFFD9C39A))
+                    .copyWith(fontStyle: FontStyle.italic, height: 1.4)),
+            const SizedBox(height: 20),
+          ],
+          if (_genre == null && _error.isEmpty)
+            const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator(color: _gold))),
+          if (_error.isNotEmpty)
+            TextButton(
+                onPressed: _load, child: Text(_error, style: _t(13, _muted))),
+          for (final m in items)
+            if (m['kind'] == 'audio')
+              ValueListenableBuilder<bool>(
+                valueListenable: engine.isPlaying,
+                builder: (_, playing, __) {
+                  final i = audio.indexOf(m['url'].toString());
+                  final on = playing &&
+                      engine.urls.join('|') == audio.join('|') &&
+                      engine.currentIndex.value == i;
+                  return _row(
+                      Icons.music_note,
+                      m['title'].toString(),
+                      (m['subtitle'] ?? '').toString(),
+                      on ? Icons.pause : Icons.play_arrow,
+                      () => _play(audio, i));
+                },
+              )
+            else
+              _row(
+                  pdfamServiceIcon(pdfamMusicService(m['url'].toString())),
+                  m['title'].toString(),
+                  (m['subtitle'] ?? '').toString(),
+                  Icons.open_in_new,
+                  () => _open(m['url'].toString())),
+          if (uid != null) ...[
+            StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              stream: FirebaseFirestore.instance
+                  .collection('users')
+                  .doc(uid)
+                  .collection('savedSongs')
+                  .where('genre', isEqualTo: widget.id)
+                  .snapshots(),
+              builder: (_, s) => Column(children: [
+                for (final d in s.data?.docs ?? [])
+                  _row(
+                      pdfamServiceIcon((d.data()['service'] ?? '').toString()),
+                      (d.data()['title'] ?? '').toString(),
+                      'Saved by you',
+                      Icons.open_in_new,
+                      () => _open((d.data()['url'] ?? '').toString())),
+              ]),
+            ),
+            OutlinedButton(
+              onPressed: _save,
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: _gold,
+                  minimumSize: const Size.fromHeight(48),
+                  side: BorderSide(color: _gold.withOpacity(0.5)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16))),
+              child: const Text('+ Save a Song or Playlist here'),
+            ),
+          ],
+        ],
+      ),
+    );
   }
-}
-
-class _WavePainter extends CustomPainter {
-  _WavePainter(this.t, this.playing);
-  final double t;
-  final bool playing;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final glow = Paint()
-      ..color = _gold.withOpacity(0.18)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18);
-    canvas.drawCircle(c, size.width * 0.38, glow);
-    final ring = Paint()
-      ..color = _gold.withOpacity(0.6)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6;
-    canvas.drawCircle(c, size.width * 0.46, ring);
-    final bar = Paint()
-      ..color = _gold
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    const n = 48;
-    final r0 = size.width * 0.28;
-    for (int i = 0; i < n; i++) {
-      final a = i / n * 2 * math.pi;
-      final amp = playing
-          ? 0.5 +
-              0.5 *
-                  math.sin(a * 3 + t * 2 * math.pi * 2) *
-                  math.cos(a * 5 - t * 2 * math.pi)
-          : 0.25;
-      final len = 4 + 14 * amp.abs();
-      final p1 = c + Offset(math.cos(a), math.sin(a)) * r0;
-      final p2 = c + Offset(math.cos(a), math.sin(a)) * (r0 + len);
-      canvas.drawLine(p1, p2, bar);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _WavePainter old) =>
-      old.t != t || old.playing != playing;
 }

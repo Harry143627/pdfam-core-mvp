@@ -16,6 +16,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '/custom_code/widgets/memorial_center.dart';
 import '/app_state.dart';
 import '/custom_code/widgets/pitch_demo_listener.dart';
 import '/custom_code/widgets/partner_offers_section.dart';
@@ -67,6 +68,28 @@ class _OnboardingGateState extends State<OnboardingGate> {
       if (await pitchIsDemoAccount()) return;
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
+      // Brand-new accounts choose what they came to do before anything else.
+      final me = FirebaseAuth.instance.currentUser?.uid;
+      if (me != null) {
+        final s = await FirebaseFirestore.instance
+            .collection('profileSettings')
+            .doc(me)
+            .get();
+        if (s.data()?['onboardingDone'] == false && mounted) {
+          final nav = Navigator.of(context, rootNavigator: true);
+          final memorial = await nav.push<bool>(
+              MaterialPageRoute<bool>(builder: (_) => const _StartChoice()));
+          if (memorial == true && mounted) {
+            nav.push(MaterialPageRoute<void>(
+                builder: (_) => const PdfamMemorialFormScreen()));
+            // The memorial steps replace each other; wait until they are all closed.
+            do {
+              await Future<void>.delayed(const Duration(milliseconds: 400));
+            } while (mounted && ModalRoute.of(context)?.isCurrent != true);
+          }
+          if (!mounted) return;
+        }
+      }
       if (prefs.getBool(kPdfamOnboardingKey) != true) {
         await showPdfamWelcomeSlides(context);
         await prefs.setBool(kPdfamOnboardingKey, true);
@@ -258,6 +281,69 @@ Widget _goldButton(String label, VoidCallback? tap) => SizedBox(
         child: Text(label,
             style:
                 const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))));
+
+/// First step after sign-up: my own page, or a memorial for a loved one.
+class _StartChoice extends StatelessWidget {
+  const _StartChoice();
+
+  Widget _card(BuildContext context, IconData icon, String title, String text,
+          bool memorial) =>
+      GestureDetector(
+        onTap: () => Navigator.pop(context, memorial),
+        child: Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 20),
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+              color: const Color(0xFF161D45),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withOpacity(0.6))),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, color: _gold, size: 34),
+            const SizedBox(height: 14),
+            Text(title,
+                style: GoogleFonts.lora(
+                    color: Colors.white,
+                    fontSize: 21,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            Text(text,
+                style: const TextStyle(
+                    color: Color(0xFFA0A5C2), fontSize: 14, height: 1.4)),
+          ]),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+      canPop: false,
+      child: Scaffold(
+          backgroundColor: _navy,
+          body: SafeArea(
+              child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 48, 24, 32),
+                  children: [
+                Text('Where would you like to begin?',
+                    style: GoogleFonts.lora(
+                        color: Colors.white,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w600)),
+                const SizedBox(height: 28),
+                _card(
+                    context,
+                    Icons.person_outline,
+                    'Set Up My Own Legacy Page',
+                    'For living members. Share your story and hold your memories close.',
+                    false),
+                _card(
+                    context,
+                    Icons.local_florist_outlined,
+                    'Honor a Loved One Who Passed',
+                    'Create a Memorial Page under your own account.',
+                    true),
+              ]))));
+}
 
 class _Setup extends StatefulWidget {
   const _Setup(this.uid, this.hasHandle, {this.fixOnly = false});

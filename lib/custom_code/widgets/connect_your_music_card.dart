@@ -403,8 +403,8 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('My Tribute Songs & Playlists',
-                maxLines: 2,
+            Text('Bring Your Own Music (Apple Music, Spotify & YouTube)',
+                maxLines: 3,
                 style: _t(17, theme.primaryText, w: FontWeight.w600)),
             const SizedBox(height: 12),
             if (_uid != null) ...[

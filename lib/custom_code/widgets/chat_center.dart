@@ -424,11 +424,22 @@ class _ChatCenterState extends State<ChatCenter> {
         behavior: HitTestBehavior.opaque,
         onTap: () => pdfamOpenMessages(context),
         child: Stack(clipBehavior: Clip.none, children: [
-          const Icon(Icons.chat_bubble_outline, size: 21, color: _gold),
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: FlutterFlowTheme.of(context).tertiary,
+              border: Border.all(
+                  color: FlutterFlowTheme.of(context).primary.withOpacity(0.6)),
+            ),
+            child:
+                const Icon(Icons.chat_bubble_outline, size: 19, color: _gold),
+          ),
           if (client != null)
             Positioned(
-              right: -4,
-              top: -4,
+              right: 1,
+              top: 1,
               child: ValueListenableBuilder<bool>(
                 valueListenable: client!.unread,
                 builder: (_, on, __) => on
@@ -886,6 +897,65 @@ class _ThreadState extends State<PdfamThreadScreen> {
         ]));
   }
 
+  void _menu() {
+    final ch = channel;
+    if (ch == null) return;
+    final group = ch.name.isNotEmpty;
+    Map<String, dynamic> other = const {};
+    for (final m in ch.members) {
+      final u = _map(m['user']);
+      if (u['id'] != chat!.uid) other = u;
+    }
+    final handle = (other['name'] ?? 'member').toString().replaceFirst('@', '');
+    Widget row(IconData icon, String label, Future<void> Function() run) =>
+        Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          decoration: _box(),
+          child: ListTile(
+            leading: Icon(icon, color: _gold),
+            title: Text(label, style: const TextStyle(color: Colors.white)),
+            onTap: () async {
+              Navigator.pop(context);
+              try {
+                await run();
+              } catch (e) {
+                _say(context, _err(e));
+              }
+            },
+          ),
+        );
+    _sheet(
+        context,
+        Column(mainAxisSize: MainAxisSize.min, children: [
+          row(Icons.flag_outlined, 'Report', () async {
+            Map<String, dynamic>? last;
+            for (final m in ch.messages) {
+              if (_map(m['user'])['id'] != chat!.uid &&
+                  m['deleted_at'] == null) {
+                last = m;
+              }
+            }
+            if (last == null) {
+              _say(context, 'There is nothing from others to report yet.');
+              return;
+            }
+            await _fn('reportContent', {'kind': 'chat', 'id': last['id']});
+            _say(context, "Thanks, we'll review this.");
+          }),
+          if (group)
+            row(Icons.logout, 'Leave group', () async {
+              await _fn('leaveGroupChannel', {'channelId': widget.channelId});
+              if (mounted) Navigator.pop(context);
+            })
+          else if (other.isNotEmpty)
+            row(Icons.block_outlined, 'Block @$handle', () async {
+              await _fn('blockUserChat', {'otherUid': other['id']});
+              _say(context, 'Blocked');
+              if (mounted) Navigator.pop(context);
+            }),
+        ]));
+  }
+
   Widget _bubble(Map<String, dynamic> m) {
     final sender = _map(m['user']);
     final mine = sender['id'] == chat!.uid;
@@ -962,7 +1032,13 @@ class _ThreadState extends State<PdfamThreadScreen> {
     final group = (ch?.name ?? '').isNotEmpty;
     return Scaffold(
       backgroundColor: _navy,
-      appBar: _bar(ch == null ? '' : _title(ch).$1),
+      appBar: _bar(ch == null ? '' : _title(ch).$1, [
+        if (ch != null)
+          IconButton(
+              tooltip: 'Chat options',
+              onPressed: _menu,
+              icon: const Icon(Icons.more_horiz, color: _gold)),
+      ]),
       body: SafeArea(
         child: ch == null
             ? Center(
