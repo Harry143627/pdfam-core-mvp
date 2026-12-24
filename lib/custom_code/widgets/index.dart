@@ -98,3 +98,4 @@ export '/custom_code/widgets/healing_sounds_view.dart' show HealingSoundsView;
 export '/custom_code/widgets/profile_more_list.dart' show ProfileMoreList;
 export '/custom_code/widgets/chat_center.dart' show ChatCenter;
 export '/custom_code/widgets/memorial_center.dart' show MemorialCenter;
+export '/custom_code/widgets/sample_kit.dart' show SampleKit;

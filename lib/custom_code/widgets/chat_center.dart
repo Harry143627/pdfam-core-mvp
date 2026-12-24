@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -589,37 +591,221 @@ class _MessagesState extends State<PdfamMessagesScreen> {
     }
   }
 
+  String _filter = 'all';
+
+  Widget _filterPill(String id, String label) {
+    final on = _filter == id;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: GestureDetector(
+        onTap: () => setState(() => _filter = id),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+              color: on ? _gold.withOpacity(0.16) : _card,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: on ? _gold : _gold.withOpacity(0.25))),
+          child: Text(label,
+              style: TextStyle(
+                  color: on ? _gold : Colors.white,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600)),
+        ),
+      ),
+    );
+  }
+
+  Widget _sampleRow(String key, Widget leading, String name, String text,
+          {Widget? trailing, Widget? tag, required VoidCallback onTap}) =>
+      GestureDetector(
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(12),
+          decoration: pdfamSampleBox(),
+          child: Column(children: [
+            pdfamSampleBar(key),
+            const SizedBox(height: 10),
+            Row(children: [
+              leading,
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text(name,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 3),
+                    Text(text,
+                        style: const TextStyle(color: _muted, fontSize: 12.5)),
+                    if (tag != null) ...[const SizedBox(height: 6), tag],
+                  ])),
+              if (trailing != null) ...[const SizedBox(width: 8), trailing],
+            ]),
+          ]),
+        ),
+      );
+
+  Widget _samplePhoto(String file, double size, double radius) => ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Image.network(pdfamSampleUrl(file),
+            width: size, height: size, fit: BoxFit.cover),
+      );
+
+  Future<void> _sampleChat() => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: _card,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        builder: (ctx) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    const Expanded(
+                        child: Text('Sample Chat Preview',
+                            style: TextStyle(
+                                color: _gold,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700))),
+                    IconButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        icon: const Icon(Icons.close, color: _gold)),
+                  ]),
+                  pdfamSamplePill(),
+                  const SizedBox(height: 14),
+                  Row(children: [
+                    _samplePhoto('sample_chat_family.jpg', 34, 17),
+                    const SizedBox(width: 8),
+                    const Text('Aunt Sarah',
+                        style: TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.w700)),
+                  ]),
+                  const SizedBox(height: 10),
+                  _samplePhoto('sample_chat_family.jpg', 220, 14),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                        color: _navy, borderRadius: BorderRadius.circular(14)),
+                    child: const Text(
+                        'Thinking of you all today. Sending dinner over.',
+                        style: TextStyle(color: Colors.white)),
+                  ),
+                  const SizedBox(height: 14),
+                  _goldButton(
+                      '\u2661 Send Love Token',
+                      () => pdfamSampleInfo(ctx, 'Send Love Token',
+                          'In a real chat this sends a private Love Token to the person you are talking with.')),
+                ]),
+          ),
+        ),
+      );
+
+  List<Widget> _samples(bool Function(String) show) {
+    final real = channels ?? const <PdfamChannel>[];
+    PdfamSampleStore.real('msg_guide', real.any((c) => !_title(c).$3));
+    PdfamSampleStore.real('msg_pool', real.any((c) => _title(c).$3));
+    return [
+      if (_filter != 'group' && show('msg_guide'))
+        _sampleRow(
+            'msg_guide',
+            Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: _navy,
+                  border: Border.all(color: _gold)),
+              child: const Text('PDFAM',
+                  style: TextStyle(
+                      color: _gold, fontSize: 9, fontWeight: FontWeight.w800)),
+            ),
+            'PDFAM Guide',
+            'Welcome! Tap here to see how 1-on-1 photo chat works.',
+            trailing: _samplePhoto('sample_chat_family.jpg', 46, 8),
+            onTap: _sampleChat),
+      if (_filter != 'direct' && show('msg_pool'))
+        _sampleRow(
+            'msg_pool',
+            _samplePhoto('sample_feed_sunday_table.jpg', 44, 22),
+            'Sample: Family Care Pool',
+            'Family Care Pool \u2014 Coordinate meals & private Love Tokens \u2014 zero public dollar totals.',
+            tag: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                  color: const Color(0xFF2E7D4F),
+                  borderRadius: BorderRadius.circular(8)),
+              child: const Text('Active Pool',
+                  style: TextStyle(color: Colors.white, fontSize: 10.5)),
+            ),
+            onTap: () => pdfamSampleInfo(context, 'Family Care Pool',
+                'This is a sample. Start a group from New Message to coordinate meals and private Love Tokens with your family.')),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: _navy,
         appBar: _bar('Messages'),
         body: SafeArea(
-          child: Column(children: [
-            Expanded(
-                child: error.isNotEmpty
-                    ? Center(
-                        child:
-                            Text(error, style: const TextStyle(color: _muted)))
-                    : channels == null
-                        ? const Center(
-                            child: CircularProgressIndicator(color: _gold))
-                        : channels!.isEmpty
-                            ? const Center(
-                                child: Padding(
-                                    padding: EdgeInsets.all(24),
-                                    child: Text(
-                                        'Your conversations with family and friends appear here.',
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(color: _muted))))
-                            : ListView(
-                                padding: const EdgeInsets.all(16),
-                                children: [
-                                    for (final c in channels!) _row(c)
-                                  ])),
-            Padding(
-                padding: const EdgeInsets.all(16),
-                child: _goldButton('New Message', _newMessage)),
-          ]),
+          child: PdfamSamplesOn(builder: (context, show) {
+            if (error.isEmpty && channels == null) {
+              return const Center(
+                  child: CircularProgressIndicator(color: _gold));
+            }
+            final shown = [
+              for (final c in channels ?? const <PdfamChannel>[])
+                if (_filter == 'all' || (_filter == 'group') == _title(c).$3) c
+            ];
+            final samples = channels == null ? <Widget>[] : _samples(show);
+            return ListView(padding: const EdgeInsets.all(16), children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: _newMessage,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                        color: _gold, borderRadius: BorderRadius.circular(20)),
+                    child: const Text('New Message  \u2295',
+                        style: TextStyle(
+                            color: _navy, fontWeight: FontWeight.w800)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(children: [
+                  _filterPill('all', 'All Messages'),
+                  _filterPill('group', 'Group Care Pools'),
+                  _filterPill('direct', 'Direct'),
+                ]),
+              ),
+              const SizedBox(height: 16),
+              if (error.isNotEmpty)
+                Text(error, style: const TextStyle(color: _muted)),
+              for (final c in shown) _row(c),
+              ...samples,
+              if (error.isEmpty && shown.isEmpty && samples.isEmpty)
+                const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Text(
+                        'Your conversations with family and friends appear here.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: _muted))),
+            ]);
+          }),
         ),
       );
 }

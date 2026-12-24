@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'package:cloud_functions/cloud_functions.dart';
 import '/custom_code/widgets/profile_sections.dart';
 import '/custom_code/widgets/plan_comparison.dart';
@@ -65,6 +67,80 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
     Icons.mail_outline,
     Icons.description_outlined,
   ];
+  Widget _sampleTile(
+          String key, String label, String? file, VoidCallback replace) =>
+      Expanded(
+        child: Container(
+          height: 132,
+          margin: const EdgeInsets.only(right: 8),
+          clipBehavior: Clip.antiAlias,
+          decoration: pdfamSampleBox(),
+          child: Stack(fit: StackFit.expand, children: [
+            if (file != null)
+              Image.network(pdfamSampleUrl(file), fit: BoxFit.cover)
+            else
+              const Icon(Icons.graphic_eq, color: Color(0xFFE5C185), size: 44),
+            Positioned(left: 6, top: 6, child: pdfamSamplePill('Sample')),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(
+                color: const Color(0xCC0B1030),
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 11.5)),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    pdfamSampleAction(Icons.swap_horiz, 'Replace', replace,
+                        iconOnly: true),
+                    pdfamSampleAction(Icons.delete_outline, 'Delete',
+                        () => PdfamSampleStore.dismiss(key),
+                        iconOnly: true),
+                  ]),
+                ]),
+              ),
+            ),
+          ]),
+        ),
+      );
+
+  Widget _sampleVault(List<List<Object?>> groups) =>
+      PdfamSamplesOn(builder: (context, show) {
+        PdfamSampleStore.real('photos', groups[0].isNotEmpty);
+        PdfamSampleStore.real('vault_voice', groups[1].isNotEmpty);
+        PdfamSampleStore.real('vault_letters', groups[2].isNotEmpty);
+        final tiles = [
+          if (show('photos'))
+            _sampleTile('photos', 'Family Photos', 'sample_vault_photos.jpg',
+                _addPhoto),
+          if (show('vault_voice'))
+            _sampleTile('vault_voice', 'Voice Notes', null,
+                () => _addDocument(voice: true)),
+          if (show('vault_letters'))
+            _sampleTile('vault_letters', 'Keepsake Letters',
+                'sample_vault_letters.jpg', _letter),
+        ];
+        if (tiles.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            pdfamSampleHeading(
+                'Private Vault (Sample \u2014 Only visible to you)'),
+            Row(children: [
+              ...tiles,
+              for (var i = tiles.length; i < 3; i++) const Spacer(),
+            ]),
+          ]),
+        );
+      });
+
   int group(Map<String, dynamic> d) {
     if (d['type'] == 'photo') return 0;
     final path = (d['storage_path'] ?? '').toString().split('/').last;
@@ -506,6 +582,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (normal) ...[
+                _sampleVault(groups),
                 const SizedBox(height: 12),
                 _usageBar(theme, uid, used),
                 const SizedBox(height: 22),
@@ -569,8 +646,6 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                 ),
               ],
               const SizedBox(height: 16),
-              if (photos.isEmpty && current == 0)
-                PdfamSamples(uid: uid, section: 'photos', replace: _addPhoto),
               if (photos.isNotEmpty) ...[
                 Text(
                   'Photos',

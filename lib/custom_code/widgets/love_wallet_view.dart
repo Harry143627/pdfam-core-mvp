@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -173,6 +175,90 @@ class _LoveWalletViewState extends State<LoveWalletView> {
     );
   }
 
+  Widget _quick(Widget avatar, String label, VoidCallback onTap) =>
+      GestureDetector(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.only(right: 10),
+          child: SizedBox(
+            width: 78,
+            child: Column(children: [
+              avatar,
+              const SizedBox(height: 6),
+              Text(label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: _t(10.5, _muted)),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _activityRow(Map<String, dynamic> a) {
+    final sent = a['sender_uid'] == _uid;
+    final who = ((sent ? a['recipient_handle'] : a['sender_handle']) ?? '')
+        .toString()
+        .replaceFirst(RegExp(r'^@+'), '');
+    final cents = ((sent
+                ? a['amount_cents']
+                : (a['net_cents'] ?? a['amount_cents'])) as num?)
+            ?.toInt() ??
+        0;
+    final note = (a['note'] ?? '').toString();
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+          color: _card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _gold.withOpacity(0.25))),
+      child: Row(children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+              color: _gold.withOpacity(0.16), shape: BoxShape.circle),
+          child: const Icon(Icons.favorite, color: _gold, size: 17),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(
+                '${sent ? 'To' : 'From'} @$who  \u00b7  ${sent ? '-' : '+'}${_money(cents)}',
+                style: _t(14, Colors.white, w: FontWeight.w700)),
+            if (note.isNotEmpty) ...[
+              const SizedBox(height: 3),
+              Text('"$note"',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: _t(12.5, _muted)),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  Widget _button(String label, VoidCallback onTap, {bool filled = true}) =>
+      Expanded(
+        child: GestureDetector(
+          onTap: onTap,
+          child: Container(
+            height: 46,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: filled ? _gold : Colors.transparent,
+                borderRadius: BorderRadius.circular(23),
+                border: Border.all(color: _gold, width: 1.3)),
+            child: Text(label,
+                style: _t(13.5, filled ? _navy : _gold, w: FontWeight.w800)),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final bal = _available == -1
@@ -180,193 +266,134 @@ class _LoveWalletViewState extends State<LoveWalletView> {
         : (_available < 0 ? '\$--' : _money(_available));
     return SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: 120),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(
-              child: Text('Love Tokens',
-                  style: _t(24, _gold, w: FontWeight.w700))),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-                color: _card,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: _gold.withOpacity(0.4))),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.shield_outlined, color: _gold, size: 14),
-              const SizedBox(width: 5),
-              Text('Private & Encrypted',
-                  style: _t(11, _muted, w: FontWeight.w600)),
-            ]),
-          ),
-        ]),
-        const SizedBox(height: 4),
-        Text('Your private wallet for love, support and remembrance.',
-            style: _t(13, _muted)),
-        const SizedBox(height: 20),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-              color: _card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold, width: 1.2)),
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Available Balance', style: _t(13, _muted)),
-            const SizedBox(height: 6),
-            Text(bal, style: _t(40, Colors.white, w: FontWeight.w800)),
-            const SizedBox(height: 14),
-            Row(children: [
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => _sendTo(const {}),
-                  child: Container(
-                    height: 46,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: _gold, borderRadius: BorderRadius.circular(14)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.favorite, color: _navy, size: 16),
-                      const SizedBox(width: 6),
-                      Text('Send Love Token',
-                          style: _t(14, _navy, w: FontWeight.w800)),
-                    ]),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: GestureDetector(
-                  onTap: _payout,
-                  child: Container(
-                    height: 46,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: _gold, width: 1.3)),
-                    child: Text('Payout',
-                        style: _t(14, _gold, w: FontWeight.w700)),
-                  ),
-                ),
-              ),
-            ]),
-            if (_msg != null) ...[
-              const SizedBox(height: 8),
-              Text(_msg!, style: _t(12, const Color(0xFFFF6B6B))),
-            ],
+      child: PdfamSamplesOn(builder: (context, show) {
+        PdfamSampleStore.real('wallet_contacts', _circle.isNotEmpty);
+        PdfamSampleStore.real('wallet_activity', _activity.isNotEmpty);
+        final contacts = _circle.isEmpty && show('wallet_contacts');
+        final receipt = _activity.isEmpty && show('wallet_activity');
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(child: pdfamTitle('Love Tokens', 26)),
+            const Icon(Icons.account_balance_wallet_outlined, color: _gold),
           ]),
-        ),
-        const SizedBox(height: 24),
-        Text('Send to Family & Friends',
-            style: _t(17, Colors.white, w: FontWeight.w600)),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 92,
-          child: ListView(scrollDirection: Axis.horizontal, children: [
-            for (final m in _circle)
-              GestureDetector(
-                onTap: () => _sendTo(m),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 14),
-                  child: Column(children: [
-                    _avatar((m['handle'] ?? '').toString(),
-                        (m['photo'] ?? '').toString(), 58),
-                    const SizedBox(height: 6),
-                    SizedBox(
-                      width: 66,
-                      child: Text('@${m['handle']}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: _t(11, _muted)),
-                    ),
-                  ]),
-                ),
-              ),
-            GestureDetector(
-              onTap: () => _sendTo(const {}),
-              child: Column(children: [
-                Container(
-                  width: 58,
-                  height: 58,
-                  decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: _card,
-                      border: Border.all(color: _gold.withOpacity(0.5))),
-                  child: const Icon(Icons.add, color: _gold, size: 26),
-                ),
-                const SizedBox(height: 6),
-                Text('Find @handle', style: _t(11, _muted)),
-              ]),
-            ),
-          ]),
-        ),
-        const SizedBox(height: 20),
-        Text('Recent Private Activity',
-            style: _t(17, Colors.white, w: FontWeight.w600)),
-        const SizedBox(height: 12),
-        if (_activity.isEmpty)
+          const SizedBox(height: 16),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-                color: _card,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: _gold.withOpacity(0.25))),
-            child: Text(
-                'No Love Tokens yet. When you send or receive one, it appears here, privately.',
-                style: _t(13, _muted)),
-          ),
-        for (final a in _activity)
-          Builder(builder: (_) {
-            final sent = a['sender_uid'] == _uid;
-            final who =
-                ((sent ? a['recipient_handle'] : a['sender_handle']) ?? '')
-                    .toString()
-                    .replaceFirst(RegExp(r'^@+'), '');
-            final cents = ((sent
-                        ? a['amount_cents']
-                        : (a['net_cents'] ?? a['amount_cents'])) as num?)
-                    ?.toInt() ??
-                0;
-            final note = (a['note'] ?? '').toString();
-            return Container(
-              width: double.infinity,
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: _gold.withOpacity(0.25))),
-              child: Row(children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                      color: _gold.withOpacity(0.16), shape: BoxShape.circle),
-                  child: const Icon(Icons.favorite, color: _gold, size: 17),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                            '${sent ? 'To' : 'From'} @$who  ·  ${sent ? '-' : '+'}${_money(cents)}',
-                            style: _t(14, Colors.white, w: FontWeight.w700)),
-                        if (note.isNotEmpty) ...[
-                          const SizedBox(height: 3),
-                          Text('"$note"',
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: _t(12.5, _muted)),
-                        ],
-                      ]),
-                ),
+            decoration: pdfamSampleBox(),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Available Balance', style: _t(13, _muted)),
+              const SizedBox(height: 6),
+              Text(bal, style: _t(40, Colors.white, w: FontWeight.w800)),
+              Text('Held securely via Stripe', style: _t(12, _muted)),
+              const SizedBox(height: 14),
+              Row(children: [
+                _button('Send Love Token', () => _sendTo(const {})),
+                const SizedBox(width: 10),
+                _button(_payoutsReady ? 'Payout' : 'Set Up Payouts', _payout,
+                    filled: false),
               ]),
-            );
-          }),
-      ]),
+              if (_msg != null) ...[
+                const SizedBox(height: 8),
+                Text(_msg!, style: _t(12, const Color(0xFFFF6B6B))),
+              ],
+            ]),
+          ),
+          const SizedBox(height: 22),
+          Row(children: [
+            Expanded(
+                child: Text('Quick-Send',
+                    style: _t(17, Colors.white, w: FontWeight.w600))),
+            if (contacts)
+              pdfamSampleAction(Icons.delete_outline, 'Delete',
+                  () => PdfamSampleStore.dismiss('wallet_contacts')),
+          ]),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 100,
+            child: ListView(scrollDirection: Axis.horizontal, children: [
+              _quick(
+                  Container(
+                    width: 58,
+                    height: 58,
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: _card,
+                        border: Border.all(color: _gold)),
+                    child: const Icon(Icons.add, color: _gold, size: 26),
+                  ),
+                  'Send to (+)',
+                  () => _sendTo(const {})),
+              for (final m in _circle)
+                _quick(
+                    _avatar((m['handle'] ?? '').toString(),
+                        (m['photo'] ?? '').toString(), 58),
+                    '@${m['handle']}',
+                    () => _sendTo(m)),
+              if (contacts)
+                for (final h in const ['auntmay', 'marcus', 'cousinj'])
+                  _quick(
+                      Stack(
+                          clipBehavior: Clip.none,
+                          alignment: Alignment.center,
+                          children: [
+                            _avatar(h, '', 58),
+                            Positioned(
+                                bottom: -4, child: pdfamSamplePill('Sample')),
+                          ]),
+                      'Sample: @$h',
+                      () => pdfamSampleInfo(context, 'Example contact',
+                          'This is an example. People in your Legacy Circle appear here so you can send a private Love Token in one tap.')),
+            ]),
+          ),
+          const SizedBox(height: 18),
+          Text('Private Activity Preview',
+              style: _t(17, Colors.white, w: FontWeight.w600)),
+          const SizedBox(height: 12),
+          if (receipt)
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: pdfamSampleBox(),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    pdfamSampleBar('wallet_activity',
+                        replace: () => _sendTo(const {})),
+                    const SizedBox(height: 10),
+                    Text('Sample: Received \$25 Love Token from @marcus',
+                        style: _t(13.5, Colors.white, w: FontWeight.w700)),
+                    const SizedBox(height: 4),
+                    Text("Private note: 'Thinking of your family today.'",
+                        style: _t(12.5, _muted)),
+                    const SizedBox(height: 4),
+                    Text('Just now', style: _t(11, _muted)),
+                  ]),
+            )
+          else if (_activity.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                  'When you send or receive a Love Token, it appears here, privately.',
+                  style: _t(13, _muted)),
+            ),
+          for (final a in _activity) _activityRow(a),
+          const SizedBox(height: 8),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+                color: _gold.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: _gold.withOpacity(0.4))),
+            child: Text(
+                'Zero public dollar totals or donor lists. All tokens private to the family steward.',
+                textAlign: TextAlign.center,
+                style: _t(12.5, _gold)),
+          ),
+        ]);
+      }),
     );
   }
 }

@@ -109,7 +109,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                         .headlineMedium
                                         .fontStyle,
                                   ),
-                                  color: Colors.white,
+                                  color: Color(0xFFE5C185),
                                   fontSize: 22.0,
                                   letterSpacing: FlutterFlowTheme.of(context)
                                       .headlineMedium

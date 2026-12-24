@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -174,8 +176,140 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
     );
   }
 
+  Widget _sampleBeneficiary() => PdfamSamplesOn(
+        builder: (context, show) =>
+            StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+          stream: _col!.snapshots(),
+          builder: (context, s) {
+            if (!s.hasData) return const SizedBox.shrink();
+            PdfamSampleStore.real('beneficiary', s.data!.docs.isNotEmpty);
+            if (s.data!.docs.isNotEmpty || !show('beneficiary')) {
+              return const SizedBox.shrink();
+            }
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    pdfamSampleHeading('My Beneficiaries (Sample)'),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: pdfamSampleBox(),
+                      child: Column(children: [
+                        pdfamSampleBar('beneficiary', replace: _openAdd),
+                        const SizedBox(height: 10),
+                        const Row(children: [
+                          CircleAvatar(
+                              radius: 24,
+                              backgroundColor: Color(0xFFE5C185),
+                              child: Text('M',
+                                  style: TextStyle(
+                                      color: Color(0xFF0B1030),
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w800))),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Maya (Daughter)',
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w700)),
+                                  SizedBox(height: 3),
+                                  Text(
+                                      'Primary Beneficiary \u00b7 100% Payout Allocation',
+                                      style: TextStyle(
+                                          color: Color(0xFFA0A5C2),
+                                          fontSize: 12)),
+                                ]),
+                          ),
+                        ]),
+                      ]),
+                    ),
+                  ]),
+            );
+          },
+        ),
+      );
+
+  Widget _shop(String key, String file, String name) {
+    void open() => context.pushNamed('PartnerDirectoryPage');
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        clipBehavior: Clip.antiAlias,
+        decoration: pdfamSampleBox(),
+        child: Column(children: [
+          SizedBox(
+            height: 110,
+            child: Stack(fit: StackFit.expand, children: [
+              GestureDetector(
+                  onTap: open,
+                  child:
+                      Image.network(pdfamSampleUrl(file), fit: BoxFit.cover)),
+              Positioned(left: 6, top: 6, child: pdfamSamplePill('Sample')),
+              Positioned(
+                  right: 4,
+                  bottom: 4,
+                  child: Row(children: [
+                    pdfamSampleAction(Icons.swap_horiz, 'Replace', open,
+                        iconOnly: true),
+                    pdfamSampleAction(Icons.delete_outline, 'Delete',
+                        () => PdfamSampleStore.dismiss(key),
+                        iconOnly: true),
+                  ])),
+            ]),
+          ),
+          GestureDetector(
+            onTap: open,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(name,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: const TextStyle(color: Colors.white, fontSize: 12)),
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _sampleShops() => PdfamSamplesOn(builder: (context, show) {
+        final shops = [
+          if (show('shop_catering'))
+            _shop('shop_catering', 'sample_shop_catering.jpg',
+                "Sample: Sister's Kitchen Catering"),
+          if (show('shop_flowers'))
+            _shop('shop_flowers', 'sample_shop_flowers.jpg',
+                'Sample: Blossoms & Blessings'),
+        ];
+        if (shops.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            pdfamSampleHeading('Local & Shop Partners (Sample)'),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              ...shops,
+              if (shops.length == 1) const Spacer(),
+            ]),
+          ]),
+        );
+      });
+
   @override
   Widget build(BuildContext context) {
+    if (_col == null) return const SizedBox.shrink();
+    return Column(children: [
+      _sampleBeneficiary(),
+      _mine(context),
+      _sampleShops(),
+    ]);
+  }
+
+  Widget _mine(BuildContext context) {
     final theme = FlutterFlowTheme.of(context), col = _col;
     if (col == null) return const SizedBox.shrink();
     return Container(

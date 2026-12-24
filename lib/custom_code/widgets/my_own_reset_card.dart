@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'dart:async';
 import 'dart:io' show File;
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -438,69 +440,229 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
     );
   }
 
+  Widget _bigBtn(IconData icon, String label, VoidCallback onTap,
+          {bool filled = true}) =>
+      Expanded(
+        child: GestureDetector(
+          onTap: _busy ? null : onTap,
+          child: Container(
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: filled ? const Color(0xFFE5C185) : Colors.transparent,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: const Color(0xFFE5C185))),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(icon,
+                  size: 18,
+                  color: filled
+                      ? const Color(0xFF0B1030)
+                      : const Color(0xFFE5C185)),
+              const SizedBox(width: 6),
+              Text(label,
+                  style: _t(
+                      13.5,
+                      filled
+                          ? const Color(0xFF0B1030)
+                          : const Color(0xFFE5C185),
+                      w: FontWeight.w800)),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _samples() => PdfamSamplesOn(builder: (context, show) {
+        PdfamSampleStore.real(
+            'reset_photo', _items.any((d) => d.data()['type'] == 'photo'));
+        PdfamSampleStore.real('reset_voice',
+            _items.any((d) => d.data()['type'].toString().startsWith('voice')));
+        return Column(children: [
+          if (show('reset_photo'))
+            Container(
+              margin: const EdgeInsets.only(top: 14),
+              clipBehavior: Clip.antiAlias,
+              decoration: pdfamSampleBox(),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    pdfamSamplePhoto('sample_reset_sunset.jpg', 'reset_photo',
+                        replace: _addPhoto),
+                    const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: Text('Sample: Evening Breath & Quiet Reflection',
+                          style: TextStyle(color: Colors.white)),
+                    ),
+                  ]),
+            ),
+          if (show('reset_voice')) _SampleVoice(replace: _addVoice),
+        ]);
+      });
+
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
     if (_uid == null) return const SizedBox.shrink();
     return SizedBox(
       width: widget.width ?? double.infinity,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: theme.secondaryBackground,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.primary.withOpacity(0.35)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(children: [
-              Icon(Icons.lock_outline, size: 16, color: theme.primary),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text('My own reset',
-                    style: _t(17, theme.primaryText, w: FontWeight.w600)),
-              ),
-            ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              runSpacing: 6,
+              children: [
+                pdfamTitle('My Own Reset'),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                      color: const Color(0xFF161D45),
+                      borderRadius: BorderRadius.circular(12)),
+                  child: Text('Private \u00b7 Owner Only',
+                      style: _t(11, const Color(0xFFA0A5C2))),
+                ),
+              ]),
+          const SizedBox(height: 6),
+          Text('Your personal quiet space \u2014 never shared publicly.',
+              style: _t(13, theme.secondaryText)),
+          _samples(),
+          for (var i = 0; i < _items.length; i++) _row(theme, i, _items[i]),
+          const SizedBox(height: 14),
+          Row(children: [
+            _bigBtn(Icons.add, 'Add Photo', _addPhoto),
+            const SizedBox(width: 10),
+            _bigBtn(Icons.add, 'Add Voice Note', _addVoice, filled: false),
+          ]),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            TextButton(
+                onPressed: _busy ? null : _addVideo,
+                child: Text('Add video', style: _t(12.5, theme.primary))),
+            TextButton(
+                onPressed: _busy ? null : _addLink,
+                child: Text('Add song link', style: _t(12.5, theme.primary))),
+          ]),
+          if (_busy) ...[
+            LinearProgressIndicator(
+                value: _progress,
+                minHeight: 4,
+                color: theme.primary,
+                backgroundColor: theme.tertiary),
             const SizedBox(height: 4),
-            Text(
-                'Private to you. Add a comfort photo, a short video (up to 30 seconds), a voice note, or a calming song link.',
-                style: _t(13, theme.secondaryText)),
-            for (var i = 0; i < _items.length; i++) _row(theme, i, _items[i]),
-            const SizedBox(height: 12),
-            Row(children: [
-              _addBtn(theme, Icons.photo_outlined, 'Photo', _addPhoto),
-              const SizedBox(width: 8),
-              _addBtn(theme, Icons.videocam_outlined, 'Video', _addVideo),
-              const SizedBox(width: 8),
-              _addBtn(theme, Icons.mic_none, 'Voice note', _addVoice),
-              const SizedBox(width: 8),
-              _addBtn(theme, Icons.music_note, 'Song link', _addLink),
-            ]),
-            if (_busy) ...[
-              const SizedBox(height: 10),
-              LinearProgressIndicator(
-                  value: _progress,
-                  minHeight: 4,
-                  color: theme.primary,
-                  backgroundColor: theme.tertiary),
-              const SizedBox(height: 4),
-              Text(_busyLabel, style: _t(12, theme.secondaryText)),
-            ],
-            if (!_plus && _items.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              GestureDetector(
-                onTap: () => pdfamPlans(context),
-                child: Text(
-                    'Free includes 1 item. Upgrade to Legacy+ for unlimited.',
-                    style: _t(12, theme.primary, w: FontWeight.w600)),
-              ),
-            ],
+            Text(_busyLabel, style: _t(12, theme.secondaryText)),
           ],
-        ),
+          if (!_plus && _items.isNotEmpty)
+            GestureDetector(
+              onTap: () => pdfamPlans(context),
+              child: Text(
+                  'Free includes 1 item. Upgrade to Legacy+ for unlimited.',
+                  style: _t(12, theme.primary, w: FontWeight.w600)),
+            ),
+        ],
       ),
+    );
+  }
+}
+
+/// The sample 60-second breathing note.
+class _SampleVoice extends StatefulWidget {
+  const _SampleVoice({required this.replace});
+  final VoidCallback replace;
+  @override
+  State<_SampleVoice> createState() => _SampleVoiceState();
+}
+
+class _SampleVoiceState extends State<_SampleVoice> {
+  AudioPlayer? _player;
+  StreamSubscription? _sub;
+  Duration _at = Duration.zero;
+  bool _playing = false;
+
+  Future<void> _toggle() async {
+    try {
+      var p = _player;
+      if (p == null) {
+        p = _player = AudioPlayer();
+        _sub = p.positionStream.listen((d) {
+          if (mounted) setState(() => _at = d);
+          if (d.inSeconds >= 60 && _playing) {
+            _player?.pause();
+            _player?.seek(Duration.zero);
+            if (mounted) setState(() => _playing = false);
+          }
+        });
+        await p.setUrl(pdfamSampleUrl('sample_reset_voice.mp3'));
+      }
+      if (_playing) {
+        p.pause();
+      } else {
+        p.play();
+      }
+      if (mounted) setState(() => _playing = !_playing);
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    _player?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const gold = Color(0xFFE5C185);
+    final secs = _at.inSeconds.clamp(0, 60);
+    return Container(
+      margin: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.all(12),
+      decoration: pdfamSampleBox(),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        pdfamSampleBar('reset_voice', replace: widget.replace),
+        const SizedBox(height: 10),
+        const Text('Sample: 60-Second Peace Check-In',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+        const Text('Voice note & prayer',
+            style: TextStyle(color: Color(0xFFA0A5C2), fontSize: 12)),
+        const SizedBox(height: 10),
+        Row(children: [
+          GestureDetector(
+            onTap: _toggle,
+            child: CircleAvatar(
+                radius: 22,
+                backgroundColor: gold,
+                child: Icon(_playing ? Icons.pause : Icons.play_arrow,
+                    color: const Color(0xFF0B1030))),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: SizedBox(
+              height: 32,
+              child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (var i = 0; i < 36; i++)
+                      Container(
+                          width: 3,
+                          height: 6.0 + (i * 13 % 26),
+                          color: i * 60 / 36 < secs
+                              ? gold
+                              : gold.withOpacity(0.4)),
+                  ]),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        LinearProgressIndicator(
+            value: secs / 60,
+            minHeight: 3,
+            color: gold,
+            backgroundColor: Colors.white12),
+        const SizedBox(height: 4),
+        Text('00:${secs.toString().padLeft(2, '0')} / 01:00',
+            style: const TextStyle(color: Color(0xFFA0A5C2), fontSize: 11)),
+      ]),
     );
   }
 }

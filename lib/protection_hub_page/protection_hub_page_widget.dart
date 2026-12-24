@@ -124,8 +124,7 @@ class _ProtectionHubPageWidgetState extends State<ProtectionHubPageWidget> {
                                         .headlineMedium
                                         .fontStyle,
                                   ),
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
+                                  color: Color(0xFFE5C185),
                                   letterSpacing: FlutterFlowTheme.of(context)
                                       .headlineMedium
                                       .letterSpacing,

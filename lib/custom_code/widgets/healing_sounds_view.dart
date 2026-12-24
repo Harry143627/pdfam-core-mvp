@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -30,11 +32,16 @@ const List<(String, String)> _genres = [
   ('hiphop', 'Hip-Hop'),
   ('rnb_soul', 'R&B / Soul'),
   ('jazz', 'Jazz'),
-  ('gospel', 'Gospel / Christian'),
+  ('gospel', 'Gospel'),
   ('islamic', 'Islamic'),
+  ('calm', 'Calm'),
   ('classical', 'Classical & Instrumental'),
-  ('calm', 'Universal Calm'),
 ];
+
+const Map<String, String> _sheetNames = {
+  'gospel': 'Gospel / Christian',
+  'calm': 'Universal Calm',
+};
 
 /// Kept for the session so reopening a genre is instant.
 Map<String, dynamic>? _catalog;
@@ -62,6 +69,35 @@ class HealingSoundsView extends StatefulWidget {
 
 class _HealingSoundsViewState extends State<HealingSoundsView> {
   Map<String, dynamic>? _featured;
+  String _q = '';
+
+  bool _match(String text) => _q.isEmpty || text.toLowerCase().contains(_q);
+
+  Widget _pill(String id, String label, {bool on = false}) => GestureDetector(
+        onTap: on
+            ? null
+            : () => showModalBottomSheet<void>(
+                  context: context,
+                  useRootNavigator: true,
+                  useSafeArea: true,
+                  isScrollControlled: true,
+                  backgroundColor: _navy,
+                  shape: const RoundedRectangleBorder(
+                      borderRadius:
+                          BorderRadius.vertical(top: Radius.circular(20))),
+                  builder: (_) => _GenreSheet(id, _sheetNames[id] ?? label),
+                ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: on ? _gold : _card,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: _gold.withOpacity(0.35)),
+          ),
+          child: Text(label,
+              style: _t(13, on ? _navy : Colors.white, w: FontWeight.w600)),
+        ),
+      );
 
   @override
   void initState() {
@@ -77,86 +113,111 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
   @override
   Widget build(BuildContext context) {
     final f = _featured ?? const <String, dynamic>{};
+    final title = (f['title'] ?? 'Tell Me, How Is Heaven').toString();
+    final artist = (f['subtitle'] ?? 'May the Lord Studio').toString();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const SizedBox(height: 12),
-      SizedBox(
-        height: 40,
-        child: ListView(scrollDirection: Axis.horizontal, children: [
-          for (final (id, label) in _genres)
-            GestureDetector(
-              onTap: () => showModalBottomSheet<void>(
-                context: context,
-                useRootNavigator: true,
-                useSafeArea: true,
-                isScrollControlled: true,
-                backgroundColor: _navy,
-                shape: const RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(20))),
-                builder: (_) => _GenreSheet(id, label),
-              ),
-              child: Container(
-                margin: const EdgeInsets.only(right: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: _gold.withOpacity(0.3)),
+      const SizedBox(height: 10),
+      Row(children: [
+        Expanded(
+          child: SizedBox(
+            height: 42,
+            child: Material(
+              color: Colors.transparent,
+              child: TextField(
+                onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
+                style: _t(14, Colors.white),
+                decoration: InputDecoration(
+                  hintText: 'Search sounds',
+                  hintStyle: _t(13, _muted),
+                  prefixIcon: const Icon(Icons.search, color: _gold, size: 18),
+                  filled: true,
+                  fillColor: _card,
+                  contentPadding: EdgeInsets.zero,
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(21),
+                      borderSide: BorderSide(color: _gold.withOpacity(0.35))),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(21),
+                      borderSide: const BorderSide(color: _gold)),
                 ),
-                child: Text(label, style: _t(13, Colors.white)),
               ),
             ),
-        ]),
-      ),
-      const SizedBox(height: 20),
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-            color: _card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _gold.withOpacity(0.3))),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Featured Tribute Track',
-              style: _t(14, _muted, w: FontWeight.w600)),
-          const SizedBox(height: 12),
-          Row(children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                  color: _gold.withOpacity(0.16),
-                  borderRadius: BorderRadius.circular(12)),
-              child: const Icon(Icons.favorite, color: _gold, size: 24),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Semantics(
+          button: true,
+          label: 'Settings',
+          child: GestureDetector(
+            onTap: () => context.pushNamed('AccountPrivacyPage'),
+            child: const Icon(Icons.settings_outlined, color: _gold, size: 24),
+          ),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        if (_q.isEmpty) _pill('all', 'All', on: true),
+        for (final (id, label) in _genres)
+          if (_match(label)) _pill(id, label),
+      ]),
+      if (_match('$title $artist')) ...[
+        const SizedBox(height: 18),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: pdfamSampleBox(),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Featured Tribute Track',
+                style: _t(12.5, _gold, w: FontWeight.w700)),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 40,
+              child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text((f['title'] ?? 'Tell Me, How Is Heaven').toString(),
-                        style: _t(15, Colors.white, w: FontWeight.w700)),
-                    Text((f['subtitle'] ?? 'May the Lord Studio').toString(),
-                        style: _t(12.5, _muted)),
+                    for (var i = 0; i < 44; i++)
+                      Container(
+                          width: 3,
+                          height: 6.0 + (i * 17 % 33),
+                          color: _gold.withOpacity(0.75)),
                   ]),
             ),
-            GestureDetector(
-              onTap: () => _open(
-                  (f['url'] ?? 'https://www.youtube.com/watch?v=XTK36WhFftM')
-                      .toString()),
-              child: Container(
-                width: 40,
-                height: 40,
-                decoration:
-                    const BoxDecoration(color: _gold, shape: BoxShape.circle),
-                child: const Icon(Icons.play_arrow, color: _navy, size: 24),
+            const SizedBox(height: 12),
+            Row(children: [
+              Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title,
+                          style: _t(15, Colors.white, w: FontWeight.w700)),
+                      Text(artist, style: _t(12.5, _muted)),
+                    ]),
               ),
-            ),
+              GestureDetector(
+                onTap: () => _open(
+                    (f['url'] ?? 'https://www.youtube.com/watch?v=XTK36WhFftM')
+                        .toString()),
+                child: const CircleAvatar(
+                    radius: 22,
+                    backgroundColor: _gold,
+                    child: Icon(Icons.play_arrow, color: _navy, size: 26)),
+              ),
+            ]),
+            const SizedBox(height: 4),
+            Align(
+                alignment: Alignment.centerRight,
+                child: Text('3:59', style: _t(11, _muted))),
           ]),
-        ]),
+        ),
+      ],
+      ConnectYourMusicCard(query: _q),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: Center(
+            child: Text('May your favorite songs bring you peace today.',
+                textAlign: TextAlign.center, style: _t(12.5, _muted))),
       ),
-      const SizedBox(height: 8),
     ]);
   }
 }

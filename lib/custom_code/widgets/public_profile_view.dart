@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import '/custom_code/widgets/chat_center.dart';
 import '/custom_code/widgets/memorial_center.dart';
 import 'dart:async';
@@ -413,7 +415,12 @@ class _PublicProfileViewState extends State<PublicProfileView> {
     );
   }
 
-  Widget _previewBanner() => Container(
+  Widget _previewBanner() => PdfamSamplesOn(
+      builder: (context, show) => const ['reels', 'cards', 'tributes'].any(show)
+          ? const PdfamSampleBanner(keys: ['reels', 'cards', 'tributes'])
+          : _plainBanner());
+
+  Widget _plainBanner() => Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
         margin: const EdgeInsets.only(bottom: 8),
@@ -426,8 +433,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           const Text('\u{1F441}', style: TextStyle(fontSize: 13)),
           const SizedBox(width: 8),
           Flexible(
-            child: Text(
-                'Preview: this is how others see your page. Sample items are only visible to you.',
+            child: Text('Preview: this is how others see your page.',
                 textAlign: TextAlign.center,
                 style: _t(12, _gold, w: FontWeight.w600)),
           ),

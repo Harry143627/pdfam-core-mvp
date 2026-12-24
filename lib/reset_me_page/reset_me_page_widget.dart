@@ -165,6 +165,9 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                       ].divide(SizedBox(height: 4.0)),
                     ),
                     Container(
+                      child: custom_widgets.MyOwnResetCard(),
+                    ),
+                    Container(
                       height: 24.0,
                     ),
                     Container(
@@ -239,9 +242,6 @@ class _ResetMePageWidgetState extends State<ResetMePageWidget> {
                     ),
                     Container(
                       height: 10.0,
-                    ),
-                    Container(
-                      child: custom_widgets.MyOwnResetCard(),
                     ),
                     FFButtonWidget(
                       onPressed: () async {

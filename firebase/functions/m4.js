@@ -618,7 +618,6 @@ module.exports = (d) => {
     for (const r of q.docs) {
       const x = r.data();
       const hasDocs = !!x.certificate_path && !x.documents_deleted;
-      if (['approved', 'declined'].includes(x.status) && !hasDocs) continue;
       const m = await memorials().doc(x.memorial_id).get();
       if (!m.exists) continue;
       list.push({

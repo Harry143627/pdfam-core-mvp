@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'package:flutter/material.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 
@@ -317,61 +319,124 @@ class _VerificationQueueState extends State<_VerificationQueue> {
     return '${d.month}/${d.day}/${d.year}';
   }
 
-  Widget _card(Map<String, dynamic> r) {
+  int _view = 0;
+
+  static const _groups = [
+    ['pending', 'waiting', 'confirmed', 'more_info'],
+    ['approved'],
+    ['flagged', 'declined'],
+  ];
+
+  Widget _chip(String text, Color color) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: color.withOpacity(0.14),
+            border: Border.all(color: color)),
+        child: Text(text,
+            style: TextStyle(
+                color: color, fontSize: 11.5, fontWeight: FontWeight.w700)),
+      );
+
+  Widget _doc(String label, VoidCallback? open) => Expanded(
+        child: GestureDetector(
+          onTap: open,
+          child: Container(
+            height: 84,
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(
+                color: const Color(0xFF0B1030),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: _vGold.withOpacity(0.4))),
+            child:
+                Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const Icon(Icons.lock_outline, color: _vGold),
+              const SizedBox(height: 6),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white, fontSize: 11.5)),
+            ]),
+          ),
+        ),
+      );
+
+  Widget _card(Map<String, dynamic> r, {bool sample = false}) {
     final id = r['id'].toString();
     final funeral = r['path'] == 'funeral_home';
     final status = r['status'].toString();
+    final verified = funeral &&
+        (status == 'confirmed' ||
+            (status == 'approved' && (r['directorName'] ?? '') != ''));
+    final steward = (r['stewardHandle'] ?? '').toString();
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(top: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: _vBox(),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+          color: const Color(0xFF161D45),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _vGold.withOpacity(0.6))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: _vGold)),
-          child: Text(
+        if (sample) ...[
+          pdfamSamplePill(),
+          const SizedBox(height: 8),
+        ],
+        Wrap(spacing: 8, runSpacing: 6, children: [
+          _chip(
               funeral
-                  ? 'Funeral Home Partner Code'
+                  ? 'Funeral Home Fast-Track'
                   : 'Death Certificate + ID Upload',
-              style: const TextStyle(
-                  color: _vGold, fontSize: 12, fontWeight: FontWeight.w700)),
-        ),
-        const SizedBox(height: 8),
-        Text('${r['memorialName']} · @${r['memorialHandle']}',
+              _vGold),
+          if (verified) _chip('\u2714 PIN Verified', const Color(0xFF5BD08A)),
+        ]),
+        const SizedBox(height: 10),
+        Text('Memorial: ${r['memorialName']} (@${r['memorialHandle']})',
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         Text(
-            '${r['birthDate']} to ${r['passDate']}\n'
-            'Steward ${r['stewardHandle']} · ${r['relationship']}\n'
-            'Submitted ${_when(r['submittedAt'])}'
-            '${funeral ? '\n${r['partnerName']}${(r['directorName'] ?? '') == '' ? '' : ' · ${r['directorName']}, ${_when(r['respondedAt'])}'}' : ''}',
+            funeral
+                ? '${verified ? 'Verified by' : 'Funeral home:'} ${r['partnerName']} \u00b7 Steward: $steward'
+                : 'Steward: $steward',
             style: const TextStyle(color: _vMuted, fontSize: 12.5)),
-        const SizedBox(height: 4),
-        Text(_status[status] ?? status,
-            style: const TextStyle(color: Colors.white, fontSize: 13)),
+        Text(
+            sample
+                ? 'Submitted 2 hours ago'
+                : 'Submitted ${_when(r['submittedAt'])}',
+            style: const TextStyle(color: _vMuted, fontSize: 12.5)),
+        if (!sample)
+          Text(_status[status] ?? status,
+              style: const TextStyle(color: Colors.white, fontSize: 12.5)),
         if ((r['note'] ?? '') != '')
           Text('Note: ${r['note']}',
               style: const TextStyle(color: _vMuted, fontSize: 12.5)),
-        if (r['hasDocs'] == true)
-          Wrap(spacing: 8, children: [
-            for (final (label, key) in const [
-              ('Death certificate', 'certificateUrl'),
-              ('Photo ID', 'idUrl')
-            ])
-              TextButton.icon(
-                onPressed: () => launchURL(r[key].toString()),
-                icon: const Icon(Icons.open_in_new, color: _vGold, size: 16),
-                label: Text(label, style: const TextStyle(color: _vGold)),
-              ),
+        if (!funeral || r['hasDocs'] == true) ...[
+          const SizedBox(height: 10),
+          Row(children: [
+            _doc(
+                'Death Cert (Encrypted)',
+                sample || r['hasDocs'] != true
+                    ? null
+                    : () => launchURL(r['certificateUrl'].toString())),
+            _doc(
+                'Photo ID (Encrypted)',
+                sample || r['hasDocs'] != true
+                    ? null
+                    : () => launchURL(r['idUrl'].toString())),
           ]),
-        _vButton('Approve & Unlock Payouts', () => _review(id, 'approve'),
-            gold: true),
-        _vButton('Request More Info', () => _review(id, 'more_info')),
-        _vButton('Decline & Freeze', () => _review(id, 'decline')),
+        ],
+        IgnorePointer(
+          ignoring: sample,
+          child: Opacity(
+            opacity: sample ? 0.6 : 1,
+            child: Column(children: [
+              _vButton('Approve & Unlock Payouts', () => _review(id, 'approve'),
+                  gold: true),
+              _vButton('Request More Info', () => _review(id, 'more_info')),
+              _vButton('Decline & Freeze', () => _review(id, 'decline')),
+            ]),
+          ),
+        ),
         if (r['hasDocs'] == true &&
             const ['approved', 'declined', 'more_info'].contains(status))
           _vButton('Delete documents',
@@ -383,18 +448,74 @@ class _VerificationQueueState extends State<_VerificationQueue> {
   @override
   Widget build(BuildContext context) {
     final items = _items;
+    final all = items ?? const <Map<String, dynamic>>[];
+    final samples = items != null && items.isEmpty;
+    final pending =
+        samples ? 2 : all.where((r) => _groups[0].contains(r['status'])).length;
+    final shown =
+        all.where((r) => _groups[_view].contains(r['status'])).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 12),
+      Row(children: [
+        Expanded(child: pdfamTitle('Admin Queue')),
+        _chip('$pending Pending', _vGold),
+      ]),
+      const SizedBox(height: 10),
+      Row(children: [
+        for (final (i, label) in [
+          (0, 'Pending ($pending)'),
+          (1, 'Approved'),
+          (2, 'Flagged')
+        ])
+          Expanded(
+            child: GestureDetector(
+              onTap: () => setState(() => _view = i),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            color: _view == i ? _vGold : Colors.white12,
+                            width: 2))),
+                child: Text(label,
+                    style: TextStyle(
+                        color: _view == i ? _vGold : _vMuted,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700)),
+              ),
+            ),
+          ),
+      ]),
       if (_error.isNotEmpty)
         Text(_error, style: const TextStyle(color: Colors.redAccent)),
       if (items == null && _error.isEmpty)
         const Center(child: CircularProgressIndicator(color: _vGold))
-      else if (items != null && items.isEmpty)
+      else if (samples && _view == 0) ...[
+        _card(const {
+          'id': '',
+          'path': 'funeral_home',
+          'status': 'confirmed',
+          'memorialName': 'Lola G. James',
+          'memorialHandle': 'lolajames',
+          'partnerName': 'Francis Funeral Home',
+          'stewardHandle': 'James Family',
+        }, sample: true),
+        _card(const {
+          'id': '',
+          'path': 'documents',
+          'status': 'pending',
+          'memorialName': 'Robert Taylor',
+          'memorialHandle': 'roberttaylor',
+          'stewardHandle': 'Taylor Family',
+        }, sample: true),
+      ] else if (shown.isEmpty)
         const Padding(
-            padding: EdgeInsets.only(top: 8),
-            child: Text('No requests are waiting.',
+            padding: EdgeInsets.only(top: 12),
+            child: Text('Nothing here.',
                 style: TextStyle(color: _vMuted, fontSize: 13)))
       else
-        for (final r in items ?? const <Map<String, dynamic>>[]) _card(r),
+        for (final r in shown) _card(r),
     ]);
   }
 }

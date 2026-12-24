@@ -1965,6 +1965,37 @@ exports.listSounds = onCall({region: REGION}, async request => {
   return {genres, featured: f ? {title: f.title, subtitle: f.subtitle, url: f.url} : null};
 });
 
+// ---------- Owner-only sample starter content (server-only state) ----------
+const SAMPLE_SECTIONS = ['home_story', 'feed_table', 'feed_grandma', 'tributes', 'memorial_reels', 'memorial_cards', 'memorial_tributes',
+  'msg_guide', 'msg_pool', 'live_room', 'live_upcoming', 'music_soul', 'music_jazz', 'vault_voice', 'vault_letters',
+  'beneficiary', 'shop_catering', 'shop_flowers', 'reset_photo', 'reset_voice', 'wallet_contacts', 'wallet_activity'];
+
+exports.dismissSample = onCall({region: REGION}, async request => {
+  const uid = requireAuth(request);
+  const list = [].concat((request.data || {}).section || []).map(String);
+  if (!list.length || list.length > SAMPLE_SECTIONS.length || !list.every(x => SAMPLE_SECTIONS.includes(x))) {
+    throw new HttpsError('invalid-argument', 'Unknown sample.');
+  }
+  await db.collection('sampleState').doc(uid).set({dismissed: Object.fromEntries(list.map(x => [x, true]))}, {merge: true});
+  return {ok: true};
+});
+
+exports.getSampleState = onCall({region: REGION}, async request => {
+  const uid = requireAuth(request);
+  const ref = db.collection('sampleState').doc(uid);
+  const dismissed = ((await ref.get()).data() || {}).dismissed || {};
+  const found = {};
+  // Sections whose real items the app cannot see from one screen: once one exists, the samples stay gone.
+  if (!dismissed.feed_table || !dismissed.feed_grandma) {
+    if (!(await db.collection('topicPosts').where('author_uid', '==', uid).limit(1).get()).empty) found.feed_table = found.feed_grandma = true;
+  }
+  if (!dismissed.home_story) {
+    if (!(await db.collection('profileItems').doc(uid).collection('items').where('type', '==', 'reel').limit(1).get()).empty) found.home_story = true;
+  }
+  if (Object.keys(found).length) await ref.set({dismissed: found}, {merge: true});
+  return {dismissed: Object.keys({...dismissed, ...found})};
+});
+
 // ---------- one-time bio migration (admin only, idempotent) ----------
 exports.adminMigrateBios = onCall({ region: REGION, timeoutSeconds: 300 }, async (request) => {
   await requireAdmin(request);
@@ -2433,7 +2464,7 @@ exports.deleteMyAccount = onCall({ region: REGION, timeoutSeconds: 300, memory: 
     const q = await db.collection('usernames').where('uid', '==', uid).get();
     for (const d of q.docs) await d.ref.delete();
   });
-  for (const col of ['publicProfiles', 'profileSettings', 'profileDetails', 'profileLayout', 'accountTiers', 'stripePrivate']) {
+  for (const col of ['publicProfiles', 'profileSettings', 'profileDetails', 'profileLayout', 'accountTiers', 'stripePrivate', 'sampleState']) {
     await step(() => db.collection(col).doc(uid).delete());
   }
   await step(() => db.recursiveDelete(db.collection('profileItems').doc(uid)));

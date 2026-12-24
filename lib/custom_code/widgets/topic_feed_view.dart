@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -160,6 +162,62 @@ class _TopicFeedViewState extends State<TopicFeedView> {
         ),
       );
 
+  Widget _sampleCard(String key, String file, String caption, String topic) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: pdfamSampleBox(),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            pdfamSamplePhoto(file, key, aspect: 16 / 10, replace: () async {
+              await pdfamOpenShareThought(context, topic: topic);
+              if (mounted) _load();
+            }),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(caption,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14)),
+                    const SizedBox(height: 10),
+                    Row(children: [
+                      _pill(
+                          '\u2661 Send Love Token',
+                          () => pdfamSampleInfo(context, 'Send Love Token',
+                              'On a real post this sends a private Love Token to the person who shared it. No totals are ever shown.'),
+                          strong: true),
+                      const SizedBox(width: 10),
+                      _pill(
+                          'Share',
+                          () => pdfamSampleInfo(context, 'Share',
+                              'On a real post this opens your phone share sheet so you can pass the moment to family.')),
+                    ]),
+                  ]),
+            ),
+          ]),
+        ),
+      );
+
+  Widget _sampleFeed() => PdfamSamplesOn(builder: (context, show) {
+        final mine = _posts.any(
+            (p) => p['author_uid'] == FirebaseAuth.instance.currentUser?.uid);
+        PdfamSampleStore.real('feed_table', mine);
+        PdfamSampleStore.real('feed_grandma', mine);
+        return Column(children: [
+          if (show('feed_table') &&
+              (_topic == 'all' || _topic == 'everyday_life'))
+            _sampleCard('feed_table', 'sample_feed_sunday_table.jpg',
+                'Sunday family table \u2014 Everyday Life', 'everyday_life'),
+          if (show('feed_grandma') &&
+              (_topic == 'all' || _topic == 'family_stories'))
+            _sampleCard('feed_grandma', 'sample_feed_grandma_wisdom.jpg',
+                "Grandma's wisdom \u2014 Family Stories", 'family_stories'),
+        ]);
+      });
+
   /// Home feed card: photo first, then text and two quiet actions.
   Widget _homeCard(Map<String, dynamic> p) {
     final img = (p['image_url'] ?? '').toString();
@@ -292,6 +350,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
             ]),
           ),
           const SizedBox(height: 20),
+          if (!_loading && _error.isEmpty) _sampleFeed(),
           if (_loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),

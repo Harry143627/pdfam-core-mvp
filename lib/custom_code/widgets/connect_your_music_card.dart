@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -203,10 +205,12 @@ class ConnectYourMusicCard extends StatefulWidget {
     super.key,
     this.width,
     this.height,
+    this.query = '',
   });
 
   final double? width;
   final double? height;
+  final String query;
 
   @override
   State<ConnectYourMusicCard> createState() => _ConnectYourMusicCardState();
@@ -384,6 +388,39 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
     );
   }
 
+  Widget _sample(String key, String title) => Container(
+        margin: const EdgeInsets.only(top: 10),
+        padding: const EdgeInsets.all(12),
+        decoration: pdfamSampleBox(),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          pdfamSampleBar(key, replace: _addSong),
+          const SizedBox(height: 8),
+          GestureDetector(
+            onTap: () => pdfamSampleInfo(context, 'Sample link',
+                'Save your own Apple Music, Spotify or YouTube link and it opens here in your own app.'),
+            child: Row(children: [
+              const Icon(Icons.music_note, color: Color(0xFFE5C185), size: 20),
+              const SizedBox(width: 8),
+              Expanded(child: Text(title, style: _t(13.5, Colors.white))),
+            ]),
+          ),
+        ]),
+      );
+
+  bool _match(String text) =>
+      widget.query.isEmpty || text.toLowerCase().contains(widget.query);
+
+  Widget _samples() => PdfamSamplesOn(builder: (context, show) {
+        PdfamSampleStore.real('music_soul', _songs.isNotEmpty);
+        PdfamSampleStore.real('music_jazz', _songs.isNotEmpty);
+        const soul = 'Sunday Soul & Family Classics \u2014 Apple Music';
+        const jazz = 'Smooth Evening Jazz Mix \u2014 Spotify';
+        return Column(children: [
+          if (show('music_soul') && _match(soul)) _sample('music_soul', soul),
+          if (show('music_jazz') && _match(jazz)) _sample('music_jazz', jazz),
+        ]);
+      });
+
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
@@ -409,7 +446,9 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
             const SizedBox(height: 12),
             if (_uid != null) ...[
               const SizedBox(height: 14),
-              for (final d in _songs) _songRow(theme, d),
+              for (final d in _songs)
+                if (_match((d.data()['title'] ?? '').toString()))
+                  _songRow(theme, d),
               const SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
@@ -426,6 +465,7 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
                 ),
               ),
             ],
+            _samples(),
             const SizedBox(height: 12),
             Text("Opens your own app. PDFAM doesn't host these songs.",
                 style: _t(12, theme.secondaryText)),

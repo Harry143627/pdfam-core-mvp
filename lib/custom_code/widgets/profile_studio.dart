@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import '/custom_code/widgets/memorial_center.dart';
 import '/custom_code/widgets/plan_comparison.dart';
 import 'dart:async';
@@ -1218,6 +1220,12 @@ class _ProfileStudioState extends State<ProfileStudio> {
             hint:
                 'Paste a YouTube, Spotify or Apple Music link. Nothing is hosted by PDFAM.'),
         _card('Pass-It-On cards', [
+          if (_ready)
+            Builder(builder: (_) {
+              PdfamSampleStore.real('cards', cards.isNotEmpty);
+              PdfamSampleStore.real('reels', reels.isNotEmpty);
+              return const SizedBox.shrink();
+            }),
           if (_ready && cards.isEmpty)
             PdfamSamples(
                 uid: _me, section: 'cards', replace: () => _editCard(null)),

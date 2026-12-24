@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import '/custom_code/widgets/chat_center.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:async';
@@ -435,6 +437,7 @@ class _ProfileSectionsState extends State<ProfileSections> {
   Widget _cards() {
     final l = _ofType('card');
     if (l.isEmpty) return _sample('cards');
+    if (_isOwner) PdfamSampleStore.real('cards', true);
     return _block(
       'Pass-It-On',
       Column(children: [
@@ -585,6 +588,7 @@ class _ProfileSectionsState extends State<ProfileSections> {
   Widget _reels() {
     final l = _ofType('reel');
     if (l.isEmpty) return _sample('reels');
+    if (_isOwner) PdfamSampleStore.real('reels', true);
     return _block(
       'Story Reels',
       SizedBox(
@@ -620,6 +624,7 @@ class _ProfileSectionsState extends State<ProfileSections> {
             'reels' => _reels(),
             _ => const SizedBox.shrink(),
           },
+      if (_isOwner) _sample('tributes'),
     ]);
   }
 }
@@ -1422,222 +1427,19 @@ class PdfamSamples extends StatelessWidget {
       required this.section,
       required this.replace,
       this.preview = false});
-  final String uid, section;
-  final bool preview;
-  final VoidCallback replace;
-  static const gold = Color(0xffe5c185), navy = Color(0xff101838);
-  static const photos = [
-    'sample_porch_family',
-    'sample_kitchen_table',
-    'sample_grandma_closeup',
-    'welcome_1',
-    'welcome_2',
-    'welcome_3'
-  ];
-  static const reels = ['sample_porch_family', 'welcome_2', 'welcome_3'];
-  Future<void> hide(BuildContext context) async {
-    if (uid != FirebaseAuth.instance.currentUser?.uid) return;
-    try {
-      await FirebaseFirestore.instance
-          .collection('profileSettings')
-          .doc(uid)
-          .set({
-        'hideSamples': {section: true}
-      }, SetOptions(merge: true));
-    } catch (_) {
-      if (context.mounted)
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Could not hide the samples. Please try again.')));
-    }
-  }
 
-  Widget tile(BuildContext context, String file) {
-    final card = section == 'cards';
-    final small = section == 'photos';
-    final iconOnly = small || section == 'reels';
-    return Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-            color: navy,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: gold.withOpacity(.45))),
-        child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AspectRatio(
-                  aspectRatio: card
-                      ? 16 / 9
-                      : small
-                          ? 1
-                          : .74,
-                  child: Stack(fit: StackFit.expand, children: [
-                    CachedNetworkImage(
-                        imageUrl:
-                            'https://pdfam-e9erit.web.app/samples/$file.jpg',
-                        fit: BoxFit.cover,
-                        placeholder: (_, __) => const ColoredBox(color: navy),
-                        errorWidget: (_, __, ___) => const ColoredBox(
-                            color: navy,
-                            child: Icon(Icons.image_outlined, color: gold))),
-                    Positioned(
-                        top: 6,
-                        left: 5,
-                        right: 5,
-                        child: Align(
-                            alignment: Alignment.topLeft,
-                            child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 6, vertical: 4),
-                                decoration: BoxDecoration(
-                                    color: navy.withOpacity(.92),
-                                    borderRadius: BorderRadius.circular(12)),
-                                child: Text(
-                                    preview
-                                        ? 'Sample · only you see this'
-                                        : 'Sample',
-                                    style: const TextStyle(
-                                        color: gold,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w700))))),
-                    if (section == 'reels')
-                      const Center(
-                          child: Icon(Icons.play_circle_outline,
-                              size: 28, color: Colors.white))
-                  ])),
-              if (card)
-                const Padding(
-                    padding: EdgeInsets.fromLTRB(14, 12, 14, 4),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Don't Quit",
-                              style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: gold)),
-                          SizedBox(height: 6),
-                          Text(
-                              'Love you Mom — always keeping your wisdom close. Pass this to someone who needs the strength today.',
-                              style:
-                                  TextStyle(color: Colors.white, height: 1.35))
-                        ])),
-              Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (final label in ['Replace', 'Delete'])
-                          Flexible(
-                              child: Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(horizontal: 2),
-                                  child: InkWell(
-                                      borderRadius: BorderRadius.circular(20),
-                                      onTap: () {
-                                        if (uid !=
-                                            FirebaseAuth.instance.currentUser
-                                                ?.uid) return;
-                                        if (label == 'Replace') {
-                                          replace();
-                                        } else {
-                                          hide(context);
-                                        }
-                                      },
-                                      child: Container(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: iconOnly ? 9 : 8,
-                                              vertical: 5),
-                                          decoration: BoxDecoration(
-                                              color: gold.withOpacity(.12),
-                                              border: Border.all(
-                                                  color: gold.withOpacity(.5)),
-                                              borderRadius:
-                                                  BorderRadius.circular(20)),
-                                          child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                    label == 'Replace'
-                                                        ? Icons.swap_horiz
-                                                        : Icons.delete_outline,
-                                                    size: 13,
-                                                    semanticLabel: label,
-                                                    color: gold),
-                                                if (!iconOnly)
-                                                  const SizedBox(width: 3),
-                                                if (!iconOnly)
-                                                  Flexible(
-                                                      child: Text(label,
-                                                          maxLines: 1,
-                                                          softWrap: false,
-                                                          overflow:
-                                                              TextOverflow.clip,
-                                                          style: TextStyle(
-                                                              color: gold,
-                                                              fontSize: 11,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600)))
-                                              ]))))),
-                      ])),
-            ]));
-  }
+  /// 'cards', 'reels' or 'tributes'.
+  final String uid, section;
+  final VoidCallback replace;
+  final bool preview;
 
   @override
   Widget build(BuildContext context) {
-    if (uid.isEmpty || uid != FirebaseAuth.instance.currentUser?.uid)
+    if (uid.isEmpty || uid != FirebaseAuth.instance.currentUser?.uid) {
       return const SizedBox.shrink();
-    return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-        stream: FirebaseFirestore.instance
-            .collection('profileSettings')
-            .doc(uid)
-            .snapshots(),
-        builder: (ctx, s) {
-          if (!s.hasData ||
-              s.hasError ||
-              uid != FirebaseAuth.instance.currentUser?.uid)
-            return const SizedBox.shrink();
-          final flags = s.data?.data()?['hideSamples'];
-          if (flags is Map && flags[section] == true)
-            return const SizedBox.shrink();
-          return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (preview)
-                      Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                              section == 'reels' ? 'Story Reels' : 'Pass-It-On',
-                              style: const TextStyle(
-                                  fontSize: 17,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold))),
-                    if (section == 'cards')
-                      tile(ctx, 'sample_kitchen_table')
-                    else if (section == 'reels')
-                      SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(children: [
-                            for (final file in reels)
-                              Padding(
-                                  padding: const EdgeInsets.only(right: 10),
-                                  child: SizedBox(
-                                      width: 110, child: tile(ctx, file)))
-                          ]))
-                    else
-                      LayoutBuilder(
-                          builder: (_, box) =>
-                              Wrap(spacing: 8, runSpacing: 8, children: [
-                                for (final file in photos)
-                                  SizedBox(
-                                      width: (box.maxWidth - 16.1) / 3,
-                                      child: tile(ctx, file))
-                              ]))
-                  ]));
-        });
+    }
+    return PdfamSampleSet(
+        kind: section, keyName: section, replace: replace, heading: preview);
   }
 }
 

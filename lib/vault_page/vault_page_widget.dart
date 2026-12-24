@@ -106,7 +106,7 @@ class _VaultPageWidgetState extends State<VaultPageWidget> {
                                             .headlineMedium
                                             .fontStyle,
                                       ),
-                                      color: Colors.white,
+                                      color: Color(0xFFE5C185),
                                       letterSpacing:
                                           FlutterFlowTheme.of(context)
                                               .headlineMedium

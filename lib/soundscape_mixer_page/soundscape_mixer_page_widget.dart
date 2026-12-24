@@ -87,7 +87,7 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                         Expanded(
                           flex: 1,
                           child: Text(
-                            'Healing Sounds',
+                            'Sounds',
                             maxLines: 2,
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
@@ -100,8 +100,7 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                                         .headlineMedium
                                         .fontStyle,
                                   ),
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
+                                  color: Color(0xFFE5C185),
                                   letterSpacing: FlutterFlowTheme.of(context)
                                       .headlineMedium
                                       .letterSpacing,
@@ -115,11 +114,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        Icon(
-                          Icons.graphic_eq,
-                          color: FlutterFlowTheme.of(context).primary,
-                          size: 26.0,
-                        ),
                         Container(
                           child: custom_widgets.HelpHeadsetButton(),
                         ),
@@ -128,27 +122,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                     Container(
                       height: 4.0,
                     ),
-                    Text(
-                      'Layer sounds to create your calm',
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            font: GoogleFonts.inter(
-                              fontWeight: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontWeight,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .fontStyle,
-                            ),
-                            color: Color(0xFFA0A5C2),
-                            letterSpacing: 0.0,
-                            fontWeight: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontWeight,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontStyle,
-                          ),
-                    ),
                     Container(
                       child: custom_widgets.HealingSoundsView(),
                     ),
@@ -156,9 +129,6 @@ class _SoundscapeMixerPageWidgetState extends State<SoundscapeMixerPageWidget> {
                       height: 18.0,
                     ),
                     custom_widgets.SoundscapeMixerPanel(),
-                    Container(
-                      child: custom_widgets.ConnectYourMusicCard(),
-                    ),
                     Container(
                       height: 12.0,
                     ),

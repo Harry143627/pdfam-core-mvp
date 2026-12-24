@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'dart:async';
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -980,6 +982,12 @@ class _MemorialState extends State<PdfamMemorialScreen> {
     final reels = items.where((i) => i['type'] == 'reel').toList();
     final cards = items.where((i) => i['type'] == 'card').toList();
     final tributes = _maps(p['tributes']);
+    if (steward) {
+      PdfamSampleStore.real('memorial_reels', reels.isNotEmpty);
+      PdfamSampleStore.real('memorial_cards', cards.isNotEmpty);
+      PdfamSampleStore.real('memorial_tributes',
+          tributes.isNotEmpty || _maps(p['pendingTributes']).isNotEmpty);
+    }
     return [
       if ((p['story'] ?? '') != '')
         _section('Their story', [
@@ -1009,6 +1017,12 @@ class _MemorialState extends State<PdfamMemorialScreen> {
         ]),
       if (reels.isNotEmpty || steward)
         _section('Story Reels', [
+          if (steward && reels.isEmpty)
+            PdfamSampleSet(
+                kind: 'reels',
+                keyName: 'memorial_reels',
+                heading: false,
+                replace: () => _addItem('reel')),
           for (final r in reels) ...[
             if (r['mediaType'] == 'photo')
               _image(r['mediaUrl'].toString())
@@ -1026,6 +1040,12 @@ class _MemorialState extends State<PdfamMemorialScreen> {
         ]),
       if (cards.isNotEmpty || steward)
         _section('Pass-It-On', [
+          if (steward && cards.isEmpty)
+            PdfamSampleSet(
+                kind: 'cards',
+                keyName: 'memorial_cards',
+                heading: false,
+                replace: () => _addItem('card')),
           for (final c in cards) ...[
             if (c['imageUrl'] != '') _image(c['imageUrl'].toString()),
             Text(c['title'].toString(),
@@ -1039,6 +1059,11 @@ class _MemorialState extends State<PdfamMemorialScreen> {
           if (steward)
             _outline('Add a Pass-It-On card', () => _addItem('card')),
         ]),
+      if (steward && tributes.isEmpty && _maps(p['pendingTributes']).isEmpty)
+        PdfamSampleSet(
+            kind: 'tributes',
+            keyName: 'memorial_tributes',
+            replace: _addTribute),
       _section('Tributes', [
         if (tributes.isEmpty)
           const Text('Be the first to share a memory.',
@@ -1069,6 +1094,9 @@ class _MemorialState extends State<PdfamMemorialScreen> {
               style: _serif(15, _softGold)
                   .copyWith(fontStyle: FontStyle.italic, letterSpacing: 1))),
       const SizedBox(height: 14),
+      if (steward)
+        const PdfamSampleBanner(
+            keys: ['memorial_reels', 'memorial_cards', 'memorial_tributes']),
       Center(
         child: GestureDetector(
           onTap: steward ? () => _changePhoto(p) : null,
@@ -1086,6 +1114,24 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                           color: _gold, size: 36)
                       : null),
             ),
+            if (steward && photo.isEmpty)
+              Positioned.fill(
+                child: PdfamSamplesOn(
+                  builder: (context, show) => show('memorial_reels')
+                      ? Stack(
+                          clipBehavior: Clip.none,
+                          alignment: Alignment.center,
+                          children: [
+                              CircleAvatar(
+                                  radius: 52,
+                                  backgroundImage: NetworkImage(pdfamSampleUrl(
+                                      'sample_memorial_portrait.jpg'))),
+                              Positioned(
+                                  top: -4, child: pdfamSamplePill('Sample')),
+                            ])
+                      : const SizedBox.shrink(),
+                ),
+              ),
             if (steward)
               const Positioned(
                   right: 0,

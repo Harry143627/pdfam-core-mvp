@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -71,6 +73,116 @@ class _LiveNowSectionState extends State<LiveNowSection> {
       if (mounted) setState(() => _loadedMe = true);
     }
   }
+
+  String _room = 'All Rooms';
+
+  void _startRoom() =>
+      context.pushNamed(_isHost ? 'GoLivePage' : 'ApplyToHostPage');
+
+  void _sampleRoom() => pdfamSampleInfo(context, 'Sample room',
+      'This is a sample room. Real rooms appear here when a host goes live.');
+
+  Widget _button(String label, VoidCallback onTap, {bool filled = true}) =>
+      GestureDetector(
+        onTap: onTap,
+        child: Container(
+          height: 42,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+              color: filled ? _gold : Colors.transparent,
+              borderRadius: BorderRadius.circular(21),
+              border: Border.all(color: _gold)),
+          child: Text(label,
+              maxLines: 1,
+              softWrap: false,
+              style: TextStyle(
+                  color: filled ? _navy : _gold,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w800)),
+        ),
+      );
+
+  Widget _samples(bool Function(String) show) => Column(children: [
+        if (show('live_room') &&
+            (_room == 'All Rooms' || _room == 'Family Reflection'))
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(12),
+            decoration: pdfamSampleBox(),
+            child: Column(children: [
+              pdfamSampleBar('live_room', replace: _startRoom),
+              SizedBox(
+                height: 170,
+                child: Stack(alignment: Alignment.center, children: [
+                  _ring(166, 0.2),
+                  _ring(142, 0.4),
+                  _ring(118, 0.65),
+                  CircleAvatar(
+                      radius: 48,
+                      backgroundImage:
+                          NetworkImage(pdfamSampleUrl('sample_live_host.jpg'))),
+                ]),
+              ),
+              const Text(
+                  'Sample: Sunday Evening Peace & Reflection \u00b7 25 min',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700)),
+              const SizedBox(height: 4),
+              const Text('Hosted by Community Guide \u00b7 Audio & Video Room',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: _muted, fontSize: 12.5)),
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: _button('Join Room Quietly', _sampleRoom)),
+                const SizedBox(width: 10),
+                Expanded(
+                    child: _button('Raise Hand', _sampleRoom, filled: false)),
+              ]),
+              const SizedBox(height: 10),
+              const Divider(height: 1, color: Colors.white12),
+              const SizedBox(height: 8),
+              const Text('+14 listening',
+                  style: TextStyle(color: _muted, fontSize: 12)),
+            ]),
+          ),
+        if (show('live_upcoming') &&
+            (_room == 'All Rooms' || _room == 'Community')) ...[
+          Align(
+              alignment: Alignment.centerLeft,
+              child: pdfamSampleHeading('Upcoming Weekly Rooms')),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: pdfamSampleBox(),
+            child: Column(children: [
+              pdfamSampleBar('live_upcoming'),
+              const SizedBox(height: 10),
+              Row(children: [
+                const Expanded(
+                    child: Text('Wednesday Plan Ahead Q&A \u00b7 12:30 PM',
+                        style: TextStyle(color: Colors.white, fontSize: 13.5))),
+                const SizedBox(width: 8),
+                _button(
+                    'Remind Me',
+                    () => pdfamSampleInfo(context, 'Sample reminder',
+                        'This is a sample room. Real rooms appear here when a host goes live.')),
+              ]),
+            ]),
+          ),
+        ],
+        if (show('live_room'))
+          const Padding(
+            padding: EdgeInsets.only(top: 14),
+            child: Text('Sample room preview \u2014 tap Start Room to go live',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: _muted, fontSize: 12)),
+          ),
+      ]);
 
   void _open(String id) {
     context.pushNamed(
@@ -210,44 +322,43 @@ class _LiveNowSectionState extends State<LiveNowSection> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            const Expanded(child: SizedBox.shrink()),
-            if (_loadedMe)
-              PdfamTapEffect(
-                onTap: () => context
-                    .pushNamed(_isHost ? 'GoLivePage' : 'ApplyToHostPage'),
-                borderRadius: 18.0,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                  decoration: BoxDecoration(
-                    color: _isHost ? _gold : const Color(0xFF1B2350),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: _gold),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (!_isHost) ...[
-                        Icon(Icons.person_add_alt_1, size: 16, color: _gold),
-                        const SizedBox(width: 6),
-                      ],
-                      Text(
-                        _isHost ? '+ Go Live' : 'Apply to Host',
+        Align(
+          alignment: Alignment.centerRight,
+          child: _loadedMe
+              ? IntrinsicWidth(child: _button('Start Room  +', _startRoom))
+              : const SizedBox(height: 42),
+        ),
+        const SizedBox(height: 12),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(children: [
+            for (final r in const [
+              'All Rooms',
+              'Family Reflection',
+              'Community'
+            ])
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: GestureDetector(
+                  onTap: () => setState(() => _room = r),
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: BoxDecoration(
+                        color: _room == r ? _gold : _card,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: _gold.withOpacity(0.35))),
+                    child: Text(r,
                         style: TextStyle(
-                          color: _isHost ? _navy : _gold,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
+                            color: _room == r ? _navy : Colors.white,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600)),
                   ),
                 ),
               ),
-          ],
+          ]),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         StreamBuilder<List<QueryDocumentSnapshot<Map<String, dynamic>>>>(
           stream: stream,
           builder: (context, snap) {
@@ -264,7 +375,30 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                 child: Center(child: CircularProgressIndicator(color: _gold)),
               );
             }
-            final docs = snap.data!;
+            final all = snap.data!;
+            final me = FirebaseAuth.instance.currentUser?.uid;
+            PdfamSampleStore.real(
+                'live_room', all.any((d) => d.data()['host_uid'] == me));
+            if (all.isEmpty) {
+              return PdfamSamplesOn(
+                  builder: (context, show) => show('live_room') ||
+                          show('live_upcoming')
+                      ? _samples(show)
+                      : const Padding(
+                          padding: EdgeInsets.all(18),
+                          child: Text(
+                              'No rooms are live right now. Check back soon.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: _muted))));
+            }
+            final docs = _room == 'All Rooms'
+                ? all
+                : all
+                    .where((d) => (d.data()['category'] ?? '')
+                        .toString()
+                        .toLowerCase()
+                        .contains(_room.split(' ').first.toLowerCase()))
+                    .toList();
             if (docs.isEmpty) {
               return Container(
                 width: double.infinity,

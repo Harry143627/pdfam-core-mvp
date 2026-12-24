@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -353,6 +355,49 @@ class _HomeTopSectionState extends State<HomeTopSection> {
           'My Story',
           _addStory,
         ),
+        PdfamSamplesOn(builder: (context, show) {
+          PdfamSampleStore.real(
+              'home_story', _stories.any((s) => s['uid'] == _uid));
+          if (!show('home_story')) return const SizedBox.shrink();
+          return Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: GestureDetector(
+              onTap: () => pdfamSampleViewer(
+                  context, 'sample_reel_1.jpg', 'home_story', _addStory),
+              child: SizedBox(
+                width: 86,
+                child: Column(children: [
+                  SizedBox(
+                    width: 62,
+                    height: 62,
+                    child: Stack(
+                        clipBehavior: Clip.none,
+                        alignment: Alignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: _gold, width: 2)),
+                            child: CircleAvatar(
+                                radius: 28,
+                                backgroundImage: NetworkImage(
+                                    pdfamSampleUrl('sample_reel_1.jpg'))),
+                          ),
+                          Positioned(
+                              bottom: -5, child: pdfamSamplePill('Sample')),
+                        ]),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text('Sample: Sunday',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: Colors.white, fontSize: 12)),
+                ]),
+              ),
+            ),
+          );
+        }),
         for (final s in _stories)
           Padding(
             padding: const EdgeInsets.only(left: 12),
