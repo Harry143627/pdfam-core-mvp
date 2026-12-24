@@ -1089,16 +1089,11 @@ class _MemorialState extends State<PdfamMemorialScreen> {
     final steward = p['isSteward'] == true;
     final photo = (p['photoUrl'] ?? '').toString();
     return _screen('', [
-      Center(
-          child: Text('In Loving Memory',
-              style: _serif(15, _softGold)
-                  .copyWith(fontStyle: FontStyle.italic, letterSpacing: 1))),
-      const SizedBox(height: 14),
       if (steward)
         const PdfamSampleBanner(
             keys: ['memorial_reels', 'memorial_cards', 'memorial_tributes']),
-      Center(
-        child: GestureDetector(
+      Row(children: [
+        GestureDetector(
           onTap: steward ? () => _changePhoto(p) : null,
           child: Stack(children: [
             Container(
@@ -1106,7 +1101,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
               decoration: BoxDecoration(
                   shape: BoxShape.circle, border: Border.all(color: _gold)),
               child: CircleAvatar(
-                  radius: 52,
+                  radius: 44,
                   backgroundColor: _card,
                   backgroundImage: photo.isEmpty ? null : NetworkImage(photo),
                   child: photo.isEmpty
@@ -1123,7 +1118,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                           alignment: Alignment.center,
                           children: [
                               CircleAvatar(
-                                  radius: 52,
+                                  radius: 44,
                                   backgroundImage: NetworkImage(pdfamSampleUrl(
                                       'sample_memorial_portrait.jpg'))),
                               Positioned(
@@ -1137,34 +1132,50 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                   right: 0,
                   bottom: 0,
                   child: CircleAvatar(
-                      radius: 17,
+                      radius: 15,
                       backgroundColor: _gold,
-                      child: Icon(Icons.photo_camera, size: 18, color: _navy))),
+                      child: Icon(Icons.photo_camera, size: 16, color: _navy))),
           ]),
         ),
-      ),
-      const SizedBox(height: 14),
-      Text(p['name'].toString(),
-          textAlign: TextAlign.center, style: _serif(26)),
-      const SizedBox(height: 4),
-      Text(
-          '${_date(p['birthDate'].toString())}  ~  ${_date(p['passDate'].toString())}',
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: _softGold, fontSize: 14)),
-      const SizedBox(height: 6),
-      Text('@${p['handle']}',
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: _muted, fontSize: 13)),
-      if (p['verified'] == true)
-        const Padding(
-          padding: EdgeInsets.only(top: 6),
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(Icons.verified_outlined, color: _gold, size: 16),
-            SizedBox(width: 6),
-            Text('Verified memorial',
-                style: TextStyle(color: _gold, fontSize: 12.5)),
+        const SizedBox(width: 16),
+        Expanded(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(p['name'].toString(), style: _serif(24)),
+            const SizedBox(height: 2),
+            Text('@${p['handle']}',
+                style: const TextStyle(color: _muted, fontSize: 13)),
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+              decoration: BoxDecoration(
+                  color: _gold.withOpacity(0.18),
+                  border: Border.all(color: _gold.withOpacity(0.6)),
+                  borderRadius: BorderRadius.circular(6)),
+              child: const Text('Memorial Page',
+                  style: TextStyle(
+                      color: _gold,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(height: 8),
+            Text(
+                'In Loving Memory\n${_date(p['birthDate'].toString())}  ~  ${_date(p['passDate'].toString())}',
+                style: const TextStyle(
+                    color: _softGold, fontSize: 13, height: 1.4)),
+            if (p['verified'] == true)
+              const Padding(
+                padding: EdgeInsets.only(top: 6),
+                child: Row(children: [
+                  Icon(Icons.verified_outlined, color: _gold, size: 16),
+                  SizedBox(width: 6),
+                  Text('Verified memorial',
+                      style: TextStyle(color: _gold, fontSize: 12.5)),
+                ]),
+              ),
           ]),
         ),
+      ]),
       if (!steward) ..._loveActions(p),
       if (steward) const SizedBox(height: 16),
       if (steward) ...[
