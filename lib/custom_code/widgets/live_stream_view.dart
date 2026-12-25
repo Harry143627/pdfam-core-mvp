@@ -19,6 +19,9 @@ import 'package:crypto/crypto.dart' as crypto;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:permission_handler/permission_handler.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:go_router/go_router.dart';
+import '/custom_code/widgets/sample_kit.dart';
 
 /// Agora live stream surface for PDFAM Live Sanctuary.
 /// host/speaker publish, audience subscribes. Follows the liveSessions doc for
@@ -760,3 +763,1177 @@ Widget _pdfamWebOnlyCard(String msg) => Container(
                     color: Colors.white, fontSize: 15, height: 1.4))),
       ]),
     );
+
+// ================= Milestone 5: audio rooms and Thank-You calls =================
+
+const Color _rGold = Color(0xFFE5C185);
+const Color _rNavy = Color(0xFF0B1030);
+const Color _rCard = Color(0xFF161D45);
+const Color _rMuted = Color(0xFFA0A5C2);
+
+Future<Map<String, dynamic>> pdfamCall(String name,
+    [Map<String, dynamic> data = const {}]) async {
+  final r = await FirebaseFunctions.instanceFor(region: 'us-central1')
+      .httpsCallable(name)
+      .call(data);
+  return Map<String, dynamic>.from(r.data as Map);
+}
+
+String pdfamErr(Object e) => e is FirebaseFunctionsException
+    ? (e.message ?? 'Something went wrong.')
+    : 'Something went wrong. Please try again.';
+
+void pdfamNote(BuildContext context, String m) =>
+    ScaffoldMessenger.maybeOf(context)
+        ?.showSnackBar(SnackBar(content: Text(m)));
+
+/// Opens a live room: audio rooms have their own screen, video uses LiveRoomPage.
+Future<void> pdfamOpenRoom(BuildContext context, String sessionId) async {
+  final s = await FirebaseFirestore.instance
+      .collection('liveSessions')
+      .doc(sessionId)
+      .get();
+  if (!context.mounted) return;
+  if (s.data()?['type'] == 'audio_room') {
+    await Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(
+        builder: (_) => PdfamAudioRoom(sessionId: sessionId)));
+  } else {
+    context.pushNamed('LiveRoomPage',
+        queryParameters: <String, String>{'sessionId': sessionId});
+  }
+}
+
+Widget pdfamAvatar(String handle, String photo, double r) {
+  final h = handle.replaceFirst('@', '');
+  return CircleAvatar(
+    radius: r,
+    backgroundColor: const Color(0xFF253062),
+    backgroundImage: photo.isEmpty ? null : NetworkImage(photo),
+    child: photo.isEmpty
+        ? Text(h.isEmpty ? '?' : h[0].toUpperCase(),
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: r * 0.8,
+                fontWeight: FontWeight.w700))
+        : null,
+  );
+}
+
+class PdfamAudioRoom extends StatefulWidget {
+  const PdfamAudioRoom({super.key, required this.sessionId});
+  final String sessionId;
+  @override
+  State<PdfamAudioRoom> createState() => _PdfamAudioRoomState();
+}
+
+class _PdfamAudioRoomState extends State<PdfamAudioRoom> {
+  final _db = FirebaseFirestore.instance;
+  final _me = FirebaseAuth.instance.currentUser?.uid ?? '';
+  final _chat = TextEditingController();
+  RtcEngine? _engine;
+  StreamSubscription? _sub;
+  Timer? _beat;
+  Map<String, dynamic> _s = {};
+  Set<int> _talking = {};
+  bool _joined = false;
+  bool _muted = false;
+  bool _speaking = false;
+  bool _gone = false;
+  String? _error;
+  String? _ended;
+
+  List<String> _l(String k) =>
+      [for (final e in (_s[k] as List? ?? const [])) e.toString()];
+  bool get _isHost => _s['host_uid'] == _me;
+  bool get _canSpeak => _isHost || _l('speaker_uids').contains(_me);
+  bool get _hostMuted => _l('host_muted_uids').contains(_me);
+  Map<String, dynamic> get _people =>
+      _s['people'] is Map ? Map<String, dynamic>.from(_s['people'] as Map) : {};
+  String _h(String uid) =>
+      ((_people[uid] as Map?)?['h'] ?? 'Member').toString();
+  String _p(String uid) => ((_people[uid] as Map?)?['p'] ?? '').toString();
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      final j =
+          await pdfamCall('joinLiveSession', {'sessionId': widget.sessionId});
+      if (!mounted) return;
+      _speaking = j['role'] != 'audience';
+      _sub = _db
+          .collection('liveSessions')
+          .doc(widget.sessionId)
+          .snapshots()
+          .listen(_onSession, onError: (_) {});
+      if (!kIsWeb) await _connect(j);
+      if (mounted) setState(() => _joined = true);
+    } catch (e) {
+      if (mounted) setState(() => _error = pdfamErr(e));
+    }
+  }
+
+  Future<void> _connect(Map<String, dynamic> j) async {
+    if (_speaking) await Permission.microphone.request();
+    final engine = createAgoraRtcEngine();
+    await engine.initialize(RtcEngineContext(
+        appId: j['appId'].toString(),
+        channelProfile: ChannelProfileType.channelProfileLiveBroadcasting));
+    engine.registerEventHandler(RtcEngineEventHandler(
+      onAudioVolumeIndication: (c, speakers, number, total) {
+        // The local user (uid 0) and remote users arrive in separate reports.
+        final mine = (j['agoraUid'] as num).toInt();
+        final local = speakers.length == 1 && speakers.first.uid == 0;
+        final next = local
+            ? _talking.where((u) => u != mine).toSet()
+            : _talking.where((u) => u == mine).toSet();
+        for (final s in speakers) {
+          if ((s.volume ?? 0) > 12) next.add(local ? mine : s.uid!);
+        }
+        if (mounted) setState(() => _talking = next);
+      },
+      onTokenPrivilegeWillExpire: (c, t) => _renew(),
+    ));
+    _engine = engine;
+    await engine.enableAudio();
+    // Playback + voice chat audio session, so the room continues in the
+    // background and on the lock screen (UIBackgroundModes: audio).
+    await engine.setAudioProfile(
+        profile: AudioProfileType.audioProfileDefault,
+        scenario: AudioScenarioType.audioScenarioChatroom);
+    await engine.enableAudioVolumeIndication(
+        interval: 350, smooth: 3, reportVad: true);
+    await engine.joinChannel(
+      token: j['token'].toString(),
+      channelId: j['channelName'].toString(),
+      uid: (j['agoraUid'] as num).toInt(),
+      options: ChannelMediaOptions(
+        channelProfile: ChannelProfileType.channelProfileLiveBroadcasting,
+        clientRoleType: _speaking
+            ? ClientRoleType.clientRoleBroadcaster
+            : ClientRoleType.clientRoleAudience,
+        publishMicrophoneTrack: _speaking,
+        publishCameraTrack: false,
+        autoSubscribeAudio: true,
+      ),
+    );
+    if (_isHost || j['role'] == 'host') {
+      _beat ??=
+          Timer.periodic(const Duration(seconds: 60), (_) => _heartbeat());
+    }
+  }
+
+  void _heartbeat() =>
+      pdfamCall('liveHeartbeat', {'sessionId': widget.sessionId})
+          .then<void>((_) {}, onError: (_) {});
+
+  Future<void> _renew() async {
+    try {
+      final j =
+          await pdfamCall('joinLiveSession', {'sessionId': widget.sessionId});
+      await _engine?.renewToken(j['token'].toString());
+    } catch (_) {}
+  }
+
+  Future<void> _setPublishing(bool on) async {
+    _speaking = on;
+    final e = _engine;
+    if (e == null) return;
+    if (on) await Permission.microphone.request();
+    await _renew();
+    await e.setClientRole(
+        role: on
+            ? ClientRoleType.clientRoleBroadcaster
+            : ClientRoleType.clientRoleAudience);
+    await e.updateChannelMediaOptions(ChannelMediaOptions(
+        publishMicrophoneTrack: on,
+        clientRoleType: on
+            ? ClientRoleType.clientRoleBroadcaster
+            : ClientRoleType.clientRoleAudience));
+    await e.muteLocalAudioStream(!on || _muted);
+  }
+
+  void _onSession(DocumentSnapshot<Map<String, dynamic>> snap) {
+    if (!mounted || !snap.exists) return;
+    setState(() => _s = snap.data() ?? {});
+    if (_s['status'] != 'live') return _finish('This room has ended.');
+    if (_l('removed_uids').contains(_me)) {
+      return _finish('You were removed from this room.');
+    }
+    if (_isHost) {
+      _heartbeatOnce();
+    }
+    if (_canSpeak != _speaking) {
+      _muted = false;
+      _setPublishing(_canSpeak);
+      if (_canSpeak) pdfamNote(context, 'You can speak now.');
+    }
+    if (_hostMuted && !_muted) {
+      _muted = true;
+      _engine?.muteLocalAudioStream(true);
+    }
+  }
+
+  bool _beaten = false;
+  void _heartbeatOnce() {
+    if (_beaten) return;
+    _beaten = true;
+    _heartbeat();
+    _beat ??= Timer.periodic(const Duration(seconds: 60), (_) => _heartbeat());
+  }
+
+  void _finish(String why) {
+    _release();
+    setState(() => _ended = why);
+  }
+
+  Future<void> _release() async {
+    _beat?.cancel();
+    _beat = null;
+    final e = _engine;
+    _engine = null;
+    if (e != null) {
+      try {
+        await e.leaveChannel();
+        await e.release();
+      } catch (_) {}
+    }
+    if (!_gone) {
+      _gone = true;
+      pdfamCall('leaveLiveSession', {'sessionId': widget.sessionId})
+          .then<void>((_) {}, onError: (_) {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    _release();
+    _chat.dispose();
+    super.dispose();
+  }
+
+  Future<void> _act(String name, Map<String, dynamic> data) async {
+    try {
+      await pdfamCall(name, {'sessionId': widget.sessionId, ...data});
+    } catch (e) {
+      if (mounted) pdfamNote(context, pdfamErr(e));
+    }
+  }
+
+  Future<T?> _sheet<T>(Widget Function(BuildContext) child) =>
+      showModalBottomSheet<T>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: _rCard,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        builder: (ctx) => SafeArea(
+            child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                child: SingleChildScrollView(child: child(ctx)))),
+      );
+
+  Widget _option(IconData i, String label, VoidCallback onTap) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(i, color: _rGold),
+        title: Text(label, style: const TextStyle(color: Colors.white)),
+        onTap: onTap,
+      );
+
+  void _handsSheet() => _sheet((ctx) =>
+      StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+        stream:
+            _db.collection('liveSessions').doc(widget.sessionId).snapshots(),
+        builder: (ctx, _) {
+          final hands = _l('raised_hand_uids');
+          return Column(mainAxisSize: MainAxisSize.min, children: [
+            pdfamTitle('Hands raised', 20),
+            const SizedBox(height: 8),
+            if (hands.isEmpty)
+              const Text('No hands raised right now.',
+                  style: TextStyle(color: _rMuted)),
+            for (final u in hands)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: pdfamAvatar(_h(u), _p(u), 20),
+                title: Text(_h(u), style: const TextStyle(color: Colors.white)),
+                trailing: Wrap(children: [
+                  TextButton(
+                      onPressed: () =>
+                          _act('setSpeaker', {'targetUid': u, 'speaker': true}),
+                      child: const Text('Invite to speak',
+                          style: TextStyle(color: _rGold))),
+                  IconButton(
+                      tooltip: 'Dismiss',
+                      onPressed: () => _act(
+                          'respondToHand', {'targetUid': u, 'approve': false}),
+                      icon: const Icon(Icons.close, color: _rMuted)),
+                ]),
+              ),
+          ]);
+        },
+      ));
+
+  /// Actions on one person: host controls, plus Report and Block for everyone.
+  void _personSheet(String uid) {
+    if (uid == _me) return;
+    final speaker = _l('speaker_uids').contains(uid);
+    final muted = _l('host_muted_uids').contains(uid);
+    _sheet((ctx) {
+      void run(String name, Map<String, dynamic> d) {
+        Navigator.pop(ctx);
+        _act(name, {'targetUid': uid, ...d});
+      }
+
+      return Column(mainAxisSize: MainAxisSize.min, children: [
+        pdfamTitle(_h(uid), 19),
+        if (_isHost) ...[
+          if (speaker) ...[
+            _option(
+                muted ? Icons.mic : Icons.mic_off,
+                muted ? 'Unmute speaker' : 'Mute speaker',
+                () => run('setSpeaker', {'hostMuted': !muted})),
+            _option(Icons.hearing, 'Move back to listener',
+                () => run('setSpeaker', {'speaker': false})),
+          ] else
+            _option(Icons.record_voice_over_outlined, 'Invite to speak',
+                () => run('setSpeaker', {'speaker': true})),
+          _option(Icons.person_remove_outlined, 'Remove from room',
+              () => run('moderateLive', {'action': 'remove'})),
+        ],
+        _option(Icons.flag_outlined, 'Report this person', () {
+          Navigator.pop(ctx);
+          _report(uid);
+        }),
+        _option(Icons.block, 'Block this person', () async {
+          Navigator.pop(ctx);
+          try {
+            await pdfamCall('blockUserChat', {'otherUid': uid});
+            if (mounted) pdfamNote(context, 'Blocked.');
+          } catch (e) {
+            if (mounted) pdfamNote(context, pdfamErr(e));
+          }
+        }),
+      ]);
+    });
+  }
+
+  Future<String> _myHandle() async {
+    final h = _h(_me);
+    if (h != 'Member') return h;
+    final u = await _db.collection('users').doc(_me).get();
+    final v = (u.data()?['user_handle'] ?? '').toString().replaceFirst('@', '');
+    return v.isEmpty ? '@member' : '@$v';
+  }
+
+  void _report(String uid) =>
+      _sheet((ctx) => Column(mainAxisSize: MainAxisSize.min, children: [
+            pdfamTitle(uid.isEmpty ? 'Report room' : 'Report person', 19),
+            for (final r in const [
+              'Harassment',
+              'Hate or abuse',
+              'Self-harm concern',
+              'Spam',
+              'Other'
+            ])
+              _option(Icons.flag_outlined, r, () async {
+                Navigator.pop(ctx);
+                try {
+                  await _db.collection('liveReports').add({
+                    'session_id': widget.sessionId,
+                    'reporter_uid': _me,
+                    'reporter_handle': await _myHandle(),
+                    'reported_uid':
+                        uid.isEmpty ? (_s['host_uid'] ?? '').toString() : uid,
+                    'reason': r,
+                    'details': '',
+                    'status': 'Open',
+                    'created_at': FieldValue.serverTimestamp(),
+                  });
+                  if (mounted) {
+                    pdfamNote(context, 'Thank you. Our team will review it.');
+                  }
+                } catch (_) {
+                  if (mounted) pdfamNote(context, 'Could not send the report.');
+                }
+              }),
+          ]));
+
+  void _more() =>
+      _sheet((ctx) => Column(mainAxisSize: MainAxisSize.min, children: [
+            _option(Icons.flag_outlined, 'Report room', () {
+              Navigator.pop(ctx);
+              _report('');
+            }),
+            _option(Icons.person_off_outlined, 'Report or Block a person', () {
+              Navigator.pop(ctx);
+              _sheet((c2) => Column(mainAxisSize: MainAxisSize.min, children: [
+                    for (final u in _people.keys.where((u) => u != _me))
+                      _option(Icons.person_outline, _h(u), () {
+                        Navigator.pop(c2);
+                        _personSheet(u);
+                      }),
+                    if (_people.keys.every((u) => u == _me))
+                      const Text('No one else is here yet.',
+                          style: TextStyle(color: _rMuted)),
+                  ]));
+            }),
+          ]));
+
+  Widget _speaker(String uid) {
+    final on = _talking.contains(_LiveStreamViewState._agoraUidFor(uid)) &&
+        !_l('host_muted_uids').contains(uid);
+    return GestureDetector(
+      onTap: () => _personSheet(uid),
+      child: SizedBox(
+        width: 92,
+        child: Column(children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: _rGold, width: on ? 3 : 1),
+              boxShadow: [
+                if (on)
+                  BoxShadow(
+                      color: _rGold.withOpacity(0.7),
+                      blurRadius: 18,
+                      spreadRadius: 3)
+              ],
+            ),
+            child: pdfamAvatar(_h(uid), _p(uid), 32),
+          ),
+          const SizedBox(height: 6),
+          Text(uid == _me ? 'You' : _h(uid),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white, fontSize: 12)),
+          Text(
+              uid == _s['host_uid']
+                  ? 'Host'
+                  : _l('host_muted_uids').contains(uid)
+                      ? 'Muted'
+                      : 'Speaker',
+              style: const TextStyle(color: _rMuted, fontSize: 11)),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _send() async {
+    final t = _chat.text.trim();
+    if (t.isEmpty) return;
+    if (t.length > 300) {
+      pdfamNote(context, 'Messages can be up to 300 characters.');
+      return;
+    }
+    _chat.clear();
+    try {
+      await _db.collection('liveMessages').add({
+        'session_id': widget.sessionId,
+        'sender_uid': _me,
+        'sender_handle': await _myHandle(),
+        'text': t,
+        'type': 'chat',
+        'deleted': false,
+        'created_at': FieldValue.serverTimestamp(),
+      });
+    } catch (_) {
+      if (mounted) pdfamNote(context, 'Could not send your message.');
+    }
+  }
+
+  Widget _chatBlock() => Container(
+        height: 200,
+        padding: const EdgeInsets.fromLTRB(12, 8, 6, 4),
+        decoration: BoxDecoration(
+            color: _rCard,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _rGold.withOpacity(0.35))),
+        child: Column(children: [
+          Expanded(
+            child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              stream: _db
+                  .collection('liveMessages')
+                  .where('session_id', isEqualTo: widget.sessionId)
+                  .orderBy('created_at')
+                  .limitToLast(100)
+                  .snapshots(),
+              builder: (context, snap) {
+                final docs = [
+                  for (final d in snap.data?.docs ?? const [])
+                    if (d.data()['deleted'] != true) d.data()
+                ].reversed.toList();
+                return ListView.builder(
+                  reverse: true,
+                  itemCount: docs.length,
+                  itemBuilder: (_, i) {
+                    final m = docs[i];
+                    final who = (m['sender_handle'] ?? '').toString();
+                    return GestureDetector(
+                      onLongPress: m['type'] == 'chat'
+                          ? () => _personSheet((m['sender_uid']).toString())
+                          : null,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        child: Text(
+                            m['type'] == 'chat'
+                                ? '$who  ${m['text']}'
+                                : '${m['text']}',
+                            style: TextStyle(
+                                color: m['type'] == 'chat'
+                                    ? Colors.white
+                                    : _rMuted,
+                                fontSize: 13)),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+          Row(children: [
+            Expanded(
+              child: TextField(
+                controller: _chat,
+                style: const TextStyle(color: Colors.white, fontSize: 14),
+                decoration: const InputDecoration(
+                    isDense: true,
+                    hintText: 'Say something kind',
+                    hintStyle: TextStyle(color: _rMuted),
+                    border: InputBorder.none),
+                onSubmitted: (_) => _send(),
+              ),
+            ),
+            IconButton(
+                tooltip: 'Send',
+                onPressed: _send,
+                icon: const Icon(Icons.send, color: _rGold, size: 20)),
+          ]),
+        ]),
+      );
+
+  Widget _bar(IconData i, String label, VoidCallback? onTap,
+          {bool gold = false, int flex = 1}) =>
+      Expanded(
+        flex: flex,
+        child: GestureDetector(
+          onTap: onTap,
+          child: Container(
+            height: 48,
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: gold ? _rGold : _rCard,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: _rGold)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(children: [
+                  Icon(i, size: 18, color: gold ? _rNavy : _rGold),
+                  if (label.isNotEmpty) ...[
+                    const SizedBox(width: 6),
+                    Text(label,
+                        style: TextStyle(
+                            color: gold ? _rNavy : _rGold,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800)),
+                  ],
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final speakers = _l('speaker_uids');
+    final listeners = _people.keys.where((u) => !speakers.contains(u)).toList();
+    final hands = _l('raised_hand_uids');
+    final raised = hands.contains(_me);
+    final message = _error ?? _ended;
+    return Scaffold(
+      backgroundColor: _rNavy,
+      body: SafeArea(
+        child: message != null || !_joined || _s.isEmpty
+            ? Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  if (message == null)
+                    const CircularProgressIndicator(color: _rGold)
+                  else
+                    Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(message,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 16))),
+                  TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('Step out quietly',
+                          style: TextStyle(color: _rGold))),
+                ]),
+              )
+            : Column(children: [
+                Expanded(
+                  child: ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                      children: [
+                        pdfamTitle((_s['title'] ?? '').toString(), 22),
+                        const SizedBox(height: 4),
+                        Text(
+                            '${_s['category']} \u00b7 Hosted by ${_s['host_handle']}',
+                            style:
+                                const TextStyle(color: _rMuted, fontSize: 13)),
+                        if (kIsWeb)
+                          const Padding(
+                              padding: EdgeInsets.only(top: 6),
+                              child: Text(
+                                  'Sound plays in the PDFAM iPhone app.',
+                                  style:
+                                      TextStyle(color: _rMuted, fontSize: 12))),
+                        if (_isHost) ...[
+                          const SizedBox(height: 10),
+                          Row(children: [
+                            _bar(
+                                Icons.back_hand_outlined,
+                                hands.isEmpty
+                                    ? 'Hands raised'
+                                    : 'Hands raised \u2022',
+                                _handsSheet),
+                            _bar(Icons.stop_circle_outlined, 'End Room',
+                                () async {
+                              await _act('endLiveSession', {});
+                            }),
+                          ]),
+                        ],
+                        const SizedBox(height: 18),
+                        Wrap(
+                            spacing: 10,
+                            runSpacing: 12,
+                            alignment: WrapAlignment.center,
+                            children: [for (final u in speakers) _speaker(u)]),
+                        if (listeners.isNotEmpty) ...[
+                          const SizedBox(height: 18),
+                          const Text('Listening',
+                              style: TextStyle(
+                                  color: _rGold, fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 10),
+                          Wrap(spacing: 10, runSpacing: 10, children: [
+                            for (final u in listeners)
+                              GestureDetector(
+                                onTap: () => _personSheet(u),
+                                child: SizedBox(
+                                  width: 60,
+                                  child: Column(children: [
+                                    pdfamAvatar(_h(u), _p(u), 22),
+                                    Text(u == _me ? 'You' : _h(u),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                            color: _rMuted, fontSize: 11)),
+                                  ]),
+                                ),
+                              ),
+                          ]),
+                        ],
+                        const SizedBox(height: 18),
+                        _chatBlock(),
+                      ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                  child: Row(children: [
+                    if (_canSpeak)
+                      _bar(
+                          _muted ? Icons.mic_off : Icons.mic,
+                          _muted ? 'Unmute' : 'Mute',
+                          _hostMuted
+                              ? () => pdfamNote(context, 'The host muted you.')
+                              : () async {
+                                  setState(() => _muted = !_muted);
+                                  await _engine?.muteLocalAudioStream(_muted);
+                                },
+                          flex: 3)
+                    else
+                      _bar(
+                          Icons.back_hand_outlined,
+                          raised ? 'Lower Hand' : 'Raise Hand',
+                          () => _act('raiseHand', {'raised': !raised}),
+                          gold: !raised,
+                          flex: 3),
+                    _bar(Icons.logout, 'Step out quietly',
+                        () => Navigator.of(context).pop(),
+                        flex: 4),
+                    _bar(Icons.more_horiz, '', _more, flex: 1),
+                  ]),
+                ),
+              ]),
+      ),
+    );
+  }
+}
+
+// ---------- Thank-You video calls ----------
+
+/// Accept, decline or cancel a request; returns false if it failed.
+Future<bool> pdfamThankYouAction(BuildContext context, String callId,
+    {bool accept = false, String action = 'cancel'}) async {
+  try {
+    if (accept) {
+      await pdfamCall('acceptThankYouCall', {'callId': callId});
+    } else {
+      await pdfamCall('endThankYouCall', {'callId': callId, 'action': action});
+    }
+    return true;
+  } catch (e) {
+    if (context.mounted) pdfamNote(context, pdfamErr(e));
+    return false;
+  }
+}
+
+Future<void> pdfamJoinThankYou(BuildContext context, String callId) async {
+  PdfamCallBanner._close();
+  final nav = appNavigatorKey.currentState ??
+      Navigator.of(context, rootNavigator: true);
+  await nav.push<void>(
+      MaterialPageRoute(builder: (_) => PdfamThankYouCall(callId: callId)));
+}
+
+/// Buttons for a request's current state (used by the DM card and the banner).
+class PdfamThankYouActions extends StatefulWidget {
+  const PdfamThankYouActions({super.key, required this.callId});
+  final String callId;
+  @override
+  State<PdfamThankYouActions> createState() => _PdfamThankYouActionsState();
+}
+
+class _PdfamThankYouActionsState extends State<PdfamThankYouActions> {
+  Map<String, dynamic>? _c;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    if (!mounted) return;
+    try {
+      final r = await pdfamCall('listThankYouCalls');
+      final m = [
+        for (final e in (r['items'] as List? ?? const []))
+          Map<String, dynamic>.from(e as Map)
+      ].where((c) => c['id'] == widget.callId);
+      if (mounted) {
+        setState(() => _c = m.isEmpty ? {'status': 'expired'} : m.first);
+      }
+    } catch (_) {}
+  }
+
+  Widget _b(String label, VoidCallback onTap, {bool filled = false}) =>
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(
+            backgroundColor: filled ? _rGold : Colors.transparent,
+            foregroundColor: filled ? _rNavy : _rGold,
+            side: const BorderSide(color: _rGold),
+            shape: const StadiumBorder()),
+        onPressed: onTap,
+        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800)),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _c;
+    if (c == null) return const SizedBox(height: 40);
+    final status = c['status'];
+    final sender = c['role'] == 'sender';
+    Widget note(String t) =>
+        Text(t, style: const TextStyle(color: _rMuted, fontSize: 12.5));
+    Future<void> act({bool accept = false, String action = 'cancel'}) async {
+      await pdfamThankYouAction(context, widget.callId,
+          accept: accept, action: action);
+      await _load();
+    }
+
+    return Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (status == 'requested' && sender) ...[
+            _b('Accept', () => act(accept: true), filled: true),
+            _b('Not now', () => act(action: 'decline')),
+          ] else if (status == 'requested') ...[
+            note('Waiting for a reply'),
+            _b('Cancel', () => act()),
+          ] else if (status == 'accepted') ...[
+            _b('Join call', () async {
+              await pdfamJoinThankYou(context, widget.callId);
+              if (mounted) await _load();
+            }, filled: true),
+            _b('Cancel', () => act()),
+          ] else
+            note(status == 'ended'
+                ? 'Call ended'
+                : status == 'expired'
+                    ? 'This request has expired'
+                    : 'Not this time'),
+        ]);
+  }
+}
+
+class PdfamThankYouCall extends StatefulWidget {
+  const PdfamThankYouCall({super.key, required this.callId});
+  final String callId;
+  @override
+  State<PdfamThankYouCall> createState() => _PdfamThankYouCallState();
+}
+
+class _PdfamThankYouCallState extends State<PdfamThankYouCall> {
+  RtcEngine? _engine;
+  Timer? _tick;
+  Map<String, dynamic> _j = {};
+  int _left = 900;
+  bool _mic = true;
+  bool _cam = true;
+  bool _peer = false;
+  bool _closing = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  Future<void> _start() async {
+    try {
+      final j =
+          await pdfamCall('getThankYouCallToken', {'callId': widget.callId});
+      if (!mounted) return;
+      setState(() {
+        _j = j;
+        _left = (j['secondsLeft'] as num).toInt();
+      });
+      _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        setState(() => _left--);
+        if (_left <= 0) _end('Your 15 minutes together are complete.');
+      });
+      if (kIsWeb) return;
+      await [Permission.microphone, Permission.camera].request();
+      final e = createAgoraRtcEngine();
+      await e.initialize(RtcEngineContext(
+          appId: j['appId'].toString(),
+          channelProfile: ChannelProfileType.channelProfileCommunication));
+      e.registerEventHandler(RtcEngineEventHandler(
+        onUserJoined: (c, uid, t) {
+          if (mounted) setState(() => _peer = true);
+        },
+        onUserOffline: (c, uid, r) {
+          if (mounted) setState(() => _peer = false);
+        },
+      ));
+      _engine = e;
+      await e.enableVideo();
+      await e.startPreview();
+      await e.joinChannel(
+        token: j['token'].toString(),
+        channelId: j['channelName'].toString(),
+        uid: (j['agoraUid'] as num).toInt(),
+        options: const ChannelMediaOptions(
+            clientRoleType: ClientRoleType.clientRoleBroadcaster,
+            publishMicrophoneTrack: true,
+            publishCameraTrack: true,
+            autoSubscribeAudio: true,
+            autoSubscribeVideo: true),
+      );
+      if (mounted) setState(() {});
+    } catch (e) {
+      if (mounted) setState(() => _error = pdfamErr(e));
+    }
+  }
+
+  Future<void> _end([String? message]) async {
+    if (_closing) return;
+    _closing = true;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    pdfamCall('endThankYouCall', {'callId': widget.callId, 'action': 'end'})
+        .then<void>((_) {}, onError: (_) {});
+    if (message != null) {
+      messenger?.showSnackBar(SnackBar(content: Text(message)));
+    }
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    final e = _engine;
+    _engine = null;
+    e?.leaveChannel().then((_) => e.release());
+    super.dispose();
+  }
+
+  Widget _ctrl(IconData i, String label, VoidCallback onTap,
+          {bool end = false}) =>
+      Column(mainAxisSize: MainAxisSize.min, children: [
+        GestureDetector(
+          onTap: onTap,
+          child: CircleAvatar(
+              radius: 28,
+              backgroundColor: end ? const Color(0xFFB3404A) : _rCard,
+              child: Icon(i, color: end ? Colors.white : _rGold)),
+        ),
+        const SizedBox(height: 4),
+        Text(label, style: const TextStyle(color: _rMuted, fontSize: 11)),
+      ]);
+
+  void _more() => showModalBottomSheet<void>(
+        context: context,
+        backgroundColor: _rCard,
+        builder: (ctx) => SafeArea(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            for (final block in const [false, true])
+              ListTile(
+                leading: Icon(block ? Icons.block : Icons.flag_outlined,
+                    color: _rGold),
+                title: Text(block ? 'Block this person' : 'Report this person',
+                    style: const TextStyle(color: Colors.white)),
+                onTap: () async {
+                  Navigator.pop(ctx);
+                  try {
+                    if (block) {
+                      await pdfamCall(
+                          'blockUserChat', {'otherUid': _j['peerUid']});
+                      await _end('Blocked.');
+                    } else {
+                      await FirebaseFirestore.instance
+                          .collection('liveReports')
+                          .add({
+                        'session_id': 'ty_${widget.callId}',
+                        'reporter_uid':
+                            FirebaseAuth.instance.currentUser?.uid ?? '',
+                        'reporter_handle': '',
+                        'reported_uid': _j['peerUid'] ?? '',
+                        'reason': 'Thank-you call',
+                        'details': '',
+                        'status': 'Open',
+                        'created_at': FieldValue.serverTimestamp(),
+                      });
+                      if (mounted) {
+                        pdfamNote(
+                            context, 'Thank you. Our team will review it.');
+                      }
+                    }
+                  } catch (e) {
+                    if (mounted) pdfamNote(context, pdfamErr(e));
+                  }
+                },
+              ),
+          ]),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final e = _engine;
+    final peer = (_j['peerHandle'] ?? '').toString();
+    final time = '${_left ~/ 60}:${(_left % 60).toString().padLeft(2, '0')}';
+    return Scaffold(
+      backgroundColor: _rNavy,
+      body: SafeArea(
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 4, 8),
+            child: Row(children: [
+              Expanded(child: pdfamTitle('Thank-You Call', 22)),
+              if (_j.isNotEmpty)
+                Text(time, style: const TextStyle(color: _rMuted)),
+              IconButton(
+                  tooltip: 'Report or Block',
+                  onPressed: _more,
+                  icon: const Icon(Icons.more_horiz, color: _rGold)),
+            ]),
+          ),
+          Expanded(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                  color: _rCard,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _rGold.withOpacity(0.5))),
+              child: Stack(fit: StackFit.expand, children: [
+                if (e != null && _peer)
+                  AgoraVideoView(
+                      controller: VideoViewController.remote(
+                          rtcEngine: e,
+                          canvas: VideoCanvas(
+                              uid: (_j['peerAgoraUid'] as num).toInt()),
+                          connection: RtcConnection(
+                              channelId: _j['channelName'].toString())))
+                else
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Text(
+                          _error ??
+                              (_j.isEmpty
+                                  ? 'Connecting\u2026'
+                                  : kIsWeb
+                                      ? 'Video calls work in the PDFAM iPhone app.'
+                                      : 'Waiting for $peer\u2026'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.white)),
+                    ),
+                  ),
+                Positioned(
+                    left: 10,
+                    bottom: 10,
+                    child: Text(peer,
+                        style: const TextStyle(color: _rGold, fontSize: 13))),
+                if (e != null && _cam)
+                  Positioned(
+                    right: 10,
+                    top: 10,
+                    width: 96,
+                    height: 132,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: AgoraVideoView(
+                          controller: VideoViewController(
+                              rtcEngine: e, canvas: const VideoCanvas(uid: 0))),
+                    ),
+                  ),
+              ]),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _ctrl(_mic ? Icons.mic : Icons.mic_off,
+                      _mic ? 'Mute' : 'Unmute', () {
+                    setState(() => _mic = !_mic);
+                    _engine?.muteLocalAudioStream(!_mic);
+                  }),
+                  _ctrl(_cam ? Icons.videocam : Icons.videocam_off, 'Camera',
+                      () {
+                    setState(() => _cam = !_cam);
+                    _engine?.muteLocalVideoStream(!_cam);
+                  }),
+                  _ctrl(Icons.cameraswitch, 'Flip',
+                      () => _engine?.switchCamera()),
+                  _ctrl(Icons.call_end, 'End', () => _end(), end: true),
+                ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// While the app is open, shows a banner for thank-you requests and ready calls.
+class PdfamCallBanner {
+  static StreamSubscription? _sub;
+  static String _uid = '';
+  static OverlayEntry? _entry;
+  static final Set<String> _seen = {};
+
+  static void start() {
+    final me = FirebaseAuth.instance.currentUser?.uid ?? '';
+    if (me == _uid) return;
+    _uid = me;
+    _sub?.cancel();
+    _seen.clear();
+    _close();
+    if (me.isEmpty) return;
+    _sub = FirebaseFirestore.instance
+        .collection('users')
+        .doc(me)
+        .collection('notifications')
+        .where('read', isEqualTo: false)
+        .limit(20)
+        .snapshots()
+        .listen((s) {
+      for (final d in s.docs) {
+        final type = (d.data()['type'] ?? '').toString();
+        final at = d.data()['created_at'];
+        if (!type.startsWith('thankyou_') || !_seen.add(d.id)) continue;
+        if (at is Timestamp &&
+            DateTime.now().difference(at.toDate()).inHours >= 24) continue;
+        _show((d.data()['body'] ?? '').toString(),
+            (d.data()['link_uid'] ?? '').toString());
+      }
+    }, onError: (_) {});
+  }
+
+  static void _close() {
+    _entry?.remove();
+    _entry = null;
+  }
+
+  static Future<void> _show(String text, String callId) async {
+    if (callId.isEmpty) return;
+    // Only for a request that is still waiting for this member, or a ready call.
+    try {
+      final r = await pdfamCall('listThankYouCalls');
+      final open = (r['items'] as List? ?? const []).any((c) =>
+          c['id'] == callId &&
+          (c['status'] == 'accepted' ||
+              (c['status'] == 'requested' && c['role'] == 'sender')));
+      if (!open) return;
+    } catch (_) {
+      return;
+    }
+    final overlay = appNavigatorKey.currentState?.overlay;
+    if (overlay == null) return;
+    _close();
+    _entry = OverlayEntry(
+      builder: (context) => Positioned(
+        left: 12,
+        right: 12,
+        top: MediaQuery.of(context).padding.top + 8,
+        child: Material(
+          color: _rCard,
+          elevation: 8,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: _rGold)),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 6, 6, 12),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(children: [
+                    Expanded(
+                        child: Text(text,
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 13.5))),
+                    IconButton(
+                        onPressed: _close,
+                        icon:
+                            const Icon(Icons.close, color: _rMuted, size: 20)),
+                  ]),
+                  PdfamThankYouActions(
+                      key: ValueKey('$callId$text'), callId: callId),
+                ]),
+          ),
+        ),
+      ),
+    );
+    overlay.insert(_entry!);
+  }
+}

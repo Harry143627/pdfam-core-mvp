@@ -486,3 +486,9 @@ class SampleKit extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
+
+/// True for a reminder dated in the future (it shows once that time arrives).
+bool pdfamNotYet(Map<String, dynamic> n) {
+  final at = n['show_at'];
+  return at != null && at.toDate().isAfter(DateTime.now());
+}

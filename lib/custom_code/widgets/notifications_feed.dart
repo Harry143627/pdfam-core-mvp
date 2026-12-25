@@ -10,6 +10,9 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_stream_view.dart';
+import '/custom_code/widgets/sample_kit.dart';
+
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -85,7 +88,27 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
     final type = (data['type'] ?? '').toString();
     final link = (data['link_uid'] ?? '').toString();
     final text = '$type ${data['title'] ?? ''}'.toLowerCase();
-    if (type == 'follow_request') {
+    if (type.startsWith('thankyou_') && link.isNotEmpty) {
+      showModalBottomSheet<void>(
+        context: context,
+        useRootNavigator: true,
+        backgroundColor: _card,
+        builder: (ctx) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text((data['body'] ?? '').toString(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white)),
+              const SizedBox(height: 12),
+              PdfamThankYouActions(callId: link),
+            ]),
+          ),
+        ),
+      );
+    } else if (type == 'room_reminder') {
+      context.pushNamed('LiveSanctuaryPage');
+    } else if (type == 'follow_request') {
       context.pushNamed('FollowsPage');
     } else if (text.contains('love') || text.contains('token')) {
       context.pushNamed('LoveWalletPage');
@@ -119,7 +142,8 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
         }
         final docs = snap.data!.docs
             .where((d) =>
-                !_blocked.contains((d.data()['from_uid'] ?? '').toString()))
+                !_blocked.contains((d.data()['from_uid'] ?? '').toString()) &&
+                !pdfamNotYet(d.data()))
             .toList();
         if (docs.isEmpty) {
           return Container(

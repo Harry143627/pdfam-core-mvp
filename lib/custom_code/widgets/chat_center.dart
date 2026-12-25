@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_stream_view.dart';
+
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'dart:async';
@@ -1161,6 +1163,7 @@ class _ThreadState extends State<PdfamThreadScreen> {
       return _PoolCard(poolId, widget.channelId,
           key: ValueKey('$poolId${m['care_pool_closed']}'));
     }
+    final callId = (m['thank_you_call_id'] ?? '').toString();
     final images = [
       for (final a in _list(m['attachments']))
         if (a['type'] == 'image') (a['image_url'] ?? '').toString()
@@ -1210,6 +1213,15 @@ class _ThreadState extends State<PdfamThreadScreen> {
                 Text(text,
                     style: TextStyle(
                         color: mine ? _navy : Colors.white, fontSize: 14.5)),
+              if (callId.isNotEmpty)
+                Container(
+                  margin: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                      color: _navy, borderRadius: BorderRadius.circular(12)),
+                  child: PdfamThankYouActions(
+                      key: ValueKey('ty$callId'), callId: callId),
+                ),
             ],
           ]),
         ),

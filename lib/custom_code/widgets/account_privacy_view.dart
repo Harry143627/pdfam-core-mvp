@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_stream_view.dart';
+
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -230,6 +232,16 @@ class _AccountPrivacyViewState extends State<AccountPrivacyView> {
                 'Face ID, fingerprint or passcode to open your Vault',
                 _bio,
                 _setBio),
+          _switchRow(
+              'Allow Thank-You video calls',
+              'People you sent a Love Token can ask to say thank you',
+              d['allow_thank_you'] != false, (v) async {
+            try {
+              await pdfamCall('setThankYouAllowed', {'allow': v});
+            } catch (e) {
+              _snack(pdfamErr(e));
+            }
+          }),
           _navRow('Manage Subscription', plus ? 'Legacy+' : 'Free', _manage),
           _navRow(_busy ? 'Preparing your data...' : 'Export My Data', null,
               _export),

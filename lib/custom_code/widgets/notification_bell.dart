@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+
 import '/custom_code/widgets/chat_center.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -39,7 +41,10 @@ class NotificationBell extends StatelessWidget {
           .limit(20)
           .snapshots(),
       builder: (context, snap) {
-        final n = snap.hasError ? 0 : (snap.data?.docs.length ?? 0);
+        final n = snap.hasError
+            ? 0
+            : (snap.data?.docs.where((d) => !pdfamNotYet(d.data())).length ??
+                0);
         final bell = Stack(clipBehavior: Clip.none, children: [
           icon,
           if (n > 0)

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_stream_view.dart';
+
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -112,7 +114,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
           .where('participants', arrayContains: _uid)
           .get();
       final rows = s.docs
-          .map((d) => d.data())
+          .map((d) => <String, dynamic>{...d.data(), 'id': d.id})
           .where((d) => d['status'] == 'completed')
           .toList();
       int ms(dynamic t) => t is Timestamp ? t.millisecondsSinceEpoch : 0;
@@ -206,9 +208,8 @@ class _LoveWalletViewState extends State<LoveWalletView> {
             ?.toInt() ??
         0;
     final note = (a['note'] ?? '').toString();
-    return Container(
+    final card = Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
           color: _card,
@@ -239,6 +240,81 @@ class _LoveWalletViewState extends State<LoveWalletView> {
           ]),
         ),
       ]),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(children: [
+        GestureDetector(
+          onTap: () => _receipt(
+              a,
+              '${sent ? 'To' : 'From'} @$who  \u00b7  ${sent ? '-' : '+'}${_money(cents)}',
+              note),
+          child: card,
+        ),
+        if (!sent) ...[
+          const SizedBox(height: 6),
+          _thankButton(a['id'].toString()),
+        ],
+      ]),
+    );
+  }
+
+  final Set<String> _thanked = {};
+
+  Future<void> _thank(String tokenId) async {
+    try {
+      await pdfamCall('requestThankYouCall', {'loveTokenId': tokenId});
+      if (!mounted) return;
+      setState(() => _thanked.add(tokenId));
+      pdfamNote(context, 'Request sent. We will tell you when they accept.');
+    } catch (e) {
+      if (mounted) pdfamNote(context, pdfamErr(e));
+    }
+  }
+
+  Widget _thankButton(String tokenId) => SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: _gold),
+              shape: const StadiumBorder()),
+          onPressed: _thanked.contains(tokenId) ? null : () => _thank(tokenId),
+          icon: const Icon(Icons.videocam_outlined, color: _gold, size: 18),
+          label: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+                _thanked.contains(tokenId)
+                    ? 'Thank-you request sent'
+                    : 'Say Thank You (video call)',
+                style: _t(13, _gold, w: FontWeight.w700)),
+          ),
+        ),
+      );
+
+  void _receipt(Map<String, dynamic> a, String title, String note) {
+    final at = a['completed_at'] ?? a['created_at'];
+    showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      backgroundColor: _card,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            pdfamTitle('Love Token', 20),
+            const SizedBox(height: 10),
+            Text(title, style: _t(15, Colors.white, w: FontWeight.w700)),
+            if (note.isNotEmpty) Text('"$note"', style: _t(13, _muted)),
+            if (at is Timestamp)
+              Text(DateFormat('MMM d, y \u00b7 h:mm a').format(at.toDate()),
+                  style: _t(12, _muted)),
+            const SizedBox(height: 14),
+            if (a['recipient_uid'] == _uid) _thankButton(a['id'].toString()),
+          ]),
+        ),
+      ),
     );
   }
 

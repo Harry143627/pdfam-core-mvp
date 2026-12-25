@@ -73,11 +73,11 @@
     <key>UIApplicationSupportsIndirectInputEvents</key>
     <true/>
     <key>NSCameraUsageDescription</key>
-    <string>PDFAM uses your camera when you host a live video session.</string>
+    <string>PDFAM uses your camera for video rooms and Thank-You video calls.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>PDFAM needs access to your photos so you can save cherished moments to your private vault.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>PDFAM uses your microphone when you host or speak in a live session.</string>
+    <string>PDFAM uses your microphone when you speak in a Live Sanctuary room or a Thank-You call.</string>
     <!-- Start of Export compliance -->
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
@@ -103,5 +103,13 @@
     <false/>
   	<key>NSFaceIDUsageDescription</key>
 	<string>PDFAM uses Face ID to unlock your Private Vault.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>PDFAM adds the weekly rooms you choose to your calendar.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>PDFAM adds the weekly rooms you choose to your calendar.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 </dict>
 </plist>

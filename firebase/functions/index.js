@@ -647,7 +647,7 @@ function agoraUidFor(uid) {
   return n === 0 ? 1 : n;
 }
 
-function buildAgoraToken(channelName, uid, publisher) {
+function buildAgoraToken(channelName, uid, publisher, ttlSeconds) {
   const appId = process.env.AGORA_APP_ID;
   const cert = AGORA_APP_CERTIFICATE.value();
   if (!appId || !cert) throw new HttpsError('failed-precondition', 'Live streaming is not configured.');
@@ -657,8 +657,8 @@ function buildAgoraToken(channelName, uid, publisher) {
     channelName,
     agoraUidFor(uid),
     publisher ? RtcRole.PUBLISHER : RtcRole.SUBSCRIBER,
-    TOKEN_TTL_SECONDS,
-    TOKEN_TTL_SECONDS
+    ttlSeconds || TOKEN_TTL_SECONDS,
+    ttlSeconds || TOKEN_TTL_SECONDS
   );
   return { appId, token };
 }
@@ -805,6 +805,7 @@ exports.joinLiveSession = onCall(
         tx.update(ref, { viewer_count: (Number(s.get('viewer_count')) || 0) + 1 });
       });
     }
+    if (hooks.roomJoin) await hooks.roomJoin(ref, snap, uid);
     const channelName = snap.get('channel_name');
     const { appId, token } = buildAgoraToken(channelName, uid, role !== 'audience');
     return { channelName, appId, token, agoraUid: agoraUidFor(uid), role, mode: snap.get('mode') };
@@ -816,6 +817,7 @@ exports.leaveLiveSession = onCall({ region: REGION }, async (request) => {
   const uid = requireAuth(request);
   const { ref } = await loadSession(request.data && request.data.sessionId, { requireLive: false });
   await releaseViewer(ref, uid);
+  if (hooks.roomLeave) await hooks.roomLeave(ref, uid);
   return { ok: true };
 });
 
@@ -902,6 +904,7 @@ exports.moderateLive = onCall({ region: REGION }, async (request) => {
       raised_hand_uids: FieldValue.arrayRemove(targetUid),
     });
     await releaseViewer(ref, targetUid);
+    if (hooks.roomLeave) await hooks.roomLeave(ref, targetUid);
     await liveMessage(ref.id, 'system', 'A viewer was removed');
   }
   return { ok: true };
@@ -2559,4 +2562,11 @@ exports.exportMyData = onCall({ region: REGION, timeoutSeconds: 120, memory: '51
 Object.assign(exports, require('./m4')({
   db, FieldValue, REGION, requireAuth, requireAdmin, normalizeHandle, findUserByHandle,
   memberHandle, isBlocked, userRef, notify, strArg, stripeClient, v2Verified, V2_INCLUDE, hooks,
+}));
+
+// ---------- Milestone 5: audio rooms, weekly rooms, Thank-You calls ----------
+Object.assign(exports, require('./m5')({
+  db, FieldValue, REGION, requireAuth, requireAdmin, isAdmin, isHost, findUserByHandle, memberHandle, isBlocked,
+  userRef, notify, strArg, buildAgoraToken, agoraUidFor, endSessionRef, liveMessage, loadSession,
+  requireHostOrAdmin, AGORA_APP_CERTIFICATE, hooks,
 }));

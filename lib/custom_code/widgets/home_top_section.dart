@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_stream_view.dart';
+
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'dart:typed_data';
@@ -58,6 +60,7 @@ class _HomeTopSectionState extends State<HomeTopSection> {
   @override
   void initState() {
     super.initState();
+    PdfamCallBanner.start();
     if (_uid.isEmpty) return;
     _loadPrefs();
     _subs.add(_db.collection('users').doc(_uid).snapshots().listen((s) {

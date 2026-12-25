@@ -165,9 +165,9 @@ class _InsuranceMarketplacePageWidgetState
                     ),
                     Container(
                       child: custom_widgets.PdfamEmptyState(
-                        title: 'Coverage plans are coming soon',
+                        title: 'Plan your family protection',
                         message:
-                            'We are partnering with licensed carriers to bring simple, affordable coverage. Nothing is for sale yet, and you will not be charged. In the meantime, you can set up your protection tools.',
+                            'PDFAM does not sell insurance. Use your protection tools to name beneficiaries and record your wishes. You will not be charged here.',
                         buttonLabel: 'Explore Protection',
                         buttonRoute: 'ProtectionHubPage',
                       ),

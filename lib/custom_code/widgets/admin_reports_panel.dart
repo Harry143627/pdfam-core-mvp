@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_stream_view.dart';
+
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'package:flutter/material.dart';
@@ -106,7 +108,8 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
           for (final (i, label) in const [
             (0, 'Reports'),
             (1, 'Verification Queue'),
-            (2, 'Funeral Home Partners')
+            (2, 'Funeral Home Partners'),
+            (3, 'Weekly Rooms')
           ])
             GestureDetector(
               onTap: () => setState(() => _tab = i),
@@ -125,6 +128,8 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
           const _VerificationQueue()
         else if (_tab == 2)
           const _PartnersTab()
+        else if (_tab == 3)
+          const _WeeklyRoomsTab()
         else if (_loading)
           const Padding(
               padding: EdgeInsets.all(12),
@@ -665,4 +670,176 @@ class _PartnersTabState extends State<_PartnersTab> {
         ),
     ]);
   }
+}
+
+class _WeeklyRoomsTab extends StatefulWidget {
+  const _WeeklyRoomsTab();
+  @override
+  State<_WeeklyRoomsTab> createState() => _WeeklyRoomsTabState();
+}
+
+class _WeeklyRoomsTabState extends State<_WeeklyRoomsTab> {
+  static const _g = Color(0xFFE5C185);
+  static const _m = Color(0xFFA0A5C2);
+  static const _days = [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday'
+  ];
+  final _title = TextEditingController();
+  final _host = TextEditingController();
+  final _desc = TextEditingController();
+  List<Map<String, dynamic>> _items = [];
+  String? _id;
+  String _cat = 'Family Reflection';
+  int _day = 0;
+  TimeOfDay _time = const TimeOfDay(hour: 19, minute: 0);
+  String? _msg;
+
+  String get _hhmm =>
+      '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final r = await pdfamCall('listRoomSchedules');
+      if (mounted) {
+        setState(() => _items = [
+              for (final e in (r['items'] as List? ?? const []))
+                Map<String, dynamic>.from(e as Map)
+            ]);
+      }
+    } catch (e) {
+      if (mounted) setState(() => _msg = pdfamErr(e));
+    }
+  }
+
+  Future<void> _run(String name, Map<String, dynamic> data) async {
+    setState(() => _msg = null);
+    try {
+      await pdfamCall(name, data);
+      _id = null;
+      _title.clear();
+      _desc.clear();
+      await _load();
+    } catch (e) {
+      if (mounted) setState(() => _msg = pdfamErr(e));
+    }
+  }
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _host.dispose();
+    _desc.dispose();
+    super.dispose();
+  }
+
+  Widget _field(TextEditingController c, String label) => TextField(
+        controller: c,
+        style: const TextStyle(color: Colors.white, fontSize: 14),
+        decoration: InputDecoration(
+            labelText: label, labelStyle: const TextStyle(color: _m)),
+      );
+
+  @override
+  Widget build(BuildContext context) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(height: 12),
+        for (final r in _items)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(r['title'].toString(),
+                style: const TextStyle(color: Colors.white, fontSize: 14)),
+            subtitle: Text(
+                '${_days[(r['weekday'] as num).toInt()]} ${r['time']} ET \u00b7 ${r['category']} \u00b7 ${r['hostHandle']}',
+                style: const TextStyle(color: _m, fontSize: 12)),
+            onTap: () => setState(() {
+              _id = r['id'].toString();
+              _title.text = r['title'].toString();
+              _host.text = r['hostHandle'].toString();
+              _desc.text = (r['description'] ?? '').toString();
+              _cat = r['category'].toString();
+              _day = (r['weekday'] as num).toInt();
+              final p = r['time'].toString().split(':');
+              _time = TimeOfDay(hour: int.parse(p[0]), minute: int.parse(p[1]));
+            }),
+            trailing: IconButton(
+                tooltip: 'Delete schedule',
+                onPressed: () =>
+                    _run('adminDeleteRoomSchedule', {'id': r['id']}),
+                icon: const Icon(Icons.delete_outline, color: _g)),
+          ),
+        const Divider(color: Colors.white12),
+        Text(_id == null ? 'Add a weekly room' : 'Edit weekly room',
+            style: const TextStyle(color: _g, fontWeight: FontWeight.w700)),
+        _field(_title, 'Title'),
+        _field(_host, 'Host @handle'),
+        _field(_desc, 'Description'),
+        DropdownButton<String>(
+          value: _cat,
+          isExpanded: true,
+          dropdownColor: const Color(0xFF161D45),
+          style: const TextStyle(color: Colors.white),
+          items: [
+            for (final c in const [
+              'Family Reflection',
+              'Community',
+              'Faith & Calm',
+              'Grief Support',
+              'Everyday'
+            ])
+              DropdownMenuItem(value: c, child: Text(c))
+          ],
+          onChanged: (v) => setState(() => _cat = v ?? _cat),
+        ),
+        Row(children: [
+          Expanded(
+            child: DropdownButton<int>(
+              value: _day,
+              isExpanded: true,
+              dropdownColor: const Color(0xFF161D45),
+              style: const TextStyle(color: Colors.white),
+              items: [
+                for (var i = 0; i < 7; i++)
+                  DropdownMenuItem(value: i, child: Text(_days[i]))
+              ],
+              onChanged: (v) => setState(() => _day = v ?? _day),
+            ),
+          ),
+          TextButton(
+            onPressed: () async {
+              final t =
+                  await showTimePicker(context: context, initialTime: _time);
+              if (t != null && mounted) setState(() => _time = t);
+            },
+            child: Text('$_hhmm Eastern', style: const TextStyle(color: _g)),
+          ),
+        ]),
+        if (_msg != null)
+          Text(_msg!,
+              style: const TextStyle(color: Colors.redAccent, fontSize: 13)),
+        TextButton(
+          onPressed: () => _run('adminSaveRoomSchedule', {
+            if (_id != null) 'id': _id,
+            'title': _title.text.trim(),
+            'category': _cat,
+            'weekday': _day,
+            'time': _hhmm,
+            'hostHandle': _host.text.trim(),
+            'description': _desc.text.trim(),
+          }),
+          child: const Text('Save weekly room',
+              style: TextStyle(color: _g, fontWeight: FontWeight.w800)),
+        ),
+      ]);
 }
