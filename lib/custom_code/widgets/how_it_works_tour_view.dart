@@ -15,7 +15,7 @@ const Color _navy = Color(0xFF0B1030);
 const Color _card = Color(0xFF161D45);
 const Color _muted = Color(0xFFA0A5C2);
 
-/// Swipeable 4-card visual tour: Your Page, Private Vault, Love Tokens, Protection.
+/// Swipeable visual tour of the main features, then the step-by-step guide.
 class HowItWorksTourView extends StatefulWidget {
   const HowItWorksTourView({super.key, this.width, this.height});
   final double? width, height;
@@ -52,6 +52,11 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
       Icons.people_outline,
       'Personal & Memorial Pages',
       "Your Own Page: open anytime from Home → Preview My Legacy Page (or tap your profile photo). A Loved One's Memorial Page: create via Protect → Create a Memorial Page (or right at signup), verify with a Funeral Home Partner PIN or Death Certificate + ID, and find it anytime in Protect (Memorial: [Name]) or by searching its @handle."
+    ),
+    (
+      Icons.groups_outlined,
+      'Group Care Pools',
+      'Start a private group chat in Messages to coordinate meals, rides, and support around a friend or family member. Anyone in the pool can send private Love Tokens directly to the recipient with zero public dollar totals, zero donor rankings, and no personal bank details shared.'
     ),
   ];
 
@@ -133,32 +138,45 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: _gold.withOpacity(0.35)),
                 ),
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 120,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: _navy,
-                          border: Border.all(color: _gold, width: 1.5),
-                        ),
-                        child: Icon(c.$1, color: _gold, size: 56),
+                child: LayoutBuilder(
+                  builder: (_, box) {
+                    final small = box.maxHeight < 440;
+                    return SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: small ? 72 : 120,
+                                height: small ? 72 : 120,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: _navy,
+                                  border: Border.all(color: _gold, width: 1.5),
+                                ),
+                                child: Icon(c.$1,
+                                    color: _gold, size: small ? 36 : 56),
+                              ),
+                              SizedBox(height: small ? 14 : 28),
+                              Text(c.$2,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: small ? 20 : 24,
+                                      fontWeight: FontWeight.w700)),
+                              const SizedBox(height: 12),
+                              Text(c.$3,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                      color: _muted,
+                                      fontSize: small ? 14 : 16,
+                                      height: small ? 1.35 : 1.45)),
+                            ]),
                       ),
-                      const SizedBox(height: 28),
-                      Text(c.$2,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 12),
-                      Text(c.$3,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              color: _muted, fontSize: 16, height: 1.45)),
-                    ]),
+                    );
+                  },
+                ),
               ),
             );
           },
