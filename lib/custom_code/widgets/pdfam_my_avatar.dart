@@ -26,7 +26,7 @@ class PdfamMyAvatar extends StatefulWidget {
 }
 
 class _PdfamMyAvatarState extends State<PdfamMyAvatar> {
-  static const _gold = Color(0xffe5c185);
+  static const _gold = Color(0xFFD4AF37);
   bool _busy = false;
 
   Future<void> _pick() async {
@@ -88,7 +88,7 @@ class _PdfamMyAvatarState extends State<PdfamMyAvatar> {
                   height: size,
                   decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xff253062),
+                      color: const Color(0xFF1C3A70),
                       border: Border.all(color: _gold, width: 1.5),
                       image: url.isEmpty
                           ? null
@@ -112,9 +112,9 @@ class _PdfamMyAvatarState extends State<PdfamMyAvatar> {
                         shape: BoxShape.circle,
                         color: _gold,
                         border: Border.all(
-                            color: const Color(0xff0a0e29), width: 2)),
+                            color: const Color(0xFF060E1F), width: 2)),
                     child: Icon(Icons.photo_camera,
-                        size: badge * 0.55, color: const Color(0xff0a0e29)),
+                        size: badge * 0.55, color: const Color(0xFF060E1F)),
                   ),
                 ),
               ]),

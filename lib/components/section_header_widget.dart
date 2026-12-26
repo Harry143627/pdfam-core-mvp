@@ -64,7 +64,7 @@ class _SectionHeaderWidgetState extends State<SectionHeaderWidget> {
                       FlutterFlowTheme.of(context).titleMedium.fontWeight,
                   fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                 ),
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 letterSpacing:
                     FlutterFlowTheme.of(context).titleMedium.letterSpacing,
                 fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
@@ -79,7 +79,7 @@ class _SectionHeaderWidgetState extends State<SectionHeaderWidget> {
                       FlutterFlowTheme.of(context).labelMedium.fontWeight,
                   fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
                 ),
-                color: Color(0xFFE5C185),
+                color: Color(0xFFD4AF37),
                 letterSpacing: 0.0,
                 fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
                 fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,

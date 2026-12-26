@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -30,11 +31,11 @@ class ApplyToHostForm extends StatefulWidget {
 }
 
 class _ApplyToHostFormState extends State<ApplyToHostForm> {
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card = Color(0xFF12183D);
-  static const Color _card2 = Color(0xFF1B2350);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card = Color(0xFF0C224A);
+  static const Color _card2 = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
 
   final TextEditingController _reason = TextEditingController();
   final TextEditingController _exp = TextEditingController();
@@ -80,7 +81,7 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
         ),
         child: Text(label,
             style: TextStyle(
-              color: selected ? _navy : Colors.white,
+              color: selected ? _navy : Color(0xFFF5F1E6),
               fontSize: 13,
               fontWeight: FontWeight.w600,
             )),
@@ -157,10 +158,9 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _gold),
-      ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _gold),
+          gradient: pdfamCardGradient),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -170,7 +170,7 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
               const SizedBox(width: 8),
               Text('Application: ' + status,
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFFF5F1E6),
                       fontSize: 16,
                       fontWeight: FontWeight.w700)),
             ],
@@ -180,7 +180,7 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
           if (note.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text('Note from the team: ' + note,
-                style: const TextStyle(color: Colors.white, fontSize: 14)),
+                style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
           ],
           if (status == 'Rejected') ...[
             const SizedBox(height: 10),
@@ -203,7 +203,7 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
           controller: _reason,
           maxLength: 500,
           maxLines: 4,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _input('Why do you want to host? (required)'),
         ),
         const SizedBox(height: 8),
@@ -211,13 +211,13 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
           controller: _exp,
           maxLength: 500,
           maxLines: 3,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _input('Your experience (optional)'),
         ),
         const SizedBox(height: 8),
         const Text('Preferred mode',
             style: TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontSize: 15,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
@@ -238,7 +238,7 @@ class _ApplyToHostFormState extends State<ApplyToHostForm> {
               const Expanded(
                 child: Text(
                     'I agree to the PDFAM community and live safety guidelines',
-                    style: TextStyle(color: Colors.white, fontSize: 14)),
+                    style: TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
               ),
             ],
           ),

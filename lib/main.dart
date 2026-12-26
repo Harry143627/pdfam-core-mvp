@@ -1,3 +1,4 @@
+import 'pdfam_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -102,6 +103,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
+      builder: pdfamTextClamp,
       debugShowCheckedModeBanner: false,
       title: 'PDFAM Inc',
       scrollBehavior: MyAppScrollBehavior(),
@@ -111,10 +113,7 @@ class _MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: const [Locale('en', '')],
-      theme: ThemeData(
-        brightness: Brightness.light,
-        useMaterial3: false,
-      ),
+      theme: pdfamTheme(),
       themeMode: _themeMode,
       routerConfig: _router,
     );

@@ -79,7 +79,7 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
             height: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF0A0E29), Color(0xFF070A1F)],
+                colors: [Color(0xFF060E1F), Color(0xFF060E1F)],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
                 end: AlignmentDirectional(0, -1.0),
@@ -122,18 +122,12 @@ class _DashboardPageWidgetState extends State<DashboardPageWidget> {
                           child: Container(
                             child: Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 6.0, 18.0, 0.0),
+                                  0.0, 6.0, 0.0, 0.0),
                               child: Container(
                                 child: custom_widgets.NotificationBell(),
                               ),
                             ),
                           ),
-                        ),
-                        Container(
-                          child: custom_widgets.HelpHeadsetButton(),
-                        ),
-                        Container(
-                          child: custom_widgets.HowItWorksButton(),
                         ),
                       ],
                     ),

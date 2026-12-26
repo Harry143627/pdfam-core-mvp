@@ -1,3 +1,4 @@
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
@@ -91,7 +92,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).primaryBackground,
-                  Color(0xFF070A1F)
+                  Color(0xFF060E1F)
                 ],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
@@ -151,7 +152,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {
-                                return AlertDialog(
+                                return PdfamDialog(
                                   title: Text('Sign out?'),
                                   content: Text(
                                       'You will need to sign in again to access your sanctuary.'),
@@ -196,14 +197,14 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                         iconPadding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                        iconColor: Color(0xFFE5C185),
+                        iconColor: Color(0xFFD4AF37),
                         color: Colors.transparent,
                         textStyle: TextStyle(
-                          color: Color(0xFFE5C185),
+                          color: Color(0xFFD4AF37),
                         ),
                         elevation: 0.0,
                         borderSide: BorderSide(
-                          color: Color(0xFFE5C185),
+                          color: Color(0xFFD4AF37),
                           width: 1.0,
                         ),
                         borderRadius: BorderRadius.circular(16.0),

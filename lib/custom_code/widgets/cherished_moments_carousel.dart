@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'dart:async';
@@ -159,7 +160,7 @@ class PdfamVaultPhotoViewer extends StatelessWidget {
                       const Center(child: CircularProgressIndicator()),
                   errorWidget: (_, __, ___) => const Icon(
                       Icons.broken_image_outlined,
-                      color: Colors.white54,
+                      color: Color(0x8AF5F1E6),
                       size: 48),
                 ),
               ),
@@ -172,7 +173,7 @@ class PdfamVaultPhotoViewer extends StatelessWidget {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close, color: Colors.white),
+                    icon: const Icon(Icons.close, color: Color(0xFFF5F1E6)),
                   ),
                   const Spacer(),
                   TextButton.icon(
@@ -375,22 +376,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

@@ -59,7 +59,7 @@ class _GoldButtonWidgetState extends State<GoldButtonWidget> {
         iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
         color: FlutterFlowTheme.of(context).primary,
         textStyle: TextStyle(
-          color: Color(0xFF0A0E29),
+          color: Color(0xFF060E1F),
         ),
         borderRadius: BorderRadius.circular(16.0),
       ),

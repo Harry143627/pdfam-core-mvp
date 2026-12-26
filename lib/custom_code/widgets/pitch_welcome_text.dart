@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import 'dart:async';
 import 'package:go_router/go_router.dart';
 import '/custom_code/widgets/pitch_demo_listener.dart';
@@ -52,20 +53,20 @@ class _PitchWelcomeTextState extends State<PitchWelcomeText> {
     final go = GoRouter.of(context);
     final yes = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A1F42),
+      builder: (ctx) => PdfamDialog(
+        backgroundColor: const Color(0xFF0C224A),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Reset demo?',
             style: TextStyle(
                 fontFamily: 'Inter',
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: Colors.white)),
+                color: Color(0xFFF5F1E6))),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: const Text('Cancel',
-                style: TextStyle(color: Color(0xFFA0A5C2))),
+                style: TextStyle(color: Color(0xFFB9C2D6))),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
@@ -105,7 +106,7 @@ class _PitchWelcomeTextState extends State<PitchWelcomeText> {
         style: const TextStyle(
           fontFamily: 'Inter',
           fontSize: 14,
-          color: Color(0xFFA0A5C2),
+          color: Color(0xFFB9C2D6),
         ),
       ),
     );

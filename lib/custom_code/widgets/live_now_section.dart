@@ -36,10 +36,10 @@ class LiveNowSection extends StatefulWidget {
 }
 
 class _LiveNowSectionState extends State<LiveNowSection> {
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card = Color(0xFF12183D);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
   static const Color _red = Color(0xFFE5484D);
 
   bool _isHost = false;
@@ -133,7 +133,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                   TextField(
                     controller: title,
                     maxLength: 80,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: Color(0xFFF5F1E6)),
                     decoration: const InputDecoration(
                         labelText: 'Room title',
                         labelStyle: TextStyle(color: _muted),
@@ -149,7 +149,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                         selectedColor: _gold,
                         backgroundColor: _navy,
                         labelStyle: TextStyle(
-                            color: category == c ? _navy : Colors.white,
+                            color: category == c ? _navy : Color(0xFFF5F1E6),
                             fontSize: 12.5),
                         onSelected: (_) => set(() => category = c),
                       ),
@@ -159,7 +159,8 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                     value: video,
                     activeColor: _gold,
                     title: const Text('Video room',
-                        style: TextStyle(color: Colors.white, fontSize: 14)),
+                        style:
+                            TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
                     onChanged: (v) => set(() => video = v),
                   ),
                   if (error != null)
@@ -168,7 +169,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                       child: Text(error!,
                           style: const TextStyle(color: _red, fontSize: 13)),
                     ),
-                  _button(busy ? 'Starting\u2026' : 'Start Room', () async {
+                  _button(busy ? 'Starting' : 'Start Room', () async {
                     if (busy) return;
                     set(() {
                       busy = true;
@@ -243,20 +244,19 @@ class _LiveNowSectionState extends State<LiveNowSection> {
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-              color: _card,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.45))),
+              border: Border.all(color: _gold.withOpacity(0.45)),
+              gradient: pdfamCardGradient),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text((r['title'] ?? '').toString(),
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFFF5F1E6),
                     fontSize: 15,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
-            Text(
-                '${DateFormat("EEEE, MMM d \u00b7 h:mm a").format(DateTime.fromMillisecondsSinceEpoch((r['nextStartMs'] as num).toInt()))} \u00b7 Hosted by ${r['hostHandle']}',
-                style: const TextStyle(color: _muted, fontSize: 12.5)),
+            Text('${pdfamEtWhen(r)} \u00b7 Hosted by ${r['hostHandle']}',
+                style: const TextStyle(color: _gold, fontSize: 12.5)),
             if ((r['description'] ?? '').toString().isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(r['description'].toString(),
@@ -341,7 +341,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                               backgroundColor: _navy)),
                     ]),
                     style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontSize: 17,
                         fontWeight: FontWeight.w700)),
               ),
@@ -360,7 +360,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                     child: _button('Raise Hand', _sampleRoom, filled: false)),
               ]),
               const SizedBox(height: 10),
-              const Divider(height: 1, color: Colors.white12),
+              const Divider(height: 1, color: Color(0x1FF5F1E6)),
               const SizedBox(height: 8),
               Row(children: [
                 SizedBox(
@@ -376,10 +376,10 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                           backgroundColor: _gold,
                           child: CircleAvatar(
                               radius: 12,
-                              backgroundColor: const Color(0xFF253062),
+                              backgroundColor: const Color(0xFF1C3A70),
                               child: Text(initial,
                                   style: const TextStyle(
-                                      color: Colors.white,
+                                      color: Color(0xFFF5F1E6),
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700))),
                         ),
@@ -409,7 +409,8 @@ class _LiveNowSectionState extends State<LiveNowSection> {
               Row(children: [
                 const Expanded(
                     child: Text('Wednesday Plan Ahead Q&A \u00b7 12:30 PM',
-                        style: TextStyle(color: Colors.white, fontSize: 13.5))),
+                        style: TextStyle(
+                            color: Color(0xFFF5F1E6), fontSize: 13.5))),
                 const SizedBox(width: 8),
                 _button(
                     'Remind Me',
@@ -436,7 +437,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
       context: context,
       useRootNavigator: true,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0B1030),
+      backgroundColor: const Color(0xFF060E1F),
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => StatefulBuilder(
@@ -461,9 +462,9 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                     selected: faith == f,
                     showCheckmark: false,
                     selectedColor: _gold,
-                    backgroundColor: const Color(0xFF1B2350),
+                    backgroundColor: const Color(0xFF0C224A),
                     labelStyle: TextStyle(
-                        color: faith == f ? _navy : Colors.white,
+                        color: faith == f ? _navy : Color(0xFFF5F1E6),
                         fontSize: 12.5),
                     onSelected: (_) => set(() => faith = f),
                   ),
@@ -544,11 +545,12 @@ class _LiveNowSectionState extends State<LiveNowSection> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _gold, width: 1.3),
-        boxShadow: [BoxShadow(color: _gold.withOpacity(0.18), blurRadius: 22)],
-      ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _gold, width: 1.3),
+          boxShadow: [
+            BoxShadow(color: _gold.withOpacity(0.18), blurRadius: 22)
+          ],
+          gradient: pdfamCardGradient),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
           stream: host.isEmpty
@@ -579,7 +581,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                       color: _muted, fontSize: 11.5, backgroundColor: _navy)),
             ]),
             style: const TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontSize: 17,
                 fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
@@ -605,7 +607,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
           ],
         ]),
         const SizedBox(height: 10),
-        const Divider(height: 1, color: Colors.white12),
+        const Divider(height: 1, color: Color(0x1FF5F1E6)),
         const SizedBox(height: 8),
         Row(children: [
           if (listeners.isNotEmpty) ...[
@@ -681,7 +683,7 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                         border: Border.all(color: _gold.withOpacity(0.35))),
                     child: Text(r,
                         style: TextStyle(
-                            color: _room == r ? _navy : Colors.white,
+                            color: _room == r ? _navy : Color(0xFFF5F1E6),
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600)),
                   ),
@@ -730,10 +732,9 @@ class _LiveNowSectionState extends State<LiveNowSection> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0x0FFFFFFF)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0x0FF5F1E6)),
+                    gradient: pdfamCardGradient),
                 child: const Text(
                     'No rooms are live right now. Check back soon.',
                     textAlign: TextAlign.center,
@@ -819,4 +820,22 @@ class _LiveGate {
     }
     return out;
   }
+}
+
+/// "Sundays · 7:00 PM ET" from a weekly room's weekday and 24h Eastern time.
+String pdfamEtWhen(Map<String, dynamic> r) {
+  const days = [
+    'Sundays',
+    'Mondays',
+    'Tuesdays',
+    'Wednesdays',
+    'Thursdays',
+    'Fridays',
+    'Saturdays'
+  ];
+  final p = (r['time'] ?? '0:00').toString().split(':');
+  final h = int.tryParse(p[0]) ?? 0;
+  final m = p.length > 1 ? p[1] : '00';
+  final d = (r['weekday'] as num?)?.toInt() ?? 0;
+  return '${days[d % 7]} \u00b7 ${h % 12 == 0 ? 12 : h % 12}:$m ${h < 12 ? 'AM' : 'PM'} ET';
 }

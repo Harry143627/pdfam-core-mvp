@@ -50,7 +50,7 @@ class DashboardLiveNow extends StatelessWidget {
             decoration: BoxDecoration(
               color: theme.secondaryBackground,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.06)),
+              border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
             ),
             child: Text(
               snap.hasError
@@ -103,8 +103,7 @@ class DashboardLiveNow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title.isEmpty ? 'Live session' : title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
                       style: TextStyle(
                           fontFamily: 'Inter',
                           fontSize: 15,
@@ -112,13 +111,15 @@ class DashboardLiveNow extends StatelessWidget {
                           color: theme.primaryText)),
                   if (host.isNotEmpty) ...[
                     const SizedBox(height: 2),
-                    Text(host.startsWith('@') ? host : '@$host',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 12,
-                            color: theme.secondaryText)),
+                    FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(host.startsWith('@') ? host : '@$host',
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 12,
+                                color: theme.secondaryText))),
                   ],
                 ],
               ),
@@ -135,7 +136,7 @@ class DashboardLiveNow extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8)),
                   child: const Text('LIVE',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF5F1E6),
                           fontSize: 11,
                           fontWeight: FontWeight.w700)),
                 ),

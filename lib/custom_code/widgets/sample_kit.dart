@@ -16,10 +16,10 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 /// Photo and audio files used only by the owner's sample content.
 String pdfamSampleUrl(String file) =>
@@ -187,10 +187,9 @@ Widget pdfamSampleBar(String keyName,
     ]);
 
 BoxDecoration pdfamSampleBox() => BoxDecoration(
-      color: _card,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: _gold.withOpacity(0.6)),
-    );
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: _gold.withOpacity(0.6)),
+    gradient: pdfamCardGradient);
 
 /// A wide sample photo with the pill and actions laid over it.
 Widget pdfamSamplePhoto(String file, String keyName,
@@ -227,7 +226,7 @@ Future<void> pdfamSampleInfo(BuildContext context, String title, String text) =>
             const SizedBox(height: 10),
             Text(text,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, height: 1.45)),
+                style: const TextStyle(color: Color(0xFFF5F1E6), height: 1.45)),
             const SizedBox(height: 18),
             SizedBox(
               width: double.infinity,
@@ -300,7 +299,9 @@ Widget pdfamSampleHeading(String text) => Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(text,
           style: const TextStyle(
-              color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+              color: Color(0xFFF5F1E6),
+              fontSize: 16,
+              fontWeight: FontWeight.w700)),
     );
 
 /// Three story reels, one Pass-It-On keepsake, or one pending tribute.
@@ -366,8 +367,8 @@ class PdfamSampleSet extends StatelessWidget {
                       padding: EdgeInsets.all(12),
                       child: Text(
                           "Pass-it-on: Grandma's sweet potato pie recipe and stories",
-                          style:
-                              TextStyle(color: Colors.white, fontSize: 13.5)),
+                          style: TextStyle(
+                              color: Color(0xFFF5F1E6), fontSize: 13.5)),
                     ),
                   ]),
             ),
@@ -398,7 +399,7 @@ class PdfamSampleSet extends StatelessWidget {
                                   const Text(
                                       "Visitor tribute from Uncle Marcus: 'Always had a smile for everyone'",
                                       style: TextStyle(
-                                          color: Colors.white,
+                                          color: Color(0xFFF5F1E6),
                                           fontSize: 13,
                                           height: 1.35)),
                                   const SizedBox(height: 8),
@@ -425,7 +426,7 @@ class PdfamSampleSet extends StatelessWidget {
                                                         .withOpacity(0.5))),
                                             child: Text(label,
                                                 style: const TextStyle(
-                                                    color: Colors.white,
+                                                    color: Color(0xFFF5F1E6),
                                                     fontSize: 12)),
                                           ),
                                         ),
@@ -492,3 +493,10 @@ bool pdfamNotYet(Map<String, dynamic> n) {
   final at = n['show_at'];
   return at != null && at.toDate().isAfter(DateTime.now());
 }
+
+/// The one PDFAM card fill: royal blue glass with a faint top highlight.
+const pdfamCardGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF1B3158), Color(0xFF0C224A), Color(0xFF0C224A)],
+    stops: [0, 0.08, 1]);

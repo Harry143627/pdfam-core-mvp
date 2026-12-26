@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import '/custom_code/widgets/chat_center.dart';
@@ -44,10 +45,10 @@ class PublicProfileView extends StatefulWidget {
 }
 
 class _PublicProfileViewState extends State<PublicProfileView> {
-  static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF1B2350);
-  static const _muted = Color(0xFFA0A5C2);
-  static const _navy = Color(0xFF0B1030);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
+  static const _navy = Color(0xFF060E1F);
 
   final _db = FirebaseFirestore.instance;
   String _uid = '';
@@ -319,7 +320,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                          color: Colors.white24,
+                          color: Color(0x3DF5F1E6),
                           borderRadius: BorderRadius.circular(2))),
                 ),
                 const SizedBox(height: 18),
@@ -328,7 +329,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text('This page is private and protected',
-                        style: _t(18, Colors.white, w: FontWeight.w700)),
+                        style: _t(18, Color(0xFFF5F1E6), w: FontWeight.w700)),
                   ),
                 ]),
                 const SizedBox(height: 16),
@@ -354,7 +355,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
         Expanded(
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: _t(15, Colors.white, w: FontWeight.w700)),
+            Text(title, style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w700)),
             const SizedBox(height: 2),
             Text(text, style: _t(13, _muted).copyWith(height: 1.4)),
           ]),
@@ -370,11 +371,13 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           onPressed: _back,
         ),
         Expanded(
-          child: Text(_handle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: _t(17, Colors.white, w: FontWeight.w700)),
+          child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(_handle,
+                  maxLines: 1,
+                  softWrap: false,
+                  textAlign: TextAlign.center,
+                  style: _t(17, Color(0xFFF5F1E6), w: FontWeight.w700))),
         ),
         IconButton(
           tooltip: 'Privacy',
@@ -382,7 +385,8 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           onPressed: _shieldSheet,
         ),
         PopupMenuButton<String>(
-          icon: const Icon(Icons.more_horiz, color: Colors.white, size: 24),
+          icon:
+              const Icon(Icons.more_horiz, color: Color(0xFFF5F1E6), size: 24),
           onSelected: (v) async {
             if (v == 'report') {
               await pdfamReportItem(context, _uid, 'page');
@@ -459,10 +463,13 @@ class _PublicProfileViewState extends State<PublicProfileView> {
               const SizedBox(width: 6),
             ],
             Flexible(
-              child: Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _t(14, filled ? _navy : _gold, w: FontWeight.w700)),
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      maxLines: 1,
+                      softWrap: false,
+                      style:
+                          _t(14, filled ? _navy : _gold, w: FontWeight.w700))),
             ),
           ]),
         ),
@@ -475,12 +482,11 @@ class _PublicProfileViewState extends State<PublicProfileView> {
         padding: const EdgeInsets.all(16),
         margin: const EdgeInsets.only(top: 24),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.06)),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+            gradient: pdfamCardGradient),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: _t(16, Colors.white, w: FontWeight.w700)),
+          Text(title, style: _t(16, Color(0xFFF5F1E6), w: FontWeight.w700)),
           const SizedBox(height: 10),
           child,
         ]),
@@ -516,7 +522,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                       height: 96,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Container(
-                          width: 96, height: 96, color: Colors.white10)),
+                          width: 96, height: 96, color: Color(0x1AF5F1E6))),
                 ),
             ]);
           },
@@ -541,7 +547,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.sensors, color: _gold),
                   title: Text((d.data()['title'] ?? 'Live room').toString(),
-                      style: _t(14, Colors.white, w: FontWeight.w600)),
+                      style: _t(14, Color(0xFFF5F1E6), w: FontWeight.w600)),
                   onTap: () => context.pushNamed('LiveRoomPage',
                       queryParameters: <String, String>{'sessionId': d.id}),
                 ),
@@ -586,7 +592,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
           spacing: 10,
           runSpacing: 6,
           children: [
-            Text(_handle, style: _t(22, Colors.white, w: FontWeight.w700)),
+            Text(_handle, style: _t(22, Color(0xFFF5F1E6), w: FontWeight.w700)),
             TierBadge(uid: _uid),
           ]),
       if (_name.isNotEmpty) ...[
@@ -598,20 +604,18 @@ class _PublicProfileViewState extends State<PublicProfileView> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(bio,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style:
-                  _t(14, Colors.white.withOpacity(0.9)).copyWith(height: 1.4)),
+              style: _t(14, Color(0xFFF5F1E6).withOpacity(0.9))
+                  .copyWith(height: 1.4)),
         ),
       const SizedBox(height: 10),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         decoration: BoxDecoration(
-          color: circlePill ? _gold.withOpacity(0.14) : Colors.white10,
+          color: circlePill ? _gold.withOpacity(0.14) : Color(0x1AF5F1E6),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-              color: circlePill ? _gold.withOpacity(0.6) : Colors.white24),
+              color: circlePill ? _gold.withOpacity(0.6) : Color(0x3DF5F1E6)),
         ),
         child: Text(circlePill ? '\u{1F512} Legacy Circle' : 'Public page',
             style: _t(12, circlePill ? _gold : _muted, w: FontWeight.w700)),
@@ -721,7 +725,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                                     'Cancel your follow request?'),
                                 filled: false)
                           else
-                            _button(_busy ? '...' : 'Follow',
+                            _button(_busy ? 'Saving' : 'Follow',
                                 _busy ? null : _follow),
                         ]),
                       ),
@@ -772,7 +776,7 @@ class _PublicProfileViewState extends State<PublicProfileView> {
                           Expanded(
                               child: Text(
                                   'This profile is private. Send a follow request to see their moments.',
-                                  style: _t(14, Colors.white))),
+                                  style: _t(14, Color(0xFFF5F1E6)))),
                         ]),
                       ),
                     const SizedBox(height: 40),
@@ -803,22 +807,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

@@ -36,7 +36,7 @@ class _SoundWaveHeroState extends State<SoundWaveHero>
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xffe5c185);
+    const gold = Color(0xFFD4AF37);
     final engine = SoundscapeEngine.instance;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       SizedBox(
@@ -66,7 +66,7 @@ class _SoundWaveHeroState extends State<SoundWaveHero>
                   height: 150,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xff10163a),
+                    color: const Color(0xFF060E1F),
                     border: Border.all(color: gold, width: 2),
                     boxShadow: [
                       BoxShadow(
@@ -88,9 +88,8 @@ class _SoundWaveHeroState extends State<SoundWaveHero>
         builder: (context, m, _) => Text(m,
             textAlign: TextAlign.center,
             maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontSize: 17,
                 fontWeight: FontWeight.w600)),
       ),

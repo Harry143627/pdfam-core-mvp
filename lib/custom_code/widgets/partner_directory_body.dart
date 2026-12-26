@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -18,9 +19,9 @@ import 'package:url_launcher/url_launcher.dart';
 class PartnerDirectoryBody extends StatelessWidget {
   const PartnerDirectoryBody({super.key, this.width, this.height});
   final double? width, height;
-  static const _gold = Color(0xffe5c185);
-  static const _card = Color(0xff141a3c);
-  static const _muted = Color(0xffa9afc9);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
   static const _community = [
     ['Funeral & Memorial', 'funeral', Icons.volunteer_activism],
     ['Grocery & Repast', 'grocer', Icons.restaurant],
@@ -60,7 +61,7 @@ class PartnerDirectoryBody extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(t,
               style: const TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 20,
                   fontWeight: FontWeight.w700)),
           if (sub.isNotEmpty)
@@ -113,9 +114,9 @@ class PartnerDirectoryBody extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: _card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.35))),
+          border: Border.all(color: _gold.withOpacity(0.35)),
+          gradient: pdfamCardGradient),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _thumb(image, cat),
         const SizedBox(width: 12),
@@ -128,9 +129,8 @@ class PartnerDirectoryBody extends StatelessWidget {
                   Expanded(
                     child: Text(name,
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 16,
                             fontWeight: FontWeight.w600)),
                   ),
@@ -144,8 +144,6 @@ class PartnerDirectoryBody extends StatelessWidget {
                 if (desc.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(desc,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                           color: _muted, fontSize: 13, height: 1.35)),
                 ],

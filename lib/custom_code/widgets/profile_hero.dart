@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -18,10 +19,10 @@ import '/custom_code/widgets/pdfam_my_avatar.dart';
 import '/custom_code/widgets/profile_sections.dart';
 import '/custom_code/widgets/tier_badge.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 TextStyle _t(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
@@ -150,7 +151,7 @@ class _ProfileHeroState extends State<ProfileHero> {
           border: Border.all(color: sel ? _gold : _gold.withOpacity(0.3)),
         ),
         child: Text(label,
-            style: _t(13, sel ? _navy : Colors.white,
+            style: _t(13, sel ? _navy : Color(0xFFF5F1E6),
                 w: sel ? FontWeight.w800 : FontWeight.w500)),
       ),
     );
@@ -191,7 +192,7 @@ class _ProfileHeroState extends State<ProfileHero> {
 
   Widget _title(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Text(t, style: _t(17, Colors.white, w: FontWeight.w600)),
+        child: Text(t, style: _t(17, Color(0xFFF5F1E6), w: FontWeight.w600)),
       );
 
   Widget _empty(String t) => Container(
@@ -199,9 +200,9 @@ class _ProfileHeroState extends State<ProfileHero> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-            color: _card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _gold.withOpacity(0.25))),
+            border: Border.all(color: _gold.withOpacity(0.25)),
+            gradient: pdfamCardGradient),
         child: Text(t, style: _t(13, _muted)),
       );
 
@@ -229,9 +230,9 @@ class _ProfileHeroState extends State<ProfileHero> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
-          color: _card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.3))),
+          border: Border.all(color: _gold.withOpacity(0.3)),
+          gradient: pdfamCardGradient),
       clipBehavior: Clip.antiAlias,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (img.isNotEmpty)
@@ -251,13 +252,10 @@ class _ProfileHeroState extends State<ProfileHero> {
                     child: Icon(Icons.lock, color: _gold, size: 14)),
               Expanded(
                   child: Text((m['title'] ?? '').toString(),
-                      style: _t(16, Colors.white, w: FontWeight.w700))),
+                      style: _t(16, Color(0xFFF5F1E6), w: FontWeight.w700))),
             ]),
             const SizedBox(height: 6),
-            Text((m['body'] ?? '').toString(),
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: _t(13.5, _muted)),
+            Text((m['body'] ?? '').toString(), style: _t(13.5, _muted)),
           ]),
         ),
       ]),
@@ -281,10 +279,10 @@ class _ProfileHeroState extends State<ProfileHero> {
               _circ((f['handle'] ?? '').toString(),
                   (f['photo'] ?? '').toString(), 62),
               const SizedBox(height: 6),
-              Text('@${f['handle']}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _t(11, _muted)),
+              FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('@${f['handle']}',
+                      maxLines: 1, softWrap: false, style: _t(11, _muted))),
             ]),
           ),
         ),
@@ -330,9 +328,9 @@ class _ProfileHeroState extends State<ProfileHero> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-            color: _card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _gold.withOpacity(0.3))),
+            border: Border.all(color: _gold.withOpacity(0.3)),
+            gradient: pdfamCardGradient),
         child: Column(children: [
           const PdfamMyAvatar(width: 104, height: 104),
           const SizedBox(height: 12),
@@ -341,13 +339,10 @@ class _ProfileHeroState extends State<ProfileHero> {
                   ? (_handle.isEmpty ? 'Your name' : '@$_handle')
                   : _name,
               textAlign: TextAlign.center,
-              style: _t(20, Colors.white, w: FontWeight.w700)),
+              style: _t(20, Color(0xFFF5F1E6), w: FontWeight.w700)),
           const SizedBox(height: 4),
           Text(_bio.isEmpty ? 'Add a one-line bio in Edit Profile' : _bio,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: _t(13, _muted)),
+              textAlign: TextAlign.center, style: _t(13, _muted)),
           const SizedBox(height: 16),
           Row(children: [
             Expanded(
@@ -414,11 +409,13 @@ class _ProfileHeroState extends State<ProfileHero> {
                     const SizedBox(height: 6),
                     SizedBox(
                         width: 66,
-                        child: Text('@${m['handle']}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: _t(11, _muted))),
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('@${m['handle']}',
+                                maxLines: 1,
+                                softWrap: false,
+                                textAlign: TextAlign.center,
+                                style: _t(11, _muted)))),
                   ]),
                 ),
               ),

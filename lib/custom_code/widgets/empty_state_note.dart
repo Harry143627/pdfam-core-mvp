@@ -55,7 +55,7 @@ class EmptyStateNote extends StatelessWidget {
           decoration: BoxDecoration(
             color: theme.secondaryBackground,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: Colors.white.withOpacity(0.06)),
+            border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
           ),
           child: Text(message,
               style: TextStyle(

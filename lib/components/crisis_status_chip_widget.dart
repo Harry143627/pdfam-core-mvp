@@ -52,7 +52,7 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
         if (widget!.status == 'Submitted')
           Container(
             decoration: BoxDecoration(
-              color: Color(0x33A0A5C2),
+              color: Color(0x33B9C2D6),
               borderRadius: BorderRadius.circular(10.0),
             ),
             child: Padding(
@@ -67,7 +67,7 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
-                      color: Color(0xFFA0A5C2),
+                      color: Color(0xFFB9C2D6),
                       letterSpacing: 0.0,
                       fontWeight:
                           FlutterFlowTheme.of(context).labelMedium.fontWeight,
@@ -80,7 +80,7 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
         if (widget!.status == 'In review')
           Container(
             decoration: BoxDecoration(
-              color: Color(0x33E5C185),
+              color: Color(0x33D4AF37),
               borderRadius: BorderRadius.circular(10.0),
             ),
             child: Padding(
@@ -95,7 +95,7 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
-                      color: Color(0xFFE5C185),
+                      color: Color(0xFFD4AF37),
                       letterSpacing: 0.0,
                       fontWeight:
                           FlutterFlowTheme.of(context).labelMedium.fontWeight,
@@ -136,7 +136,7 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
         if (widget!.status == 'Closed')
           Container(
             decoration: BoxDecoration(
-              color: Color(0x1AFFFFFF),
+              color: Color(0x1AF5F1E6),
               borderRadius: BorderRadius.circular(10.0),
             ),
             child: Padding(
@@ -151,7 +151,7 @@ class _CrisisStatusChipWidgetState extends State<CrisisStatusChipWidget> {
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
-                      color: Color(0x99A0A5C2),
+                      color: Color(0x99B9C2D6),
                       letterSpacing: 0.0,
                       fontWeight:
                           FlutterFlowTheme.of(context).labelMedium.fontWeight,

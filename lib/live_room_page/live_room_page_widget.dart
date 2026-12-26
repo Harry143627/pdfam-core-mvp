@@ -102,7 +102,7 @@ class _LiveRoomPageWidgetState extends State<LiveRoomPageWidget> {
                           buttonSize: 40.0,
                           icon: Icon(
                             Icons.arrow_back,
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             size: 24.0,
                           ),
                           onPressed: () async {
@@ -114,7 +114,6 @@ class _LiveRoomPageWidgetState extends State<LiveRoomPageWidget> {
                           flex: 1,
                           child: Text(
                             'Live Room',
-                            maxLines: 1,
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -126,7 +125,7 @@ class _LiveRoomPageWidgetState extends State<LiveRoomPageWidget> {
                                         .headlineMedium
                                         .fontStyle,
                                   ),
-                                  color: Colors.white,
+                                  color: Color(0xFFF5F1E6),
                                   letterSpacing: FlutterFlowTheme.of(context)
                                       .headlineMedium
                                       .letterSpacing,
@@ -137,7 +136,6 @@ class _LiveRoomPageWidgetState extends State<LiveRoomPageWidget> {
                                       .headlineMedium
                                       .fontStyle,
                                 ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ].divide(SizedBox(width: 8.0)),

@@ -215,7 +215,7 @@ class _CrisisAdminDetailPageWidgetState
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -1012,15 +1012,15 @@ class _CrisisAdminDetailPageWidgetState
                       decoration: InputDecoration(
                         labelText: 'Admin note',
                         labelStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         hintText: 'Visible to the member',
                         hintStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -1030,7 +1030,7 @@ class _CrisisAdminDetailPageWidgetState
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -1059,13 +1059,13 @@ class _CrisisAdminDetailPageWidgetState
                           ),
                         ),
                         filled: true,
-                        fillColor: Color(0xFF12183D),
+                        fillColor: Color(0xFF0C224A),
                       ),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       maxLines: 3,
-                      cursorColor: Color(0xFFE5C185),
+                      cursorColor: Color(0xFFD4AF37),
                       validator: _model.adminNoteFieldTextControllerValidator
                           .asValidator(context),
                     ),
@@ -1106,15 +1106,15 @@ class _CrisisAdminDetailPageWidgetState
                       decoration: InputDecoration(
                         labelText: 'Voucher service',
                         labelStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         hintText: 'e.g. Legal consultation',
                         hintStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -1124,7 +1124,7 @@ class _CrisisAdminDetailPageWidgetState
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -1153,13 +1153,13 @@ class _CrisisAdminDetailPageWidgetState
                           ),
                         ),
                         filled: true,
-                        fillColor: Color(0xFF12183D),
+                        fillColor: Color(0xFF0C224A),
                       ),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       maxLines: null,
-                      cursorColor: Color(0xFFE5C185),
+                      cursorColor: Color(0xFFD4AF37),
                       validator: _model
                           .voucherServiceFieldTextControllerValidator
                           .asValidator(context),
@@ -1180,15 +1180,15 @@ class _CrisisAdminDetailPageWidgetState
                       decoration: InputDecoration(
                         labelText: 'Voucher value (USD)',
                         labelStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         hintText: 'e.g. 150',
                         hintStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -1198,7 +1198,7 @@ class _CrisisAdminDetailPageWidgetState
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -1227,17 +1227,17 @@ class _CrisisAdminDetailPageWidgetState
                           ),
                         ),
                         filled: true,
-                        fillColor: Color(0xFF12183D),
+                        fillColor: Color(0xFF0C224A),
                         prefixIcon: Icon(
                           Icons.attach_money,
                         ),
                       ),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       maxLines: null,
                       keyboardType: (FFKeyboardType.number).flutterValue,
-                      cursorColor: Color(0xFFE5C185),
+                      cursorColor: Color(0xFFD4AF37),
                       validator: _model.voucherValueFieldTextControllerValidator
                           .asValidator(context),
                     ),

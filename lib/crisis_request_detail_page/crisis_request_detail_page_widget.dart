@@ -216,7 +216,6 @@ class _CrisisRequestDetailPageWidgetState
                               ),
                               Text(
                                 'Submitted',
-                                maxLines: 1,
                                 style: FlutterFlowTheme.of(context)
                                     .labelSmall
                                     .override(
@@ -241,7 +240,6 @@ class _CrisisRequestDetailPageWidgetState
                                           .labelSmall
                                           .fontStyle,
                                     ),
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ].divide(SizedBox(height: 4.0)),
                           ),
@@ -277,7 +275,6 @@ class _CrisisRequestDetailPageWidgetState
                                 ),
                               Text(
                                 'In review',
-                                maxLines: 1,
                                 style: FlutterFlowTheme.of(context)
                                     .labelSmall
                                     .override(
@@ -302,7 +299,6 @@ class _CrisisRequestDetailPageWidgetState
                                           .labelSmall
                                           .fontStyle,
                                     ),
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ].divide(SizedBox(height: 4.0)),
                           ),
@@ -342,7 +338,6 @@ class _CrisisRequestDetailPageWidgetState
                                 ),
                               Text(
                                 'Approved',
-                                maxLines: 1,
                                 style: FlutterFlowTheme.of(context)
                                     .labelSmall
                                     .override(
@@ -367,7 +362,6 @@ class _CrisisRequestDetailPageWidgetState
                                           .labelSmall
                                           .fontStyle,
                                     ),
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ].divide(SizedBox(height: 4.0)),
                           ),
@@ -403,7 +397,6 @@ class _CrisisRequestDetailPageWidgetState
                                 ),
                               Text(
                                 'Closed',
-                                maxLines: 1,
                                 style: FlutterFlowTheme.of(context)
                                     .labelSmall
                                     .override(
@@ -428,7 +421,6 @@ class _CrisisRequestDetailPageWidgetState
                                           .labelSmall
                                           .fontStyle,
                                     ),
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ].divide(SizedBox(height: 4.0)),
                           ),
@@ -441,7 +433,7 @@ class _CrisisRequestDetailPageWidgetState
                       Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: Color(0x26E5C185),
+                          color: Color(0x26D4AF37),
                           borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
                             color: FlutterFlowTheme.of(context).primary,
@@ -659,7 +651,7 @@ class _CrisisRequestDetailPageWidgetState
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -1327,7 +1319,7 @@ class _CrisisRequestDetailPageWidgetState
                               FlutterFlowTheme.of(context).secondaryBackground,
                           borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                         ),

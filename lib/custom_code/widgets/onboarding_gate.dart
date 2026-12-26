@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -176,7 +178,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                                       gradient: LinearGradient(
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
-                                          colors: [Color(0xff354366), _navy]))),
+                                          colors: [Color(0xFF1C3A70), _navy]))),
                               Image.asset('assets/images/welcome_${i + 1}.jpg',
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) => const Center(
@@ -188,7 +190,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                                           begin: Alignment.topCenter,
                                           end: Alignment.bottomCenter,
                                           colors: [
-                                    Color(0x660B1030),
+                                    Color(0x66060E1F),
                                     Colors.transparent,
                                     Colors.transparent,
                                     _navy
@@ -209,7 +211,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                                           fontSize: 28,
                                           fontWeight: FontWeight.w600,
                                           height: 1.18,
-                                          color: const Color(0xffffefd3),
+                                          color: const Color(0xFFE8C96A),
                                           shadows: const [
                                             Shadow(
                                                 color: Colors.black87,
@@ -221,7 +223,7 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                             child: Text(slides[i][1],
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
-                                    color: Colors.white70,
+                                    color: Color(0xB3F5F1E6),
                                     fontSize: 16,
                                     height: 1.45))),
                         if (i == 2)
@@ -259,14 +261,14 @@ class _PdfamWelcomeSlidesState extends State<_PdfamWelcomeSlides> {
                   child: TextButton(
                       onPressed: finish,
                       child: const Text('Skip',
-                          style: TextStyle(color: Colors.white, shadows: [
+                          style: TextStyle(color: Color(0xFFF5F1E6), shadows: [
                             Shadow(color: Colors.black, blurRadius: 6)
                           ])))))
         ]));
   }
 }
 
-const _navy = Color(0xff0B1030), _gold = Color(0xffE5C185);
+const _navy = Color(0xFF060E1F), _gold = Color(0xFFD4AF37);
 Widget _goldButton(String label, VoidCallback? tap) => SizedBox(
     width: double.infinity,
     height: 54,
@@ -295,22 +297,22 @@ class _StartChoice extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 20),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-              color: const Color(0xFF161D45),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.6))),
+              border: Border.all(color: _gold.withOpacity(0.6)),
+              gradient: pdfamCardGradient),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Icon(icon, color: _gold, size: 34),
             const SizedBox(height: 14),
             Text(title,
                 style: GoogleFonts.lora(
-                    color: Colors.white,
+                    color: Color(0xFFF5F1E6),
                     fontSize: 21,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             Text(text,
                 style: const TextStyle(
-                    color: Color(0xFFA0A5C2), fontSize: 14, height: 1.4)),
+                    color: Color(0xFFB9C2D6), fontSize: 14, height: 1.4)),
           ]),
         ),
       );
@@ -326,7 +328,7 @@ class _StartChoice extends StatelessWidget {
                   children: [
                 Text('Where would you like to begin?',
                     style: GoogleFonts.lora(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontSize: 28,
                         fontWeight: FontWeight.w600)),
                 const SizedBox(height: 28),
@@ -486,7 +488,7 @@ class _SetupState extends State<_Setup> {
     var text = '';
     final h = await showDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => PdfamDialog(
                 backgroundColor: _navy,
                 title: const Text('Find by @handle'),
                 content: TextField(
@@ -552,7 +554,7 @@ class _SetupState extends State<_Setup> {
                           (s.data?.data()?['photo_url'] ?? '').toString();
                       return CircleAvatar(
                           radius: 32,
-                          backgroundColor: const Color(0xff253062),
+                          backgroundColor: const Color(0xFF1C3A70),
                           foregroundImage:
                               url.isEmpty ? null : NetworkImage(url),
                           child: const Icon(Icons.person, color: _gold));
@@ -566,10 +568,12 @@ class _SetupState extends State<_Setup> {
                           backgroundColor: _gold,
                           child: Icon(Icons.check, size: 18, color: _navy)))
               ]),
-              Text('@${handle.replaceFirst('@', '')}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white))
+              FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('@${handle.replaceFirst('@', '')}',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(color: Color(0xFFF5F1E6))))
             ])));
   }
 
@@ -585,7 +589,7 @@ class _SetupState extends State<_Setup> {
                 Align(
                     alignment: Alignment.centerLeft,
                     child: Chip(
-                        backgroundColor: const Color(0xff222d56),
+                        backgroundColor: const Color(0xFF0C224A),
                         label: Text(circle ? 'Last step' : 'Step 1 of 2',
                             style: const TextStyle(color: _gold)))),
                 const SizedBox(height: 20),
@@ -594,7 +598,7 @@ class _SetupState extends State<_Setup> {
                         ? 'Hand-Pick Your Legacy Circle'
                         : 'Claim Your Private @handle',
                     style: GoogleFonts.lora(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontSize: 29,
                         fontWeight: FontWeight.w600)),
                 const SizedBox(height: 24),
@@ -609,7 +613,7 @@ class _SetupState extends State<_Setup> {
                         FilteringTextInputFormatter.allow(
                             RegExp(r'[A-Za-z0-9_.@]'))
                       ],
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: Color(0xFFF5F1E6)),
                       decoration: const InputDecoration(
                           hintText: '@handle',
                           hintStyle: TextStyle(color: Color(0xFFC9CDE6)),
@@ -618,11 +622,11 @@ class _SetupState extends State<_Setup> {
                     Text('✓ @$available is available',
                         style: const TextStyle(color: _gold)),
                   const Text('Can be changed anytime',
-                      style: TextStyle(color: Colors.white70)),
+                      style: TextStyle(color: Color(0xB3F5F1E6))),
                 ] else ...[
                   const Text(
                       'Choose the approved followers you want to keep close.',
-                      style: TextStyle(color: Colors.white70)),
+                      style: TextStyle(color: Color(0xB3F5F1E6))),
                   const SizedBox(height: 24),
                   StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
                       stream: followers,
@@ -637,10 +641,10 @@ class _SetupState extends State<_Setup> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                                color: const Color(0xFF161D45),
                                 borderRadius: BorderRadius.circular(16),
                                 border:
-                                    Border.all(color: _gold.withOpacity(0.35))),
+                                    Border.all(color: _gold.withOpacity(0.35)),
+                                gradient: pdfamCardGradient),
                             child: Column(children: [
                               Container(
                                 width: 56,
@@ -658,14 +662,14 @@ class _SetupState extends State<_Setup> {
                                   'Your approved followers will appear here.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                      color: Colors.white,
+                                      color: Color(0xFFF5F1E6),
                                       fontWeight: FontWeight.w600)),
                               const SizedBox(height: 4),
                               const Text(
                                   'You can add family and friends any time from Edit Profile.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                      color: Colors.white70, fontSize: 13)),
+                                      color: Color(0xB3F5F1E6), fontSize: 13)),
                             ]),
                           );
                         }
@@ -696,7 +700,7 @@ class _SetupState extends State<_Setup> {
                 const SizedBox(height: 24),
                 _goldButton(
                     busy
-                        ? 'Please wait…'
+                        ? 'Please wait'
                         : circle
                             ? 'Save Circle'
                             : 'Continue',
@@ -708,6 +712,6 @@ class _SetupState extends State<_Setup> {
                   TextButton(
                       onPressed: busy ? null : () => submit(skip: true),
                       child: const Text('Skip for now',
-                          style: TextStyle(color: Colors.white70)))
+                          style: TextStyle(color: Color(0xB3F5F1E6))))
               ]))));
 }

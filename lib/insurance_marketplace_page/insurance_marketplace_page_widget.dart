@@ -60,7 +60,7 @@ class _InsuranceMarketplacePageWidgetState
             height: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF0A0E29), Color(0xFF070A1F)],
+                colors: [Color(0xFF060E1F), Color(0xFF060E1F)],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
                 end: AlignmentDirectional(0, -1.0),
@@ -94,7 +94,7 @@ class _InsuranceMarketplacePageWidgetState
                         children: [
                           Icon(
                             Icons.arrow_back,
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             size: 24.0,
                           ),
                         ],
@@ -115,7 +115,7 @@ class _InsuranceMarketplacePageWidgetState
                                       .headlineMedium
                                       .fontStyle,
                                 ),
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 letterSpacing: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .letterSpacing,
@@ -141,7 +141,7 @@ class _InsuranceMarketplacePageWidgetState
                                   .bodyMedium
                                   .fontStyle,
                             ),
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodyMedium

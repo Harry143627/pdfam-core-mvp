@@ -81,7 +81,7 @@ class _PdfamTapEffectState extends State<PdfamTapEffect> {
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
-                        strokeWidth: 2.5, color: Color(0xFFE5C185)),
+                        strokeWidth: 2.5, color: Color(0xFFD4AF37)),
                   ),
                 ),
               ),
@@ -91,8 +91,8 @@ class _PdfamTapEffectState extends State<PdfamTapEffect> {
               color: Colors.transparent,
               child: InkWell(
                 borderRadius: radius,
-                splashColor: const Color(0xFFE5C185).withOpacity(0.30),
-                highlightColor: const Color(0xFFE5C185).withOpacity(0.15),
+                splashColor: const Color(0xFFD4AF37).withOpacity(0.30),
+                highlightColor: const Color(0xFFD4AF37).withOpacity(0.15),
                 onHighlightChanged: (v) {
                   if (mounted) setState(() => _pressed = v);
                 },

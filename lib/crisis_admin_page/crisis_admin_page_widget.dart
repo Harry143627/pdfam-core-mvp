@@ -837,7 +837,7 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                                                 borderRadius:
                                                     BorderRadius.circular(16.0),
                                                 border: Border.all(
-                                                  color: Color(0x59E5C185),
+                                                  color: Color(0x59D4AF37),
                                                   width: 1.0,
                                                 ),
                                               ),
@@ -876,7 +876,6 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                                                           child: Text(
                                                             listItemItem
                                                                 .ownerHandle,
-                                                            maxLines: 1,
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .titleMedium

@@ -669,7 +669,7 @@ class FFRoute {
               : builder(context, ffParams);
           final child = appStateNotifier.loading
               ? Container(
-                  color: Color(0xFF0B1033),
+                  color: Color(0xFF060E1F),
                   child: Center(
                     child: Image.asset(
                       'assets/images/pdfam_logo_login.png',

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -30,9 +31,9 @@ class PrivacyAccountPanel extends StatefulWidget {
 }
 
 class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
-  static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF1B2350);
-  static const _muted = Color(0xFFA0A5C2);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
   final _db = FirebaseFirestore.instance;
   final _bio = TextEditingController();
   final _code = TextEditingController();
@@ -82,10 +83,9 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
         padding: const EdgeInsets.all(16),
         margin: const EdgeInsets.only(bottom: 14),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.06)),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+            gradient: pdfamCardGradient),
         child: child,
       );
 
@@ -93,7 +93,7 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
         labelText: label,
         labelStyle: const TextStyle(color: _muted),
         filled: true,
-        fillColor: const Color(0xFF0B1030),
+        fillColor: const Color(0xFF060E1F),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none),
@@ -144,7 +144,7 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
             const SizedBox(width: 14),
             Expanded(
                 child: Text(label,
-                    style: _t(15, Colors.white, w: FontWeight.w500))),
+                    style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w500))),
             const Icon(Icons.chevron_right, color: _muted),
           ]),
         ),
@@ -155,14 +155,14 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       // Bio
       _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Bio', style: _t(15, Colors.white, w: FontWeight.w600)),
+        Text('Bio', style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w600)),
         const SizedBox(height: 10),
         TextField(
           controller: _bio,
           enabled: _bioLoaded,
           maxLines: 4,
           maxLength: 300,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _dec('Tell people about you'),
         ),
         const SizedBox(height: 6),
@@ -183,12 +183,12 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
       // Employer code
       _box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Enter employer code',
-            style: _t(15, Colors.white, w: FontWeight.w600)),
+            style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w600)),
         const SizedBox(height: 10),
         TextField(
           controller: _code,
           textCapitalization: TextCapitalization.characters,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _dec('Employer code'),
         ),
         const SizedBox(height: 8),
@@ -213,7 +213,7 @@ class _PrivacyAccountPanelState extends State<PrivacyAccountPanel> {
           decoration: BoxDecoration(
               color: _gold, borderRadius: BorderRadius.circular(14)),
           child: Text(label,
-              style: _t(14, const Color(0xFF0B1030), w: FontWeight.w800)),
+              style: _t(14, const Color(0xFF060E1F), w: FontWeight.w800)),
         ),
       );
 }

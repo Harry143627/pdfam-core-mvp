@@ -41,7 +41,7 @@ class PreviewMyPageButton extends StatelessWidget {
         height: 54,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: const Color(0xFFE5C185),
+          color: const Color(0xFFD4AF37),
           borderRadius: BorderRadius.circular(16),
         ),
         child: const Text('\u{1F441} Preview my page',
@@ -49,7 +49,7 @@ class PreviewMyPageButton extends StatelessWidget {
                 fontFamily: 'Inter',
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0B1030))),
+                color: Color(0xFF060E1F))),
       ),
     );
   }

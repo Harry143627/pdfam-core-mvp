@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import '/custom_code/widgets/live_stream_view.dart';
 
 import 'dart:async';
@@ -24,10 +25,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '/custom_code/actions/demo_guard.dart';
 import '/custom_code/widgets/plan_comparison.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 TextStyle _t(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
@@ -155,21 +156,21 @@ class _AccountPrivacyViewState extends State<AccountPrivacyView> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
       decoration: BoxDecoration(
-          color: _card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.25))),
+          border: Border.all(color: _gold.withOpacity(0.25)),
+          gradient: pdfamCardGradient),
       child: Row(children: [
         Expanded(
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: _t(15, Colors.white, w: FontWeight.w600)),
+            Text(label, style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w600)),
             const SizedBox(height: 2),
             Text(sub, style: _t(12, _muted)),
           ]),
         ),
         Switch(
           value: value,
-          activeColor: Colors.white,
+          activeColor: Color(0xFFF5F1E6),
           activeTrackColor: _gold,
           onChanged: enabled ? onChanged : null,
         ),
@@ -184,13 +185,13 @@ class _AccountPrivacyViewState extends State<AccountPrivacyView> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-            color: _card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _gold.withOpacity(0.25))),
+            border: Border.all(color: _gold.withOpacity(0.25)),
+            gradient: pdfamCardGradient),
         child: Row(children: [
           Expanded(
-              child:
-                  Text(label, style: _t(15, Colors.white, w: FontWeight.w600))),
+              child: Text(label,
+                  style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w600))),
           if (trailing != null) Text(trailing, style: _t(12, _gold)),
           const SizedBox(width: 6),
           const Icon(Icons.chevron_right, color: _muted, size: 20),
@@ -243,8 +244,8 @@ class _AccountPrivacyViewState extends State<AccountPrivacyView> {
             }
           }),
           _navRow('Manage Subscription', plus ? 'Legacy+' : 'Free', _manage),
-          _navRow(_busy ? 'Preparing your data...' : 'Export My Data', null,
-              _export),
+          _navRow(
+              _busy ? 'Preparing your data' : 'Export My Data', null, _export),
         ]);
       },
     );

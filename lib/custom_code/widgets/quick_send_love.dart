@@ -167,12 +167,12 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     Expanded(
                       child: Text(a,
                           style: _t(bold ? 15 : 14,
-                              bold ? Colors.white : theme.secondaryText,
+                              bold ? Color(0xFFF5F1E6) : theme.secondaryText,
                               w: bold ? FontWeight.w700 : FontWeight.w400)),
                     ),
                     Text(b,
-                        style: _t(
-                            bold ? 16 : 14, bold ? kPitchGold : Colors.white,
+                        style: _t(bold ? 16 : 14,
+                            bold ? kPitchGold : Color(0xFFF5F1E6),
                             w: FontWeight.w700)),
                   ],
                 ),
@@ -181,7 +181,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
             padding: EdgeInsets.fromLTRB(
                 20, 18, 20, 20 + MediaQuery.of(ctx).viewPadding.bottom),
             decoration: const BoxDecoration(
-              color: Color(0xFF1A1F42),
+              color: Color(0xFF0C224A),
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
             child: Column(
@@ -193,20 +193,20 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                        color: Colors.white24,
+                        color: Color(0x3DF5F1E6),
                         borderRadius: BorderRadius.circular(2)),
                   ),
                 ),
                 const SizedBox(height: 14),
                 Text('Confirm Love Token',
-                    style: _t(18, Colors.white, w: FontWeight.w700)),
+                    style: _t(18, Color(0xFFF5F1E6), w: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text('In memory of ${l.name} ${l.handle}',
                     style: _t(13, theme.secondaryText)),
                 const SizedBox(height: 12),
                 row('Love Token', pitchMoney(cents)),
                 row('PDFAM fee', '\$0.00'),
-                const Divider(color: Colors.white24, height: 18),
+                const Divider(color: Color(0x3DF5F1E6), height: 18),
                 row('${l.beneficiaryName} receives', pitchMoney(cents),
                     bold: true),
                 const SizedBox(height: 14),
@@ -224,7 +224,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     height: 52,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                          colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)]),
+                          colors: [Color(0xFFE8C96A), Color(0xFFD4AF37)]),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
@@ -295,7 +295,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: const LinearGradient(
-                            colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)],
+                            colors: [Color(0xFFE8C96A), Color(0xFFD4AF37)],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight),
                         boxShadow: [
@@ -316,7 +316,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                     Text(
                         '${pitchMoney(cents)} Love Token \u00B7 PDFAM fee \$0.00',
                         textAlign: TextAlign.center,
-                        style: _t(14, Colors.white70)),
+                        style: _t(14, Color(0xB3F5F1E6))),
                   ],
                 ),
               ),
@@ -339,12 +339,12 @@ class _QuickSendLoveState extends State<QuickSendLove> {
             height: 38,
             margin: const EdgeInsets.only(right: 6),
             decoration: BoxDecoration(
-              color: sel ? kPitchGold : Colors.white10,
+              color: sel ? kPitchGold : Color(0x1AF5F1E6),
               borderRadius: BorderRadius.circular(10),
             ),
             alignment: Alignment.center,
             child: Text(pitchMoney(cents).replaceAll('.00', ''),
-                style: _t(14, sel ? kPitchNavy : Colors.white,
+                style: _t(14, sel ? kPitchNavy : Color(0xFFF5F1E6),
                     w: FontWeight.w700)),
           ),
         ),
@@ -382,7 +382,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(l.name,
-                        style: _t(17, Colors.white, w: FontWeight.w700)),
+                        style: _t(17, Color(0xFFF5F1E6), w: FontWeight.w700)),
                     Text(l.handle,
                         style: _t(14, kPitchGold, w: FontWeight.w600)),
                   ],
@@ -399,7 +399,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text('Verified Beneficiary: ${l.beneficiaryName}',
-                    style: _t(13, Colors.white, w: FontWeight.w600)),
+                    style: _t(13, Color(0xFFF5F1E6), w: FontWeight.w600)),
               ),
             ],
           ),
@@ -415,7 +415,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
               height: 48,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                    colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)]),
+                    colors: [Color(0xFFE8C96A), Color(0xFFD4AF37)]),
                 borderRadius: BorderRadius.circular(12),
               ),
               alignment: Alignment.center,
@@ -458,7 +458,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text('Send Love',
-                      style: _t(18, Colors.white, w: FontWeight.w700)),
+                      style: _t(18, Color(0xFFF5F1E6), w: FontWeight.w700)),
                 ),
               ],
             ),
@@ -496,7 +496,7 @@ class _QuickSendLoveState extends State<QuickSendLove> {
                           });
                         }
                       },
-                      style: _t(15, Colors.white),
+                      style: _t(15, Color(0xFFF5F1E6)),
                       cursorColor: theme.primary,
                       decoration: InputDecoration(
                         border: InputBorder.none,
@@ -534,7 +534,8 @@ class _QuickSendLoveState extends State<QuickSendLove> {
             ),
             if (_message.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(_message, style: _t(13, Colors.white, w: FontWeight.w600)),
+              Text(_message,
+                  style: _t(13, Color(0xFFF5F1E6), w: FontWeight.w600)),
             ],
             if (_pitchLegacy != null) ...[
               const SizedBox(height: 12),
@@ -616,8 +617,8 @@ class PdfamMemberCard extends StatelessWidget {
               CircleAvatar(
                   radius: 25,
                   foregroundImage: url.isEmpty ? null : NetworkImage(url),
-                  backgroundColor: const Color(0xff31385a),
-                  child: const Icon(Icons.person, color: Color(0xffE5C185))),
+                  backgroundColor: const Color(0xFF1C3A70),
+                  child: const Icon(Icons.person, color: Color(0xFFD4AF37))),
               const SizedBox(width: 12),
               Expanded(
                   child: Column(
@@ -626,14 +627,14 @@ class PdfamMemberCard extends StatelessWidget {
                     Text('@${handle.replaceFirst('@', '')}',
                         style: const TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 17)),
                     Text(
                         since is Timestamp
                             ? 'Member since ${since.toDate().year}'
                             : 'PDFAM member',
                         style: const TextStyle(
-                            color: Colors.white70, fontSize: 12))
+                            color: Color(0xB3F5F1E6), fontSize: 12))
                   ]))
             ]);
           });

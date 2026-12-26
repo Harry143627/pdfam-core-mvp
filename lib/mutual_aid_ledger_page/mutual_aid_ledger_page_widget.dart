@@ -87,7 +87,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).primaryBackground,
-                  Color(0xFF070A1F)
+                  Color(0xFF060E1F)
                 ],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
@@ -229,7 +229,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -359,7 +359,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                   width: 1.0,
                                   height: 72.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0x0FFFFFFF),
+                                    color: Color(0x0FF5F1E6),
                                   ),
                                 ),
                                 Expanded(
@@ -503,7 +503,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                   .secondaryBackground,
                               borderRadius: BorderRadius.circular(16.0),
                               border: Border.all(
-                                color: Color(0x59E5C185),
+                                color: Color(0x59D4AF37),
                                 width: 1.0,
                               ),
                             ),
@@ -1140,7 +1140,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 if (!(_model.aidFilter == 'all'))
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Color(0xFF1B2350),
+                                      color: Color(0xFF0C224A),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
                                     child: Padding(
@@ -1161,7 +1161,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFFA0A5C2),
+                                              color: Color(0xFFB9C2D6),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1178,7 +1178,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 if (_model.aidFilter == 'all')
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Color(0xFFE5C185),
+                                      color: Color(0xFFD4AF37),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
                                     child: Padding(
@@ -1199,7 +1199,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFF0A0E29),
+                                              color: Color(0xFF060E1F),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1234,7 +1234,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 if (!(_model.aidFilter == 'given'))
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Color(0xFF1B2350),
+                                      color: Color(0xFF0C224A),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
                                     child: Padding(
@@ -1255,7 +1255,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFFA0A5C2),
+                                              color: Color(0xFFB9C2D6),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1272,7 +1272,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 if (_model.aidFilter == 'given')
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Color(0xFFE5C185),
+                                      color: Color(0xFFD4AF37),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
                                     child: Padding(
@@ -1293,7 +1293,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFF0A0E29),
+                                              color: Color(0xFF060E1F),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1328,7 +1328,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 if (!(_model.aidFilter == 'received'))
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Color(0xFF1B2350),
+                                      color: Color(0xFF0C224A),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
                                     child: Padding(
@@ -1349,7 +1349,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFFA0A5C2),
+                                              color: Color(0xFFB9C2D6),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1366,7 +1366,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 if (_model.aidFilter == 'received')
                                   Container(
                                     decoration: BoxDecoration(
-                                      color: Color(0xFFE5C185),
+                                      color: Color(0xFFD4AF37),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
                                     child: Padding(
@@ -1387,7 +1387,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFF0A0E29),
+                                              color: Color(0xFF060E1F),
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1492,7 +1492,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                           .secondaryBackground,
                                       borderRadius: BorderRadius.circular(16.0),
                                       border: Border.all(
-                                        color: Color(0x0FFFFFFF),
+                                        color: Color(0x0FF5F1E6),
                                         width: 1.0,
                                       ),
                                     ),
@@ -1512,7 +1512,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                             width: 44.0,
                                             height: 44.0,
                                             decoration: BoxDecoration(
-                                              color: Color(0x1FE5C185),
+                                              color: Color(0x1FD4AF37),
                                               borderRadius:
                                                   BorderRadius.circular(14.0),
                                             ),
@@ -1711,7 +1711,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                 0.0, 0.0, 0.0, 0.0),
                             iconPadding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             textStyle: TextStyle(
                               color: FlutterFlowTheme.of(context)
                                   .primaryBackground,
@@ -1757,7 +1757,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                               buttonSize: 40.0,
                               icon: Icon(
                                 Icons.refresh,
-                                color: Color(0xFFE5C185),
+                                color: Color(0xFFD4AF37),
                                 size: 22.0,
                               ),
                               onPressed: () async {
@@ -1861,7 +1861,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                           borderRadius:
                                               BorderRadius.circular(16.0),
                                           border: Border.all(
-                                            color: Color(0x0FFFFFFF),
+                                            color: Color(0x0FF5F1E6),
                                             width: 1.0,
                                           ),
                                         ),
@@ -1902,7 +1902,7 @@ class _MutualAidLedgerPageWidgetState extends State<MutualAidLedgerPageWidget> {
                                                       Icon(
                                                         Icons.arrow_upward,
                                                         color:
-                                                            Color(0xFFE5C185),
+                                                            Color(0xFFD4AF37),
                                                         size: 20.0,
                                                       ),
                                                     if (!(listItemItem

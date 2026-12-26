@@ -79,7 +79,7 @@ class _GoLivePageWidgetState extends State<GoLivePageWidget> {
                           buttonSize: 40.0,
                           icon: Icon(
                             Icons.arrow_back,
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             size: 24.0,
                           ),
                           onPressed: () async {
@@ -91,7 +91,6 @@ class _GoLivePageWidgetState extends State<GoLivePageWidget> {
                           flex: 1,
                           child: Text(
                             'Go Live',
-                            maxLines: 1,
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -103,7 +102,7 @@ class _GoLivePageWidgetState extends State<GoLivePageWidget> {
                                         .headlineMedium
                                         .fontStyle,
                                   ),
-                                  color: Colors.white,
+                                  color: Color(0xFFF5F1E6),
                                   letterSpacing: FlutterFlowTheme.of(context)
                                       .headlineMedium
                                       .letterSpacing,
@@ -114,7 +113,6 @@ class _GoLivePageWidgetState extends State<GoLivePageWidget> {
                                       .headlineMedium
                                       .fontStyle,
                                 ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ].divide(SizedBox(width: 8.0)),

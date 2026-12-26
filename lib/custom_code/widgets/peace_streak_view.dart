@@ -10,13 +10,14 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:go_router/go_router.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 const Map<String, (String, IconData)> _moodInfo = {
   'peaceful': ('Peaceful', Icons.spa_outlined),
@@ -107,7 +108,7 @@ class _PeaceStreakViewState extends State<PeaceStreakView> {
             const Icon(Icons.local_fire_department, color: _gold, size: 30),
             Text('$n',
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFFF5F1E6),
                     fontSize: 52,
                     height: 1.05,
                     fontWeight: FontWeight.w700)),
@@ -144,7 +145,7 @@ class _PeaceStreakViewState extends State<PeaceStreakView> {
                 border: Border.all(
                     color: (i < week.length && week[i]['checked'] == true)
                         ? _gold
-                        : Colors.white.withOpacity(0.18)),
+                        : Color(0xFFF5F1E6).withOpacity(0.18)),
               ),
               child: (i < week.length && week[i]['checked'] == true)
                   ? const Icon(Icons.check, color: _navy, size: 18)
@@ -264,7 +265,7 @@ class _HistoryPageState extends State<_HistoryPage> {
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
         title: const Text('Reflection History',
-            style: TextStyle(color: Colors.white, fontSize: 18)),
+            style: TextStyle(color: Color(0xFFF5F1E6), fontSize: 18)),
       ),
       body: _failed
           ? const Center(
@@ -293,11 +294,10 @@ class _HistoryPageState extends State<_HistoryPage> {
                         return Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: _card,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                                color: Colors.white.withOpacity(0.10)),
-                          ),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                  color: Color(0xFFF5F1E6).withOpacity(0.10)),
+                              gradient: pdfamCardGradient),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -307,7 +307,7 @@ class _HistoryPageState extends State<_HistoryPage> {
                                 Expanded(
                                     child: Text(info.$1,
                                         style: const TextStyle(
-                                            color: Colors.white,
+                                            color: Color(0xFFF5F1E6),
                                             fontSize: 16,
                                             fontWeight: FontWeight.w600))),
                                 Text(_prettyDay((r['day'] ?? '').toString()),
@@ -318,7 +318,7 @@ class _HistoryPageState extends State<_HistoryPage> {
                                 const SizedBox(height: 8),
                                 Text(note,
                                     style: const TextStyle(
-                                        color: Colors.white70,
+                                        color: Color(0xB3F5F1E6),
                                         fontSize: 14,
                                         height: 1.4)),
                               ],

@@ -248,7 +248,7 @@ class _SoundscapePlayerCardState extends State<SoundscapePlayerCard> {
                 final title = track != null
                     ? (track['title'] ?? '').toString()
                     : (_loading
-                        ? 'Loading sounds…'
+                        ? 'Loading sounds'
                         : (gospelEmpty
                             ? 'Gospel tracks coming soon'
                             : 'Choose a sound'));

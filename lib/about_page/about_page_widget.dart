@@ -117,7 +117,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                             boxShadow: [
                               BoxShadow(
                                 blurRadius: 30.0,
-                                color: Color(0x26E5C185),
+                                color: Color(0x26D4AF37),
                                 offset: Offset(
                                   0.0,
                                   0.0,
@@ -179,7 +179,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -296,7 +296,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                             ],
                             borderRadius: BorderRadius.circular(16.0),
                             border: Border.all(
-                              color: Color(0x0FFFFFFF),
+                              color: Color(0x0FF5F1E6),
                               width: 1.0,
                             ),
                           ),
@@ -314,7 +314,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                   width: 44.0,
                                   height: 44.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0x1FE5C185),
+                                    color: Color(0x1FD4AF37),
                                     borderRadius: BorderRadius.circular(14.0),
                                   ),
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -396,7 +396,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                             ],
                             borderRadius: BorderRadius.circular(16.0),
                             border: Border.all(
-                              color: Color(0x0FFFFFFF),
+                              color: Color(0x0FF5F1E6),
                               width: 1.0,
                             ),
                           ),
@@ -414,7 +414,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                                   width: 44.0,
                                   height: 44.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0x1FE5C185),
+                                    color: Color(0x1FD4AF37),
                                     borderRadius: BorderRadius.circular(14.0),
                                   ),
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -473,7 +473,7 @@ class _AboutPageWidgetState extends State<AboutPageWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),

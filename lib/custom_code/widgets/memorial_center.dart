@@ -27,11 +27,11 @@ import 'package:video_player/video_player.dart';
 import '/custom_code/widgets/private_love_flow.dart';
 import '/custom_code/widgets/get_paid_card.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _softGold = Color(0xFFD9C39A);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _softGold = Color(0xFFE8C96A);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 Future<Map<String, dynamic>> _fn(String name,
     [Map<String, dynamic> data = const {}]) async {
@@ -103,18 +103,17 @@ Future<bool> pdfamOpenMemorialByHandle(
 Future<void> pdfamOpenMemorialChoice(BuildContext context) =>
     _push(context, const PdfamMemorialChoiceScreen());
 
-TextStyle _serif(double s, [Color c = Colors.white]) =>
+TextStyle _serif(double s, [Color c = const Color(0xFFF5F1E6)]) =>
     GoogleFonts.lora(fontSize: s, color: c, fontWeight: FontWeight.w600);
 
 BoxDecoration _box([double a = 0.35]) => BoxDecoration(
-      color: _card,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: _gold.withOpacity(a)),
-    );
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: _gold.withOpacity(a)),
+    gradient: pdfamCardGradient);
 
 InputDecoration _field(String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white60),
+      hintStyle: const TextStyle(color: Color(0x99F5F1E6)),
       filled: true,
       fillColor: _card,
       enabledBorder: OutlineInputBorder(
@@ -136,7 +135,11 @@ Widget _goldButton(String label, VoidCallback? onTap) => SizedBox(
             padding: const EdgeInsets.symmetric(vertical: 15),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16))),
-        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+        child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(label,
+                maxLines: 1,
+                style: const TextStyle(fontWeight: FontWeight.w700))),
       ),
     );
 
@@ -163,7 +166,9 @@ PreferredSizeWidget _bar(String title) => AppBar(
       elevation: 0,
       title: Text(title,
           style: const TextStyle(
-              color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+              color: Color(0xFFF5F1E6),
+              fontSize: 18,
+              fontWeight: FontWeight.w700)),
     );
 
 Widget _screen(String title, List<Widget> children) => Scaffold(
@@ -246,7 +251,8 @@ class _MemorialCenterState extends State<MemorialCenter> {
             const SizedBox(width: 12),
             Expanded(
                 child: Text(label,
-                    style: const TextStyle(color: Colors.white, fontSize: 14))),
+                    style: const TextStyle(
+                        color: Color(0xFFF5F1E6), fontSize: 14))),
             const Icon(Icons.chevron_right, color: _muted, size: 20),
           ]),
         ),
@@ -390,7 +396,8 @@ class _FormState2 extends State<PdfamMemorialFormScreen> {
           decoration: _box(),
           child: Text(value.isEmpty ? label : '$label: ${_date(value)}',
               style: TextStyle(
-                  color: value.isEmpty ? Colors.white60 : Colors.white)),
+                  color:
+                      value.isEmpty ? Color(0x99F5F1E6) : Color(0xFFF5F1E6))),
         ),
       );
 
@@ -438,7 +445,7 @@ class _FormState2 extends State<PdfamMemorialFormScreen> {
             controller: c,
             maxLines: lines,
             maxLength: max,
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: Color(0xFFF5F1E6)),
             decoration: _field(hint)),
       );
 
@@ -474,9 +481,7 @@ class _FormState2 extends State<PdfamMemorialFormScreen> {
               child:
                   Text(error, style: const TextStyle(color: Colors.redAccent))),
         _goldButton(
-            busy
-                ? 'Please wait...'
-                : (widget.page == null ? 'Continue' : 'Save'),
+            busy ? 'Please wait' : (widget.page == null ? 'Continue' : 'Save'),
             busy ? null : _save),
       ]);
 }
@@ -626,7 +631,7 @@ class _VerifyState extends State<PdfamVerificationScreen> {
               const SizedBox(width: 12),
               Expanded(
                   child: Text(done ? '$label added' : label,
-                      style: const TextStyle(color: Colors.white))),
+                      style: const TextStyle(color: Color(0xFFF5F1E6)))),
             ]),
           ),
         ),
@@ -662,11 +667,11 @@ class _VerifyState extends State<PdfamVerificationScreen> {
                 controller: code,
                 autocorrect: false,
                 textCapitalization: TextCapitalization.characters,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Color(0xFFF5F1E6)),
                 decoration: _field('Funeral Home Partner Code')),
             const SizedBox(height: 20),
             _goldButton(
-                busy ? 'Please wait...' : 'Continue', busy ? null : _start),
+                busy ? 'Please wait' : 'Continue', busy ? null : _start),
           ] else ...[
             Text(
                 'Send this request to the director at $partner. We will tell you as soon as they answer.',
@@ -683,7 +688,7 @@ class _VerifyState extends State<PdfamVerificationScreen> {
               () => _pick((p) => certificate = p)),
           _doc('Your government photo ID', photoId.isNotEmpty,
               () => _pick((p) => photoId = p)),
-          _goldButton(busy ? 'Please wait...' : 'Submit for review',
+          _goldButton(busy ? 'Please wait' : 'Submit for review',
               busy || certificate.isEmpty || photoId.isEmpty ? null : _submit),
         ],
         if (error.isNotEmpty)
@@ -804,7 +809,8 @@ class _MemorialState extends State<PdfamMemorialScreen> {
           decoration: _box(),
           child: ListTile(
               leading: Icon(icon, color: _gold),
-              title: Text(label, style: const TextStyle(color: Colors.white)),
+              title:
+                  Text(label, style: const TextStyle(color: Color(0xFFF5F1E6))),
               onTap: () {
                 Navigator.pop(context);
                 run();
@@ -840,7 +846,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (t['photoUrl'] != '') _image(t['photoUrl'].toString(), 160),
           Text(t['message'].toString(),
-              style: const TextStyle(color: Colors.white, height: 1.4)),
+              style: const TextStyle(color: Color(0xFFF5F1E6), height: 1.4)),
           const SizedBox(height: 6),
           Row(children: [
             Expanded(
@@ -992,7 +998,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
       if ((p['story'] ?? '') != '')
         _section('Their story', [
           Text(p['story'].toString(),
-              style: const TextStyle(color: Colors.white, height: 1.5))
+              style: const TextStyle(color: Color(0xFFF5F1E6), height: 1.5))
         ]),
       if (reels.isNotEmpty || steward)
         _section('Story Reels', [
@@ -1012,7 +1018,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                   Icons.play_circle_outline),
             if (r['caption'] != '')
               Text(r['caption'].toString(),
-                  style: const TextStyle(color: Colors.white)),
+                  style: const TextStyle(color: Color(0xFFF5F1E6))),
             if (steward) _removeItem(r) else const SizedBox(height: 12),
           ],
           if (steward) _outline('Add a story reel', () => _addItem('reel')),
@@ -1032,7 +1038,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                     const TextStyle(color: _gold, fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text(c['body'].toString(),
-                style: const TextStyle(color: Colors.white)),
+                style: const TextStyle(color: Color(0xFFF5F1E6))),
             if (steward) _removeItem(c) else const SizedBox(height: 16),
           ],
           if (steward)
@@ -1049,7 +1055,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                 Expanded(
                     child: Text(
                         '${anthem.first['title']} · ${anthem.first['artist']}',
-                        style: const TextStyle(color: Colors.white))),
+                        style: const TextStyle(color: Color(0xFFF5F1E6)))),
                 const Icon(Icons.open_in_new, color: _muted, size: 18),
               ]),
             ),
@@ -1189,7 +1195,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                   decoration: BoxDecoration(
                       border: Border(
                           bottom: BorderSide(
-                              color: tab == i ? _gold : Colors.white24))),
+                              color: tab == i ? _gold : Color(0x3DF5F1E6)))),
                   child: Text(label,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: tab == i ? _gold : _muted)),
@@ -1227,7 +1233,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(color: _muted, fontSize: 13))
         else if (p['payoutsReady'] == true)
-          _goldButton('Send Love', () => _sendLove(p))
+          _goldButton('Send Quiet Love Token', () => _sendLove(p))
         else
           const Text('Love Tokens open once the family finishes payout setup.',
               textAlign: TextAlign.center,
@@ -1363,7 +1369,7 @@ class _ItemFormState extends State<_ItemForm> {
             controller: x,
             maxLength: max,
             maxLines: lines,
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: Color(0xFFF5F1E6)),
             decoration: _field(hint)),
       );
 
@@ -1409,7 +1415,7 @@ class _ItemFormState extends State<_ItemForm> {
           if (error.isNotEmpty)
             Text(error, style: const TextStyle(color: Colors.redAccent)),
           const SizedBox(height: 8),
-          _goldButton(busy ? 'Please wait...' : 'Save',
+          _goldButton(busy ? 'Please wait' : 'Save',
               busy || (t == 'reel' && media.isEmpty) ? null : _save),
         ]);
   }
@@ -1475,7 +1481,7 @@ class _TributeFormState extends State<_TributeForm> {
             if (sent) ...[
               const Text(
                   'Thank you. The family will see it first, then it appears on the page.',
-                  style: TextStyle(color: Colors.white)),
+                  style: TextStyle(color: Color(0xFFF5F1E6))),
               const SizedBox(height: 16),
               _goldButton('Done', () => Navigator.pop(context)),
             ] else ...[
@@ -1486,13 +1492,12 @@ class _TributeFormState extends State<_TributeForm> {
                   controller: message,
                   maxLength: 300,
                   maxLines: 4,
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Color(0xFFF5F1E6)),
                   decoration: _field('Your memory')),
               if (error.isNotEmpty)
                 Text(error, style: const TextStyle(color: Colors.redAccent)),
               const SizedBox(height: 8),
-              _goldButton(
-                  busy ? 'Please wait...' : 'Send', busy ? null : _send),
+              _goldButton(busy ? 'Please wait' : 'Send', busy ? null : _send),
             ],
           ]);
 }

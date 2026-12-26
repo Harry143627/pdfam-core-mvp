@@ -148,7 +148,7 @@ class _PitchBalanceCardState extends State<PitchBalanceCard>
                   fontFamily: 'Inter',
                   fontSize: 40,
                   fontWeight: FontWeight.w800,
-                  color: Colors.white),
+                  color: Color(0xFFF5F1E6)),
             ),
             if (_error)
               Padding(
@@ -166,13 +166,15 @@ class _PitchBalanceCardState extends State<PitchBalanceCard>
                   const Icon(Icons.favorite, color: kPitchGold, size: 14),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text('Legacy of $legacy',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 13,
-                            color: theme.secondaryText)),
+                    child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text('Legacy of $legacy',
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 13,
+                                color: theme.secondaryText))),
                   ),
                 ],
               ),

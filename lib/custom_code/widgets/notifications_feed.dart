@@ -31,9 +31,9 @@ class NotificationsFeed extends StatefulWidget {
 }
 
 class _NotificationsFeedState extends State<NotificationsFeed> {
-  static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF161D45);
-  static const _muted = Color(0xFFA0A5C2);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
   Set<String> _blocked = {};
   StreamSubscription? _sub;
 
@@ -99,7 +99,7 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Text((data['body'] ?? '').toString(),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white)),
+                  style: const TextStyle(color: Color(0xFFF5F1E6))),
               const SizedBox(height: 12),
               PdfamThankYouActions(callId: link),
             ]),
@@ -150,9 +150,9 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-                color: _card,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: _gold.withOpacity(0.25))),
+                border: Border.all(color: _gold.withOpacity(0.25)),
+                gradient: pdfamCardGradient),
             child: const Text(
                 'You are all caught up. New notifications will appear here.',
                 style: TextStyle(
@@ -175,13 +175,12 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                      color: d.data()['read'] == true
-                          ? _gold.withOpacity(0.18)
-                          : _gold.withOpacity(0.6)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                        color: d.data()['read'] == true
+                            ? _gold.withOpacity(0.18)
+                            : _gold.withOpacity(0.6)),
+                    gradient: pdfamCardGradient),
                 child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -208,7 +207,7 @@ class _NotificationsFeedState extends State<NotificationsFeed> {
                                       : (d.data()['body']).toString(),
                                   style: const TextStyle(
                                       fontFamily: 'Inter',
-                                      color: Colors.white,
+                                      color: Color(0xFFF5F1E6),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600)),
                               const SizedBox(height: 4),

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:url_launcher/url_launcher.dart';
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'dart:async';
@@ -389,8 +391,7 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text((m['title'] ?? '').toString(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
                         style: _t(14, theme.primaryText, w: FontWeight.w600)),
                   ),
                   if (viewOnly)
@@ -449,22 +450,22 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
             height: 48,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-                color: filled ? const Color(0xFFE5C185) : Colors.transparent,
+                color: filled ? const Color(0xFFD4AF37) : Colors.transparent,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFFE5C185))),
+                border: Border.all(color: const Color(0xFFD4AF37))),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(icon,
                   size: 18,
                   color: filled
-                      ? const Color(0xFF0B1030)
-                      : const Color(0xFFE5C185)),
+                      ? const Color(0xFF060E1F)
+                      : const Color(0xFFD4AF37)),
               const SizedBox(width: 6),
               Text(label,
                   style: _t(
                       13.5,
                       filled
-                          ? const Color(0xFF0B1030)
-                          : const Color(0xFFE5C185),
+                          ? const Color(0xFF060E1F)
+                          : const Color(0xFFD4AF37),
                       w: FontWeight.w800)),
             ]),
           ),
@@ -490,7 +491,7 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
                     const Padding(
                       padding: EdgeInsets.all(12),
                       child: Text('Sample: Evening Breath & Quiet Reflection',
-                          style: TextStyle(color: Colors.white)),
+                          style: TextStyle(color: Color(0xFFF5F1E6))),
                     ),
                   ]),
             ),
@@ -518,15 +519,18 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                      color: const Color(0xFF161D45),
-                      borderRadius: BorderRadius.circular(12)),
+                      borderRadius: BorderRadius.circular(12),
+                      gradient: pdfamCardGradient,
+                      border: Border.all(color: const Color(0x59D4AF37))),
                   child: Text('Private \u00b7 Owner Only',
-                      style: _t(11, const Color(0xFFA0A5C2))),
+                      style: _t(11, const Color(0xFFB9C2D6))),
                 ),
               ]),
           const SizedBox(height: 6),
           Text('Your personal quiet space \u2014 never shared publicly.',
               style: _t(13, theme.secondaryText)),
+          const SizedBox(height: 16),
+          const Center(child: PdfamBreathingRing()),
           _samples(),
           for (var i = 0; i < _items.length; i++) _row(theme, i, _items[i]),
           const SizedBox(height: 14),
@@ -535,6 +539,7 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
             const SizedBox(width: 10),
             _bigBtn(Icons.add, 'Add Voice Note', _addVoice, filled: false),
           ]),
+          const PdfamCareCards(),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             TextButton(
                 onPressed: _busy ? null : _addVideo,
@@ -560,7 +565,7 @@ class _MyOwnResetCardState extends State<MyOwnResetCard> {
                   style: _t(12, theme.primary, w: FontWeight.w600)),
             ),
           const SizedBox(height: 18),
-          const Divider(height: 1, color: Colors.white12),
+          const Divider(height: 1, color: Color(0x1FF5F1E6)),
           const SizedBox(height: 16),
           Text('Guided resets',
               style: _t(15, theme.primaryText, w: FontWeight.w700)),
@@ -617,7 +622,7 @@ class _SampleVoiceState extends State<_SampleVoice> {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     final secs = _at.inSeconds.clamp(0, 60);
     return Container(
       margin: const EdgeInsets.only(top: 14),
@@ -627,9 +632,10 @@ class _SampleVoiceState extends State<_SampleVoice> {
         pdfamSampleBar('reset_voice', replace: widget.replace),
         const SizedBox(height: 10),
         const Text('Sample: 60-Second Peace Check-In',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+            style: TextStyle(
+                color: Color(0xFFF5F1E6), fontWeight: FontWeight.w700)),
         const Text('Voice note & prayer',
-            style: TextStyle(color: Color(0xFFA0A5C2), fontSize: 12)),
+            style: TextStyle(color: Color(0xFFB9C2D6), fontSize: 12)),
         const SizedBox(height: 10),
         Row(children: [
           GestureDetector(
@@ -638,7 +644,7 @@ class _SampleVoiceState extends State<_SampleVoice> {
                 radius: 22,
                 backgroundColor: gold,
                 child: Icon(_playing ? Icons.pause : Icons.play_arrow,
-                    color: const Color(0xFF0B1030))),
+                    color: const Color(0xFF060E1F))),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -663,10 +669,10 @@ class _SampleVoiceState extends State<_SampleVoice> {
             value: secs / 60,
             minHeight: 3,
             color: gold,
-            backgroundColor: Colors.white12),
+            backgroundColor: Color(0x1FF5F1E6)),
         const SizedBox(height: 4),
         Text('00:${secs.toString().padLeft(2, '0')} / 01:00',
-            style: const TextStyle(color: Color(0xFFA0A5C2), fontSize: 11)),
+            style: const TextStyle(color: Color(0xFFB9C2D6), fontSize: 11)),
       ]),
     );
   }
@@ -725,7 +731,7 @@ class _ResetPlayerState extends State<_ResetPlayer> {
   Widget _body() {
     if (_failed) {
       return const Text('This item could not be played.',
-          style: TextStyle(color: Colors.white70, fontFamily: 'Inter'));
+          style: TextStyle(color: Color(0xB3F5F1E6), fontFamily: 'Inter'));
     }
     if (widget.kind == 'photo') {
       return InteractiveViewer(
@@ -733,13 +739,14 @@ class _ResetPlayerState extends State<_ResetPlayer> {
             fit: BoxFit.contain,
             errorBuilder: (_, __, ___) => const Text(
                 'This photo could not be loaded.',
-                style: TextStyle(color: Colors.white70, fontFamily: 'Inter'))),
+                style:
+                    TextStyle(color: Color(0xB3F5F1E6), fontFamily: 'Inter'))),
       );
     }
     if (widget.kind == 'video') {
       final c = _video;
       if (c == null || !c.value.isInitialized) {
-        return const CircularProgressIndicator(color: Color(0xFFE5C185));
+        return const CircularProgressIndicator(color: Color(0xFFD4AF37));
       }
       return GestureDetector(
         onTap: () => setState(() => c.value.isPlaying ? c.pause() : c.play()),
@@ -749,12 +756,12 @@ class _ResetPlayerState extends State<_ResetPlayer> {
     }
     final a = _audio;
     return Column(mainAxisSize: MainAxisSize.min, children: [
-      const Icon(Icons.mic_none, size: 72, color: Color(0xFFE5C185)),
+      const Icon(Icons.mic_none, size: 72, color: Color(0xFFD4AF37)),
       const SizedBox(height: 16),
       Text(widget.title,
           textAlign: TextAlign.center,
           style: const TextStyle(
-              color: Colors.white,
+              color: Color(0xFFF5F1E6),
               fontFamily: 'Inter',
               fontSize: 18,
               fontWeight: FontWeight.w600)),
@@ -766,7 +773,7 @@ class _ResetPlayerState extends State<_ResetPlayer> {
             final playing = s.data?.playing ?? false;
             return IconButton(
               iconSize: 64,
-              color: const Color(0xFFE5C185),
+              color: const Color(0xFFD4AF37),
               icon: Icon(playing ? Icons.pause_circle : Icons.play_circle),
               onPressed: () {
                 if (playing) {
@@ -796,7 +803,7 @@ class _ResetPlayerState extends State<_ResetPlayer> {
             left: 8,
             child: IconButton(
               tooltip: 'Close',
-              icon: const Icon(Icons.close, color: Colors.white, size: 28),
+              icon: const Icon(Icons.close, color: Color(0xFFF5F1E6), size: 28),
               onPressed: () => Navigator.of(context).pop(),
             ),
           ),
@@ -822,26 +829,207 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,
       ),
     );
+  }
+}
+
+/// 60-second breathing reset: in, hold, out.
+class PdfamBreathingRing extends StatefulWidget {
+  const PdfamBreathingRing({super.key});
+  @override
+  State<PdfamBreathingRing> createState() => _PdfamBreathingRingState();
+}
+
+class _PdfamBreathingRingState extends State<PdfamBreathingRing> {
+  Timer? _timer;
+  int _second = -1;
+
+  void _toggle() {
+    _timer?.cancel();
+    if (_second >= 0) return setState(() => _second = -1);
+    setState(() => _second = 0);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      setState(() => _second++);
+      if (_second >= 60) {
+        t.cancel();
+        setState(() => _second = -1);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final on = _second >= 0;
+    final beat = on ? _second % 12 : 0;
+    final word = !on
+        ? 'Breathe In\nHold\nBreathe Out'
+        : (beat < 4 ? 'Breathe In' : (beat < 8 ? 'Hold' : 'Breathe Out'));
+    final size = !on ? 210.0 : (beat < 8 ? 224.0 : 190.0);
+    return SizedBox(
+      height: 232,
+      child: Center(
+        child: GestureDetector(
+          onTap: _toggle,
+          child: AnimatedContainer(
+            duration: const Duration(seconds: 3),
+            width: size,
+            height: size,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFD4AF37), width: 5),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x66D4AF37), blurRadius: 28)
+                ]),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(word,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: Color(0xFFF5F1E6),
+                        fontSize: 20,
+                        height: 1.35,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Text(
+                    on
+                        ? '${60 - _second} seconds \u00b7 Tap to stop'
+                        : '60-Second Peace Reset \u00b7 Tap to Begin',
+                    style: const TextStyle(
+                        color: Color(0xFFB9C2D6), fontSize: 12)),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Daily scripture and the 24/7 988 lifeline.
+class PdfamCareCards extends StatelessWidget {
+  const PdfamCareCards({super.key});
+  static const _verses = [
+    ('The Lord is near to the brokenhearted.', 'Psalm 34:18'),
+    ('Be still, and know that I am God.', 'Psalm 46:10'),
+    ('He heals the broken in heart, and binds up their wounds.', 'Psalm 147:3'),
+    (
+      'Weeping may stay for the night, but joy comes in the morning.',
+      'Psalm 30:5'
+    ),
+    ('Cast your burden on the Lord, and he will sustain you.', 'Psalm 55:22'),
+    ('The Lord is my shepherd; I shall not want.', 'Psalm 23:1'),
+    (
+      'This is the day the Lord has made; we will rejoice in it.',
+      'Psalm 118:24'
+    ),
+  ];
+
+  Widget _reach(String label, String uri) => Expanded(
+        child: GestureDetector(
+          onTap: () =>
+              launchUrl(Uri.parse(uri), mode: LaunchMode.externalApplication),
+          child: Container(
+            height: 40,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: const Color(0xFF060E1F),
+                borderRadius: BorderRadius.circular(20)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  style: const TextStyle(
+                      color: Color(0xFFD4AF37), fontWeight: FontWeight.w700)),
+            ),
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final (verse, ref) =
+        _verses[now.difference(DateTime(now.year)).inDays % _verses.length];
+    return Column(children: [
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 14),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+            gradient: pdfamCardGradient,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0x59D4AF37))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Daily Encouragement & Scripture',
+              style: TextStyle(
+                  color: Color(0xFFF5F1E6), fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Text('"$verse"\n\u2014 $ref',
+              style: const TextStyle(
+                  color: Color(0xFFB9C2D6), fontSize: 13, height: 1.45)),
+        ]),
+      ),
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+            gradient: const LinearGradient(colors: [
+              Color(0xFFE8C96A),
+              Color(0xFFD4AF37),
+              Color(0xFFB8932A)
+            ]),
+            borderRadius: BorderRadius.circular(16)),
+        child: Column(children: [
+          const Text('24/7 Support & Care Lifeline',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: Color(0xFF060E1F),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800)),
+          const Text('988 Suicide & Crisis Lifeline: free and private',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Color(0xFF060E1F), fontSize: 12.5)),
+          const SizedBox(height: 10),
+          Row(children: [
+            _reach('Call 988', 'tel:988'),
+            const SizedBox(width: 10),
+            _reach('Text 988', 'sms:988'),
+          ]),
+        ]),
+      ),
+    ]);
   }
 }

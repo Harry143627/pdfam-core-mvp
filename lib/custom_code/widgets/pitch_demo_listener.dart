@@ -24,8 +24,8 @@ import '/flutter_flow/nav/nav.dart' show appNavigatorKey;
 // email is one of the *.pitch@pdfam.app demo accounts).
 // ---------------------------------------------------------------------------
 
-const Color kPitchGold = Color(0xFFE5C185);
-const Color kPitchNavy = Color(0xFF0B0F2B);
+const Color kPitchGold = Color(0xFFD4AF37);
+const Color kPitchNavy = Color(0xFF060E1F);
 
 class PitchLegacy {
   const PitchLegacy({
@@ -261,7 +261,7 @@ class _PitchBannerState extends State<_PitchBanner>
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFF3D9A4), Color(0xFFE5C185)],
+                  colors: [Color(0xFFE8C96A), Color(0xFFD4AF37)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),

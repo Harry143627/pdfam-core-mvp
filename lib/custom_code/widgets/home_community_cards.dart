@@ -10,12 +10,13 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:go_router/go_router.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 const List<(String, String)> _pills = [
   ('family_stories', 'Family Stories'),
@@ -60,10 +61,9 @@ class _HomeCommunityCardsState extends State<HomeCommunityCards> {
   }
 
   BoxDecoration get _box => BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _gold.withOpacity(0.7), width: 1),
-      );
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: _gold.withOpacity(0.7), width: 1),
+      gradient: pdfamCardGradient);
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +95,7 @@ class _HomeCommunityCardsState extends State<HomeCommunityCards> {
                       children: [
                         const Text('Daily Peace Check-In',
                             style: TextStyle(
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700)),
                         const SizedBox(height: 2),
@@ -124,7 +124,7 @@ class _HomeCommunityCardsState extends State<HomeCommunityCards> {
                 const Expanded(
                     child: Text('Community Topics',
                         style: TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 16,
                             fontWeight: FontWeight.w700))),
                 const Icon(Icons.chevron_right, color: _gold),
@@ -146,7 +146,7 @@ class _HomeCommunityCardsState extends State<HomeCommunityCards> {
                     ),
                     child: Text(t.$2,
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 12,
                             fontWeight: FontWeight.w600)),
                   ),

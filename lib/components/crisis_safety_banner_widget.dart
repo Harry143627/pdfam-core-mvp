@@ -103,7 +103,7 @@ class _CrisisSafetyBannerWidgetState extends State<CrisisSafetyBannerWidget> {
                           EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                       color: Color(0xFFE5484D),
                       textStyle: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       borderRadius: BorderRadius.circular(12.0),
                     ),

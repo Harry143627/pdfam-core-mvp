@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -31,7 +33,7 @@ class PlanComparison extends StatefulWidget {
 }
 
 class _PlansState extends State<PlanComparison> {
-  static const navy = Color(0xff0b1030), gold = Color(0xffe5c185);
+  static const navy = Color(0xFF060E1F), gold = Color(0xFFD4AF37);
   bool busy = false, yearly = false;
   String error = '';
   static const free = [
@@ -61,7 +63,7 @@ class _PlansState extends State<PlanComparison> {
       if (tier == 'employer' || tier == 'employer_sponsored') {
         await showDialog<void>(
             context: context,
-            builder: (ctx) => AlertDialog(
+            builder: (ctx) => PdfamDialog(
                     backgroundColor: navy,
                     title: const Text('Employer-Sponsored'),
                     content: const Text(
@@ -110,7 +112,9 @@ class _PlansState extends State<PlanComparison> {
                     child: Text(item,
                         softWrap: true,
                         style: const TextStyle(
-                            fontSize: 14, height: 1.4, color: Colors.white)))
+                            fontSize: 14,
+                            height: 1.4,
+                            color: Color(0xFFF5F1E6))))
               ])),
       ]);
 
@@ -126,9 +130,9 @@ class _PlansState extends State<PlanComparison> {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
               color:
-                  premium ? const Color(0xff1b2350) : const Color(0xff141b3f),
+                  premium ? const Color(0xFF0C224A) : const Color(0xFF0C224A),
               border: Border.all(
-                  color: premium ? gold : Colors.white24,
+                  color: premium ? gold : Color(0x3DF5F1E6),
                   width: premium ? 1.5 : 1),
               borderRadius: BorderRadius.circular(16),
               boxShadow: premium
@@ -137,12 +141,12 @@ class _PlansState extends State<PlanComparison> {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(icon, color: premium ? gold : Colors.white, size: 28),
+              Icon(icon, color: premium ? gold : Color(0xFFF5F1E6), size: 28),
               const SizedBox(width: 10),
               Expanded(
                   child: Text(title,
                       style: TextStyle(
-                          color: premium ? gold : Colors.white,
+                          color: premium ? gold : Color(0xFFF5F1E6),
                           fontSize: 19,
                           fontWeight: FontWeight.bold))),
               if (current)
@@ -151,7 +155,7 @@ class _PlansState extends State<PlanComparison> {
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
-                        color: const Color(0x22e5c185)),
+                        color: const Color(0x22D4AF37)),
                     child: const Text('Your plan',
                         style: TextStyle(
                             color: gold,
@@ -160,7 +164,7 @@ class _PlansState extends State<PlanComparison> {
             ]),
             const SizedBox(height: 4),
             Text(price,
-                style: const TextStyle(color: Colors.white70, fontSize: 14)),
+                style: const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14)),
             const SizedBox(height: 14),
             bullets(items),
           ]));
@@ -188,7 +192,7 @@ class _PlansState extends State<PlanComparison> {
               child: Text(label,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      color: on ? navy : Colors.white,
+                      color: on ? navy : Color(0xFFF5F1E6),
                       fontSize: 13,
                       fontWeight: FontWeight.bold)))));
 
@@ -220,12 +224,15 @@ class _PlansState extends State<PlanComparison> {
                             ? context.pop()
                             : context.goNamed('ProfilePage'),
                         icon: const Icon(Icons.arrow_back, color: gold))),
+                Image.asset('assets/images/fist_gold.png',
+                    height: 46,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink()),
                 const Text('Choose Your Plan',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                         fontSize: 27,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white)),
+                        color: Color(0xFFF5F1E6))),
                 const SizedBox(height: 6),
                 const Text('PDFAM Legacy Page',
                     textAlign: TextAlign.center,
@@ -235,9 +242,9 @@ class _PlansState extends State<PlanComparison> {
                   Container(
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                          color: const Color(0xff141b3f),
                           border: Border.all(color: gold.withOpacity(0.4)),
-                          borderRadius: BorderRadius.circular(16)),
+                          borderRadius: BorderRadius.circular(16),
+                          gradient: pdfamCardGradient),
                       child: Row(children: [
                         seg('Monthly (\$9.99/mo)', !yearly,
                             () => setState(() => yearly = false)),
@@ -289,7 +296,7 @@ class _PlansState extends State<PlanComparison> {
                         padding: const EdgeInsets.symmetric(vertical: 17)),
                     child: Text(
                         busy
-                            ? 'Opening\u2026'
+                            ? 'Opening'
                             : paid
                                 ? 'Manage plan'
                                 : 'Upgrade to Legacy+',
@@ -300,14 +307,14 @@ class _PlansState extends State<PlanComparison> {
                     '\$9.99/month or \$99/year, billed securely by Stripe. Renews automatically until you cancel from Manage plan in your profile.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.45)),
+                        color: Color(0xB3F5F1E6), fontSize: 12, height: 1.45)),
                 Wrap(
                     alignment: WrapAlignment.center,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       link('Terms', 'terms.html'),
                       const Text('\u00b7',
-                          style: TextStyle(color: Colors.white54)),
+                          style: TextStyle(color: Color(0x8AF5F1E6))),
                       link('Privacy', 'privacy.html'),
                     ]),
                 if (error.isNotEmpty)
@@ -315,13 +322,71 @@ class _PlansState extends State<PlanComparison> {
                       padding: const EdgeInsets.all(12),
                       child: Text(error, style: const TextStyle(color: gold))),
                 const SizedBox(height: 18),
+                const Icon(Icons.verified_user_outlined, color: gold, size: 34),
+                const SizedBox(height: 8),
+                const Text('Why Families Choose Legacy+',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: gold,
+                        fontSize: 21,
+                        fontWeight: FontWeight.w700)),
+                const SizedBox(height: 12),
+                for (final (icon, head, body) in const [
+                  (
+                    Icons.videocam_outlined,
+                    '1. Leave Your Real Voice',
+                    'Unlimited Story Reels and Pass-It-On cards so family can see and hear you.'
+                  ),
+                  (
+                    Icons.lock_outline,
+                    '2. A Bigger Private Vault',
+                    '25 GB for photos, letters, voice notes and documents.'
+                  ),
+                  (
+                    Icons.all_inclusive,
+                    '3. Nothing You Saved Is Deleted',
+                    'If you ever cancel, what you saved stays view-only.'
+                  ),
+                ])
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                        gradient: pdfamCardGradient,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0x59D4AF37))),
+                    child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(icon, color: gold, size: 26),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(head,
+                                      style: const TextStyle(
+                                          color: Color(0xFFF5F1E6),
+                                          fontWeight: FontWeight.w700)),
+                                  const SizedBox(height: 3),
+                                  Text(body,
+                                      style: const TextStyle(
+                                          color: Color(0xFFB9C2D6),
+                                          fontSize: 13,
+                                          height: 1.4)),
+                                ]),
+                          ),
+                        ]),
+                  ),
+                const SizedBox(height: 8),
                 Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                        color: const Color(0xff141b3f),
-                        border: Border.all(color: Colors.white24),
-                        borderRadius: BorderRadius.circular(16)),
+                        border: Border.all(color: Color(0x3DF5F1E6)),
+                        borderRadius: BorderRadius.circular(16),
+                        gradient: pdfamCardGradient),
                     child: const Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -334,7 +399,7 @@ class _PlansState extends State<PlanComparison> {
                           Text(
                               'A photo keepsake card (1 title, short message, and 1 optional photo) posted by the page owner \u2014 advice, a recipe, a prayer, or favorite memories that family can view (Public or Legacy Circle) and share. Strangers cannot post directly onto someone\'s page.',
                               style: TextStyle(
-                                  color: Colors.white,
+                                  color: Color(0xFFF5F1E6),
                                   fontSize: 14,
                                   height: 1.45)),
                         ])),

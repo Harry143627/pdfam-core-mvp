@@ -27,8 +27,8 @@ class RoundUpWeekText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uid = FirebaseAuth.instance.currentUser?.uid;
-    const gold = Color(0xFFE5C185);
-    const muted = Color(0xFFA0A5C2);
+    const gold = Color(0xFFD4AF37);
+    const muted = Color(0xFFB9C2D6);
     if (uid == null) {
       return const Text('Sign in to see your round-ups.',
           style: TextStyle(color: muted, fontSize: 13));

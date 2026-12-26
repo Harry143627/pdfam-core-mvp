@@ -25,18 +25,18 @@ class EmployerCodeField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       textCapitalization: TextCapitalization.characters,
-      style: const TextStyle(color: Colors.white, fontFamily: 'Inter'),
+      style: const TextStyle(color: Color(0xFFF5F1E6), fontFamily: 'Inter'),
       onChanged: (v) async {
         final p = await SharedPreferences.getInstance();
         await p.setString('pending_employer_code', v.trim().toUpperCase());
       },
       decoration: InputDecoration(
         labelText: 'Employer code (optional)',
-        labelStyle: const TextStyle(color: Color(0xFFA0A5C2)),
+        labelStyle: const TextStyle(color: Color(0xFFB9C2D6)),
         prefixIcon: const Icon(Icons.business_center_outlined,
-            color: Color(0xFFA0A5C2)),
+            color: Color(0xFFB9C2D6)),
         filled: true,
-        fillColor: const Color(0xFF1B2350),
+        fillColor: const Color(0xFF0C224A),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none),

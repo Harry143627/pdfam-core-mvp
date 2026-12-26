@@ -61,7 +61,7 @@ class _CrowdfundingPageWidgetState extends State<CrowdfundingPageWidget> {
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).primaryBackground,
-                  Color(0xFF070A1F)
+                  Color(0xFF060E1F)
                 ],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),

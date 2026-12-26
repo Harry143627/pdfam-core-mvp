@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -28,9 +29,9 @@ class AdminTierPanel extends StatefulWidget {
 }
 
 class _AdminTierPanelState extends State<AdminTierPanel> {
-  static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF1B2350);
-  static const _muted = Color(0xFFA0A5C2);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
   bool? _admin;
   final _tHandle = TextEditingController();
   final _tEmployer = TextEditingController();
@@ -89,7 +90,7 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
         labelText: l,
         labelStyle: const TextStyle(color: _muted),
         filled: true,
-        fillColor: const Color(0xFF0B1030),
+        fillColor: const Color(0xFF060E1F),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
@@ -101,14 +102,13 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
         padding: const EdgeInsets.all(16),
         margin: const EdgeInsets.only(bottom: 14),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.06)),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+            gradient: pdfamCardGradient),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: _t(15, Colors.white, w: FontWeight.w700)),
+            Text(title, style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w700)),
             const SizedBox(height: 10),
             ...kids,
           ],
@@ -127,7 +127,7 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
           ),
           child: Text(
             l,
-            style: _t(14, const Color(0xFF0B1030), w: FontWeight.w800),
+            style: _t(14, const Color(0xFF060E1F), w: FontWeight.w800),
           ),
         ),
       );
@@ -142,7 +142,7 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
     if (_admin != true) {
       return Text('Admins only.', style: _t(15, _muted));
     }
-    const white = TextStyle(color: Colors.white);
+    const white = TextStyle(color: Color(0xFFF5F1E6));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -191,7 +191,7 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
           ],
           _gap(),
           _btn(
-            _busy ? '...' : 'Set tier',
+            _busy ? 'Saving' : 'Set tier',
             _busy
                 ? null
                 : () => _call(
@@ -226,7 +226,7 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
           ),
           _gap(),
           _btn(
-            _busy ? '...' : 'Create code',
+            _busy ? 'Saving' : 'Create code',
             _busy
                 ? null
                 : () => _call(
@@ -247,7 +247,8 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
           ),
           Row(
             children: [
-              Expanded(child: Text('Mode on', style: _t(14, Colors.white))),
+              Expanded(
+                  child: Text('Mode on', style: _t(14, Color(0xFFF5F1E6)))),
               Switch(
                 value: _mOn,
                 activeColor: _gold,
@@ -256,7 +257,7 @@ class _AdminTierPanelState extends State<AdminTierPanel> {
             ],
           ),
           _btn(
-            _busy ? '...' : 'Apply',
+            _busy ? 'Saving' : 'Apply',
             _busy
                 ? null
                 : () => _call(

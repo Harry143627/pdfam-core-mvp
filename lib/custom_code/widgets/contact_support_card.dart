@@ -217,7 +217,7 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
                 minLines: 3,
                 maxLines: 6,
                 maxLength: 1000,
-                style: _t(14, Colors.white),
+                style: _t(14, Color(0xFFF5F1E6)),
                 cursorColor: theme.primary,
                 decoration: InputDecoration(
                   hintText: 'Write your message',
@@ -228,12 +228,12 @@ class _ContactSupportCardState extends State<ContactSupportCard> {
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        BorderSide(color: Colors.white.withOpacity(0.1)),
+                        BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.1)),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        BorderSide(color: Colors.white.withOpacity(0.1)),
+                        BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.1)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),

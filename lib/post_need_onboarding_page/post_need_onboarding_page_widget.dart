@@ -79,7 +79,7 @@ class _PostNeedOnboardingPageWidgetState
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).primaryBackground,
-                  Color(0xFF070A1F)
+                  Color(0xFF060E1F)
                 ],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
@@ -135,7 +135,7 @@ class _PostNeedOnboardingPageWidgetState
                     Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: Color(0x14E5C185),
+                        color: Color(0x14D4AF37),
                         boxShadow: [
                           BoxShadow(
                             blurRadius: 20.0,
@@ -149,7 +149,7 @@ class _PostNeedOnboardingPageWidgetState
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -167,7 +167,7 @@ class _PostNeedOnboardingPageWidgetState
                               width: 44.0,
                               height: 44.0,
                               decoration: BoxDecoration(
-                                color: Color(0x1FE5C185),
+                                color: Color(0x1FD4AF37),
                                 borderRadius: BorderRadius.circular(14.0),
                               ),
                               alignment: AlignmentDirectional(0.0, 0.0),
@@ -835,7 +835,7 @@ class _PostNeedOnboardingPageWidgetState
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -1082,7 +1082,7 @@ class _PostNeedOnboardingPageWidgetState
                                     .titleSmall
                                     .fontStyle,
                               ),
-                              color: Color(0xFF0A0E29),
+                              color: Color(0xFF060E1F),
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .titleSmall

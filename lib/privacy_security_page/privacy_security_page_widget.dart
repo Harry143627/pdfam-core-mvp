@@ -1,3 +1,4 @@
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
@@ -154,7 +155,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -239,7 +240,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -322,7 +323,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -405,7 +406,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -502,7 +503,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                             ],
                             borderRadius: BorderRadius.circular(16.0),
                             border: Border.all(
-                              color: Color(0x0FFFFFFF),
+                              color: Color(0x0FF5F1E6),
                               width: 1.0,
                             ),
                           ),
@@ -520,7 +521,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                                   width: 44.0,
                                   height: 44.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0x1FE5C185),
+                                    color: Color(0x1FD4AF37),
                                     borderRadius: BorderRadius.circular(14.0),
                                   ),
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -602,7 +603,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                             ],
                             borderRadius: BorderRadius.circular(16.0),
                             border: Border.all(
-                              color: Color(0x0FFFFFFF),
+                              color: Color(0x0FF5F1E6),
                               width: 1.0,
                             ),
                           ),
@@ -620,7 +621,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                                   width: 44.0,
                                   height: 44.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0x1FE5C185),
+                                    color: Color(0x1FD4AF37),
                                     borderRadius: BorderRadius.circular(14.0),
                                   ),
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -686,7 +687,7 @@ class _PrivacySecurityPageWidgetState extends State<PrivacySecurityPageWidget> {
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {
-                                return AlertDialog(
+                                return PdfamDialog(
                                   title: Text('Delete your account?'),
                                   content: Text(
                                       'This will permanently remove your account and data.'),

@@ -10,10 +10,12 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+import '/custom_code/widgets/sample_kit.dart';
+
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 /// Swipeable visual tour of the main features, then the step-by-step guide.
 class HowItWorksTourView extends StatefulWidget {
@@ -83,10 +85,9 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
   Widget _guidePage() => Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.35)),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _gold.withOpacity(0.35)),
+            gradient: pdfamCardGradient),
         child: ListView(padding: const EdgeInsets.all(20), children: [
           for (final (heading, steps) in _guide) ...[
             Text(heading,
@@ -98,7 +99,7 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Text('${n + 1}. ${steps[n]}',
                     style: const TextStyle(
-                        color: Colors.white, fontSize: 14, height: 1.45)),
+                        color: Color(0xFFF5F1E6), fontSize: 14, height: 1.45)),
               ),
             const SizedBox(height: 10),
           ],
@@ -134,10 +135,9 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
               child: Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: _gold.withOpacity(0.35)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: _gold.withOpacity(0.35)),
+                    gradient: pdfamCardGradient),
                 child: LayoutBuilder(
                   builder: (_, box) {
                     final small = box.maxHeight < 440;
@@ -162,7 +162,7 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
                               Text(c.$2,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                      color: Colors.white,
+                                      color: Color(0xFFF5F1E6),
                                       fontSize: small ? 20 : 24,
                                       fontWeight: FontWeight.w700)),
                               const SizedBox(height: 12),
@@ -190,7 +190,7 @@ class _HowItWorksTourViewState extends State<HowItWorksTourView> {
             height: 8,
             margin: const EdgeInsets.symmetric(horizontal: 3),
             decoration: BoxDecoration(
-              color: k == _i ? _gold : Colors.white24,
+              color: k == _i ? _gold : Color(0x3DF5F1E6),
               borderRadius: BorderRadius.circular(4),
             ),
           ),

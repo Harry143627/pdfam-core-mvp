@@ -25,10 +25,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import '/custom_code/widgets/private_love_flow.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 Future<Map<String, dynamic>> _fn(String name,
     [Map<String, dynamic> data = const {}]) async {
@@ -297,7 +297,7 @@ Future<void> pdfamOpenDm(BuildContext context, String handle) async {
 
 InputDecoration _field(String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white60),
+      hintStyle: const TextStyle(color: Color(0x99F5F1E6)),
       filled: true,
       fillColor: _card,
       enabledBorder: OutlineInputBorder(
@@ -309,10 +309,9 @@ InputDecoration _field(String hint) => InputDecoration(
     );
 
 BoxDecoration _box([double a = 0.35]) => BoxDecoration(
-      color: _card,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: _gold.withOpacity(a)),
-    );
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(color: _gold.withOpacity(a)),
+    gradient: pdfamCardGradient);
 
 Widget _goldButton(String label, VoidCallback? onTap) => SizedBox(
       width: double.infinity,
@@ -336,7 +335,9 @@ PreferredSizeWidget _bar(String title, [List<Widget>? actions]) => AppBar(
       elevation: 0,
       title: Text(title,
           style: const TextStyle(
-              color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
+              color: Color(0xFFF5F1E6),
+              fontSize: 19,
+              fontWeight: FontWeight.w700)),
       actions: actions,
     );
 
@@ -553,19 +554,21 @@ class _MessagesState extends State<PdfamMessagesScreen> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                Text(name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700)),
+                FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(name,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: const TextStyle(
+                            color: Color(0xFFF5F1E6),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700))),
                 const SizedBox(height: 3),
                 Text(preview,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
                     style: TextStyle(
-                        color: unread ? Colors.white : _muted, fontSize: 13)),
+                        color: unread ? Color(0xFFF5F1E6) : _muted,
+                        fontSize: 13)),
               ])),
           const SizedBox(width: 8),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -609,7 +612,7 @@ class _MessagesState extends State<PdfamMessagesScreen> {
               border: Border.all(color: on ? _gold : _gold.withOpacity(0.25))),
           child: Text(label,
               style: TextStyle(
-                  color: on ? _gold : Colors.white,
+                  color: on ? _gold : Color(0xFFF5F1E6),
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600)),
         ),
@@ -637,7 +640,7 @@ class _MessagesState extends State<PdfamMessagesScreen> {
                       children: [
                     Text(name,
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 15,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 3),
@@ -688,7 +691,8 @@ class _MessagesState extends State<PdfamMessagesScreen> {
                     const SizedBox(width: 8),
                     const Text('Aunt Sarah',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.w700)),
+                            color: Color(0xFFF5F1E6),
+                            fontWeight: FontWeight.w700)),
                   ]),
                   const SizedBox(height: 10),
                   _samplePhoto('sample_chat_family.jpg', 220, 14),
@@ -699,7 +703,7 @@ class _MessagesState extends State<PdfamMessagesScreen> {
                         color: _navy, borderRadius: BorderRadius.circular(14)),
                     child: const Text(
                         'Thinking of you all today. Sending dinner over.',
-                        style: TextStyle(color: Colors.white)),
+                        style: TextStyle(color: Color(0xFFF5F1E6))),
                   ),
                   const SizedBox(height: 14),
                   _goldButton(
@@ -747,7 +751,7 @@ class _MessagesState extends State<PdfamMessagesScreen> {
                   color: const Color(0xFF2E7D4F),
                   borderRadius: BorderRadius.circular(8)),
               child: const Text('Active Pool',
-                  style: TextStyle(color: Colors.white, fontSize: 10.5)),
+                  style: TextStyle(color: Color(0xFFF5F1E6), fontSize: 10.5)),
             ),
             onTap: () => pdfamSampleInfo(context, 'Family Care Pool',
                 'This is a sample. Start a group from New Message to coordinate meals and private Love Tokens with your family.')),
@@ -800,8 +804,8 @@ class _MessagesState extends State<PdfamMessagesScreen> {
                 scrollDirection: Axis.horizontal,
                 child: Row(children: [
                   _filterPill('all', 'All Messages'),
-                  _filterPill('group', 'Group Care Pools'),
-                  _filterPill('direct', 'Direct'),
+                  _filterPill('group', 'Care Pools'),
+                  _filterPill('direct', 'Private Chats'),
                 ]),
               ),
               const SizedBox(height: 16),
@@ -891,7 +895,7 @@ class _NewMessageState extends State<_NewMessage> {
         children: [
           Text(group ? 'New group' : 'New message',
               style: const TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 18,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 16),
@@ -899,13 +903,13 @@ class _NewMessageState extends State<_NewMessage> {
             TextField(
                 controller: handle,
                 autocorrect: false,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Color(0xFFF5F1E6)),
                 decoration: _field('@handle'))
           else ...[
             TextField(
                 controller: name,
                 maxLength: 60,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Color(0xFFF5F1E6)),
                 decoration: _field('Group name')),
             if (circle.isEmpty)
               const Padding(
@@ -918,7 +922,8 @@ class _NewMessageState extends State<_NewMessage> {
                 activeColor: _gold,
                 checkColor: _navy,
                 contentPadding: EdgeInsets.zero,
-                title: Text('@$h', style: const TextStyle(color: Colors.white)),
+                title: Text('@$h',
+                    style: const TextStyle(color: Color(0xFFF5F1E6))),
                 onChanged: (v) => setState(
                     () => v == true ? picked.add(h) : picked.remove(h)),
               ),
@@ -930,7 +935,7 @@ class _NewMessageState extends State<_NewMessage> {
                     style: const TextStyle(color: Colors.redAccent))),
           const SizedBox(height: 16),
           _goldButton(
-              busy ? 'Please wait...' : (group ? 'Create group' : 'Start chat'),
+              busy ? 'Please wait' : (group ? 'Create group' : 'Start chat'),
               busy ? null : _start),
           Center(
               child: TextButton(
@@ -1047,7 +1052,8 @@ class _ThreadState extends State<PdfamThreadScreen> {
           decoration: _box(),
           child: ListTile(
             leading: Icon(icon, color: _gold),
-            title: Text(label, style: const TextStyle(color: Colors.white)),
+            title:
+                Text(label, style: const TextStyle(color: Color(0xFFF5F1E6))),
             onTap: () async {
               Navigator.pop(context);
               await run();
@@ -1059,7 +1065,7 @@ class _ThreadState extends State<PdfamThreadScreen> {
         Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('Safety Options',
               style: TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 17,
                   fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),
@@ -1088,7 +1094,7 @@ class _ThreadState extends State<PdfamThreadScreen> {
           OutlinedButton(
               onPressed: () => Navigator.pop(context),
               style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
+                  foregroundColor: Color(0xFFF5F1E6),
                   minimumSize: const Size.fromHeight(48),
                   side: BorderSide(color: _gold.withOpacity(0.5))),
               child: const Text('Cancel')),
@@ -1111,7 +1117,8 @@ class _ThreadState extends State<PdfamThreadScreen> {
           decoration: _box(),
           child: ListTile(
             leading: Icon(icon, color: _gold),
-            title: Text(label, style: const TextStyle(color: Colors.white)),
+            title:
+                Text(label, style: const TextStyle(color: Color(0xFFF5F1E6))),
             onTap: () async {
               Navigator.pop(context);
               try {
@@ -1212,7 +1219,8 @@ class _ThreadState extends State<PdfamThreadScreen> {
               if (text.isNotEmpty)
                 Text(text,
                     style: TextStyle(
-                        color: mine ? _navy : Colors.white, fontSize: 14.5)),
+                        color: mine ? _navy : Color(0xFFF5F1E6),
+                        fontSize: 14.5)),
               if (callId.isNotEmpty)
                 Container(
                   margin: const EdgeInsets.only(top: 8),
@@ -1290,7 +1298,7 @@ class _ThreadState extends State<PdfamThreadScreen> {
                             controller: input,
                             minLines: 1,
                             maxLines: 4,
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: Color(0xFFF5F1E6)),
                             decoration: _field('Message'))),
                     IconButton(
                         onPressed: sending ? null : () => _send(),
@@ -1377,7 +1385,7 @@ class _PoolFormState extends State<_PoolForm> {
         children: [
           const Text('Start a Care Pool',
               style: TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 18,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 16),
@@ -1399,7 +1407,7 @@ class _PoolFormState extends State<_PoolForm> {
                   selectedColor: _gold,
                   backgroundColor: _card,
                   labelStyle: TextStyle(
-                      color: recipient == m['uid'] ? _navy : Colors.white),
+                      color: recipient == m['uid'] ? _navy : Color(0xFFF5F1E6)),
                   onSelected: (_) =>
                       setState(() => recipient = m['uid'].toString()),
                 ),
@@ -1408,7 +1416,7 @@ class _PoolFormState extends State<_PoolForm> {
             TextField(
                 controller: purpose,
                 maxLength: 140,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Color(0xFFF5F1E6)),
                 decoration: _field('Purpose, e.g. meals this week')),
             TextButton.icon(
               onPressed: () async {
@@ -1432,7 +1440,7 @@ class _PoolFormState extends State<_PoolForm> {
             Text(error, style: const TextStyle(color: Colors.redAccent)),
           const SizedBox(height: 16),
           if (ready.isNotEmpty)
-            _goldButton(busy ? 'Please wait...' : 'Start Care Pool',
+            _goldButton(busy ? 'Please wait' : 'Start Care Pool',
                 busy || recipient.isEmpty ? null : _create),
         ]);
   }
@@ -1514,13 +1522,13 @@ class _PoolCardState extends State<_PoolCard> {
           Expanded(
               child: Text('Care Pool for ${p['recipientHandle']}',
                   style: const TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFFF5F1E6),
                       fontSize: 15,
                       fontWeight: FontWeight.w700))),
         ]),
         const SizedBox(height: 8),
         Text(p['purpose'].toString(),
-            style: const TextStyle(color: Colors.white, fontSize: 14)),
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
         if ((p['endDate'] ?? '').toString().isNotEmpty)
           Text('Ends ${p['endDate']}',
               style: const TextStyle(color: _muted, fontSize: 12)),

@@ -858,6 +858,9 @@ exports.respondToHand = onCall({ region: REGION }, async (request) => {
   const { ref, snap } = await loadSession(d.sessionId);
   await requireHostOrAdmin(uid, snap);
   const approve = d.approve === true;
+  if (approve && snap.get('host_uid') !== uid) {
+    throw new HttpsError('permission-denied', 'Only the host can invite someone to the stage.');
+  }
   if (approve && (snap.get('removed_uids') || []).includes(targetUid)) {
     throw new HttpsError('failed-precondition', 'That member was removed from this live.');
   }

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/live_now_section.dart' show pdfamEtWhen;
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/live_stream_view.dart';
 
 import '/custom_code/widgets/sample_kit.dart';
@@ -29,9 +31,9 @@ class AdminReportsPanel extends StatefulWidget {
 }
 
 class _AdminReportsPanelState extends State<AdminReportsPanel> {
-  static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF1B2350);
-  static const _muted = Color(0xFFA0A5C2);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
 
   List<Map<String, dynamic>> _reports = [];
   bool _loading = true;
@@ -99,10 +101,9 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
-      ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+          gradient: pdfamCardGradient),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Wrap(spacing: 16, runSpacing: 8, children: [
           for (final (i, label) in const [
@@ -143,7 +144,7 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
             margin: const EdgeInsets.only(top: 10),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF0B1030),
+              color: const Color(0xFF060E1F),
               borderRadius: BorderRadius.circular(12),
             ),
             child:
@@ -155,9 +156,7 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
                   r['exists'] == true
                       ? (r['preview'] ?? '').toString()
                       : 'Content no longer exists',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: _t(13, Colors.white)),
+                  style: _t(13, Color(0xFFF5F1E6))),
               const SizedBox(height: 2),
               Text(
                   'Owner ${r['owner_handle']} · reported by ${r['reporter_handle']}',
@@ -194,9 +193,9 @@ class _AdminReportsPanelState extends State<AdminReportsPanel> {
   }
 }
 
-const _vGold = Color(0xFFE5C185);
-const _vMuted = Color(0xFFA0A5C2);
-const _vNavy = Color(0xFF0B1030);
+const _vGold = Color(0xFFD4AF37);
+const _vMuted = Color(0xFFB9C2D6);
+const _vNavy = Color(0xFF060E1F);
 
 Future<Map<String, dynamic>> _adminCall(String name,
         [Map<String, dynamic>? data]) async =>
@@ -212,7 +211,7 @@ BoxDecoration _vBox() => BoxDecoration(
     border: Border.all(color: _vGold.withOpacity(0.35)));
 
 ButtonStyle _vOutline() => OutlinedButton.styleFrom(
-    foregroundColor: Colors.white,
+    foregroundColor: Color(0xFFF5F1E6),
     side: BorderSide(color: _vGold.withOpacity(0.5)));
 
 Widget _vButton(String label, VoidCallback onTap, {bool gold = false}) =>
@@ -291,17 +290,17 @@ class _VerificationQueueState extends State<_VerificationQueue> {
     if (decision != 'approve') {
       final ok = await showDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
-          backgroundColor: const Color(0xFF161D45),
+        builder: (ctx) => PdfamDialog(
+          backgroundColor: const Color(0xFF0C224A),
           title: Text(
               decision == 'decline'
                   ? 'Why is it declined?'
                   : 'What is still needed?',
-              style: const TextStyle(color: Colors.white, fontSize: 17)),
+              style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 17)),
           content: TextField(
               maxLength: 300,
               maxLines: 3,
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: Color(0xFFF5F1E6)),
               onChanged: (v) => note = v),
           actions: [
             TextButton(
@@ -350,7 +349,7 @@ class _VerificationQueueState extends State<_VerificationQueue> {
             height: 84,
             margin: const EdgeInsets.only(right: 8),
             decoration: BoxDecoration(
-                color: const Color(0xFF0B1030),
+                color: const Color(0xFF060E1F),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: _vGold.withOpacity(0.4))),
             child:
@@ -359,10 +358,44 @@ class _VerificationQueueState extends State<_VerificationQueue> {
               const SizedBox(height: 6),
               Text(label,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 11.5)),
+                  style: const TextStyle(
+                      color: Color(0xFFF5F1E6), fontSize: 11.5)),
             ]),
           ),
         ),
+      );
+
+  Widget _layer(String number, String title, List<String> lines,
+          {required bool done}) =>
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 10),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+            color: const Color(0xFF060E1F),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0x59D4AF37))),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('$number:',
+                  style: const TextStyle(
+                      color: Color(0xFFD4AF37),
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700)),
+              Text(title,
+                  style: const TextStyle(
+                      color: Color(0xFFF5F1E6), fontWeight: FontWeight.w700)),
+              for (final l in lines)
+                Text(l,
+                    style: const TextStyle(
+                        color: Color(0xFFB9C2D6), fontSize: 12.5)),
+            ]),
+          ),
+          Icon(done ? Icons.check_circle : Icons.radio_button_unchecked,
+              color: const Color(0xFFD4AF37), size: 20),
+        ]),
       );
 
   Widget _card(Map<String, dynamic> r, {bool sample = false}) {
@@ -378,9 +411,9 @@ class _VerificationQueueState extends State<_VerificationQueue> {
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: const Color(0xFF161D45),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _vGold.withOpacity(0.6))),
+          border: Border.all(color: _vGold.withOpacity(0.6)),
+          gradient: pdfamCardGradient),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (sample) ...[
           pdfamSamplePill(),
@@ -397,7 +430,7 @@ class _VerificationQueueState extends State<_VerificationQueue> {
         const SizedBox(height: 10),
         Text('Memorial: ${r['memorialName']} (@${r['memorialHandle']})',
             style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.w700)),
+                color: Color(0xFFF5F1E6), fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         Text(
             funeral
@@ -411,10 +444,30 @@ class _VerificationQueueState extends State<_VerificationQueue> {
             style: const TextStyle(color: _vMuted, fontSize: 12.5)),
         if (!sample)
           Text(_status[status] ?? status,
-              style: const TextStyle(color: Colors.white, fontSize: 12.5)),
+              style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 12.5)),
         if ((r['note'] ?? '') != '')
           Text('Note: ${r['note']}',
               style: const TextStyle(color: _vMuted, fontSize: 12.5)),
+        _layer(
+            'Layer 1',
+            'Trusted Steward Submission',
+            [
+              'Submitted by $steward',
+              if (r['hasDocs'] == true || sample)
+                'Certificate and photo ID uploaded',
+            ],
+            done: steward.isNotEmpty),
+        _layer(
+            'Layer 2',
+            'Funeral Home Partner PIN',
+            [
+              verified
+                  ? 'PIN confirmed by ${r['partnerName']}'
+                  : (funeral
+                      ? 'Waiting for ${r['partnerName']}'
+                      : 'Not used: documents reviewed by a person'),
+            ],
+            done: verified),
         if (!funeral || r['hasDocs'] == true) ...[
           const SizedBox(height: 10),
           Row(children: [
@@ -481,7 +534,7 @@ class _VerificationQueueState extends State<_VerificationQueue> {
                 decoration: BoxDecoration(
                     border: Border(
                         bottom: BorderSide(
-                            color: _view == i ? _vGold : Colors.white12,
+                            color: _view == i ? _vGold : Color(0x1FF5F1E6),
                             width: 2))),
                 child: Text(label,
                     style: TextStyle(
@@ -565,13 +618,13 @@ class _PartnersTabState extends State<_PartnersTab> {
         await showDialog<void>(
           context: context,
           barrierDismissible: false,
-          builder: (ctx) => AlertDialog(
-            backgroundColor: const Color(0xFF161D45),
+          builder: (ctx) => PdfamDialog(
+            backgroundColor: const Color(0xFF0C224A),
             title: const Text('Partner added',
-                style: TextStyle(color: Colors.white, fontSize: 17)),
+                style: TextStyle(color: Color(0xFFF5F1E6), fontSize: 17)),
             content: SelectableText(
                 'Partner code: ${r['code']}\nDirector PIN: ${r['pin']}\n\nThe PIN is shown only once. Give it to the director privately.',
-                style: const TextStyle(color: Colors.white)),
+                style: const TextStyle(color: Color(0xFFF5F1E6))),
             actions: [
               TextButton(
                   onPressed: () => Navigator.pop(ctx),
@@ -595,10 +648,10 @@ class _PartnersTabState extends State<_PartnersTab> {
     };
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF161D45),
+      builder: (ctx) => PdfamDialog(
+        backgroundColor: const Color(0xFF0C224A),
         title: Text(p == null ? 'Add partner' : 'Edit partner',
-            style: const TextStyle(color: Colors.white, fontSize: 17)),
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 17)),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             for (final (k, label) in const [
@@ -610,7 +663,7 @@ class _PartnersTabState extends State<_PartnersTab> {
               TextFormField(
                   initialValue: values[k],
                   onChanged: (v) => values[k] = v,
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: Color(0xFFF5F1E6)),
                   decoration: InputDecoration(
                       labelText: label,
                       labelStyle: const TextStyle(color: _vMuted))),
@@ -653,7 +706,7 @@ class _PartnersTabState extends State<_PartnersTab> {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${p['name']}${p['active'] == true ? '' : ' (inactive)'}',
                 style: const TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.w700)),
+                    color: Color(0xFFF5F1E6), fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text(
                 'Code ${p['code']}\n${p['directorName']} · ${p['directorEmail']}',
@@ -679,8 +732,8 @@ class _WeeklyRoomsTab extends StatefulWidget {
 }
 
 class _WeeklyRoomsTabState extends State<_WeeklyRoomsTab> {
-  static const _g = Color(0xFFE5C185);
-  static const _m = Color(0xFFA0A5C2);
+  static const _g = Color(0xFFD4AF37);
+  static const _m = Color(0xFFB9C2D6);
   static const _days = [
     'Sunday',
     'Monday',
@@ -697,11 +750,13 @@ class _WeeklyRoomsTabState extends State<_WeeklyRoomsTab> {
   String? _id;
   String _cat = 'Family Reflection';
   int _day = 0;
-  TimeOfDay _time = const TimeOfDay(hour: 19, minute: 0);
+  int _hour = 19;
+  int _minute = 0;
+  String? _found;
   String? _msg;
 
   String get _hhmm =>
-      '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}';
+      '${_hour.toString().padLeft(2, '0')}:${_minute.toString().padLeft(2, '0')}';
 
   @override
   void initState() {
@@ -746,50 +801,162 @@ class _WeeklyRoomsTabState extends State<_WeeklyRoomsTab> {
 
   Widget _field(TextEditingController c, String label) => TextField(
         controller: c,
-        style: const TextStyle(color: Colors.white, fontSize: 14),
+        style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14),
         decoration: InputDecoration(
             labelText: label, labelStyle: const TextStyle(color: _m)),
       );
+
+  Widget _action(String label, VoidCallback onTap) => TextButton(
+        style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            minimumSize: const Size(0, 36)),
+        onPressed: onTap,
+        child: Text(label,
+            style: const TextStyle(color: _g, fontWeight: FontWeight.w700)),
+      );
+
+  Widget _drop<T>(T value, List<T> items, String Function(T) label,
+          void Function(T) pick) =>
+      DropdownButton<T>(
+        value: value,
+        isExpanded: true,
+        dropdownColor: const Color(0xFF0C224A),
+        style: const TextStyle(color: Color(0xFFF5F1E6)),
+        iconEnabledColor: _g,
+        underline: Container(height: 1, color: const Color(0x59D4AF37)),
+        items: [
+          for (final v in items)
+            DropdownMenuItem<T>(value: v, child: Text(label(v)))
+        ],
+        onChanged: (v) {
+          if (v != null) setState(() => pick(v));
+        },
+      );
+
+  void _edit(Map<String, dynamic> r) => setState(() {
+        _id = r['id'].toString();
+        _title.text = r['title'].toString();
+        _host.text = r['hostHandle'].toString();
+        _desc.text = (r['description'] ?? '').toString();
+        _cat = r['category'].toString();
+        _day = (r['weekday'] as num).toInt();
+        final p = r['time'].toString().split(':');
+        _hour = int.parse(p[0]);
+        _minute = int.parse(p[1]);
+        _found = null;
+        _msg = 'Editing "${r['title']}" below.';
+      });
+
+  Future<void> _findHost() async {
+    final h = _host.text.trim();
+    if (h.isEmpty) return;
+    try {
+      final r = await pdfamCall('lookupHandle', {'handle': h});
+      if (!mounted) return;
+      setState(() {
+        if (r['found'] == true) {
+          final name = r['handle'].toString().replaceAll('@', '');
+          _host.text = '@$name';
+          _found = 'Found @$name';
+        } else {
+          _found = r['self'] == true
+              ? 'That is your own handle.'
+              : 'No member found with that handle.';
+        }
+      });
+    } catch (e) {
+      if (mounted) setState(() => _found = pdfamErr(e));
+    }
+  }
+
+  Future<void> _startNow(Map<String, dynamic> r) async {
+    try {
+      final j = await pdfamCall('startAudioRoom', {
+        'title': r['title'],
+        'category': r['category'],
+        'video': false,
+        'scheduleId': r['id'],
+      });
+      if (mounted) await pdfamOpenRoom(context, j['sessionId'].toString());
+    } catch (e) {
+      if (mounted) setState(() => _msg = pdfamErr(e));
+    }
+  }
+
+  Future<void> _remind(Map<String, dynamic> r) async {
+    if (!await pdfamConfirm(context,
+        title: 'Remind members?',
+        message:
+            'Members get an in-app reminder for "${r['title']}" at its next start time.',
+        confirmLabel: 'Remind')) return;
+    try {
+      await pdfamCall('adminRemindRoom', {'scheduleId': r['id']});
+      if (mounted) setState(() => _msg = 'Reminders are set.');
+    } catch (e) {
+      if (mounted) setState(() => _msg = pdfamErr(e));
+    }
+  }
+
+  Future<void> _delete(Map<String, dynamic> r) async {
+    if (await pdfamConfirm(context,
+        title: 'Delete this room?',
+        message: '"${r['title']}" will no longer repeat each week.',
+        confirmLabel: 'Delete',
+        isDestructive: true)) {
+      await _run('adminDeleteRoomSchedule', {'id': r['id']});
+    }
+  }
 
   @override
   Widget build(BuildContext context) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const SizedBox(height: 12),
         for (final r in _items)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(r['title'].toString(),
-                style: const TextStyle(color: Colors.white, fontSize: 14)),
-            subtitle: Text(
-                '${_days[(r['weekday'] as num).toInt()]} ${r['time']} ET \u00b7 ${r['category']} \u00b7 ${r['hostHandle']}',
-                style: const TextStyle(color: _m, fontSize: 12)),
-            onTap: () => setState(() {
-              _id = r['id'].toString();
-              _title.text = r['title'].toString();
-              _host.text = r['hostHandle'].toString();
-              _desc.text = (r['description'] ?? '').toString();
-              _cat = r['category'].toString();
-              _day = (r['weekday'] as num).toInt();
-              final p = r['time'].toString().split(':');
-              _time = TimeOfDay(hour: int.parse(p[0]), minute: int.parse(p[1]));
-            }),
-            trailing: IconButton(
-                tooltip: 'Delete schedule',
-                onPressed: () =>
-                    _run('adminDeleteRoomSchedule', {'id': r['id']}),
-                icon: const Icon(Icons.delete_outline, color: _g)),
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0x59D4AF37)),
+                gradient: pdfamCardGradient),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(r['title'].toString(),
+                  style: const TextStyle(
+                      color: Color(0xFFF5F1E6),
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w700)),
+              if ((r['description'] ?? '').toString().isNotEmpty)
+                Text(r['description'].toString(),
+                    style: const TextStyle(color: _m, fontSize: 12.5)),
+              Text('${pdfamEtWhen(r)} \u00b7 ${r['hostHandle']}',
+                  style: const TextStyle(color: _g, fontSize: 12.5)),
+              Wrap(spacing: 4, children: [
+                _action('Edit', () => _edit(r)),
+                if (r['canStart'] == true)
+                  _action('Start now', () => _startNow(r)),
+                _action('Remind members', () => _remind(r)),
+                _action('Delete', () => _delete(r)),
+              ]),
+            ]),
           ),
-        const Divider(color: Colors.white12),
+        const Divider(color: Color(0x1FF5F1E6)),
         Text(_id == null ? 'Add a weekly room' : 'Edit weekly room',
             style: const TextStyle(color: _g, fontWeight: FontWeight.w700)),
         _field(_title, 'Title'),
-        _field(_host, 'Host @handle'),
-        _field(_desc, 'Description'),
+        _field(_desc, 'Subtitle'),
+        Row(children: [
+          Expanded(child: _field(_host, 'Host @handle')),
+          _action('Find host', _findHost),
+        ]),
+        if (_found != null)
+          Text(_found!, style: const TextStyle(color: _g, fontSize: 12.5)),
         DropdownButton<String>(
           value: _cat,
           isExpanded: true,
-          dropdownColor: const Color(0xFF161D45),
-          style: const TextStyle(color: Colors.white),
+          dropdownColor: const Color(0xFF0C224A),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           items: [
             for (final c in const [
               'Family Reflection',
@@ -807,8 +974,8 @@ class _WeeklyRoomsTabState extends State<_WeeklyRoomsTab> {
             child: DropdownButton<int>(
               value: _day,
               isExpanded: true,
-              dropdownColor: const Color(0xFF161D45),
-              style: const TextStyle(color: Colors.white),
+              dropdownColor: const Color(0xFF0C224A),
+              style: const TextStyle(color: Color(0xFFF5F1E6)),
               items: [
                 for (var i = 0; i < 7; i++)
                   DropdownMenuItem(value: i, child: Text(_days[i]))
@@ -816,14 +983,31 @@ class _WeeklyRoomsTabState extends State<_WeeklyRoomsTab> {
               onChanged: (v) => setState(() => _day = v ?? _day),
             ),
           ),
-          TextButton(
-            onPressed: () async {
-              final t =
-                  await showTimePicker(context: context, initialTime: _time);
-              if (t != null && mounted) setState(() => _time = t);
-            },
-            child: Text('$_hhmm Eastern', style: const TextStyle(color: _g)),
-          ),
+        ]),
+        Row(children: [
+          Expanded(
+              child: _drop<int>(
+                  _hour % 12 == 0 ? 12 : _hour % 12,
+                  [for (var h = 1; h <= 12; h++) h],
+                  (h) => '$h',
+                  (h) => _hour = (h % 12) + (_hour >= 12 ? 12 : 0))),
+          const SizedBox(width: 8),
+          Expanded(
+              child: _drop<int>(
+                  _minute,
+                  {for (var m = 0; m < 60; m += 5) m, _minute}.toList()..sort(),
+                  (m) => m.toString().padLeft(2, '0'),
+                  (m) => _minute = m)),
+          const SizedBox(width: 8),
+          Expanded(
+              child: _drop<String>(
+                  _hour < 12 ? 'AM' : 'PM',
+                  const ['AM', 'PM'],
+                  (v) => v,
+                  (v) => _hour = (_hour % 12) + (v == 'PM' ? 12 : 0))),
+          const SizedBox(width: 8),
+          const Text('ET',
+              style: TextStyle(color: _g, fontWeight: FontWeight.w700)),
         ]),
         if (_msg != null)
           Text(_msg!,

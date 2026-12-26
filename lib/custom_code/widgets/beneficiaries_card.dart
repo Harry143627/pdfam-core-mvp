@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import '/custom_code/actions/demo_guard.dart';
@@ -114,7 +115,7 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
       child: InkWell(
         onTap: () => showModalBottomSheet<void>(
           context: context,
-          backgroundColor: const Color(0xff1b2350),
+          backgroundColor: const Color(0xFF0C224A),
           builder: (ctx) => SafeArea(
             child: ListTile(
               title: Text(display),
@@ -153,11 +154,11 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
                         .toString();
                 return CircleAvatar(
                   radius: 31,
-                  backgroundColor: const Color(0xff313b66),
+                  backgroundColor: const Color(0xFF1C3A70),
                   foregroundImage: photo.isEmpty ? null : NetworkImage(photo),
                   child: Text(
                     initials.isEmpty ? '?' : initials,
-                    style: _t(18, const Color(0xffE5C185), w: FontWeight.bold),
+                    style: _t(18, const Color(0xFFD4AF37), w: FontWeight.bold),
                   ),
                 );
               },
@@ -167,8 +168,7 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
               display,
               textAlign: TextAlign.center,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: _t(13, Colors.white),
+              style: _t(13, Color(0xFFF5F1E6)),
             ),
           ],
         ),
@@ -201,10 +201,10 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
                         const Row(children: [
                           CircleAvatar(
                               radius: 24,
-                              backgroundColor: Color(0xFFE5C185),
+                              backgroundColor: Color(0xFFD4AF37),
                               child: Text('M',
                                   style: TextStyle(
-                                      color: Color(0xFF0B1030),
+                                      color: Color(0xFF060E1F),
                                       fontSize: 20,
                                       fontWeight: FontWeight.w800))),
                           SizedBox(width: 12),
@@ -214,13 +214,13 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
                                 children: [
                                   Text('Maya (Daughter)',
                                       style: TextStyle(
-                                          color: Colors.white,
+                                          color: Color(0xFFF5F1E6),
                                           fontWeight: FontWeight.w700)),
                                   SizedBox(height: 3),
                                   Text(
                                       'Primary Beneficiary \u00b7 100% Payout Allocation',
                                       style: TextStyle(
-                                          color: Color(0xFFA0A5C2),
+                                          color: Color(0xFFB9C2D6),
                                           fontSize: 12)),
                                 ]),
                           ),
@@ -268,7 +268,8 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
               child: Text(name,
                   textAlign: TextAlign.center,
                   maxLines: 2,
-                  style: const TextStyle(color: Colors.white, fontSize: 12)),
+                  style:
+                      const TextStyle(color: Color(0xFFF5F1E6), fontSize: 12)),
             ),
           ),
         ]),
@@ -334,7 +335,7 @@ class _BeneficiariesCardState extends State<BeneficiariesCard> {
         children: [
           Text(
             'My Beneficiaries',
-            style: _t(18, Colors.white, w: FontWeight.bold),
+            style: _t(18, Color(0xFFF5F1E6), w: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
@@ -491,11 +492,11 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
         isDense: true,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+          borderSide: BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.1)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.white.withOpacity(0.1)),
+          borderSide: BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.1)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -540,7 +541,7 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
                   child: TextField(
                     controller: _handle,
                     autocorrect: false,
-                    style: _t(14, Colors.white),
+                    style: _t(14, Color(0xFFF5F1E6)),
                     cursorColor: theme.primary,
                     decoration: _dec(theme, '@handle'),
                   ),
@@ -577,14 +578,14 @@ class _AddBeneficiarySheetState extends State<_AddBeneficiarySheet> {
             const SizedBox(height: 12),
             TextField(
               controller: _name,
-              style: _t(14, Colors.white),
+              style: _t(14, Color(0xFFF5F1E6)),
               cursorColor: theme.primary,
               decoration: _dec(theme, 'Name'),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: _rel,
-              style: _t(14, Colors.white),
+              style: _t(14, Color(0xFFF5F1E6)),
               cursorColor: theme.primary,
               decoration: _dec(theme, 'Relationship (e.g. Sister)'),
             ),
@@ -642,22 +643,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

@@ -285,7 +285,7 @@ class PartnerOffersSection extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Color(0xFFF5F1E6),
               borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
@@ -381,7 +381,7 @@ class PartnerOffersSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.secondaryBackground,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
+        border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(

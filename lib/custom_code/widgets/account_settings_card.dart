@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -168,7 +169,8 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    final divider = Divider(height: 1, color: Colors.white.withOpacity(0.06));
+    final divider =
+        Divider(height: 1, color: Color(0xFFF5F1E6).withOpacity(0.06));
     return SizedBox(
       width: widget.width ?? double.infinity,
       child: Column(
@@ -189,7 +191,7 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
             decoration: BoxDecoration(
               color: theme.secondaryBackground,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.06)),
+              border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
             ),
             child: const AdsPrefSwitch(),
           ),
@@ -199,7 +201,7 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
             decoration: BoxDecoration(
               color: theme.secondaryBackground,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.06)),
+              border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
             ),
             child: Column(
               children: [
@@ -268,22 +270,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

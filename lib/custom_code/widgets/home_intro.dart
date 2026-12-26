@@ -32,7 +32,7 @@ class HomeIntro extends StatelessWidget {
                     const PitchWelcomeText(),
                     Text(h.isEmpty ? '@member' : '@$h',
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 22,
                             fontWeight: FontWeight.w700))
                   ]),
@@ -41,7 +41,7 @@ class HomeIntro extends StatelessWidget {
               const PendingEmployerRedeem(),
               const SizedBox(height: 18),
               Material(
-                  color: const Color(0xffe5c185),
+                  color: const Color(0xFFD4AF37),
                   borderRadius: BorderRadius.circular(16),
                   child: InkWell(
                       borderRadius: BorderRadius.circular(16),
@@ -54,7 +54,7 @@ class HomeIntro extends StatelessWidget {
                           padding: EdgeInsets.all(16),
                           child: Row(children: [
                             Icon(Icons.visibility_outlined,
-                                color: Color(0xff0b1030)),
+                                color: Color(0xFF060E1F)),
                             SizedBox(width: 12),
                             Expanded(
                                 child: Column(
@@ -63,15 +63,15 @@ class HomeIntro extends StatelessWidget {
                                     children: [
                                   Text('Preview My Legacy Page',
                                       style: TextStyle(
-                                          color: Color(0xff0b1030),
+                                          color: Color(0xFF060E1F),
                                           fontSize: 17,
                                           fontWeight: FontWeight.bold)),
                                   Text('See how family views your page',
                                       style: TextStyle(
-                                          color: Color(0xff232747),
+                                          color: Color(0xFF0C224A),
                                           fontSize: 13))
                                 ])),
-                            Icon(Icons.chevron_right, color: Color(0xff0b1030))
+                            Icon(Icons.chevron_right, color: Color(0xFF060E1F))
                           ]))))
             ]));
       });

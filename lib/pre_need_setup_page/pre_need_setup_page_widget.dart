@@ -85,7 +85,7 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).primaryBackground,
-                  Color(0xFF070A1F)
+                  Color(0xFF060E1F)
                 ],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
@@ -791,7 +791,7 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -817,7 +817,7 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                                   width: 44.0,
                                   height: 44.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0x1FE5C185),
+                                    color: Color(0x1FD4AF37),
                                     borderRadius: BorderRadius.circular(14.0),
                                   ),
                                   alignment: AlignmentDirectional(0.0, 0.0),
@@ -1725,7 +1725,7 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -1837,7 +1837,7 @@ class _PreNeedSetupPageWidgetState extends State<PreNeedSetupPageWidget> {
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFF0A0E29),
+                                  color: Color(0xFF060E1F),
                                   letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .titleSmall

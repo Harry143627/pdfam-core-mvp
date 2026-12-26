@@ -171,7 +171,7 @@ class _PaymentSuccessPageWidgetState extends State<PaymentSuccessPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -395,7 +395,7 @@ class _PaymentSuccessPageWidgetState extends State<PaymentSuccessPageWidget> {
                           boxShadow: [
                             BoxShadow(
                               blurRadius: 18.0,
-                              color: Color(0x40E5C185),
+                              color: Color(0x40D4AF37),
                               offset: Offset(
                                 0.0,
                                 6.0,

@@ -10,6 +10,9 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
+import '/custom_code/widgets/live_stream_view.dart' show pdfamAskLeave;
 import '/custom_code/actions/demo_guard.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -39,11 +42,11 @@ class LiveRoomPanel extends StatefulWidget {
 }
 
 class _LiveRoomPanelState extends State<LiveRoomPanel> {
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card = Color(0xFF12183D);
-  static const Color _card2 = Color(0xFF1B2350);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card = Color(0xFF0C224A);
+  static const Color _card2 = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
   static const Color _red = Color(0xFFE5484D);
 
   final TextEditingController _chat = TextEditingController();
@@ -298,10 +301,10 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
     }
     final yes = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => PdfamDialog(
         backgroundColor: _card,
-        title:
-            const Text('End this live?', style: TextStyle(color: Colors.white)),
+        title: const Text('End this live?',
+            style: TextStyle(color: Color(0xFFF5F1E6))),
         content: const Text(
           'Everyone will be disconnected.',
           style: TextStyle(color: _muted),
@@ -358,7 +361,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                 children: [
                   const Text('Report this live',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF5F1E6),
                           fontSize: 18,
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 12),
@@ -379,7 +382,8 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                             ),
                             child: Text(r,
                                 style: TextStyle(
-                                  color: reason == r ? _navy : Colors.white,
+                                  color:
+                                      reason == r ? _navy : Color(0xFFF5F1E6),
                                   fontSize: 13,
                                 )),
                           ),
@@ -391,7 +395,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                     controller: details,
                     maxLines: 3,
                     maxLength: 500,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: Color(0xFFF5F1E6)),
                     decoration: _input('Details (optional)'),
                   ),
                   const SizedBox(height: 8),
@@ -486,6 +490,14 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
         resolve: _handleOf,
         onApprove: (uid, approve) => _run(respondToHand(_sid, uid, approve)),
         onUnspeak: (uid) => _run(moderateLive(_sid, uid, 'unspeak')),
+        onMute: (uid, muted) => _run(FirebaseFunctions.instance
+            .httpsCallable('setSpeaker')
+            .call({
+          'sessionId': _sid,
+          'targetUid': uid,
+          'hostMuted': muted
+        }).then((_) => '{}',
+                onError: (_) => '{"error":"Could not change the mic."}')),
       ),
     );
   }
@@ -509,7 +521,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
             ListTile(
               leading: const Icon(Icons.delete_outline, color: _red),
               title: const Text('Delete message',
-                  style: TextStyle(color: Colors.white)),
+                  style: TextStyle(color: Color(0xFFF5F1E6))),
               onTap: () {
                 Navigator.pop(ctx);
                 _run(deleteLiveMessage(_sid, messageId));
@@ -519,7 +531,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               ListTile(
                 leading: const Icon(Icons.mic_off, color: _gold),
                 title: Text('Mute ' + handle,
-                    style: const TextStyle(color: Colors.white)),
+                    style: const TextStyle(color: Color(0xFFF5F1E6))),
                 onTap: () {
                   Navigator.pop(ctx);
                   _run(moderateLive(_sid, senderUid, 'mute'),
@@ -530,7 +542,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               ListTile(
                 leading: const Icon(Icons.person_remove, color: _red),
                 title: Text('Remove ' + handle,
-                    style: const TextStyle(color: Colors.white)),
+                    style: const TextStyle(color: Color(0xFFF5F1E6))),
                 onTap: () {
                   Navigator.pop(ctx);
                   _run(moderateLive(_sid, senderUid, 'remove'),
@@ -555,14 +567,17 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
         children: [
           Icon(icon, size: 14, color: _gold),
           const SizedBox(width: 4),
-          Text(text, style: const TextStyle(color: Colors.white, fontSize: 12)),
+          Text(text,
+              style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 12)),
         ],
       ),
     );
   }
 
   Widget _actionBtn(IconData icon, String label, VoidCallback? onTap,
-      {Color color = Colors.white, bool filled = false, String? badge}) {
+      {Color color = const Color(0xFFF5F1E6),
+      bool filled = false,
+      String? badge}) {
     final enabled = onTap != null;
     return PdfamTapEffect(
       onTap: onTap,
@@ -574,7 +589,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
           decoration: BoxDecoration(
             color: filled ? _gold : _card2,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: filled ? _gold : const Color(0x14FFFFFF)),
+            border: Border.all(color: filled ? _gold : const Color(0x14F5F1E6)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -619,7 +634,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0x26E5C185),
+          color: const Color(0x26D4AF37),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _gold, width: 1),
         ),
@@ -648,7 +663,8 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               ),
               TextSpan(
                   text: text,
-                  style: const TextStyle(color: Colors.white, fontSize: 14)),
+                  style:
+                      const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
             ],
           ),
         ),
@@ -669,15 +685,13 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
         .collection('liveMessages')
         .where('session_id', isEqualTo: _sid)
         .orderBy('created_at')
-        .limitToLast(200)
         .snapshots();
     return Container(
       height: 280,
       decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x0FFFFFFF)),
-      ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0x0FF5F1E6)),
+          gradient: pdfamCardGradient),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
         stream: stream,
@@ -738,7 +752,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
             enabled: !disabled,
             maxLength: 300,
             maxLines: 1,
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: Color(0xFFF5F1E6)),
             onSubmitted: (_) => _sendChat(),
             decoration:
                 _input(blocked ?? 'Write a message').copyWith(counterText: ''),
@@ -791,10 +805,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
             style: TextStyle(color: _muted)),
       );
     }
-    final viewers =
-        (_s['viewer_count'] is num) ? (_s['viewer_count'] as num).toInt() : 0;
     final hands = _list('raised_hand_uids').length;
-    final speakers = _list('speaker_uids').length;
     final featured = (_s['featured_handle'] ?? '').toString().trim();
     final live = _isLive;
     final audienceMember = !_isHostUser && !_isSpeaker;
@@ -809,9 +820,8 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
             Text(
               (_s['title'] ?? '').toString(),
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 20,
                   fontWeight: FontWeight.w700),
             ),
@@ -819,8 +829,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
             Text(
               (_s['host_handle'] ?? '').toString() +
                   (featured.isEmpty ? '' : '  •  In honor of ' + featured),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
               style: const TextStyle(color: _muted, fontSize: 13),
             ),
             const SizedBox(height: 10),
@@ -828,7 +837,6 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _chip(Icons.visibility, viewers.toString() + ' watching'),
                 if (!live) _chip(Icons.stop_circle_outlined, 'Ended'),
               ],
             ),
@@ -849,12 +857,20 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                   ),
                 _actionBtn(Icons.flag_outlined, 'Report', _openReport,
                     color: _muted),
+                if (!_isHostUser)
+                  _actionBtn(Icons.logout, 'Step out quietly', () async {
+                    if (await pdfamAskLeave(context) && context.mounted) {
+                      Navigator.of(context).maybePop().then((done) {
+                        if (!done && context.mounted) context.safePop();
+                      });
+                    }
+                  }, color: _gold),
               ],
             ),
             const SizedBox(height: 16),
             const Text('Send a Love Token',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFFF5F1E6),
                     fontSize: 15,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
@@ -874,7 +890,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 18, vertical: 10),
                         decoration: BoxDecoration(
-                          color: const Color(0x26E5C185),
+                          color: const Color(0x26D4AF37),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(color: _gold),
                         ),
@@ -891,16 +907,15 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0x0FFFFFFF)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0x0FF5F1E6)),
+                    gradient: pdfamCardGradient),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(_isHostUser ? 'Host controls' : 'Admin controls',
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 15,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 10),
@@ -908,12 +923,14 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        _actionBtn(Icons.back_hand_outlined, 'Raised hands',
-                            _openHands,
-                            color: _gold, badge: hands.toString()),
                         _actionBtn(
-                            Icons.record_voice_over, 'Speakers', _openSpeakers,
-                            color: _gold, badge: speakers.toString()),
+                            Icons.back_hand_outlined,
+                            hands > 0 ? 'Raised hands \u2022' : 'Raised hands',
+                            _openHands,
+                            color: _gold),
+                        _actionBtn(
+                            Icons.record_voice_over, 'Stage', _openSpeakers,
+                            color: _gold),
                         if (live)
                           _actionBtn(Icons.stop_circle, 'End Live', _confirmEnd,
                               color: _red),
@@ -931,7 +948,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
               const SizedBox(height: 16),
               const Text('Live chat',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFFF5F1E6),
                       fontSize: 15,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
@@ -1003,6 +1020,7 @@ class _PeopleSheet extends StatelessWidget {
     required this.resolve,
     required this.onApprove,
     required this.onUnspeak,
+    this.onMute,
   });
 
   final String sessionId;
@@ -1010,11 +1028,12 @@ class _PeopleSheet extends StatelessWidget {
   final Future<String> Function(String) resolve;
   final Future<bool> Function(String, bool) onApprove;
   final Future<bool> Function(String) onUnspeak;
+  final Future<bool> Function(String, bool)? onMute;
 
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card2 = Color(0xFF1B2350);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card2 = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
 
   @override
   Widget build(BuildContext context) {
@@ -1039,7 +1058,7 @@ class _PeopleSheet extends StatelessWidget {
               children: [
                 Text(isHands ? 'Raised hands' : 'Speakers',
                     style: const TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontSize: 18,
                         fontWeight: FontWeight.w600)),
                 const SizedBox(height: 12),
@@ -1069,11 +1088,13 @@ class _PeopleSheet extends StatelessWidget {
                               Expanded(
                                 child: FutureBuilder<String>(
                                   future: resolve(u),
-                                  builder: (c, s) => Text(s.data ?? '…',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style:
-                                          const TextStyle(color: Colors.white)),
+                                  builder: (c, s) => FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(s.data ?? '',
+                                          maxLines: 1,
+                                          softWrap: false,
+                                          style: const TextStyle(
+                                              color: Color(0xFFF5F1E6)))),
                                 ),
                               ),
                               if (isHands) ...[
@@ -1087,15 +1108,32 @@ class _PeopleSheet extends StatelessWidget {
                                       backgroundColor: _gold,
                                       foregroundColor: _navy),
                                   onPressed: () => onApprove(u, true),
-                                  child: const Text('Approve'),
+                                  child: const Text('Approve to stage'),
                                 ),
-                              ] else
+                              ] else ...[
+                                if (onMute != null)
+                                  IconButton(
+                                    tooltip: 'Mute or unmute',
+                                    onPressed: () => onMute!(
+                                        u,
+                                        !((d['host_muted_uids'] as List?)
+                                                ?.contains(u) ??
+                                            false)),
+                                    icon: Icon(
+                                        ((d['host_muted_uids'] as List?)
+                                                    ?.contains(u) ??
+                                                false)
+                                            ? Icons.mic_off
+                                            : Icons.mic,
+                                        color: _gold),
+                                  ),
                                 TextButton(
                                   onPressed: () => onUnspeak(u),
-                                  child: const Text('Unspeak',
+                                  child: const Text('Remove',
                                       style:
-                                          TextStyle(color: Color(0xFFE5484D))),
+                                          TextStyle(color: Color(0xFFE57373))),
                                 ),
+                              ],
                             ],
                           ),
                         ),

@@ -47,7 +47,7 @@ class _DemoBootstrapState extends State<DemoBootstrap> {
     _bannerShown = true;
     ScaffoldMessenger.of(context).showMaterialBanner(
       MaterialBanner(
-        backgroundColor: const Color(0xFFE5C185),
+        backgroundColor: const Color(0xFFD4AF37),
         dividerColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         content: const Text(
@@ -57,7 +57,7 @@ class _DemoBootstrapState extends State<DemoBootstrap> {
               fontFamily: 'Inter',
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0A0E29)),
+              color: Color(0xFF060E1F)),
         ),
         actions: const [SizedBox.shrink()],
       ),

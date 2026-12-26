@@ -65,7 +65,7 @@ class _MicroSavingsLedgerPageWidgetState
             height: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF0A0E29), Color(0xFF070A1F)],
+                colors: [Color(0xFF060E1F), Color(0xFF060E1F)],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
                 end: AlignmentDirectional(0, -1.0),
@@ -99,7 +99,7 @@ class _MicroSavingsLedgerPageWidgetState
                         children: [
                           Icon(
                             Icons.arrow_back,
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             size: 24.0,
                           ),
                         ],
@@ -120,7 +120,7 @@ class _MicroSavingsLedgerPageWidgetState
                                       .headlineMedium
                                       .fontStyle,
                                 ),
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 letterSpacing: FlutterFlowTheme.of(context)
                                     .headlineMedium
                                     .letterSpacing,
@@ -177,7 +177,7 @@ class _MicroSavingsLedgerPageWidgetState
                               boxShadow: [
                                 BoxShadow(
                                   blurRadius: 24.0,
-                                  color: Color(0x33E5C185),
+                                  color: Color(0x33D4AF37),
                                   offset: Offset(
                                     0.0,
                                     8.0,
@@ -186,14 +186,14 @@ class _MicroSavingsLedgerPageWidgetState
                                 )
                               ],
                               gradient: LinearGradient(
-                                colors: [Color(0xFF1B2350), Color(0xFF12183D)],
+                                colors: [Color(0xFF0C224A), Color(0xFF0C224A)],
                                 stops: [0.0, 1.0],
                                 begin: AlignmentDirectional(0.0, 1.0),
                                 end: AlignmentDirectional(0, -1.0),
                               ),
                               borderRadius: BorderRadius.circular(20.0),
                               border: Border.all(
-                                color: Color(0x59E5C185),
+                                color: Color(0x59D4AF37),
                                 width: 1.0,
                               ),
                             ),
@@ -436,7 +436,7 @@ class _MicroSavingsLedgerPageWidgetState
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                         borderRadius: BorderRadius.circular(20.0),
                         border: Border.all(
-                          color: Color(0x59E5C185),
+                          color: Color(0x59D4AF37),
                           width: 1.0,
                         ),
                       ),
@@ -609,7 +609,7 @@ class _MicroSavingsLedgerPageWidgetState
                                         .secondaryBackground,
                                     borderRadius: BorderRadius.circular(16.0),
                                     border: Border.all(
-                                      color: Color(0x0FFFFFFF),
+                                      color: Color(0x0FF5F1E6),
                                       width: 1.0,
                                     ),
                                   ),
@@ -629,7 +629,7 @@ class _MicroSavingsLedgerPageWidgetState
                                           width: 44.0,
                                           height: 44.0,
                                           decoration: BoxDecoration(
-                                            color: Color(0x1FE5C185),
+                                            color: Color(0x1FD4AF37),
                                             borderRadius:
                                                 BorderRadius.circular(14.0),
                                           ),

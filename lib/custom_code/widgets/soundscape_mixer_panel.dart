@@ -52,9 +52,9 @@ class SoundscapeMixerPanel extends StatelessWidget {
   Widget build(BuildContext context) => Center(
         child: TextButton.icon(
           onPressed: () => pdfamOpenMixer(context),
-          icon: const Icon(Icons.tune, color: Color(0xFFE5C185), size: 18),
+          icon: const Icon(Icons.tune, color: Color(0xFFD4AF37), size: 18),
           label: const Text('Ambient mixer',
-              style: TextStyle(color: Color(0xFFE5C185), fontSize: 13.5)),
+              style: TextStyle(color: Color(0xFFD4AF37), fontSize: 13.5)),
         ),
       );
 }
@@ -347,7 +347,6 @@ class _SoundscapeMixerPanelState extends State<_MixerBody> {
                               Text((l['title'] ?? 'Sound layer').toString(),
                                   softWrap: true,
                                   maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
                                   style: _t(15, theme.primaryText,
                                       w: FontWeight.w600)),
                               Text(
@@ -388,7 +387,7 @@ class _SoundscapeMixerPanelState extends State<_MixerBody> {
                         ),
                         Switch(
                           value: enabled && available,
-                          activeColor: Colors.white,
+                          activeColor: Color(0xFFF5F1E6),
                           activeTrackColor: theme.primary,
                           inactiveThumbColor: theme.secondaryText,
                           inactiveTrackColor: theme.tertiary,
@@ -495,7 +494,7 @@ class _SoundscapeMixerPanelState extends State<_MixerBody> {
                   style: _t(17, theme.primaryText, w: FontWeight.w600).copyWith(
                       fontStyle: FontStyle.italic,
                       color: _category == 'Christian'
-                          ? const Color(0xFFFFE3AB)
+                          ? const Color(0xFFE8C96A)
                           : theme.primaryText,
                       shadows: _category == 'Christian'
                           ? const [

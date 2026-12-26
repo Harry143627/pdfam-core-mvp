@@ -41,9 +41,9 @@ class LiveSanctuaryPlayer extends StatefulWidget {
 
 class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
     with SingleTickerProviderStateMixin {
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card = Color(0xFF12183D);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card = Color(0xFF0C224A);
 
   final SoundscapeEngine _engine = SoundscapeEngine.instance;
   late final AnimationController _glow;
@@ -278,19 +278,17 @@ class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
                     Text(
                       title.isEmpty ? 'Live Sanctuary' : title,
                       maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF5F1E6),
                           fontSize: 16,
                           fontWeight: FontWeight.w600),
                     ),
                     if (artist.isNotEmpty)
                       Text(
                         artist,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 12),
+                        maxLines: 2,
+                        style: const TextStyle(
+                            color: Color(0xFFF5F1E6), fontSize: 12),
                       ),
                   ],
                 ),
@@ -317,7 +315,7 @@ class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: Color(0xFFE5C185),
+                          color: Color(0xFFD4AF37),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -325,10 +323,9 @@ class _LiveSanctuaryPlayerState extends State<LiveSanctuaryPlayer>
                       Flexible(
                         child: Text(
                           'Ambient · ' + _faith,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
                           style: const TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFFF5F1E6),
                               fontSize: 12,
                               fontWeight: FontWeight.w600),
                         ),

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -30,11 +31,11 @@ class HostAdminPanel extends StatefulWidget {
 }
 
 class _HostAdminPanelState extends State<HostAdminPanel> {
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card = Color(0xFF12183D);
-  static const Color _card2 = Color(0xFF1B2350);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card = Color(0xFF0C224A);
+  static const Color _card2 = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
   static const Color _red = Color(0xFFE5484D);
 
   bool _loaded = false;
@@ -124,7 +125,7 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
           alignment: Alignment.center,
           child: Text(label,
               style: TextStyle(
-                color: sel ? _navy : Colors.white,
+                color: sel ? _navy : Color(0xFFF5F1E6),
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
               )),
@@ -153,7 +154,7 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
               ),
               child: Text(s,
                   style: TextStyle(
-                    color: _status == s ? _navy : Colors.white,
+                    color: _status == s ? _navy : Color(0xFFF5F1E6),
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   )),
@@ -183,10 +184,9 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: open ? _gold : const Color(0x0FFFFFFF)),
-      ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: open ? _gold : const Color(0x0FF5F1E6)),
+          gradient: pdfamCardGradient),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -204,7 +204,7 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
                     children: [
                       Text((d['applicant_handle'] ?? 'Member').toString(),
                           style: const TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFFF5F1E6),
                               fontSize: 15,
                               fontWeight: FontWeight.w600)),
                       const SizedBox(height: 2),
@@ -226,27 +226,29 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
             const SizedBox(height: 10),
             const Text('Reason', style: TextStyle(color: _gold, fontSize: 12)),
             Text((d['reason'] ?? '').toString(),
-                style: const TextStyle(color: Colors.white, fontSize: 14)),
+                style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
             if ((d['experience'] ?? '').toString().isNotEmpty) ...[
               const SizedBox(height: 8),
               const Text('Experience',
                   style: TextStyle(color: _gold, fontSize: 12)),
               Text((d['experience'] ?? '').toString(),
-                  style: const TextStyle(color: Colors.white, fontSize: 14)),
+                  style:
+                      const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
             ],
             if ((d['admin_note'] ?? '').toString().isNotEmpty) ...[
               const SizedBox(height: 8),
               const Text('Admin note',
                   style: TextStyle(color: _gold, fontSize: 12)),
               Text((d['admin_note'] ?? '').toString(),
-                  style: const TextStyle(color: Colors.white, fontSize: 14)),
+                  style:
+                      const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
             ],
             if (pending) ...[
               const SizedBox(height: 10),
               TextField(
                 controller: _note,
                 maxLines: 2,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Color(0xFFF5F1E6)),
                 decoration: InputDecoration(
                   hintText: 'Note (optional)',
                   hintStyle: const TextStyle(color: _muted),
@@ -357,16 +359,15 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0x0FFFFFFF)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0x0FF5F1E6)),
+                    gradient: pdfamCardGradient),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text((doc.data()['reason'] ?? '').toString(),
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 15,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
@@ -384,7 +385,7 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
                       const SizedBox(height: 6),
                       Text((doc.data()['details'] ?? '').toString(),
                           style: const TextStyle(
-                              color: Colors.white, fontSize: 14)),
+                              color: Color(0xFFF5F1E6), fontSize: 14)),
                     ],
                     const SizedBox(height: 4),
                     Text('Live: ' + (doc.data()['session_id'] ?? '').toString(),
@@ -421,7 +422,7 @@ class _HostAdminPanelState extends State<HostAdminPanel> {
         child: Center(
           child: Text('Admins only',
               style: TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 18,
                   fontWeight: FontWeight.w600)),
         ),

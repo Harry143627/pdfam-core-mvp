@@ -513,15 +513,15 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                       decoration: InputDecoration(
                         labelText: 'What happened?',
                         labelStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         hintText: 'Describe your situation',
                         hintStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -531,7 +531,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -560,14 +560,14 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           ),
                         ),
                         filled: true,
-                        fillColor: Color(0xFF12183D),
+                        fillColor: Color(0xFF0C224A),
                       ),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       maxLines: 5,
                       maxLength: 1000,
-                      cursorColor: Color(0xFFE5C185),
+                      cursorColor: Color(0xFFD4AF37),
                       validator: _model.descriptionFieldTextControllerValidator
                           .asValidator(context),
                     ),
@@ -587,15 +587,15 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                       decoration: InputDecoration(
                         labelText: 'What help do you need?',
                         labelStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         hintText: 'Describe the help you need',
                         hintStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -605,7 +605,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -634,14 +634,14 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           ),
                         ),
                         filled: true,
-                        fillColor: Color(0xFF12183D),
+                        fillColor: Color(0xFF0C224A),
                       ),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       maxLines: 3,
                       maxLength: 500,
-                      cursorColor: Color(0xFFE5C185),
+                      cursorColor: Color(0xFFD4AF37),
                       validator: _model.helpFieldTextControllerValidator
                           .asValidator(context),
                     ),
@@ -661,15 +661,15 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                       decoration: InputDecoration(
                         labelText: 'Amount requested (USD)',
                         labelStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         hintText: 'e.g. 250 (max 5,000)',
                         hintStyle: TextStyle(
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -679,7 +679,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                            color: Color(0xFFE5C185),
+                            color: Color(0xFFD4AF37),
                             width: 1.0,
                           ),
                           borderRadius: const BorderRadius.only(
@@ -708,17 +708,17 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           ),
                         ),
                         filled: true,
-                        fillColor: Color(0xFF12183D),
+                        fillColor: Color(0xFF0C224A),
                         prefixIcon: Icon(
                           Icons.attach_money,
                         ),
                       ),
                       style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                       ),
                       maxLines: null,
                       keyboardType: (FFKeyboardType.number).flutterValue,
-                      cursorColor: Color(0xFFE5C185),
+                      cursorColor: Color(0xFFD4AF37),
                       validator: _model.amountFieldTextControllerValidator
                           .asValidator(context),
                     ),
@@ -1152,15 +1152,15 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                         decoration: InputDecoration(
                           labelText: 'Contact number or email',
                           labelStyle: TextStyle(
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                           ),
                           hintText: 'Where should we reach you?',
                           hintStyle: TextStyle(
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
-                              color: Color(0x59E5C185),
+                              color: Color(0x59D4AF37),
                               width: 1.0,
                             ),
                             borderRadius: const BorderRadius.only(
@@ -1170,7 +1170,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderSide: BorderSide(
-                              color: Color(0xFFE5C185),
+                              color: Color(0xFFD4AF37),
                               width: 1.0,
                             ),
                             borderRadius: const BorderRadius.only(
@@ -1199,13 +1199,13 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                             ),
                           ),
                           filled: true,
-                          fillColor: Color(0xFF12183D),
+                          fillColor: Color(0xFF0C224A),
                         ),
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF5F1E6),
                         ),
                         maxLines: null,
-                        cursorColor: Color(0xFFE5C185),
+                        cursorColor: Color(0xFFD4AF37),
                         validator: _model
                             .contactValueFieldTextControllerValidator
                             .asValidator(context),
@@ -1227,15 +1227,15 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                         decoration: InputDecoration(
                           labelText: 'Safe time to contact',
                           labelStyle: TextStyle(
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                           ),
                           hintText: 'e.g. weekdays after 6pm',
                           hintStyle: TextStyle(
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
-                              color: Color(0x59E5C185),
+                              color: Color(0x59D4AF37),
                               width: 1.0,
                             ),
                             borderRadius: const BorderRadius.only(
@@ -1245,7 +1245,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderSide: BorderSide(
-                              color: Color(0xFFE5C185),
+                              color: Color(0xFFD4AF37),
                               width: 1.0,
                             ),
                             borderRadius: const BorderRadius.only(
@@ -1274,13 +1274,13 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                             ),
                           ),
                           filled: true,
-                          fillColor: Color(0xFF12183D),
+                          fillColor: Color(0xFF0C224A),
                         ),
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF5F1E6),
                         ),
                         maxLines: null,
-                        cursorColor: Color(0xFFE5C185),
+                        cursorColor: Color(0xFFD4AF37),
                         validator: _model
                             .contactTimeFieldTextControllerValidator
                             .asValidator(context),
@@ -1526,7 +1526,7 @@ class _CrisisRequestPageWidgetState extends State<CrisisRequestPageWidget> {
                               FlutterFlowTheme.of(context).secondaryBackground,
                           borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
-                            color: Color(0x59E5C185),
+                            color: Color(0x59D4AF37),
                             width: 1.0,
                           ),
                         ),

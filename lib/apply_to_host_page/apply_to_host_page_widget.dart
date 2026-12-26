@@ -79,7 +79,7 @@ class _ApplyToHostPageWidgetState extends State<ApplyToHostPageWidget> {
                           buttonSize: 40.0,
                           icon: Icon(
                             Icons.arrow_back,
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             size: 24.0,
                           ),
                           onPressed: () async {
@@ -91,7 +91,6 @@ class _ApplyToHostPageWidgetState extends State<ApplyToHostPageWidget> {
                           flex: 1,
                           child: Text(
                             'Apply to Host',
-                            maxLines: 1,
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -103,7 +102,7 @@ class _ApplyToHostPageWidgetState extends State<ApplyToHostPageWidget> {
                                         .headlineMedium
                                         .fontStyle,
                                   ),
-                                  color: Colors.white,
+                                  color: Color(0xFFF5F1E6),
                                   letterSpacing: FlutterFlowTheme.of(context)
                                       .headlineMedium
                                       .letterSpacing,
@@ -114,7 +113,6 @@ class _ApplyToHostPageWidgetState extends State<ApplyToHostPageWidget> {
                                       .headlineMedium
                                       .fontStyle,
                                 ),
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ].divide(SizedBox(width: 8.0)),
@@ -130,7 +128,7 @@ class _ApplyToHostPageWidgetState extends State<ApplyToHostPageWidget> {
                                   .bodyMedium
                                   .fontStyle,
                             ),
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
                                 .bodyMedium

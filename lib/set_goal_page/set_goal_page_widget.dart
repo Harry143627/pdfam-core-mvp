@@ -157,17 +157,17 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                             decoration: InputDecoration(
                               labelText: 'Goal name',
                               labelStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
+                                color: Color(0xFFB9C2D6),
                                 fontSize: 13.0,
                               ),
                               hintText: 'e.g. Emergency fund',
                               hintStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
+                                color: Color(0xFFB9C2D6),
                                 fontSize: 15.0,
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Color(0x59E5C185),
+                                  color: Color(0x59D4AF37),
                                   width: 1.0,
                                 ),
                                 borderRadius: const BorderRadius.only(
@@ -177,7 +177,7 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   width: 1.0,
                                 ),
                                 borderRadius: const BorderRadius.only(
@@ -206,14 +206,14 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                                 ),
                               ),
                               filled: true,
-                              fillColor: Color(0xFF12183D),
+                              fillColor: Color(0xFF0C224A),
                             ),
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFFF5F1E6),
                               fontSize: 15.0,
                             ),
                             maxLines: null,
-                            cursorColor: Color(0xFFE5C185),
+                            cursorColor: Color(0xFFD4AF37),
                             validator: _model
                                 .goalNameFieldTextControllerValidator
                                 .asValidator(context),
@@ -234,17 +234,17 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                             decoration: InputDecoration(
                               labelText: 'Goal amount',
                               labelStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
+                                color: Color(0xFFB9C2D6),
                                 fontSize: 13.0,
                               ),
                               hintText: 'e.g. 500',
                               hintStyle: TextStyle(
-                                color: Color(0xFFA0A5C2),
+                                color: Color(0xFFB9C2D6),
                                 fontSize: 15.0,
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Color(0x59E5C185),
+                                  color: Color(0x59D4AF37),
                                   width: 1.0,
                                 ),
                                 borderRadius: const BorderRadius.only(
@@ -254,7 +254,7 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   width: 1.0,
                                 ),
                                 borderRadius: const BorderRadius.only(
@@ -283,18 +283,18 @@ class _SetGoalPageWidgetState extends State<SetGoalPageWidget> {
                                 ),
                               ),
                               filled: true,
-                              fillColor: Color(0xFF12183D),
+                              fillColor: Color(0xFF0C224A),
                               prefixIcon: Icon(
                                 Icons.attach_money,
                               ),
                             ),
                             style: TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFFF5F1E6),
                               fontSize: 15.0,
                             ),
                             maxLines: null,
                             keyboardType: (FFKeyboardType.number).flutterValue,
-                            cursorColor: Color(0xFFE5C185),
+                            cursorColor: Color(0xFFD4AF37),
                             validator: _model
                                 .goalAmountFieldTextControllerValidator
                                 .asValidator(context),

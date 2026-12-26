@@ -69,7 +69,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
             height: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF0A0E29), Color(0xFF070A1F)],
+                colors: [Color(0xFF060E1F), Color(0xFF060E1F)],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
                 end: AlignmentDirectional(0, -1.0),
@@ -156,7 +156,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                       .headlineSmall
                                       .fontStyle,
                                 ),
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 letterSpacing: FlutterFlowTheme.of(context)
                                     .headlineSmall
                                     .letterSpacing,
@@ -194,7 +194,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFA0A5C2),
+                                    color: Color(0xFFB9C2D6),
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .bodyMedium
@@ -434,7 +434,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .labelMedium
@@ -526,7 +526,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                         color: FlutterFlowTheme.of(context).primary,
                         textStyle: TextStyle(
-                          color: Color(0xFF0A0E29),
+                          color: Color(0xFF060E1F),
                         ),
                         borderRadius: BorderRadius.circular(16.0),
                       ),
@@ -548,7 +548,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             width: double.infinity,
                             height: 1.0,
                             decoration: BoxDecoration(
-                              color: Color(0x0FFFFFFF),
+                              color: Color(0x0FF5F1E6),
                             ),
                           ),
                         ),
@@ -564,7 +564,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                           .bodySmall
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFA0A5C2),
+                                    color: Color(0xFFB9C2D6),
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .bodySmall
@@ -580,7 +580,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             width: double.infinity,
                             height: 1.0,
                             decoration: BoxDecoration(
-                              color: Color(0x0FFFFFFF),
+                              color: Color(0x0FF5F1E6),
                             ),
                           ),
                         ),
@@ -618,7 +618,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                         .bodyMedium
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFFA0A5C2),
+                                  color: Color(0xFFB9C2D6),
                                   fontSize: 14.0,
                                   letterSpacing: 0.0,
                                   fontWeight: FontWeight.w600,
@@ -640,7 +640,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .titleSmall
@@ -666,7 +666,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                       children: [
                         Icon(
                           Icons.lock,
-                          color: Color(0xFFA0A5C2),
+                          color: Color(0xFFB9C2D6),
                           size: 14.0,
                         ),
                         Text(
@@ -681,7 +681,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                           .bodySmall
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFA0A5C2),
+                                    color: Color(0xFFB9C2D6),
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .bodySmall

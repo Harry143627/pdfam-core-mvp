@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import '/custom_code/widgets/memorial_center.dart';
@@ -41,10 +42,10 @@ class ProfileStudio extends StatefulWidget {
   State<ProfileStudio> createState() => _ProfileStudioState();
 }
 
-const _sGold = Color(0xFFE5C185);
-const _sCard = Color(0xFF1B2350);
-const _sMuted = Color(0xFFA0A5C2);
-const _sNavy = Color(0xFF0B1030);
+const _sGold = Color(0xFFD4AF37);
+const _sCard = Color(0xFF0C224A);
+const _sMuted = Color(0xFFB9C2D6);
+const _sNavy = Color(0xFF060E1F);
 const _sKeys = ['bio', 'interests', 'reels', 'anthem', 'cards', 'polls'];
 const _sLabels = {
   'bio': 'Bio',
@@ -110,7 +111,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
       margin: const EdgeInsets.only(right: 6),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-          color: const Color(0x22e5c185),
+          color: const Color(0x22D4AF37),
           border: Border.all(color: _sGold.withOpacity(.6)),
           borderRadius: BorderRadius.circular(20)),
       child: Text('View-only',
@@ -333,10 +334,10 @@ class _ProfileStudioState extends State<ProfileStudio> {
         decoration: BoxDecoration(
           color: _sCard,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.06)),
+          border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: _st(16, Colors.white, w: FontWeight.w700)),
+          Text(title, style: _st(16, Color(0xFFF5F1E6), w: FontWeight.w700)),
           if (_kStudioSubs[title] != null) ...[
             const SizedBox(height: 2),
             Text(_kStudioSubs[title]!, style: _st(12, _sMuted)),
@@ -386,7 +387,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
         counterStyle: _st(11, _sMuted),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.white.withOpacity(0.2))),
+            borderSide: BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.2))),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: _sGold)),
@@ -438,7 +439,8 @@ class _ProfileStudioState extends State<ProfileStudio> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => _PdfamAlert(
           backgroundColor: _sCard,
-          title: Text(title, style: _st(18, Colors.white, w: FontWeight.w700)),
+          title: Text(title,
+              style: _st(18, Color(0xFFF5F1E6), w: FontWeight.w700)),
           content: SizedBox(
             width: 340,
             child: SingleChildScrollView(
@@ -454,7 +456,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
                       maxLength: f.max,
                       maxLines: f.lines,
                       minLines: 1,
-                      style: _st(14, Colors.white),
+                      style: _st(14, Color(0xFFF5F1E6)),
                       decoration: _dec(f.label, hint: f.hint),
                       onChanged: (_) {
                         if (err.isNotEmpty) set(() => err = '');
@@ -783,7 +785,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
             child: TextField(
               controller: opts[i].c,
               maxLength: 40,
-              style: _st(14, Colors.white),
+              style: _st(14, Color(0xFFF5F1E6)),
               decoration: _dec('Option ${i + 1}'),
               onChanged: (_) => edited(),
             ),
@@ -930,7 +932,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
                       width: 1.5)),
               child: CircleAvatar(
                 radius: 22,
-                backgroundColor: const Color(0xff253062),
+                backgroundColor: const Color(0xFF1C3A70),
                 foregroundImage: url.isEmpty ? null : NetworkImage(url),
                 child: Icon(Icons.person, color: gold ? _sGold : _sMuted),
               ),
@@ -980,14 +982,9 @@ class _ProfileStudioState extends State<ProfileStudio> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: _st(14, Colors.white, w: FontWeight.w600)),
-                    if (sub.isNotEmpty)
-                      Text(sub,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: _st(12, _sMuted)),
+                        maxLines: 2,
+                        style: _st(14, Color(0xFFF5F1E6), w: FontWeight.w600)),
+                    if (sub.isNotEmpty) Text(sub, style: _st(12, _sMuted)),
                   ]),
             ),
             ...actions,
@@ -1044,9 +1041,8 @@ class _ProfileStudioState extends State<ProfileStudio> {
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(cap.isEmpty ? (isVideo ? 'Video reel' : 'Photo reel') : cap,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _st(14, Colors.white, w: FontWeight.w600)),
+                  maxLines: 2,
+                  style: _st(14, Color(0xFFF5F1E6), w: FontWeight.w600)),
               const SizedBox(height: 2),
               Text(
                   isVideo && dur > 0
@@ -1088,7 +1084,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
     return SingleChildScrollView(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('My page · or choose a memorial page you look after',
-            style: TextStyle(color: Color(0xFFA0A5C2), fontSize: 12.5)),
+            style: TextStyle(color: Color(0xFFB9C2D6), fontSize: 12.5)),
         const SizedBox(height: 8),
         const MemorialCenter(),
         const SizedBox(height: 8),
@@ -1138,7 +1134,8 @@ class _ProfileStudioState extends State<ProfileStudio> {
                   ],
                   Expanded(
                       child: Text(_sLabels[order[i]] ?? order[i],
-                          style: _st(14, Colors.white, w: FontWeight.w600))),
+                          style:
+                              _st(14, Color(0xFFF5F1E6), w: FontWeight.w600))),
                   Switch(
                     value: _on(order[i]),
                     activeColor: _sGold,
@@ -1153,7 +1150,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
               maxLength: 300,
               maxLines: 4,
               minLines: 2,
-              style: _st(14, Colors.white),
+              style: _st(14, Color(0xFFF5F1E6)),
               decoration: _dec('About you')),
           Align(
               alignment: Alignment.centerRight,
@@ -1176,7 +1173,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
               child: TextField(
                 controller: _interestC,
                 maxLength: 24,
-                style: _st(14, Colors.white),
+                style: _st(14, Color(0xFFF5F1E6)),
                 decoration: _dec('Add an interest'),
                 onSubmitted: (_) => _addInterest(),
               ),
@@ -1319,7 +1316,7 @@ class _ProfileStudioState extends State<ProfileStudio> {
                 ]),
           const SizedBox(height: 10),
           Text('Add from your approved followers',
-              style: _st(13, Colors.white, w: FontWeight.w700)),
+              style: _st(13, Color(0xFFF5F1E6), w: FontWeight.w700)),
           if (addable.isEmpty)
             Text('No more approved followers to add.', style: _st(12, _sMuted)),
           for (final m in addable)
@@ -1356,22 +1353,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -21,10 +22,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
 import '/custom_code/widgets/profile_sections.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 const List<(String, String)> _topics = [
   ('everyday_life', 'Everyday Life'),
@@ -151,13 +152,21 @@ class _TopicFeedViewState extends State<TopicFeedView> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                  color: strong ? _gold : Colors.white.withOpacity(0.35)),
+                  color: strong ? _gold : Color(0xFFF5F1E6).withOpacity(0.35)),
             ),
-            child: Text(label,
-                style: TextStyle(
-                    color: strong ? _gold : Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(
+                        color: strong ? _gold : Color(0xFFF5F1E6),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600)),
+              ),
+            ),
           ),
         ),
       );
@@ -180,8 +189,8 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(caption,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 14)),
+                        style: const TextStyle(
+                            color: Color(0xFFF5F1E6), fontSize: 14)),
                     const SizedBox(height: 10),
                     Row(children: [
                       _pill(
@@ -228,22 +237,36 @@ class _TopicFeedViewState extends State<TopicFeedView> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.35), width: 1),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _gold.withOpacity(0.35), width: 1),
+            gradient: pdfamCardGradient),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             _avatar(handle, (p['photo_url'] ?? '').toString(), 40),
             const SizedBox(width: 10),
             Expanded(
-              child: Text('@$handle${topic.isEmpty ? '' : ' · $topic'}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600)),
+              child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text('@$handle',
+                          maxLines: 1,
+                          softWrap: false,
+                          style: const TextStyle(
+                              color: Color(0xFFF5F1E6),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                    Text(
+                        [
+                          if (topic.isNotEmpty) topic,
+                          _ago((p['created_at'] as num?)?.toInt() ?? 0)
+                        ].join(' · '),
+                        style: const TextStyle(color: _muted, fontSize: 11.5)),
+                  ]),
             ),
             if (p['audience'] == 'circle')
               const Padding(
@@ -275,15 +298,13 @@ class _TopicFeedViewState extends State<TopicFeedView> {
           const SizedBox(height: 12),
           GestureDetector(
             onTap: () => _open(p),
-            child: Text((p['text'] ?? '').toString(),
-                maxLines: 6,
-                overflow: TextOverflow.ellipsis,
+            child: Text(
+                (p['text'] ?? '').toString().length > 220
+                    ? '${(p['text'] ?? '').toString().substring(0, (p['text'] ?? '').toString().lastIndexOf(' ', 200).clamp(1, 200))}  Read more'
+                    : (p['text'] ?? '').toString(),
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 14, height: 1.45)),
+                    color: Color(0xFFF5F1E6), fontSize: 14, height: 1.45)),
           ),
-          const SizedBox(height: 4),
-          Text(_ago((p['created_at'] as num?)?.toInt() ?? 0),
-              style: const TextStyle(color: _muted, fontSize: 12)),
           const SizedBox(height: 12),
           Row(children: [
             if (p['mine'] != true) ...[
@@ -345,7 +366,8 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                         ),
                         child: Text(t.$2,
                             style: TextStyle(
-                                color: _topic == t.$1 ? _navy : Colors.white,
+                                color:
+                                    _topic == t.$1 ? _navy : Color(0xFFF5F1E6),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600)),
                       ),
@@ -432,7 +454,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => _pdfamDialog(
             ctx,
-            AlertDialog(
+            PdfamDialog(
               title: const Text('Report this post'),
               content: Column(mainAxisSize: MainAxisSize.min, children: [
                 for (final r in const [
@@ -449,7 +471,8 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                             ? Icons.radio_button_checked
                             : Icons.radio_button_off,
                         color: _gold),
-                    title: Text(r, style: const TextStyle(color: Colors.white)),
+                    title: Text(r,
+                        style: const TextStyle(color: Color(0xFFF5F1E6))),
                     onTap: () => set(() => reason = r),
                   ),
               ]),
@@ -494,7 +517,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
       context: context,
       builder: (ctx) => _pdfamDialog(
           ctx,
-          AlertDialog(
+          PdfamDialog(
             title: const Text('Delete this post?'),
             actions: [
               TextButton(
@@ -529,10 +552,9 @@ class _TopicFeedViewState extends State<TopicFeedView> {
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: _card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.35), width: 0.8),
-            ),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _gold.withOpacity(0.35), width: 0.8),
+                gradient: pdfamCardGradient),
             child: Row(children: [
               Icon(icon, color: _gold, size: 22),
               const SizedBox(width: 14),
@@ -542,7 +564,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                       children: [
                     Text(title,
                         style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 15,
                             fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
@@ -568,7 +590,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Text('Safety Options',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFFF5F1E6),
                     fontSize: 17,
                     fontWeight: FontWeight.w600)),
             const SizedBox(height: 16),
@@ -599,7 +621,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
               width: double.infinity,
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
+                    foregroundColor: Color(0xFFF5F1E6),
                     side: BorderSide(color: _gold.withOpacity(0.5)),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
@@ -667,10 +689,9 @@ class _TopicFeedViewState extends State<TopicFeedView> {
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
           decoration: BoxDecoration(
-            color: _card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _gold.withOpacity(0.35), width: 1),
-          ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold.withOpacity(0.35), width: 1),
+              gradient: pdfamCardGradient),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             _avatar((p['handle'] ?? '').toString(),
                 (p['photo_url'] ?? '').toString()),
@@ -681,13 +702,15 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                 children: [
                   Row(children: [
                     Flexible(
-                      child: Text('@${p['handle']}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: _gold,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700)),
+                      child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text('@${p['handle']}',
+                              maxLines: 1,
+                              softWrap: false,
+                              style: const TextStyle(
+                                  color: _gold,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700))),
                     ),
                     const SizedBox(width: 8),
                     Text(_ago((p['created_at'] as num?)?.toInt() ?? 0),
@@ -699,10 +722,8 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                   ]),
                   const SizedBox(height: 6),
                   Text((p['text'] ?? '').toString(),
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 14, height: 1.4)),
+                          color: Color(0xFFF5F1E6), fontSize: 14, height: 1.4)),
                 ],
               ),
             ),
@@ -723,10 +744,9 @@ class _TopicFeedViewState extends State<TopicFeedView> {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: _card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withOpacity(0.10)),
-          ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.10)),
+              gradient: pdfamCardGradient),
           child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -735,7 +755,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                         color: _muted, fontSize: 11, letterSpacing: 0.6)),
                 SizedBox(height: 4),
                 Text('A gentle message from a community partner',
-                    style: TextStyle(color: Colors.white, fontSize: 14)),
+                    style: TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
               ]),
         ),
       );
@@ -788,7 +808,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                       children: [
                         Text((p['text'] ?? '').toString(),
                             style: const TextStyle(
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 fontSize: 16,
                                 height: 1.5)),
                         if (img.isNotEmpty) ...[
@@ -864,7 +884,7 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                   ),
                   child: Text(t.$2,
                       style: TextStyle(
-                          color: _topic == t.$1 ? _navy : Colors.white,
+                          color: _topic == t.$1 ? _navy : Color(0xFFF5F1E6),
                           fontSize: 13,
                           fontWeight: FontWeight.w600)),
                 ),
@@ -1052,7 +1072,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
             const Expanded(
                 child: Text('Share a Thought',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontSize: 18,
                         fontWeight: FontWeight.w700))),
             IconButton(
@@ -1065,7 +1085,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
             value: _topic,
             dropdownColor: _card,
             iconEnabledColor: _gold,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 15),
             decoration: _dec(''),
             items: [
               for (final t in _topics)
@@ -1078,7 +1098,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
             controller: _text,
             maxLines: 5,
             maxLength: 1000,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 15),
             decoration:
                 _dec('Write something encouraging for the community...'),
           ),
@@ -1130,7 +1150,7 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
             value: _audience,
             dropdownColor: _card,
             iconEnabledColor: _gold,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 15),
             decoration: _dec(''),
             items: const [
               DropdownMenuItem(
@@ -1177,19 +1197,22 @@ class _ShareSheetState extends State<PdfamShareThoughtSheet> {
 
 /// Navy dialog with a thin gold border, matching the rest of the app.
 Widget _pdfamDialog(BuildContext ctx, Widget dialog) {
-  const gold = Color(0xFFE5C185);
+  const gold = Color(0xFFD4AF37);
   return Theme(
     data: Theme.of(ctx).copyWith(
-      dialogBackgroundColor: const Color(0xFF161D45),
+      dialogBackgroundColor: const Color(0xFF0C224A),
       dialogTheme: DialogThemeData(
-        backgroundColor: const Color(0xFF161D45),
+        backgroundColor: const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
       ),
       textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(foregroundColor: gold)),

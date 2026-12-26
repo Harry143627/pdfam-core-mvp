@@ -26,7 +26,7 @@ class ProfileAvatarPicker extends StatefulWidget {
 }
 
 class _ProfileAvatarPickerState extends State<ProfileAvatarPicker> {
-  static const _gold = Color(0xffe5c185);
+  static const _gold = Color(0xFFD4AF37);
   bool _busy = false;
 
   Future<void> _pick() async {
@@ -83,7 +83,7 @@ class _ProfileAvatarPickerState extends State<ProfileAvatarPicker> {
                 height: 104,
                 decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: const Color(0xff253062),
+                    color: const Color(0xFF1C3A70),
                     border: Border.all(color: _gold, width: 2),
                     image: url.isEmpty
                         ? null
@@ -107,9 +107,9 @@ class _ProfileAvatarPickerState extends State<ProfileAvatarPicker> {
                       shape: BoxShape.circle,
                       color: _gold,
                       border:
-                          Border.all(color: const Color(0xff0a0e29), width: 2)),
+                          Border.all(color: const Color(0xFF060E1F), width: 2)),
                   child: const Icon(Icons.photo_camera,
-                      size: 17, color: Color(0xff0a0e29)),
+                      size: 17, color: Color(0xFF060E1F)),
                 ),
               ),
             ]),

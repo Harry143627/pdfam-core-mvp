@@ -18,9 +18,9 @@ class ResetMeCard extends StatelessWidget {
   final double? width, height;
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xffe5c185);
+    const gold = Color(0xFFD4AF37);
     return Material(
-      color: const Color(0xff141a3c),
+      color: const Color(0xFF0C224A),
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -47,13 +47,13 @@ class ResetMeCard extends StatelessWidget {
                   children: [
                     Text('Reset Me',
                         style: TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFFF5F1E6),
                             fontSize: 16,
                             fontWeight: FontWeight.w700)),
                     SizedBox(height: 2),
                     Text('Take a calming pause whenever you need it',
                         style:
-                            TextStyle(color: Color(0xffa9afc9), fontSize: 13)),
+                            TextStyle(color: Color(0xFFB9C2D6), fontSize: 13)),
                   ]),
             ),
             const SizedBox(width: 10),

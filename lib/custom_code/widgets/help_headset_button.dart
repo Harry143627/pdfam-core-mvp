@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'dart:async';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
@@ -54,7 +55,7 @@ class HelpHeadsetButton extends StatelessWidget {
           width: 40,
           height: 40,
           child: Icon(Icons.headset_mic_outlined,
-              color: Color(0xFFE5C185), size: 24),
+              color: Color(0xFFD4AF37), size: 24),
         ),
       ),
     );
@@ -64,7 +65,7 @@ class HelpHeadsetButton extends StatelessWidget {
 class _HelperSheet extends StatelessWidget {
   const _HelperSheet();
 
-  static const _gold = Color(0xFFE5C185);
+  static const _gold = Color(0xFFD4AF37);
 
   Widget _row(
       BuildContext context, IconData icon, String label, VoidCallback onTap,
@@ -75,12 +76,11 @@ class _HelperSheet extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF161D45),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-              color: gold ? _gold : _gold.withOpacity(0.25),
-              width: gold ? 1.4 : 1),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+                color: gold ? _gold : _gold.withOpacity(0.25),
+                width: gold ? 1.4 : 1),
+            gradient: pdfamCardGradient),
         child: Row(children: [
           Container(
             width: 36,
@@ -96,8 +96,8 @@ class _HelperSheet extends StatelessWidget {
                       fontFamily: 'Inter',
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white))),
-          const Icon(Icons.chevron_right, color: Color(0xFFA0A5C2), size: 20),
+                      color: Color(0xFFF5F1E6)))),
+          const Icon(Icons.chevron_right, color: Color(0xFFB9C2D6), size: 20),
         ]),
       ),
     );
@@ -108,9 +108,9 @@ class _HelperSheet extends StatelessWidget {
     final router = GoRouter.of(context);
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFF0B1030),
+        color: Color(0xFF060E1F),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: Color(0x55E5C185))),
+        border: Border(top: BorderSide(color: Color(0x55D4AF37))),
       ),
       child: SafeArea(
         top: false,
@@ -127,16 +127,16 @@ class _HelperSheet extends StatelessWidget {
                             fontFamily: 'Inter',
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
-                            color: Colors.white))),
+                            color: Color(0xFFF5F1E6)))),
                 GestureDetector(
                   onTap: () => Navigator.of(context).pop(),
                   child: Container(
                     width: 32,
                     height: 32,
                     decoration: BoxDecoration(
-                        color: const Color(0xFF161D45), shape: BoxShape.circle),
+                        color: const Color(0xFF0C224A), shape: BoxShape.circle),
                     child: const Icon(Icons.close,
-                        color: Colors.white70, size: 18),
+                        color: Color(0xB3F5F1E6), size: 18),
                   ),
                 ),
               ]),
@@ -145,7 +145,7 @@ class _HelperSheet extends StatelessWidget {
                   style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 14,
-                      color: Color(0xFFA0A5C2))),
+                      color: Color(0xFFB9C2D6))),
               const SizedBox(height: 20),
               _row(context, Icons.menu_book_outlined, 'Quick App Guide', () {
                 Navigator.of(context).pop();
@@ -189,9 +189,9 @@ class _CrisisSheet extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-          color: const Color(0xFF161D45),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0x55E5C185))),
+          border: Border.all(color: const Color(0x55D4AF37)),
+          gradient: pdfamCardGradient),
       child: Row(children: [
         Expanded(
             child:
@@ -201,11 +201,11 @@ class _CrisisSheet extends StatelessWidget {
                   fontFamily: 'Inter',
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white)),
+                  color: Color(0xFFF5F1E6))),
           const SizedBox(height: 3),
           Text(sub,
               style: const TextStyle(
-                  fontFamily: 'Inter', fontSize: 13, color: Color(0xFFA0A5C2))),
+                  fontFamily: 'Inter', fontSize: 13, color: Color(0xFFB9C2D6))),
         ])),
         GestureDetector(
           onTap: () async {
@@ -217,14 +217,14 @@ class _CrisisSheet extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
             decoration: BoxDecoration(
-                color: const Color(0xFFE5C185),
+                color: const Color(0xFFD4AF37),
                 borderRadius: BorderRadius.circular(12)),
             child: Text(action,
                 style: const TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0B1030))),
+                    color: Color(0xFF060E1F))),
           ),
         ),
       ]),
@@ -235,9 +235,9 @@ class _CrisisSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFF0B1030),
+        color: Color(0xFF060E1F),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: Color(0x55E5C185))),
+        border: Border(top: BorderSide(color: Color(0x55D4AF37))),
       ),
       child: SafeArea(
         top: false,
@@ -252,14 +252,14 @@ class _CrisisSheet extends StatelessWidget {
                       fontFamily: 'Inter',
                       fontSize: 19,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white)),
+                      color: Color(0xFFF5F1E6))),
               const SizedBox(height: 6),
               const Text(
                   'You are not alone. Free, confidential and always open.',
                   style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 14,
-                      color: Color(0xFFA0A5C2))),
+                      color: Color(0xFFB9C2D6))),
               const SizedBox(height: 18),
               _line('988 Suicide & Crisis Lifeline',
                   'Call or text 988, any time', 'tel:988', 'Call 988'),

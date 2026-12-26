@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'dart:async';
@@ -100,32 +101,32 @@ Future<Map<String, String>?> pdfamPickMusicLink(
         hintStyle: TextStyle(
             fontFamily: 'Inter',
             fontSize: 13,
-            color: const Color(0xFFA0A5C2).withOpacity(0.7)),
+            color: const Color(0xFFB9C2D6).withOpacity(0.7)),
         floatingLabelBehavior: FloatingLabelBehavior.always,
         contentPadding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
         labelStyle: const TextStyle(
-            fontFamily: 'Inter', fontSize: 13, color: Color(0xFFA0A5C2)),
+            fontFamily: 'Inter', fontSize: 13, color: Color(0xFFB9C2D6)),
         counterStyle: const TextStyle(
-            fontFamily: 'Inter', fontSize: 11, color: Color(0xFFA0A5C2)),
+            fontFamily: 'Inter', fontSize: 11, color: Color(0xFFB9C2D6)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.white.withOpacity(0.2))),
+            borderSide: BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.2))),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Color(0xFFE5C185))),
+            borderSide: const BorderSide(color: Color(0xFFD4AF37))),
       );
   const white =
-      TextStyle(fontFamily: 'Inter', fontSize: 14, color: Colors.white);
+      TextStyle(fontFamily: 'Inter', fontSize: 14, color: Color(0xFFF5F1E6));
   final res = await showDialog<Map<String, String>>(
     context: context,
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, set) => AlertDialog(
-        backgroundColor: const Color(0xFF1B2350),
+      builder: (ctx, set) => PdfamDialog(
+        backgroundColor: const Color(0xFF0C224A),
         title: Text(heading,
             style: const TextStyle(
                 fontFamily: 'Inter',
                 fontSize: 18,
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontWeight: FontWeight.w700)),
         content: SizedBox(
           width: 340,
@@ -187,7 +188,7 @@ Future<Map<String, String>?> pdfamPickMusicLink(
               }
             },
             child:
-                Text(okLabel, style: const TextStyle(color: Color(0xFFE5C185))),
+                Text(okLabel, style: const TextStyle(color: Color(0xFFD4AF37))),
           ),
         ],
       ),
@@ -368,8 +369,7 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
                         style: _t(14, theme.primaryText, w: FontWeight.w600)),
                   ),
                 ]),
@@ -401,7 +401,8 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
                   context,
                   'Sample link \u00b7 Only visible to you',
                   'Save your own Apple Music, Spotify or YouTube link and it opens here in your own app.'),
-              child: Text(title, maxLines: 2, style: _t(12.5, Colors.white)),
+              child:
+                  Text(title, maxLines: 2, style: _t(12.5, Color(0xFFF5F1E6))),
             ),
           ),
           pdfamSampleAction(Icons.swap_horiz, 'Replace', _addSong,
@@ -457,10 +458,10 @@ class _ConnectYourMusicCardState extends State<ConnectYourMusicCard> {
                     width: double.infinity,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                        color: const Color(0xFFE5C185),
+                        color: const Color(0xFFD4AF37),
                         borderRadius: BorderRadius.circular(10)),
                     child: Text('+  Save a Song or Playlist',
-                        style: _t(13.5, const Color(0xFF0B1030),
+                        style: _t(13.5, const Color(0xFF060E1F),
                             w: FontWeight.w800)),
                   ),
                 ),

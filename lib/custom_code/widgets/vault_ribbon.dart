@@ -34,9 +34,9 @@ class VaultRibbon extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: plus ? const Color(0xFFE5C185) : Colors.transparent,
+            color: plus ? const Color(0xFFD4AF37) : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFE5C185)),
+            border: Border.all(color: const Color(0xFFD4AF37)),
           ),
           child: Text(plus ? '25 GB Legacy+' : '1 GB Free',
               style: TextStyle(
@@ -44,8 +44,8 @@ class VaultRibbon extends StatelessWidget {
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
                   color: plus
-                      ? const Color(0xFF0B1030)
-                      : const Color(0xFFE5C185))),
+                      ? const Color(0xFF060E1F)
+                      : const Color(0xFFD4AF37))),
         );
       },
     );

@@ -1,3 +1,4 @@
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -67,7 +68,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
             height: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF0A0E29), Color(0xFF070A1F)],
+                colors: [Color(0xFF060E1F), Color(0xFF060E1F)],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
                 end: AlignmentDirectional(0, -1.0),
@@ -101,7 +102,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                     ),
                     Container(
                       decoration: BoxDecoration(
-                        color: Color(0xFF12183D),
+                        color: Color(0xFF0C224A),
                         boxShadow: [
                           BoxShadow(
                             blurRadius: 20.0,
@@ -115,7 +116,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -142,7 +143,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                           .titleMedium
                                           .fontStyle,
                                     ),
-                                    color: Colors.white,
+                                    color: Color(0xFFF5F1E6),
                                     letterSpacing: FlutterFlowTheme.of(context)
                                         .titleMedium
                                         .letterSpacing,
@@ -164,7 +165,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                               children: [
                                 Icon(
                                   Icons.check_circle,
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   size: 18.0,
                                 ),
                                 Expanded(
@@ -184,7 +185,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFFA0A5C2),
+                                          color: Color(0xFFB9C2D6),
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -209,7 +210,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                               children: [
                                 Icon(
                                   Icons.check_circle,
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   size: 18.0,
                                 ),
                                 Expanded(
@@ -229,7 +230,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFFA0A5C2),
+                                          color: Color(0xFFB9C2D6),
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -254,7 +255,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                               children: [
                                 Icon(
                                   Icons.check_circle,
-                                  color: Color(0xFFE5C185),
+                                  color: Color(0xFFD4AF37),
                                   size: 18.0,
                                 ),
                                 Expanded(
@@ -274,7 +275,7 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFFA0A5C2),
+                                          color: Color(0xFFB9C2D6),
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -302,10 +303,10 @@ class _LiveSanctuaryPageWidgetState extends State<LiveSanctuaryPageWidget> {
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {
-                                return AlertDialog(
+                                return PdfamDialog(
                                   title: Text('Leave this session?'),
                                   content: Text(
-                                      'You can rejoin anytime from the Sanctuary.'),
+                                      'You can come back any time while the room is live.'),
                                   actions: [
                                     TextButton(
                                       onPressed: () => Navigator.pop(

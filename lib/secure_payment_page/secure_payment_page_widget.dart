@@ -1,3 +1,4 @@
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -66,7 +67,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
               gradient: LinearGradient(
                 colors: [
                   FlutterFlowTheme.of(context).primaryBackground,
-                  Color(0xFF070A1F)
+                  Color(0xFF060E1F)
                 ],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
@@ -165,7 +166,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -738,7 +739,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                         await showDialog(
                           context: context,
                           builder: (alertDialogContext) {
-                            return AlertDialog(
+                            return PdfamDialog(
                               title: Text('Payment method'),
                               content: Text(
                                   'Card and bank connections will be available after secure payment setup.'),
@@ -771,7 +772,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           ],
                           borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
-                            color: Color(0x0FFFFFFF),
+                            color: Color(0x0FF5F1E6),
                             width: 1.0,
                           ),
                         ),
@@ -789,7 +790,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                                 width: 44.0,
                                 height: 44.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0x1FE5C185),
+                                  color: Color(0x1FD4AF37),
                                   borderRadius: BorderRadius.circular(14.0),
                                 ),
                                 alignment: AlignmentDirectional(0.0, 0.0),
@@ -943,7 +944,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                         ],
                         borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
-                          color: Color(0x0FFFFFFF),
+                          color: Color(0x0FF5F1E6),
                           width: 1.0,
                         ),
                       ),
@@ -1105,7 +1106,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                               width: double.infinity,
                               height: 1.0,
                               decoration: BoxDecoration(
-                                color: Color(0x0FFFFFFF),
+                                color: Color(0x0FF5F1E6),
                               ),
                             ),
                             Container(
@@ -1247,7 +1248,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                         var confirmDialogResponse = await showDialog<bool>(
                               context: context,
                               builder: (alertDialogContext) {
-                                return AlertDialog(
+                                return PdfamDialog(
                                   title: Text('Confirm payment'),
                                   content: Text(
                                       'Send this payment to @gracefamily?'),
@@ -1278,7 +1279,7 @@ class _SecurePaymentPageWidgetState extends State<SecurePaymentPageWidget> {
                           boxShadow: [
                             BoxShadow(
                               blurRadius: 18.0,
-                              color: Color(0x40E5C185),
+                              color: Color(0x40D4AF37),
                               offset: Offset(
                                 0.0,
                                 6.0,

@@ -71,7 +71,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
             height: double.infinity,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF1B2350), Color(0xFF0A0E29)],
+                colors: [Color(0xFF0C224A), Color(0xFF060E1F)],
                 stops: [0.0, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
                 end: AlignmentDirectional(0, -1.0),
@@ -144,7 +144,7 @@ class _SplashPageWidgetState extends State<SplashPageWidget> {
                                   .labelSmall
                                   .fontStyle,
                             ),
-                            color: Color(0xFFA0A5C2),
+                            color: Color(0xFFB9C2D6),
                             fontSize: 14.0,
                             letterSpacing: FlutterFlowTheme.of(context)
                                 .labelSmall

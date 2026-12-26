@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -31,10 +32,10 @@ class GoLiveForm extends StatefulWidget {
 }
 
 class _GoLiveFormState extends State<GoLiveForm> {
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _navy = Color(0xFF0A0E29);
-  static const Color _card2 = Color(0xFF1B2350);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _navy = Color(0xFF060E1F);
+  static const Color _card2 = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
 
   final TextEditingController _title = TextEditingController();
   final TextEditingController _desc = TextEditingController();
@@ -88,7 +89,7 @@ class _GoLiveFormState extends State<GoLiveForm> {
         child: Text(
           label,
           style: TextStyle(
-            color: selected ? _navy : Colors.white,
+            color: selected ? _navy : Color(0xFFF5F1E6),
             fontSize: 13,
             fontWeight: FontWeight.w600,
           ),
@@ -169,7 +170,7 @@ class _GoLiveFormState extends State<GoLiveForm> {
         TextField(
           controller: _title,
           maxLength: 80,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _input('Title'),
         ),
         const SizedBox(height: 8),
@@ -177,13 +178,13 @@ class _GoLiveFormState extends State<GoLiveForm> {
           controller: _desc,
           maxLength: 500,
           maxLines: 3,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _input('Description (optional)'),
         ),
         const SizedBox(height: 8),
         const Text('Category',
             style: TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontSize: 15,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
@@ -198,7 +199,7 @@ class _GoLiveFormState extends State<GoLiveForm> {
         const SizedBox(height: 16),
         const Text('Mode',
             style: TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontSize: 15,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
@@ -216,7 +217,7 @@ class _GoLiveFormState extends State<GoLiveForm> {
         TextField(
           controller: _featured,
           maxLength: 60,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: Color(0xFFF5F1E6)),
           decoration: _input('Featured tribute (optional)', hint: '@handle'),
         ),
         if (_error != null) ...[
@@ -257,16 +258,15 @@ Widget _pdfamWebOnlyCard(String msg) => Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF12183D),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x59E5C185)),
-      ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0x59D4AF37)),
+          gradient: pdfamCardGradient),
       child: Row(children: [
-        const Icon(Icons.phone_iphone, color: Color(0xFFE5C185), size: 28),
+        const Icon(Icons.phone_iphone, color: Color(0xFFD4AF37), size: 28),
         const SizedBox(width: 14),
         Expanded(
             child: Text(msg,
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 15, height: 1.4))),
+                    color: Color(0xFFF5F1E6), fontSize: 15, height: 1.4))),
       ]),
     );

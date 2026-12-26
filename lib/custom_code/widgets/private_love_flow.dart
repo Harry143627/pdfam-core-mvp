@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'dart:convert';
 import '/custom_code/widgets/pitch_demo_listener.dart';
@@ -47,7 +48,7 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
   int amount = 2500;
   bool manual = false, busy = false, checking = false;
   String id = '', message = '';
-  static const gold = Color(0xffE5C185), navy = Color(0xff0B1030);
+  static const gold = Color(0xFFD4AF37), navy = Color(0xFF060E1F);
   String money(int cents) => calc.centsToMoney(cents) ?? '';
   String get handle => '@${(widget.preHandle ?? '').replaceFirst('@', '')}';
   @override
@@ -160,12 +161,13 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
         child: Row(
           children: [
             Expanded(
-              child: Text(label, style: const TextStyle(color: Colors.white70)),
+              child:
+                  Text(label, style: const TextStyle(color: Color(0xB3F5F1E6))),
             ),
             Text(
               money(cents),
               style: const TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -176,9 +178,9 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xff1b2350),
-          borderRadius: BorderRadius.circular(16),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            gradient: pdfamCardGradient,
+            border: Border.all(color: const Color(0x59D4AF37))),
         child: child,
       );
   Widget line(String label, {bool heading = false}) => Padding(
@@ -187,7 +189,7 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
           label,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: heading ? gold : Colors.white,
+            color: heading ? gold : Color(0xFFF5F1E6),
             fontWeight: heading ? FontWeight.bold : FontWeight.normal,
             fontSize: heading ? 22 : 15,
           ),
@@ -241,7 +243,7 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
                   expired
                       ? 'Return to Send'
                       : checking
-                          ? 'Checking…'
+                          ? 'Checking'
                           : 'Check payment status',
                   checking
                       ? null
@@ -306,12 +308,12 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
                 label: Text(n == 0 ? 'Custom' : money(n).split('.').first),
                 selected: n == 0 ? manual : !manual && amount == n,
                 selectedColor: gold,
-                backgroundColor: const Color(0xff1b2350),
+                backgroundColor: const Color(0xFF0C224A),
                 showCheckmark: false,
                 labelStyle: TextStyle(
                   color: (n == 0 ? manual : !manual && amount == n)
                       ? navy
-                      : Colors.white,
+                      : Color(0xFFF5F1E6),
                 ),
                 onSelected: busy
                     ? null
@@ -373,7 +375,7 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
         if (calc.loveAmountValid(amount) != true) line('Enter at least \$1'),
         const SizedBox(height: 16),
         button(
-          busy ? 'Opening Stripe…' : 'Send Love Token — $charge',
+          busy ? 'Opening Stripe' : 'Send Love Token — $charge',
           busy ||
                   widget.preVerified != true ||
                   calc.loveAmountValid(amount) != true

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'package:cloud_functions/cloud_functions.dart';
@@ -83,7 +84,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                   Image.network(pdfamSampleUrl(file), fit: BoxFit.cover)
                 else
                   const Icon(Icons.graphic_eq,
-                      color: Color(0xFFE5C185), size: 48),
+                      color: Color(0xFFD4AF37), size: 48),
                 Positioned(left: 6, top: 6, child: pdfamSamplePill('Sample')),
               ]),
             ),
@@ -93,8 +94,8 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                 padding: const EdgeInsets.fromLTRB(8, 6, 4, 0),
                 child: Text(label,
                     maxLines: 2,
-                    style:
-                        const TextStyle(color: Colors.white, fontSize: 11.5)),
+                    style: const TextStyle(
+                        color: Color(0xFFF5F1E6), fontSize: 11.5)),
               ),
             ),
             Padding(
@@ -296,7 +297,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
         fontWeight: w,
       );
 
-  static const Color _gold = Color(0xFFE5C185);
+  static const Color _gold = Color(0xFFD4AF37);
 
   @override
   void initState() {
@@ -653,7 +654,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                 if (_progress != null) ...[
                   const SizedBox(height: 10),
                   Text(
-                    '$_busyLabel… ${((_progress ?? 0) * 100).round()}%',
+                    '$_busyLabel ${((_progress ?? 0) * 100).round()}%',
                     style: _t(12, theme.secondaryText),
                   ),
                   const SizedBox(height: 4),
@@ -729,8 +730,8 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                       decoration: BoxDecoration(
                         color: theme.secondaryBackground,
                         borderRadius: BorderRadius.circular(14),
-                        border:
-                            Border.all(color: Colors.white.withOpacity(0.06)),
+                        border: Border.all(
+                            color: Color(0xFFF5F1E6).withOpacity(0.06)),
                       ),
                       child: Row(
                         children: [
@@ -750,7 +751,6 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                                   Text(
                                     (d.data()['name'] ?? 'Document').toString(),
                                     maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
                                     style: _t(
                                       14,
                                       theme.primaryText,
@@ -840,7 +840,7 @@ class _VaultPhotosGridState extends State<VaultPhotosGrid> {
                                     color: _gold,
                                     borderRadius: BorderRadius.circular(12)),
                                 child: Text('Open Calm Corner',
-                                    style: _t(14, const Color(0xFF0B1030),
+                                    style: _t(14, const Color(0xFF060E1F),
                                         w: FontWeight.w800)),
                               ),
                             ),
@@ -876,22 +876,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:local_auth/local_auth.dart';
@@ -87,23 +88,23 @@ class _VaultGateState extends State<VaultGate> {
       margin: const EdgeInsets.only(top: 24),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-          color: const Color(0xFF161D45),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0x55E5C185))),
+          border: Border.all(color: const Color(0x55D4AF37)),
+          gradient: pdfamCardGradient),
       child: Column(children: [
-        const Icon(Icons.lock_outline, color: Color(0xFFE5C185), size: 38),
+        const Icon(Icons.lock_outline, color: Color(0xFFD4AF37), size: 38),
         const SizedBox(height: 12),
         const Text('Your Vault is locked',
             style: TextStyle(
                 fontFamily: 'Inter',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: Colors.white)),
+                color: Color(0xFFF5F1E6))),
         const SizedBox(height: 6),
         const Text('Use Face ID, your fingerprint or your passcode to open it.',
             textAlign: TextAlign.center,
             style: TextStyle(
-                fontFamily: 'Inter', fontSize: 13, color: Color(0xFFA0A5C2))),
+                fontFamily: 'Inter', fontSize: 13, color: Color(0xFFB9C2D6))),
         const SizedBox(height: 16),
         GestureDetector(
           onTap: _auth,
@@ -112,14 +113,14 @@ class _VaultGateState extends State<VaultGate> {
             width: double.infinity,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-                color: const Color(0xFFE5C185),
+                color: const Color(0xFFD4AF37),
                 borderRadius: BorderRadius.circular(14)),
             child: const Text('Unlock Vault',
                 style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0B1030))),
+                    color: Color(0xFF060E1F))),
           ),
         ),
       ]),

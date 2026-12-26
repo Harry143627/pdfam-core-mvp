@@ -88,21 +88,21 @@ class TierBadge extends StatelessWidget {
         final tier = (d?['tier'] ?? 'free').toString();
         final employer = (d?['employer_name'] ?? '').toString();
         String label = 'Free';
-        Color bg = Colors.white.withOpacity(0.06);
-        Color fg = const Color(0xFFA0A5C2);
-        Color border = Colors.white.withOpacity(0.10);
+        Color bg = Color(0xFFF5F1E6).withOpacity(0.06);
+        Color fg = const Color(0xFFB9C2D6);
+        Color border = Color(0xFFF5F1E6).withOpacity(0.10);
         if (tier == 'legacy_plus') {
           label = 'Legacy+';
-          bg = const Color(0xFFE5C185);
-          fg = const Color(0xFF0B1030);
-          border = const Color(0xFFE5C185);
+          bg = const Color(0xFFD4AF37);
+          fg = const Color(0xFF060E1F);
+          border = const Color(0xFFD4AF37);
         } else if (tier == 'employer' || tier == 'employer_sponsored') {
           label = employer.isEmpty
               ? 'Employer-Sponsored'
               : 'Employer-Sponsored · $employer';
           bg = const Color(0xFF14204F);
-          fg = const Color(0xFFE5C185);
-          border = const Color(0xFFE5C185);
+          fg = const Color(0xFFD4AF37);
+          border = const Color(0xFFD4AF37);
         }
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -111,14 +111,16 @@ class TierBadge extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: border),
           ),
-          child: Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: fg)),
+          child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: fg))),
         );
       },
     );

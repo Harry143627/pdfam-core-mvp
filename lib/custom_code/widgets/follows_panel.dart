@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -30,9 +32,9 @@ class FollowsPanel extends StatefulWidget {
 }
 
 class _FollowsPanelState extends State<FollowsPanel> {
-  static const _gold = Color(0xFFE5C185);
-  static const _card = Color(0xFF1B2350);
-  static const _muted = Color(0xFFA0A5C2);
+  static const _gold = Color(0xFFD4AF37);
+  static const _card = Color(0xFF0C224A);
+  static const _muted = Color(0xFFB9C2D6);
   final _db = FirebaseFirestore.instance;
   int _tab = 0;
   Set<String> _blocked = {};
@@ -123,10 +125,9 @@ class _FollowsPanelState extends State<FollowsPanel> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withOpacity(0.06)),
-      ),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+          gradient: pdfamCardGradient),
       child: Row(children: [
         Expanded(
           child: GestureDetector(
@@ -139,7 +140,7 @@ class _FollowsPanelState extends State<FollowsPanel> {
                       : (h.isNotEmpty
                           ? '@${h.replaceFirst('@', '')}'
                           : 'Member'),
-                  style: _t(15, Colors.white, w: FontWeight.w600)),
+                  style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w600)),
               if (n.isNotEmpty && h.isNotEmpty)
                 Text('@${h.replaceFirst('@', '')}', style: _t(12, _muted)),
             ]),
@@ -163,7 +164,7 @@ class _FollowsPanelState extends State<FollowsPanel> {
               border: Border.all(color: _gold),
             ),
             child: Text(label,
-                style: _t(12, filled ? const Color(0xFF0B1030) : _gold,
+                style: _t(12, filled ? const Color(0xFF060E1F) : _gold,
                     w: FontWeight.w700)),
           ),
         ),
@@ -248,8 +249,8 @@ class _FollowsPanelState extends State<FollowsPanel> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(tabs[i],
-                    style: _t(
-                        13, _tab == i ? const Color(0xFF0B1030) : Colors.white,
+                    style: _t(13,
+                        _tab == i ? const Color(0xFF060E1F) : Color(0xFFF5F1E6),
                         w: FontWeight.w700)),
               ),
             ),
@@ -277,22 +278,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

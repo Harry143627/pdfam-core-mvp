@@ -10,15 +10,16 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 const List<(String, String, IconData)> _moods = [
   ('peaceful', 'Peaceful', Icons.spa_outlined),
@@ -178,16 +179,15 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
             width: double.infinity,
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: _card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.7), width: 1),
-            ),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _gold.withOpacity(0.7), width: 1),
+                gradient: pdfamCardGradient),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('Would it help to talk to someone?',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontSize: 18,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
@@ -246,21 +246,20 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
                     height: 56,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: _card,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          color: _mood == m.$1
-                              ? _gold
-                              : Colors.white.withOpacity(0.10),
-                          width: _mood == m.$1 ? 1.5 : 1),
-                    ),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                            color: _mood == m.$1
+                                ? _gold
+                                : Color(0xFFF5F1E6).withOpacity(0.10),
+                            width: _mood == m.$1 ? 1.5 : 1),
+                        gradient: pdfamCardGradient),
                     child: Row(children: [
                       Icon(m.$3, color: _gold, size: 22),
                       const SizedBox(width: 14),
                       Expanded(
                           child: Text(m.$2,
                               style: const TextStyle(
-                                  color: Colors.white,
+                                  color: Color(0xFFF5F1E6),
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500))),
                       if (_mood == m.$1)
@@ -277,10 +276,10 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
             controller: _note,
             maxLines: 4,
             maxLength: 1000,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 15),
             decoration: InputDecoration(
               counterText: '',
-              hintText: 'Write a private note...',
+              hintText: 'Write a private note',
               hintStyle: const TextStyle(color: _muted),
               filled: true,
               fillColor: _card,
@@ -288,11 +287,11 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide:
-                      BorderSide(color: Colors.white.withOpacity(0.10))),
+                      BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.10))),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide:
-                      BorderSide(color: Colors.white.withOpacity(0.10))),
+                      BorderSide(color: Color(0xFFF5F1E6).withOpacity(0.10))),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: const BorderSide(color: _gold)),

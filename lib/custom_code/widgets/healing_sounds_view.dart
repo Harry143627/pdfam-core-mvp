@@ -21,10 +21,10 @@ import '/custom_code/actions/soundscape_stop_all.dart';
 import '/custom_code/widgets/connect_your_music_card.dart';
 import '/custom_code/widgets/plan_comparison.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 TextStyle _t(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
@@ -71,6 +71,7 @@ class HealingSoundsView extends StatefulWidget {
 class _HealingSoundsViewState extends State<HealingSoundsView> {
   Map<String, dynamic>? _featured;
   String _q = '';
+  bool _mine = false;
 
   bool _match(String text) => _q.isEmpty || text.toLowerCase().contains(_q);
 
@@ -96,7 +97,8 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
             border: Border.all(color: _gold.withOpacity(0.35)),
           ),
           child: Text(label,
-              style: _t(13, on ? _navy : Colors.white, w: FontWeight.w600)),
+              style:
+                  _t(13, on ? _navy : Color(0xFFF5F1E6), w: FontWeight.w600)),
         ),
       );
 
@@ -123,19 +125,23 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
         const SizedBox(width: 10),
         Expanded(
           child: SizedBox(
-            height: 42,
+            height: 46,
             child: Material(
               color: Colors.transparent,
               child: TextField(
                 onChanged: (v) => setState(() => _q = v.trim().toLowerCase()),
-                style: _t(14, Colors.white),
+                style: _t(14, Color(0xFFF5F1E6)),
                 decoration: InputDecoration(
                   hintText: 'Search',
                   hintStyle: _t(13, _muted),
+                  isDense: true,
                   prefixIcon: const Icon(Icons.search, color: _gold, size: 18),
+                  prefixIconConstraints:
+                      const BoxConstraints(minWidth: 34, minHeight: 46),
                   filled: true,
                   fillColor: _card,
-                  contentPadding: EdgeInsets.zero,
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(21),
                       borderSide: BorderSide(color: _gold.withOpacity(0.35))),
@@ -160,12 +166,47 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
         const HelpHeadsetButton(),
       ]),
       const SizedBox(height: 12),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        if (_q.isEmpty) _pill('all', 'All', on: true),
-        for (final (id, label) in _genres)
-          if (_match(label)) _pill(id, label),
-      ]),
-      if (_match('$title $artist')) ...[
+      Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+            color: _card,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0x59D4AF37))),
+        child: Row(children: [
+          for (final (mine, label) in const [
+            (false, 'PDFAM Sounds'),
+            (true, 'My Connected Music')
+          ])
+            Expanded(
+              child: GestureDetector(
+                onTap: () => setState(() => _mine = mine),
+                child: Container(
+                  height: 36,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: BoxDecoration(
+                      color: _mine == mine ? _gold : Colors.transparent,
+                      borderRadius: BorderRadius.circular(9)),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label,
+                        maxLines: 1,
+                        style: _t(13, _mine == mine ? _navy : _muted,
+                            w: FontWeight.w700)),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      ),
+      const SizedBox(height: 12),
+      if (!_mine)
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          if (_q.isEmpty) _pill('all', 'All', on: true),
+          for (final (id, label) in _genres)
+            if (_match(label)) _pill(id, label),
+        ]),
+      if (!_mine && _match('$title $artist')) ...[
         const SizedBox(height: 16),
         Container(
           width: double.infinity,
@@ -197,7 +238,7 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
             const SizedBox(height: 12),
             Text(title,
                 textAlign: TextAlign.center,
-                style: _t(16, Colors.white, w: FontWeight.w700)),
+                style: _t(16, Color(0xFFF5F1E6), w: FontWeight.w700)),
             Text(artist, style: _t(12.5, _muted)),
             const SizedBox(height: 10),
             GestureDetector(
@@ -214,7 +255,7 @@ class _HealingSoundsViewState extends State<HealingSoundsView> {
           ]),
         ),
       ],
-      ConnectYourMusicCard(query: _q),
+      if (_mine) ConnectYourMusicCard(query: _q),
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Center(
@@ -303,9 +344,9 @@ class _GenreSheetState extends State<_GenreSheet> {
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-              color: _card,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.3))),
+              border: Border.all(color: _gold.withOpacity(0.3)),
+              gradient: pdfamCardGradient),
           child: Row(children: [
             Icon(icon, color: _gold, size: 24),
             const SizedBox(width: 12),
@@ -314,7 +355,7 @@ class _GenreSheetState extends State<_GenreSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title,
-                        style: _t(14.5, Colors.white, w: FontWeight.w600)),
+                        style: _t(14.5, Color(0xFFF5F1E6), w: FontWeight.w600)),
                     if (subtitle.isNotEmpty)
                       Text(subtitle, style: _t(12, _muted)),
                   ]),
@@ -345,7 +386,7 @@ class _GenreSheetState extends State<_GenreSheet> {
           Row(children: [
             Expanded(
                 child: Text(widget.label,
-                    style: _t(20, Colors.white, w: FontWeight.w700))),
+                    style: _t(20, Color(0xFFF5F1E6), w: FontWeight.w700))),
             IconButton(
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close, color: _gold)),
@@ -353,7 +394,7 @@ class _GenreSheetState extends State<_GenreSheet> {
           if (_genre != null) ...[
             const SizedBox(height: 4),
             Text((_genre!['reflection'] ?? '').toString(),
-                style: _t(14, const Color(0xFFD9C39A))
+                style: _t(14, const Color(0xFFE8C96A))
                     .copyWith(fontStyle: FontStyle.italic, height: 1.4)),
             const SizedBox(height: 20),
           ],

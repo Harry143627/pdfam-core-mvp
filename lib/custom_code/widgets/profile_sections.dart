@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/sample_kit.dart';
 
 import '/custom_code/widgets/chat_center.dart';
@@ -43,10 +44,10 @@ class ProfileSections extends StatefulWidget {
   State<ProfileSections> createState() => _ProfileSectionsState();
 }
 
-const _kGold = Color(0xFFE5C185);
-const _kCard = Color(0xFF1B2350);
-const _kMuted = Color(0xFFA0A5C2);
-const _kNavy = Color(0xFF0B1030);
+const _kGold = Color(0xFFD4AF37);
+const _kCard = Color(0xFF0C224A);
+const _kMuted = Color(0xFFB9C2D6);
+const _kNavy = Color(0xFF060E1F);
 const _kKeys = ['bio', 'interests', 'reels', 'anthem', 'cards', 'polls'];
 
 /// Public page link used by every Share action (never a raw file URL).
@@ -223,7 +224,7 @@ class _ProfileSectionsState extends State<ProfileSections> {
                   backgroundColor: _kNavy,
                   appBar: AppBar(
                       backgroundColor: _kNavy,
-                      foregroundColor: Colors.white,
+                      foregroundColor: Color(0xFFF5F1E6),
                       title: const Text('Profile Studio')),
                   body: SafeArea(
                       child: Padding(
@@ -325,7 +326,8 @@ class _ProfileSectionsState extends State<ProfileSections> {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                Text(title, style: _ts(17, Colors.white, w: FontWeight.w700)),
+                Text(title,
+                    style: _ts(17, Color(0xFFF5F1E6), w: FontWeight.w700)),
                 if (_kSectionSubs[title] != null)
                   Text(_kSectionSubs[title]!, style: _ts(12, _kMuted)),
               ])),
@@ -402,18 +404,16 @@ class _ProfileSectionsState extends State<ProfileSections> {
           height: 52,
           padding: const EdgeInsets.only(left: 14, right: 6),
           decoration: BoxDecoration(
-            color: _kCard,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _kGold.withOpacity(0.45)),
-          ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _kGold.withOpacity(0.45)),
+              gradient: pdfamCardGradient),
           child: Row(children: [
             _lock(m),
             Expanded(
               child: Text(
                   '\u{1F3B5} $title${artist.isEmpty ? '' : ' — $artist'}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: _ts(14, Colors.white, w: FontWeight.w600)),
+                  maxLines: 2,
+                  style: _ts(14, Color(0xFFF5F1E6), w: FontWeight.w600)),
             ),
             const SizedBox(width: 8),
             Container(
@@ -455,9 +455,9 @@ class _ProfileSectionsState extends State<ProfileSections> {
                 border: Border.all(color: _kGold),
               ),
               decoration: BoxDecoration(
-                color: _kCard,
-                borderRadius: BorderRadius.circular(16),
-              ),
+                  borderRadius: BorderRadius.circular(16),
+                  gradient: pdfamCardGradient,
+                  border: Border.all(color: const Color(0x59D4AF37))),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -477,7 +477,6 @@ class _ProfileSectionsState extends State<ProfileSections> {
                         Expanded(
                           child: Text(title,
                               maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
                               style: _ts(17, _kGold, w: FontWeight.w700)),
                         ),
                         _menu(m['_id'].toString()),
@@ -486,7 +485,7 @@ class _ProfileSectionsState extends State<ProfileSections> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
                       child: Text(body,
-                          style: _ts(14, Colors.white.withOpacity(0.9))
+                          style: _ts(14, Color(0xFFF5F1E6).withOpacity(0.9))
                               .copyWith(height: 1.4)),
                     ),
                     Padding(
@@ -528,10 +527,9 @@ class _ProfileSectionsState extends State<ProfileSections> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: _kCard,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.06)),
-        ),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+            gradient: pdfamCardGradient),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _PollTile(
               key: ValueKey('poll_${current['_id']}'),
@@ -710,7 +708,7 @@ class PdfamReelThumb extends StatelessWidget {
                 gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [Color(0xFF2A3470), Color(0xFF0B1030)])),
+                    colors: [Color(0xFF2A3470), Color(0xFF060E1F)])),
           ),
           if (src.isNotEmpty)
             Image.network(src,
@@ -726,7 +724,7 @@ class PdfamReelThumb extends StatelessWidget {
                   color: Colors.black.withOpacity(0.45),
                   shape: BoxShape.circle),
               child: Icon(Icons.play_arrow,
-                  color: Colors.white, size: small ? 16 : 24),
+                  color: Color(0xFFF5F1E6), size: small ? 16 : 24),
             ),
           ),
           if (item['visibility'] == 'circle')
@@ -744,7 +742,7 @@ class PdfamReelThumb extends StatelessWidget {
                     color: Colors.black.withOpacity(0.6),
                     borderRadius: BorderRadius.circular(8)),
                 child: Text(pdfamFmtDur(dur),
-                    style: _ts(11, Colors.white, w: FontWeight.w600)),
+                    style: _ts(11, Color(0xFFF5F1E6), w: FontWeight.w600)),
               ),
             ),
         ]),
@@ -863,7 +861,7 @@ class _PollTileState extends State<_PollTile> {
         widget.lock,
         Expanded(
           child: Text((p['question'] ?? '').toString(),
-              style: _ts(16, Colors.white, w: FontWeight.w700)),
+              style: _ts(16, Color(0xFFF5F1E6), w: FontWeight.w700)),
         ),
         widget.menu,
       ]),
@@ -909,8 +907,7 @@ class _PollTileState extends State<_PollTile> {
           ],
           Expanded(
               child: Text(label,
-                  overflow: TextOverflow.ellipsis,
-                  style: _ts(14, Colors.white, w: FontWeight.w600))),
+                  style: _ts(14, Color(0xFFF5F1E6), w: FontWeight.w600))),
           Text('${(pct * 100).round()}%',
               style: _ts(14, _kGold, w: FontWeight.w700)),
         ]),
@@ -918,7 +915,7 @@ class _PollTileState extends State<_PollTile> {
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: Stack(children: [
-            Container(height: 7, color: Colors.white.withOpacity(0.10)),
+            Container(height: 7, color: Color(0xFFF5F1E6).withOpacity(0.10)),
             FractionallySizedBox(
               widthFactor: pct.clamp(0.0, 1.0),
               child: Container(height: 7, color: _kGold),
@@ -1259,10 +1256,9 @@ class _PdfamReelViewerState extends State<PdfamReelViewer>
                     if (caption.isNotEmpty)
                       IgnorePointer(
                         child: Text(caption,
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                            style: _ts(15, Colors.white, w: FontWeight.w600)
-                                .copyWith(height: 1.35)),
+                            style:
+                                _ts(15, Color(0xFFF5F1E6), w: FontWeight.w600)
+                                    .copyWith(height: 1.35)),
                       ),
                     const SizedBox(height: 12),
                     Row(mainAxisAlignment: MainAxisAlignment.end, children: [
@@ -1278,7 +1274,7 @@ class _PdfamReelViewerState extends State<PdfamReelViewer>
                                 shape: BoxShape.circle),
                             child: Icon(
                                 _muted ? Icons.volume_off : Icons.volume_up,
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 size: 22),
                           ),
                         ),
@@ -1330,7 +1326,8 @@ class _PdfamReelViewerState extends State<PdfamReelViewer>
                               minHeight: 3,
                               value: k < _i ? 1 : (k == _i ? _prog.value : 0),
                               color: _kGold,
-                              backgroundColor: Colors.white.withOpacity(0.28),
+                              backgroundColor:
+                                  Color(0xFFF5F1E6).withOpacity(0.28),
                             ),
                           ),
                         ),
@@ -1363,11 +1360,13 @@ class _PdfamReelViewerState extends State<PdfamReelViewer>
                       children: [
                         Row(children: [
                           Flexible(
-                            child: Text(handle.isEmpty ? '' : '@$handle',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style:
-                                    _ts(15, Colors.white, w: FontWeight.w700)),
+                            child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(handle.isEmpty ? '' : '@$handle',
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: _ts(15, Color(0xFFF5F1E6),
+                                        w: FontWeight.w700))),
                           ),
                           const SizedBox(width: 8),
                           Container(
@@ -1387,17 +1386,18 @@ class _PdfamReelViewerState extends State<PdfamReelViewer>
                           valueListenable: _elapsed,
                           builder: (_, e, __) => Text(
                               '${pdfamFmtDur(e)} / ${pdfamFmtDur(_total)}',
-                              style: _ts(12, Colors.white70)),
+                              style: _ts(12, Color(0xB3F5F1E6))),
                         ),
                       ]),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white, size: 26),
+                  icon: const Icon(Icons.close,
+                      color: Color(0xFFF5F1E6), size: 26),
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
                 PopupMenuButton<String>(
                   icon: const Icon(Icons.more_horiz,
-                      color: Colors.white, size: 26),
+                      color: Color(0xFFF5F1E6), size: 26),
                   onOpened: _hold,
                   onCanceled: _release,
                   onSelected: _menuPick,
@@ -1459,22 +1459,25 @@ class _PdfamAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFE5C185);
+    const gold = Color(0xFFD4AF37);
     return Theme(
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(foregroundColor: gold)),
       ),
-      child: AlertDialog(
-        backgroundColor: backgroundColor ?? const Color(0xFF161D45),
+      child: PdfamDialog(
+        backgroundColor: backgroundColor ?? const Color(0xFF0C224A),
         surfaceTintColor: Colors.transparent,
         shape: shape ??
             RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(color: gold.withOpacity(0.5))),
         titleTextStyle: const TextStyle(
-            color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-        contentTextStyle: const TextStyle(color: Colors.white70, fontSize: 14),
+            color: Color(0xFFF5F1E6),
+            fontSize: 18,
+            fontWeight: FontWeight.w700),
+        contentTextStyle:
+            const TextStyle(color: Color(0xB3F5F1E6), fontSize: 14),
         title: title,
         content: content,
         actions: actions,

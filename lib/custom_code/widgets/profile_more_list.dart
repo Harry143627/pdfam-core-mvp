@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
 import '/custom_code/widgets/chat_center.dart';
 import '/custom_code/widgets/memorial_center.dart';
 import 'package:go_router/go_router.dart';
@@ -19,9 +20,9 @@ class ProfileMoreList extends StatelessWidget {
   const ProfileMoreList({super.key, this.width, this.height});
   final double? width, height;
 
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _card = Color(0xFF161D45);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _card = Color(0xFF0C224A);
+  static const Color _muted = Color(0xFFB9C2D6);
 
   Widget _head(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 10, top: 6),
@@ -30,7 +31,7 @@ class ProfileMoreList extends StatelessWidget {
                 fontFamily: 'Inter',
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: Colors.white)),
+                color: Color(0xFFF5F1E6))),
       );
 
   Widget _row(
@@ -41,9 +42,9 @@ class ProfileMoreList extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-              color: _card,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.25))),
+              border: Border.all(color: _gold.withOpacity(0.25)),
+              gradient: pdfamCardGradient),
           child: Row(children: [
             Icon(icon, color: _gold, size: 22),
             const SizedBox(width: 14),
@@ -53,7 +54,7 @@ class ProfileMoreList extends StatelessWidget {
                         fontFamily: 'Inter',
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white))),
+                        color: Color(0xFFF5F1E6)))),
             const Icon(Icons.chevron_right, color: _muted, size: 20),
           ]),
         ),
@@ -66,9 +67,9 @@ class ProfileMoreList extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-              color: _card,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _gold.withOpacity(0.25))),
+              border: Border.all(color: _gold.withOpacity(0.25)),
+              gradient: pdfamCardGradient),
           child: Row(children: [
             Icon(icon, color: _gold, size: 22),
             const SizedBox(width: 14),
@@ -78,7 +79,7 @@ class ProfileMoreList extends StatelessWidget {
                         fontFamily: 'Inter',
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
-                        color: Colors.white))),
+                        color: Color(0xFFF5F1E6)))),
             const Icon(Icons.chevron_right, color: _muted, size: 20),
           ]),
         ),
@@ -101,6 +102,8 @@ class ProfileMoreList extends StatelessWidget {
       const SizedBox(height: 8),
       _head('Help'),
       _row(context, Icons.help_outline, 'Help Center', 'HelpCenterPage'),
+      _row(context, Icons.lightbulb_outline, 'How PDFAM Works',
+          'HowItWorksPage'),
       _row(context, Icons.info_outline, 'About PDFAM', 'AboutPage'),
     ]);
   }

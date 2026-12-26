@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/sample_kit.dart';
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/actions/demo_guard.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -39,10 +41,10 @@ class RoundUpPanel extends StatefulWidget {
 }
 
 class _RoundUpPanelState extends State<RoundUpPanel> {
-  static const Color _bg = Color(0xFF0A0E29);
-  static const Color _card = Color(0xFF12183D);
-  static const Color _gold = Color(0xFFE5C185);
-  static const Color _muted = Color(0xFFA0A5C2);
+  static const Color _bg = Color(0xFF060E1F);
+  static const Color _card = Color(0xFF0C224A);
+  static const Color _gold = Color(0xFFD4AF37);
+  static const Color _muted = Color(0xFFB9C2D6);
   static const Color _green = Color(0xFF4CD08A);
 
   bool _linking = false;
@@ -213,10 +215,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
     }
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => PdfamDialog(
         backgroundColor: _card,
-        title:
-            const Text('Unlink bank?', style: TextStyle(color: Colors.white)),
+        title: const Text('Unlink bank?',
+            style: TextStyle(color: Color(0xFFF5F1E6))),
         content: Text(
           'Round-ups from $institution will stop. Your saved round-ups stay.',
           style: const TextStyle(color: _muted),
@@ -266,10 +268,9 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: _gold.withOpacity(0.35)),
-        ),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: _gold.withOpacity(0.35)),
+            gradient: pdfamCardGradient),
         child: child,
       );
 
@@ -277,7 +278,7 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
         padding: const EdgeInsets.only(top: 22, bottom: 10),
         child: Text(t,
             style: const TextStyle(
-                color: Colors.white,
+                color: Color(0xFFF5F1E6),
                 fontSize: 18,
                 fontWeight: FontWeight.w700)),
       );
@@ -287,7 +288,8 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white, fontSize: 14)),
+        Text(label,
+            style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -367,7 +369,7 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
         children: [
           const Text('Round-Ups',
               style: TextStyle(
-                  color: Colors.white,
+                  color: Color(0xFFF5F1E6),
                   fontSize: 20,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 14),
@@ -445,10 +447,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withOpacity(0.06)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border:
+                        Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+                    gradient: pdfamCardGradient),
                 child: Row(
                   children: [
                     const Icon(Icons.account_balance, color: _gold, size: 22),
@@ -459,17 +461,15 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
                         children: [
                           Text(
                             (d.data()['institution_name'] ?? 'Bank').toString(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                             style: const TextStyle(
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             '${d.data()['account_name'] ?? ''} •••• ${d.data()['mask'] ?? ''} · ${d.data()['account_type'] ?? ''}',
                             maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(color: _muted, fontSize: 12),
                           ),
                         ],
@@ -553,7 +553,7 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
             contentPadding: EdgeInsets.zero,
             activeColor: _gold,
             title: const Text('Round-ups on',
-                style: TextStyle(color: Colors.white)),
+                style: TextStyle(color: Color(0xFFF5F1E6))),
             value: enabled,
             onChanged: (v) => _setUser({'roundup_enabled': v}),
           ),
@@ -561,7 +561,7 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
             contentPadding: EdgeInsets.zero,
             activeColor: _gold,
             title: const Text('Pause round-ups',
-                style: TextStyle(color: Colors.white)),
+                style: TextStyle(color: Color(0xFFF5F1E6))),
             value: paused,
             onChanged: (v) => _setUser({'roundup_paused': v}),
           ),
@@ -623,10 +623,10 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withOpacity(0.06)),
-                ),
+                    borderRadius: BorderRadius.circular(16),
+                    border:
+                        Border.all(color: Color(0xFFF5F1E6).withOpacity(0.06)),
+                    gradient: pdfamCardGradient),
                 child: Row(
                   children: [
                     Expanded(
@@ -639,10 +639,9 @@ class _RoundUpPanelState extends State<RoundUpPanel> {
                                     .isEmpty)
                                 ? 'Purchase'
                                 : d.data()['merchant_name'].toString(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
                             style: const TextStyle(
-                                color: Colors.white,
+                                color: Color(0xFFF5F1E6),
                                 fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 2),

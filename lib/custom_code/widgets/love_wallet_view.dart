@@ -21,10 +21,10 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '/custom_code/actions/demo_guard.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 TextStyle _t(double s, Color c, {FontWeight w = FontWeight.w400}) =>
     TextStyle(fontFamily: 'Inter', fontSize: s, color: c, fontWeight: w);
@@ -189,7 +189,6 @@ class _LoveWalletViewState extends State<LoveWalletView> {
               const SizedBox(height: 6),
               Text(label,
                   maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: _t(10.5, _muted)),
             ]),
@@ -212,9 +211,9 @@ class _LoveWalletViewState extends State<LoveWalletView> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-          color: _card,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _gold.withOpacity(0.25))),
+          border: Border.all(color: _gold.withOpacity(0.25)),
+          gradient: pdfamCardGradient),
       child: Row(children: [
         Container(
           width: 36,
@@ -229,13 +228,10 @@ class _LoveWalletViewState extends State<LoveWalletView> {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
                 '${sent ? 'To' : 'From'} @$who  \u00b7  ${sent ? '-' : '+'}${_money(cents)}',
-                style: _t(14, Colors.white, w: FontWeight.w700)),
+                style: _t(14, Color(0xFFF5F1E6), w: FontWeight.w700)),
             if (note.isNotEmpty) ...[
               const SizedBox(height: 3),
-              Text('"$note"',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: _t(12.5, _muted)),
+              Text('"$note"', style: _t(12.5, _muted)),
             ],
           ]),
         ),
@@ -305,7 +301,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             pdfamTitle('Love Token', 20),
             const SizedBox(height: 10),
-            Text(title, style: _t(15, Colors.white, w: FontWeight.w700)),
+            Text(title, style: _t(15, Color(0xFFF5F1E6), w: FontWeight.w700)),
             if (note.isNotEmpty) Text('"$note"', style: _t(13, _muted)),
             if (at is Timestamp)
               Text(DateFormat('MMM d, y \u00b7 h:mm a').format(at.toDate()),
@@ -338,7 +334,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
   @override
   Widget build(BuildContext context) {
     final bal = _available == -1
-        ? '...'
+        ? 'Loading'
         : (_available < 0 ? '\$--' : _money(_available));
     return SingleChildScrollView(
       padding: const EdgeInsets.only(bottom: 120),
@@ -355,17 +351,37 @@ class _LoveWalletViewState extends State<LoveWalletView> {
           const SizedBox(height: 16),
           Container(
             width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0x59D4AF37))),
+            child: Row(children: [
+              const Icon(Icons.lock, color: _gold, size: 15),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text('Confidential \u00b7 No public dollar totals',
+                      style: _t(12.5, _muted)),
+                ),
+              ),
+            ]),
+          ),
+          Container(
+            width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: pdfamSampleBox(),
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Available Balance', style: _t(13, _muted)),
               const SizedBox(height: 6),
-              Text(bal, style: _t(40, Colors.white, w: FontWeight.w800)),
+              Text(bal, style: _t(40, Color(0xFFF5F1E6), w: FontWeight.w800)),
               Text('Held securely via Stripe', style: _t(12, _muted)),
               const SizedBox(height: 14),
               Row(children: [
-                _button('Send Love Token', () => _sendTo(const {})),
+                _button('Send to @Handle', () => _sendTo(const {})),
                 const SizedBox(width: 10),
                 _button(_payoutsReady ? 'Payout' : 'Set Up Payouts', _payout,
                     filled: false),
@@ -380,7 +396,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
           Row(children: [
             Expanded(
                 child: Text('Quick-Send',
-                    style: _t(17, Colors.white, w: FontWeight.w600))),
+                    style: _t(17, Color(0xFFF5F1E6), w: FontWeight.w600))),
             if (contacts)
               pdfamSampleAction(Icons.delete_outline, 'Delete',
                   () => PdfamSampleStore.dismiss('wallet_contacts')),
@@ -425,7 +441,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
           ),
           const SizedBox(height: 18),
           Text('Private Activity Preview',
-              style: _t(17, Colors.white, w: FontWeight.w600)),
+              style: _t(17, Color(0xFFF5F1E6), w: FontWeight.w600)),
           const SizedBox(height: 12),
           if (receipt)
             Container(
@@ -439,7 +455,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
                         replace: () => _sendTo(const {})),
                     const SizedBox(height: 10),
                     Text('Sample: Received \$25 Love Token from @marcus',
-                        style: _t(13.5, Colors.white, w: FontWeight.w700)),
+                        style: _t(13.5, Color(0xFFF5F1E6), w: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text("Private note: 'Thinking of your family today.'",
                         style: _t(12.5, _muted)),
@@ -464,7 +480,7 @@ class _LoveWalletViewState extends State<LoveWalletView> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: _gold.withOpacity(0.4))),
             child: Text(
-                'Zero public dollar totals or donor lists. All tokens private to the family steward.',
+                'Zero public donation scoreboards or visible totals. Every token is private.',
                 textAlign: TextAlign.center,
                 style: _t(12.5, _gold)),
           ),

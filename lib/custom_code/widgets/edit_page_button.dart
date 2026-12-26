@@ -30,17 +30,17 @@ class EditPageButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE5C185)),
+          border: Border.all(color: const Color(0xFFD4AF37)),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: const [
-          Icon(Icons.edit, size: 18, color: Color(0xFFE5C185)),
+          Icon(Icons.edit, size: 18, color: Color(0xFFD4AF37)),
           SizedBox(width: 8),
           Text('Edit page',
               style: TextStyle(
                   fontFamily: 'Inter',
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFFE5C185))),
+                  color: Color(0xFFD4AF37))),
         ]),
       ),
     );

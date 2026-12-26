@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/live_stream_view.dart';
 
 import '/custom_code/widgets/sample_kit.dart';
@@ -26,10 +27,10 @@ import '/custom_code/widgets/profile_sections.dart';
 import '/custom_code/widgets/topic_feed_view.dart';
 import '/custom_code/widgets/pdfam_my_avatar.dart';
 
-const Color _gold = Color(0xFFE5C185);
-const Color _navy = Color(0xFF0B1030);
-const Color _card = Color(0xFF161D45);
-const Color _muted = Color(0xFFA0A5C2);
+const Color _gold = Color(0xFFD4AF37);
+const Color _navy = Color(0xFF060E1F);
+const Color _card = Color(0xFF0C224A);
+const Color _muted = Color(0xFFB9C2D6);
 
 /// Home, top to bottom: story circles, Finish Your Sanctuary (new accounts),
 /// Preview My Legacy Page bar, quick-post bar, and four quick tiles.
@@ -185,7 +186,7 @@ class _HomeTopSectionState extends State<HomeTopSection> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Text('Add Story Reel',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: Color(0xFFF5F1E6),
                     fontSize: 18,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
@@ -222,7 +223,7 @@ class _HomeTopSectionState extends State<HomeTopSection> {
             Icon(icon, color: _gold, size: 22),
             const SizedBox(width: 12),
             Text(label,
-                style: const TextStyle(color: Colors.white, fontSize: 15)),
+                style: const TextStyle(color: Color(0xFFF5F1E6), fontSize: 15)),
           ]),
         ),
       );
@@ -242,10 +243,10 @@ class _HomeTopSectionState extends State<HomeTopSection> {
           ? 'circle'
           : await showDialog<String>(
               context: context,
-              builder: (ctx) => AlertDialog(
+              builder: (ctx) => PdfamDialog(
                 backgroundColor: _card,
                 title: const Text('Who can see this reel?',
-                    style: TextStyle(color: Colors.white, fontSize: 17)),
+                    style: TextStyle(color: Color(0xFFF5F1E6), fontSize: 17)),
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(ctx, 'circle'),
@@ -259,8 +260,8 @@ class _HomeTopSectionState extends State<HomeTopSection> {
               ),
             );
       if (vis == null) return;
-      messenger.showSnackBar(
-          const SnackBar(content: Text('Uploading your reel...')));
+      messenger
+          .showSnackBar(const SnackBar(content: Text('Uploading your reel')));
       final Uint8List bytes = await p.readAsBytes();
       final ref = FirebaseStorage.instance.ref(
           'users/$_uid/reels/${DateTime.now().millisecondsSinceEpoch}.jpg');
@@ -297,7 +298,7 @@ class _HomeTopSectionState extends State<HomeTopSection> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFF253062),
+        color: const Color(0xFF1C3A70),
         border: Border.all(color: border, width: 2),
         image: photo.isEmpty
             ? null
@@ -321,10 +322,13 @@ class _HomeTopSectionState extends State<HomeTopSection> {
           child: Column(children: [
             avatar,
             const SizedBox(height: 6),
-            Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 12)),
+            FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: const TextStyle(
+                        color: Color(0xFFF5F1E6), fontSize: 12))),
           ]),
         ),
       );
@@ -404,10 +408,13 @@ class _HomeTopSectionState extends State<HomeTopSection> {
                         ]),
                   ),
                   const SizedBox(height: 6),
-                  const Text('Sample: Sunday',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Colors.white, fontSize: 12)),
+                  const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Sample: Sunday',
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                              color: Color(0xFFF5F1E6), fontSize: 12))),
                 ]),
               ),
             ),
@@ -453,7 +460,7 @@ class _HomeTopSectionState extends State<HomeTopSection> {
           Expanded(
             child: Text(label,
                 style: TextStyle(
-                    color: done ? _muted : Colors.white,
+                    color: done ? _muted : Color(0xFFF5F1E6),
                     fontSize: 14,
                     decoration: done
                         ? TextDecoration.lineThrough
@@ -511,10 +518,9 @@ class _HomeTopSectionState extends State<HomeTopSection> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: _card,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: _gold.withOpacity(0.35)),
-        ),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: _gold.withOpacity(0.35)),
+            gradient: pdfamCardGradient),
         child: Column(children: [
           Row(children: [
             Expanded(
@@ -525,9 +531,8 @@ class _HomeTopSectionState extends State<HomeTopSection> {
                   child: Row(children: [
                     Flexible(
                       child: Text('Finish Your Sanctuary \u00b7 $done/3',
-                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.white,
+                              color: Color(0xFFF5F1E6),
                               fontSize: 13,
                               fontWeight: FontWeight.w600)),
                     ),
@@ -576,20 +581,20 @@ class _HomeTopSectionState extends State<HomeTopSection> {
               height: 46,
               padding: const EdgeInsets.only(left: 14),
               decoration: BoxDecoration(
-                color: _card,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _gold.withOpacity(0.35)),
-              ),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: _gold.withOpacity(0.35)),
+                  gradient: pdfamCardGradient),
               child: Row(children: [
                 Expanded(
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => pdfamOpenShareThought(context),
-                    child: const Text(
-                        "What's on your mind? Share a photo\u2026",
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: _muted, fontSize: 13)),
+                    child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: const Text("Share a photo",
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(color: _muted, fontSize: 13))),
                   ),
                 ),
                 IconButton(
@@ -636,10 +641,14 @@ class _HomeTopSectionState extends State<HomeTopSection> {
               child: Icon(icon, color: _gold, size: 19),
             ),
             const SizedBox(height: 4),
-            Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 10.5)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: const TextStyle(
+                      color: Color(0xFFF5F1E6), fontSize: 10.5)),
+            ),
           ]),
         ),
       );

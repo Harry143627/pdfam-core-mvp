@@ -80,6 +80,8 @@ module.exports = (d) => {
     if ((snap.get('removed_uids') || []).includes(target)) nope('That member was removed from this room.');
     const up = {};
     if (data.speaker === true) {
+      // Only the host decides who goes on stage (admins can still mute or remove).
+      if (snap.get('host_uid') !== uid) throw new HttpsError('permission-denied', 'Only the host can invite someone to the stage.');
       up.speaker_uids = FieldValue.arrayUnion(target);
       up.raised_hand_uids = FieldValue.arrayRemove(target);
       up.muted_uids = FieldValue.arrayRemove(target);
@@ -161,6 +163,27 @@ module.exports = (d) => {
       type: 'room_reminder', title: s.get('title'), body: 'This weekly room is starting now in Live Sanctuary.',
       from_uid: '', link_uid: '', created_at: at, show_at: at, read: false,
     });
+    return { startMs: start };
+  });
+
+  // Admin: dated in-app reminder for every member (shown from the start time).
+  out.adminRemindRoom = call(async (uid, data, r) => {
+    await requireAdmin(r);
+    const s = await schedules().doc(strArg(data.scheduleId, 'schedule')).get();
+    if (!s.exists) throw new HttpsError('not-found', 'That weekly room no longer exists.');
+    const start = nextStart(s.get('weekday'), s.get('time'), Date.now());
+    const at = Timestamp.fromMillis(start);
+    const users = await db.collection('users').select().limit(2000).get();
+    for (let i = 0; i < users.docs.length; i += 400) {
+      const batch = db.batch();
+      for (const u of users.docs.slice(i, i + 400)) {
+        batch.set(userRef(u.id).collection('notifications').doc('room_' + s.id + '_' + start), {
+          type: 'room_reminder', title: s.get('title'), body: 'This weekly room is starting now in Live Sanctuary.',
+          from_uid: '', link_uid: '', created_at: at, show_at: at, read: false,
+        });
+      }
+      await batch.commit();
+    }
     return { startMs: start };
   });
 

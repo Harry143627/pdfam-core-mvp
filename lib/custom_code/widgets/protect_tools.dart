@@ -59,7 +59,7 @@ class ProtectTools extends StatelessWidget {
                       maxLines: 2,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Colors.white,
+                        color: Color(0xFFF5F1E6),
                         fontWeight: FontWeight.w600,
                       ),
                     ),

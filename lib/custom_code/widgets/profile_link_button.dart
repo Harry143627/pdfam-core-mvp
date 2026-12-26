@@ -37,12 +37,12 @@ class ProfileLinkButton extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFE5C185)),
+          border: Border.all(color: const Color(0xFFD4AF37)),
         ),
         child: const Text('View profile',
             style: TextStyle(
                 fontFamily: 'Inter',
-                color: Color(0xFFE5C185),
+                color: Color(0xFFD4AF37),
                 fontWeight: FontWeight.w700,
                 fontSize: 14)),
       ),

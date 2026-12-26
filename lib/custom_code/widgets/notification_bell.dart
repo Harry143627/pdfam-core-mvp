@@ -30,7 +30,7 @@ class NotificationBell extends StatelessWidget {
   Widget build(BuildContext context) {
     final me = FirebaseAuth.instance.currentUser?.uid ?? '';
     final icon = Icon(Icons.notifications_none,
-        size: 22, color: const Color(0xFFE5C185));
+        size: 22, color: const Color(0xFFD4AF37));
     if (me.isEmpty) return icon;
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
       stream: FirebaseFirestore.instance
@@ -55,19 +55,62 @@ class NotificationBell extends StatelessWidget {
                 width: 10,
                 height: 10,
                 decoration: BoxDecoration(
-                    color: const Color(0xFFE5C185),
+                    color: const Color(0xFFD4AF37),
                     shape: BoxShape.circle,
                     border:
-                        Border.all(color: const Color(0xFF0B0F2B), width: 1.5)),
+                        Border.all(color: const Color(0xFF060E1F), width: 1.5)),
               ),
             ),
         ]);
         return Row(mainAxisSize: MainAxisSize.min, children: [
           const ChatCenter(),
-          const SizedBox(width: 18),
+          const SizedBox(width: 14),
           bell,
+          const SizedBox(width: 14),
+          _ProfileDot(me),
         ]);
       },
     );
   }
+}
+
+/// Member's photo on the Home header; opens their profile.
+class _ProfileDot extends StatelessWidget {
+  const _ProfileDot(this.uid);
+  final String uid;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: 'My profile',
+        child: GestureDetector(
+          onTap: () => context.pushNamed('ProfilePage'),
+          child: FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+            future: FirebaseFirestore.instance
+                .collection('publicProfiles')
+                .doc(uid)
+                .get(),
+            builder: (context, snap) {
+              final url = (snap.data?.data()?['photo_url'] ?? '').toString();
+              return Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFF0C224A),
+                  border: Border.all(color: const Color(0xFFD4AF37)),
+                  image: url.isEmpty
+                      ? null
+                      : DecorationImage(
+                          image: NetworkImage(url), fit: BoxFit.cover),
+                ),
+                child: url.isEmpty
+                    ? const Icon(Icons.person,
+                        size: 18, color: Color(0xFFD4AF37))
+                    : null,
+              );
+            },
+          ),
+        ),
+      );
 }
