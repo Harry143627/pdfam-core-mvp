@@ -86,7 +86,7 @@ class _AccountSettingsCardState extends State<AccountSettingsCard> {
   }
 
   Future<void> _web(String url) async {
-    await launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   }
 
   Future<void> _delete() async {

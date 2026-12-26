@@ -2321,6 +2321,11 @@ exports.listTopicPosts = onCall({ region: REGION }, async (request) => {
     });
     if (posts.length >= 50) break;
   }
+  // Only the caller's own encouragements are returned. There are no counts.
+  if (posts.length) {
+    const marks = await db.getAll(...posts.map((p) => db.collection('encouragements').doc(p.id + '_' + me)));
+    posts.forEach((p, i) => { p.encouraged = marks[i].exists; });
+  }
   return { posts };
 });
 
@@ -2378,11 +2383,40 @@ exports.deleteTopicPost = onCall({ region: REGION }, async (request) => {
     await deleteStorageUrl(snap.get('image_url'));
     await ref.delete();
   }
+  const marks = await db.collection('encouragements').where('post_id', '==', id).get();
+  await Promise.all(marks.docs.map((m) => m.ref.delete()));
   const reps = await db.collection('contentReports').where('item_path', '==', 'topicPosts/' + id).get();
   await Promise.all(reps.docs.map((r) => r.ref.delete()));
   return { ok: true, deleted: snap.exists };
 });
 
+
+// One private "Encourage" per member per post. Server-only collection, never counted publicly.
+exports.encouragePost = onCall({ region: REGION }, async (request) => {
+  const uid = requireAuth(request);
+  const id = strArg(request.data && request.data.postId, 'postId');
+  const post = await db.collection('topicPosts').doc(id).get();
+  if (!post.exists || post.get('hidden') === true || !(await canSeeTopicPost(uid, post.data()))) {
+    throw new HttpsError('not-found', 'That post is no longer available.');
+  }
+  const author = post.get('author_uid');
+  if (author === uid) throw new HttpsError('failed-precondition', 'This is your own post.');
+  const ref = db.collection('encouragements').doc(id + '_' + uid);
+  const created = await db.runTransaction(async (tx) => {
+    if ((await tx.get(ref)).exists) return false;
+    tx.set(ref, { post_id: id, uid, author_uid: author, created_at: FieldValue.serverTimestamp() });
+    return true;
+  });
+  if (created) {
+    const inCircle = post.get('audience') === 'circle';
+    await notify(author, {
+      id: 'encourage_' + id + '_' + uid, type: 'encourage', title: 'Encouragement',
+      body: (await memberHandle(uid)) + (inCircle ? ' in your Family Circle' : '') + ' encouraged your post.',
+      fromUid: uid, linkUid: uid,
+    });
+  }
+  return { ok: true };
+});
 
 // ---------- Batch F1: stories row, account deletion ----------
 exports.listStories = onCall({ region: REGION }, async (request) => {
@@ -2497,6 +2531,12 @@ exports.deleteMyAccount = onCall({ region: REGION, timeoutSeconds: 300, memory: 
   await step(() => db.recursiveDelete(userRef(uid)));
   // Memorial pages, tributes and the Stream chat user
   await step(() => hooks.removeAccountData(uid));
+  await step(async () => {
+    for (const field of ['uid', 'author_uid']) {
+      const q = await db.collection('encouragements').where(field, '==', uid).get();
+      await Promise.all(q.docs.map((m) => m.ref.delete()));
+    }
+  });
   // 6. Storage
   await step(() => getStorage().bucket('pdfam-e9erit.firebasestorage.app').deleteFiles({ prefix: 'users/' + uid + '/', force: true }));
   // 7. Auth user last

@@ -228,6 +228,77 @@ module.exports = (d) => {
     return { ok: true };
   });
 
+  // ---------- Care Pool task checklist (server-only subcollection) ----------
+  async function poolAccess(uid, poolId) {
+    const ref = pools().doc(strArg(poolId, 'pool'));
+    const snap = await ref.get();
+    if (!snap.exists) throw new HttpsError('not-found', 'Care Pool not found.');
+    await channelFor(snap.get('channel_id'), uid); // throws unless a member of the conversation
+    const owner = snap.get('organizer_uid') === uid;
+    let admin = false;
+    if (!owner) {
+      const u = await userRef(uid).get();
+      admin = u.exists && u.get('is_admin') === true;
+    }
+    return { ref, snap, owner, admin };
+  }
+  const taskRef = (a, data) => a.ref.collection('tasks').doc(strArg(data.taskId, 'task'));
+
+  out.listPoolTasks = call(async (uid, data) => {
+    const a = await poolAccess(uid, data.poolId);
+    const q = await a.ref.collection('tasks').orderBy('created_at').limit(50).get();
+    return {
+      canManage: a.owner || a.admin,
+      tasks: q.docs.map((t) => {
+        const v = t.data();
+        return {
+          id: t.id, title: v.title, status: v.status, assigneeHandle: v.assignee_handle || '',
+          canComplete: v.status !== 'done' && (v.assignee_uid === uid || a.owner),
+        };
+      }),
+    };
+  });
+
+  out.addPoolTask = call(async (uid, data) => {
+    const a = await poolAccess(uid, data.poolId);
+    if (!a.owner && !a.admin) throw new HttpsError('permission-denied', 'Only the organizer can add tasks.');
+    const title = text(data.title, 100, 'task');
+    if ((await a.ref.collection('tasks').limit(50).get()).size >= 50) bad('This pool already has 50 tasks.');
+    const ref = a.ref.collection('tasks').doc();
+    await ref.set({ title, status: 'open', assignee_uid: '', assignee_handle: '', created_by: uid, created_at: FieldValue.serverTimestamp() });
+    return { taskId: ref.id };
+  });
+
+  out.claimPoolTask = call(async (uid, data) => {
+    const a = await poolAccess(uid, data.poolId);
+    const ref = taskRef(a, data);
+    const handle = await memberHandle(uid);
+    await db.runTransaction(async (tx) => {
+      const t = await tx.get(ref);
+      if (!t.exists) throw new HttpsError('not-found', 'That task no longer exists.');
+      if (t.get('status') !== 'open') throw new HttpsError('failed-precondition', 'Someone already took this task.');
+      tx.update(ref, { status: 'assigned', assignee_uid: uid, assignee_handle: handle });
+    });
+    return { ok: true };
+  });
+
+  out.completePoolTask = call(async (uid, data) => {
+    const a = await poolAccess(uid, data.poolId);
+    const ref = taskRef(a, data);
+    const t = await ref.get();
+    if (!t.exists) throw new HttpsError('not-found', 'That task no longer exists.');
+    if (t.get('assignee_uid') !== uid && !a.owner) throw new HttpsError('permission-denied', 'Only the volunteer or the organizer can finish this task.');
+    await ref.update({ status: 'done' });
+    return { ok: true };
+  });
+
+  out.deletePoolTask = call(async (uid, data) => {
+    const a = await poolAccess(uid, data.poolId);
+    if (!a.owner && !a.admin) throw new HttpsError('permission-denied', 'Only the organizer can delete tasks.');
+    await taskRef(a, data).delete();
+    return { ok: true };
+  });
+
   // ---------- Memorial pages ----------
   const memorials = () => db.collection('memorialPages');
   const tributes = () => db.collection('pendingTributes');
@@ -353,8 +424,18 @@ module.exports = (d) => {
       (x.status === 'approved' ? approved : pending).push({ id: doc.id, message: x.message, photoUrl: x.photo_url || '', handle: x.author_handle, authorUid: x.author_uid });
     }
     const pay = await db.collection('stripePrivate').doc(steward).get();
+    // The family care pool linked to this page: an open pool for the steward, only for members of its chat.
+    let carePool = null;
+    const linked = (await pools().where('recipient_uid', '==', steward).get()).docs
+      .filter((x) => poolOpen(x.data()))
+      .sort((x, y) => ms(y.get('created_at')) - ms(x.get('created_at')));
+    for (const x of linked) {
+      try { await channelFor(x.get('channel_id'), uid); } catch (_) { continue; }
+      carePool = { poolId: x.id, channelId: x.get('channel_id'), purpose: x.get('purpose') };
+      break;
+    }
     return {
-      found: true, memorialId: id, name: m.name, handle: m.handle, photoUrl: m.photo_url || '',
+      found: true, carePool, memorialId: id, name: m.name, handle: m.handle, photoUrl: m.photo_url || '',
       birthDate: m.birth_date, passDate: m.pass_date, story: m.story || '', verified: m.verified === true,
       isSteward, items, tributes: approved, frozen: m.frozen === true,
       payoutsReady: !!(pay.exists && pay.get('stripe_account_id')) && (await payoutsReady(steward)),

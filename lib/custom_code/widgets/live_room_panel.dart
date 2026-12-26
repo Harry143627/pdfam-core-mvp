@@ -783,8 +783,27 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
     );
   }
 
+  void _exitRoom() {
+    final nav = Navigator.of(context);
+    if (nav.canPop()) {
+      nav.pop();
+    } else {
+      context.safePop();
+    }
+  }
+
+  // Android back asks first while the room is live.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PopScope(
+        canPop: _sid.isEmpty || !_sessionLoaded || !_isLive,
+        onPopInvokedWithResult: (popped, _) async {
+          if (popped) return;
+          if (await pdfamAskLeave(context) && mounted) _exitRoom();
+        },
+        child: _panel(context),
+      );
+
+  Widget _panel(BuildContext context) {
     if (_sid.isEmpty) {
       return const Padding(
         padding: EdgeInsets.all(16),
@@ -859,11 +878,7 @@ class _LiveRoomPanelState extends State<LiveRoomPanel> {
                     color: _muted),
                 if (!_isHostUser)
                   _actionBtn(Icons.logout, 'Step out quietly', () async {
-                    if (await pdfamAskLeave(context) && context.mounted) {
-                      Navigator.of(context).maybePop().then((done) {
-                        if (!done && context.mounted) context.safePop();
-                      });
-                    }
+                    if (await pdfamAskLeave(context) && mounted) _exitRoom();
                   }, color: _gold),
               ],
             ),

@@ -10,6 +10,8 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/chat_center.dart'
+    show PdfamThreadScreen, PdfamMessagesScreen;
 import '/custom_code/widgets/sample_kit.dart';
 
 import 'dart:async';
@@ -981,7 +983,7 @@ class _MemorialState extends State<PdfamMemorialScreen> {
     _load();
   }
 
-  List<Widget> _content(Map<String, dynamic> p) {
+  List<Widget> _vault(Map<String, dynamic> p) {
     final steward = p['isSteward'] == true;
     final items = _maps(p['items']);
     final anthem = items.where((i) => i['type'] == 'anthem').toList();
@@ -995,11 +997,9 @@ class _MemorialState extends State<PdfamMemorialScreen> {
           tributes.isNotEmpty || _maps(p['pendingTributes']).isNotEmpty);
     }
     return [
-      if ((p['story'] ?? '') != '')
-        _section('Their story', [
-          Text(p['story'].toString(),
-              style: const TextStyle(color: Color(0xFFF5F1E6), height: 1.5))
-        ]),
+      if (!steward && reels.isEmpty && cards.isEmpty && anthem.isEmpty)
+        const Text('No memories have been added yet.',
+            textAlign: TextAlign.center, style: TextStyle(color: _muted)),
       if (reels.isNotEmpty || steward)
         _section('Story Reels', [
           if (steward && reels.isEmpty)
@@ -1065,7 +1065,22 @@ class _MemorialState extends State<PdfamMemorialScreen> {
                 () => _addItem('anthem'), Icons.music_note),
           ],
         ]),
-      if (steward && tributes.isEmpty && _maps(p['pendingTributes']).isEmpty)
+    ];
+  }
+
+  List<Widget> _tributeList(Map<String, dynamic> p) {
+    final steward = p['isSteward'] == true;
+    final tributes = _maps(p['tributes']);
+    final pending = _maps(p['pendingTributes']);
+    if (steward) {
+      PdfamSampleStore.real(
+          'memorial_tributes', tributes.isNotEmpty || pending.isNotEmpty);
+    }
+    return [
+      if (steward && pending.isNotEmpty)
+        _section('Waiting for your review',
+            [for (final t in pending) _tribute(t, pending: true)]),
+      if (steward && tributes.isEmpty && pending.isEmpty)
         PdfamSampleSet(
             kind: 'tributes',
             keyName: 'memorial_tributes',
@@ -1078,6 +1093,34 @@ class _MemorialState extends State<PdfamMemorialScreen> {
         const SizedBox(height: 4),
         _outline('Share a Tribute', _addTribute, Icons.favorite_border),
       ]),
+    ];
+  }
+
+  List<Widget> _poolTab(Map<String, dynamic> p) {
+    final pool = p['carePool'] is Map ? p['carePool'] as Map : null;
+    return [
+      if (pool != null)
+        _section('Family Care Pool', [
+          Text(pool['purpose'].toString(),
+              style: const TextStyle(color: Color(0xFFF5F1E6), height: 1.5)),
+          const SizedBox(height: 14),
+          _goldButton('Support Family Care Pool',
+              () => _go(PdfamThreadScreen(pool['channelId'].toString()))),
+        ])
+      else if (p['isSteward'] == true)
+        _section('Family Care Pool', [
+          const Text(
+              'No care pool is linked yet. Open a family group chat, tap Start a Care Pool and choose yourself as the person it is for.',
+              style: TextStyle(color: _muted, height: 1.45)),
+          const SizedBox(height: 14),
+          _goldButton(
+              'Create a Care Pool', () => _go(const PdfamMessagesScreen())),
+        ])
+      else
+        _section('Family Care Pool', const [
+          Text('This family has not shared a care pool with you.',
+              style: TextStyle(color: _muted, height: 1.45)),
+        ]),
     ];
   }
 
@@ -1183,35 +1226,52 @@ class _MemorialState extends State<PdfamMemorialScreen> {
         ),
       ]),
       if (!steward) ..._loveActions(p),
-      if (steward) const SizedBox(height: 16),
-      if (steward) ...[
-        Row(children: [
-          for (final (i, label) in const [(0, 'Page'), (1, 'Pending Tributes')])
-            Expanded(
-              child: GestureDetector(
-                onTap: () => setState(() => tab = i),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                      border: Border(
-                          bottom: BorderSide(
-                              color: tab == i ? _gold : Color(0x3DF5F1E6)))),
+      const SizedBox(height: 16),
+      if ((p['story'] ?? '') != '')
+        _section('Their story', [
+          Text(p['story'].toString(),
+              style: const TextStyle(color: Color(0xFFF5F1E6), height: 1.5))
+        ]),
+      Row(children: [
+        for (final (i, label) in const [
+          (0, 'Tributes'),
+          (1, 'Legacy Memory Vault'),
+          (2, 'Care Pool')
+        ])
+          Expanded(
+            flex: i == 1 ? 3 : 2,
+            child: GestureDetector(
+              onTap: () => setState(() => tab = i),
+              child: Container(
+                height: 44,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            width: tab == i ? 2 : 1,
+                            color: tab == i ? _gold : Color(0x3DF5F1E6)))),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
                   child: Text(label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: tab == i ? _gold : _muted)),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(
+                          color: tab == i ? _gold : _muted,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600)),
                 ),
               ),
             ),
-        ]),
-        const SizedBox(height: 20),
-      ],
-      if (steward && tab == 1) ...[
-        if (_maps(p['pendingTributes']).isEmpty)
-          const Text('Nothing is waiting for review.',
-              textAlign: TextAlign.center, style: TextStyle(color: _muted)),
-        for (final t in _maps(p['pendingTributes'])) _tribute(t, pending: true),
-      ] else
-        ..._content(p),
+          ),
+      ]),
+      const SizedBox(height: 20),
+      if (tab == 0)
+        ..._tributeList(p)
+      else if (tab == 1)
+        ..._vault(p)
+      else
+        ..._poolTab(p),
       if (steward) ...[
         const SizedBox(height: 8),
         _status(p),

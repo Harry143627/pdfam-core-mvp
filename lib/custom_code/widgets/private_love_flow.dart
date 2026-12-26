@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'package:url_launcher/url_launcher.dart';
 import '/custom_code/widgets/sample_kit.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'dart:convert';
@@ -126,7 +127,7 @@ class _LoveState extends State<PrivateLoveFlow> with WidgetsBindingObserver {
         return;
       }
       setState(() => id = reply['loveTokenId']?.toString() ?? '');
-      await launchURL(url);
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     } catch (_) {
       if (mounted)
         setState(

@@ -197,24 +197,13 @@ class _LiveStreamViewState extends State<LiveStreamView>
   }
 
   Future<bool> _ensurePermissions() async {
-    if (kIsWeb) return true;
-    try {
-      final needed = <Permission>[Permission.microphone];
-      if (_isVideo) needed.add(Permission.camera);
-      final res = await needed.request();
-      for (final p in needed) {
-        final st = res[p];
-        if (st == null || !(st.isGranted || st.isLimited)) {
-          _fail(_isVideo
-              ? 'Camera and microphone permission is needed to go live. Please allow it in Settings.'
-              : 'Microphone permission is needed to speak. Please allow it in Settings.');
-          return false;
-        }
-      }
-    } catch (e) {
-      // If the permission plugin is unavailable, let Agora ask the OS.
+    final ok = await pdfamAskMedia(context, camera: _isVideo);
+    if (!ok) {
+      _fail(_isVideo
+          ? 'Camera and microphone permission is needed to go live. Please allow it in Settings.'
+          : 'Microphone permission is needed to speak. Please allow it in Settings.');
     }
-    return true;
+    return ok;
   }
 
   void _fail(String message) {
@@ -825,6 +814,33 @@ Widget pdfamAvatar(String handle, String photo, double r) {
   );
 }
 
+/// Asks for the microphone (and camera) before joining the stage or a call.
+Future<bool> pdfamAskMedia(BuildContext context, {bool camera = false}) async {
+  if (kIsWeb) return true;
+  try {
+    final needed = <Permission>[
+      Permission.microphone,
+      if (camera) Permission.camera
+    ];
+    final res = await needed.request();
+    if (needed
+        .every((p) => res[p]?.isGranted == true || res[p]?.isLimited == true))
+      return true;
+  } catch (_) {
+    return true; // no permission plugin: the system asks by itself
+  }
+  if (!context.mounted) return false;
+  final open = await pdfamConfirm(context,
+      title: camera ? 'Camera and microphone are off' : 'Microphone is off',
+      message: camera
+          ? 'PDFAM needs your camera and microphone so your family can see and hear you. You can turn them on in Settings.'
+          : 'PDFAM needs your microphone so your family can hear you. You can turn it on in Settings.',
+      confirmLabel: 'Open Settings',
+      cancelLabel: 'Not now');
+  if (open) await openAppSettings();
+  return false;
+}
+
 Future<bool> pdfamAskLeave(BuildContext context) => pdfamConfirm(context,
     title: 'Leave this session?',
     message: 'You can come back any time while the room is live.',
@@ -890,7 +906,7 @@ class _PdfamAudioRoomState extends State<PdfamAudioRoom> {
   }
 
   Future<void> _connect(Map<String, dynamic> j) async {
-    if (_speaking) await Permission.microphone.request();
+    final mic = _speaking && await pdfamAskMedia(context);
     final engine = createAgoraRtcEngine();
     await engine.initialize(RtcEngineContext(
         appId: j['appId'].toString(),
@@ -928,7 +944,7 @@ class _PdfamAudioRoomState extends State<PdfamAudioRoom> {
         clientRoleType: _speaking
             ? ClientRoleType.clientRoleBroadcaster
             : ClientRoleType.clientRoleAudience,
-        publishMicrophoneTrack: _speaking,
+        publishMicrophoneTrack: mic,
         publishCameraTrack: false,
         autoSubscribeAudio: true,
       ),
@@ -955,18 +971,18 @@ class _PdfamAudioRoomState extends State<PdfamAudioRoom> {
     _speaking = on;
     final e = _engine;
     if (e == null) return;
-    if (on) await Permission.microphone.request();
+    final mic = on && await pdfamAskMedia(context);
     await _renew();
     await e.setClientRole(
         role: on
             ? ClientRoleType.clientRoleBroadcaster
             : ClientRoleType.clientRoleAudience);
     await e.updateChannelMediaOptions(ChannelMediaOptions(
-        publishMicrophoneTrack: on,
+        publishMicrophoneTrack: mic,
         clientRoleType: on
             ? ClientRoleType.clientRoleBroadcaster
             : ClientRoleType.clientRoleAudience));
-    await e.muteLocalAudioStream(!on || _muted);
+    await e.muteLocalAudioStream(!mic || _muted);
   }
 
   void _onSession(DocumentSnapshot<Map<String, dynamic>> snap) {
@@ -1691,7 +1707,13 @@ class _PdfamThankYouCallState extends State<PdfamThankYouCall> {
         if (_left <= 0) _end('Your 15 minutes together are complete.');
       });
       if (kIsWeb) return;
-      await [Permission.microphone, Permission.camera].request();
+      if (!await pdfamAskMedia(context, camera: true)) {
+        if (mounted) {
+          setState(() => _error =
+              'Camera and microphone permission is needed for this call.');
+        }
+        return;
+      }
       final e = createAgoraRtcEngine();
       await e.initialize(RtcEngineContext(
           appId: j['appId'].toString(),
@@ -2134,7 +2156,21 @@ class _PdfamIncomingCallState extends State<PdfamIncomingCall> {
       );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (popped, _) async {
+          if (popped) return;
+          final leave = await pdfamConfirm(context,
+              title: 'Dismiss this call?',
+              message: 'You can still answer it from your messages.',
+              confirmLabel: 'Dismiss',
+              cancelLabel: 'Stay');
+          if (leave && context.mounted) Navigator.of(context).pop();
+        },
+        child: _page(context),
+      );
+
+  Widget _page(BuildContext context) => Scaffold(
         backgroundColor: _rNavy,
         body: SafeArea(
           child: Padding(

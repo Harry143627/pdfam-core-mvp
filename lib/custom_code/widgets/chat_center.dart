@@ -10,6 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/custom_code/widgets/pdfam_confirm_dialog.dart';
 import '/custom_code/widgets/live_stream_view.dart';
 
 import '/custom_code/widgets/sample_kit.dart';
@@ -1161,6 +1162,15 @@ class _ThreadState extends State<PdfamThreadScreen> {
         ]));
   }
 
+  // Newest Care Pool card in this conversation (messages are newest first).
+  String _poolIn(List<Map<String, dynamic>> newestFirst) {
+    for (final m in newestFirst) {
+      final id = (m['care_pool_id'] ?? '').toString();
+      if (id.isNotEmpty && m['id'] == 'pool_$id') return id;
+    }
+    return '';
+  }
+
   Widget _bubble(Map<String, dynamic> m) {
     final sender = _map(m['user']);
     final mine = sender['id'] == chat!.uid;
@@ -1279,6 +1289,20 @@ class _ThreadState extends State<PdfamThreadScreen> {
                       icon: const Icon(Icons.volunteer_activism_outlined,
                           size: 18),
                       label: const Text('Start a Care Pool'),
+                    ),
+                  ),
+                if (_poolIn(visible).isNotEmpty)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                        maxHeight: (MediaQuery.of(context).size.height -
+                                MediaQuery.of(context).viewInsets.bottom) *
+                            0.55),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                      child: PdfamPoolTasks(_poolIn(visible),
+                          key: ValueKey(_poolIn(visible)),
+                          title:
+                              (ch.name).isEmpty ? 'Family Care Pool' : ch.name),
                     ),
                   ),
                 Expanded(
@@ -1557,6 +1581,236 @@ class _PoolCardState extends State<_PoolCard> {
                   },
                   child: const Text('Close pool',
                       style: TextStyle(color: _muted)))),
+      ]),
+    );
+  }
+}
+
+/// Task checklist for one Care Pool. All reads and writes go through callables.
+class PdfamPoolTasks extends StatefulWidget {
+  const PdfamPoolTasks(this.poolId, {super.key, required this.title});
+  final String poolId, title;
+
+  @override
+  State<PdfamPoolTasks> createState() => _PoolTasksState();
+}
+
+class _PoolTasksState extends State<PdfamPoolTasks> {
+  List<Map<String, dynamic>>? tasks;
+  bool canManage = false, failed = false, open = true, busy = false;
+  Timer? _poll;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+    _poll = Timer.periodic(const Duration(seconds: 20), (_) => _load());
+  }
+
+  @override
+  void dispose() {
+    _poll?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    try {
+      final r = await _fn('listPoolTasks', {'poolId': widget.poolId});
+      if (!mounted) return;
+      setState(() {
+        canManage = r['canManage'] == true;
+        tasks = [
+          for (final t in r['tasks'] as List)
+            Map<String, dynamic>.from(t as Map)
+        ];
+        failed = false;
+      });
+    } catch (_) {
+      if (mounted && tasks == null) setState(() => failed = true);
+    }
+  }
+
+  Future<void> _run(String fn, Map<String, dynamic> data) async {
+    if (busy) return;
+    setState(() => busy = true);
+    try {
+      await _fn(fn, {'poolId': widget.poolId, ...data});
+    } catch (e) {
+      if (mounted) _say(context, _err(e));
+    }
+    await _load();
+    if (mounted) setState(() => busy = false);
+  }
+
+  Future<void> _add() async {
+    final input = TextEditingController();
+    String? title;
+    await _sheet(
+        context,
+        Builder(
+          builder: (ctx) => Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('Add a task',
+                style: TextStyle(
+                    color: Color(0xFFF5F1E6),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700)),
+            const SizedBox(height: 14),
+            TextField(
+                controller: input,
+                autofocus: true,
+                maxLength: 100,
+                style: const TextStyle(color: Color(0xFFF5F1E6)),
+                decoration: _field('e.g. Tuesday dinner')),
+            const SizedBox(height: 8),
+            _goldButton('Add task', () {
+              title = input.text.trim();
+              Navigator.pop(ctx);
+            }),
+          ]),
+        ));
+    if ((title ?? '').isNotEmpty) await _run('addPoolTask', {'title': title});
+  }
+
+  Future<void> _delete(Map<String, dynamic> t) async {
+    final ok = await pdfamConfirm(context,
+        title: 'Delete this task?',
+        message: '"${t['title']}" will be removed from the checklist.',
+        confirmLabel: 'Delete',
+        isDestructive: true);
+    if (ok) await _run('deletePoolTask', {'taskId': t['id']});
+  }
+
+  Widget _link(String label, VoidCallback onTap) => GestureDetector(
+        onTap: busy ? null : onTap,
+        child: Container(
+          margin: const EdgeInsets.only(top: 6, right: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _gold)),
+          child: Text(label,
+              style: const TextStyle(
+                  color: _gold, fontSize: 12, fontWeight: FontWeight.w700)),
+        ),
+      );
+
+  Widget _task(IconData icon, String title, String status, String who,
+          [List<Widget> actions = const []]) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, color: _gold, size: 19),
+          const SizedBox(width: 10),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title,
+                  style:
+                      const TextStyle(color: Color(0xFFF5F1E6), fontSize: 14)),
+              Text(
+                  status == 'Assigned' ? '$status $who' : '$status \u00b7 $who',
+                  style: const TextStyle(color: _muted, fontSize: 12)),
+              if (actions.isNotEmpty) Wrap(children: actions),
+            ]),
+          ),
+        ]),
+      );
+
+  List<Widget> _rows() => [
+        for (final t in tasks!)
+          _task(
+              t['status'] == 'done'
+                  ? Icons.check_box
+                  : (t['status'] == 'assigned'
+                      ? Icons.person_pin_outlined
+                      : Icons.hourglass_bottom),
+              t['title'].toString(),
+              t['status'] == 'done'
+                  ? 'Done'
+                  : (t['status'] == 'assigned' ? 'Assigned' : 'Open'),
+              (t['assigneeHandle'] ?? '').toString().isEmpty
+                  ? 'Needs volunteer'
+                  : (t['status'] == 'done'
+                      ? t['assigneeHandle'].toString()
+                      : 'to ${t['assigneeHandle']}'),
+              [
+                if (t['status'] == 'open')
+                  _link('Volunteer',
+                      () => _run('claimPoolTask', {'taskId': t['id']})),
+                if (t['canComplete'] == true && t['status'] == 'assigned')
+                  _link('Mark done',
+                      () => _run('completePoolTask', {'taskId': t['id']})),
+                if (canManage) _link('Delete', () => _delete(t)),
+              ]),
+      ];
+
+  // Only the organizer sees the example, until the first real task exists.
+  Widget _empty() {
+    const none =
+        Text('No tasks yet.', style: TextStyle(color: _muted, fontSize: 13));
+    if (!canManage) return none;
+    return PdfamSamplesOn(
+      builder: (context, show) => !show('pool_tasks')
+          ? none
+          : Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(10),
+              decoration: pdfamSampleBox(),
+              child: Column(children: [
+                pdfamSampleBar('pool_tasks'),
+                const SizedBox(height: 10),
+                _task(Icons.hourglass_bottom, 'Sample: Tuesday dinner', 'Open',
+                    'Needs volunteer'),
+              ]),
+            ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (failed) return const SizedBox.shrink();
+    if (tasks != null && canManage) {
+      PdfamSampleStore.real('pool_tasks', tasks!.isNotEmpty);
+    }
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: _box(0.7),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => setState(() => open = !open),
+          child: Row(children: [
+            const Icon(Icons.group, color: _gold, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text(widget.title,
+                    style: const TextStyle(
+                        color: Color(0xFFF5F1E6),
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700))),
+            Icon(open ? Icons.expand_less : Icons.expand_more, color: _muted),
+          ]),
+        ),
+        if (open) ...[
+          const SizedBox(height: 12),
+          if (tasks == null)
+            const Center(child: CircularProgressIndicator(color: _gold))
+          else if (tasks!.isEmpty)
+            _empty()
+          else
+            ..._rows(),
+          if (canManage) _link('Add a task', _add),
+          const Divider(color: Color(0x33D4AF37), height: 22),
+          const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.lock_outline, color: _muted, size: 16),
+            SizedBox(width: 8),
+            Expanded(
+                child: Text(
+                    'Private Care Pool \u2022 100% Confidential \u2022 Zero Public Dollar Totals',
+                    style: TextStyle(color: _muted, fontSize: 11.5))),
+          ]),
+        ],
       ]),
     );
   }

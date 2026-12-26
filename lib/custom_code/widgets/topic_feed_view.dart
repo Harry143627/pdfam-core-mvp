@@ -141,6 +141,59 @@ class _TopicFeedViewState extends State<TopicFeedView> {
     });
   }
 
+  final Set<String> _encouraged = <String>{};
+
+  Future<void> _encourage(Map<String, dynamic> p) async {
+    final id = (p['id'] ?? '').toString();
+    if (p['encouraged'] == true || !_encouraged.add(id)) return;
+    setState(() {});
+    try {
+      await _fns.httpsCallable('encouragePost').call(<String, dynamic>{
+        'postId': id,
+      });
+      p['encouraged'] = true;
+    } catch (_) {
+      _encouraged.remove(id);
+      if (!mounted) return;
+      setState(() {});
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Could not send that. Please try again.')));
+    }
+  }
+
+  Widget _action(IconData icon, String label, VoidCallback onTap,
+          {bool filled = false}) =>
+      Expanded(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Container(
+            height: 40,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: filled ? _gold : null,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: _gold),
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(icon, size: 17, color: filled ? _navy : _gold),
+                const SizedBox(width: 6),
+                Text(label,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(
+                        color: filled ? _navy : _gold,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700)),
+              ]),
+            ),
+          ),
+        ),
+      );
+
   Widget _pill(String label, VoidCallback onTap, {bool strong = false}) =>
       Expanded(
         child: InkWell(
@@ -193,12 +246,20 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                             color: Color(0xFFF5F1E6), fontSize: 14)),
                     const SizedBox(height: 10),
                     Row(children: [
-                      _pill(
-                          '\u2661 Send Love Token',
-                          () => pdfamSampleInfo(context, 'Send Love Token',
-                              'On a real post this sends a private Love Token to the person who shared it. No totals are ever shown.'),
-                          strong: true),
+                      _action(
+                          Icons.favorite_border,
+                          'Encourage',
+                          () => pdfamSampleInfo(context, 'Encourage',
+                              'On a real post this privately lets the person know you are thinking of them. No counts are ever shown.')),
                       const SizedBox(width: 10),
+                      _action(
+                          Icons.monetization_on_outlined,
+                          'Send Love Token',
+                          () => pdfamSampleInfo(context, 'Send Love Token',
+                              'On a real post this sends a private Love Token to the person who shared it. No totals are ever shown.')),
+                    ]),
+                    const SizedBox(height: 8),
+                    Row(children: [
                       _pill(
                           'Share',
                           () => pdfamSampleInfo(context, 'Share',
@@ -306,15 +367,32 @@ class _TopicFeedViewState extends State<TopicFeedView> {
                     color: Color(0xFFF5F1E6), fontSize: 14, height: 1.45)),
           ),
           const SizedBox(height: 12),
-          Row(children: [
-            if (p['mine'] != true) ...[
-              _pill('Send Love Token', () => _sendLove(p), strong: true),
+          if (p['mine'] != true) ...[
+            Row(children: [
+              if (p['encouraged'] == true || _encouraged.contains(p['id']))
+                _action(Icons.favorite, 'Encouraged', () {}, filled: true)
+              else
+                _action(
+                    Icons.favorite_border, 'Encourage', () => _encourage(p)),
               const SizedBox(width: 10),
-            ],
+              _action(Icons.monetization_on_outlined, 'Send Love Token',
+                  () => _sendLove(p)),
+            ]),
+            const SizedBox(height: 8),
+          ],
+          Row(children: [
             _pill('Share', () {
               Share.share('@$handle on PDFAM: ${(p['text'] ?? '').toString()}');
             }),
           ]),
+          if (p['audience'] == 'circle')
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Center(
+                child: Text('Shared with Family Circle',
+                    style: TextStyle(color: _muted, fontSize: 11.5)),
+              ),
+            ),
         ]),
       ),
     );
