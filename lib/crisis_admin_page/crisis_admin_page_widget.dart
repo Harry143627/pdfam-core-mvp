@@ -1005,8 +1005,6 @@ class _CrisisAdminPageWidgetState extends State<CrisisAdminPageWidget> {
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
                                                     ),
                                                     Row(
                                                       mainAxisSize:

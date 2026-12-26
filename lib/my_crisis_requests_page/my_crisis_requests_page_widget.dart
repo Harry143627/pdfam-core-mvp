@@ -357,8 +357,6 @@ class _MyCrisisRequestsPageWidgetState
                                                                 .bodyMedium
                                                                 .fontStyle,
                                                       ),
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
                                                 ),
                                                 Row(
                                                   mainAxisSize:
